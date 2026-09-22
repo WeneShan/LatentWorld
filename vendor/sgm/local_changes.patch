@@ -1,0 +1,224 @@
+diff --git a/.gitignore b/.gitignore
+index b6e4761..a8b14aa 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -127,3 +127,4 @@ dmypy.json
+ 
+ # Pyre type checker
+ .pyre/
++outputs/
+diff --git a/configs/config.yaml b/configs/config.yaml
+index 2ae29b7..32f78fb 100644
+--- a/configs/config.yaml
++++ b/configs/config.yaml
+@@ -2,9 +2,10 @@ defaults:
+   - _self_
+   - experiment: example
+ 
+-log_path: outputs
+-collect_data_dir: ${log_path}/${run_name}/collected_data
+-processed_dataset_dir: ${log_path}/${run_name}/processed_dataset
++data_root: ${oc.env:FYP_DATA_ROOT,/gpfs/work/cpt/haoranzheng23/dataset/modeling_env_dynamics}
++log_path: ${oc.env:FYP_ROOT,.}/outputs
++collect_data_dir: ${data_root}/generated/${run_name}/collected_data
++processed_dataset_dir: ${data_root}/generated/${run_name}/processed_dataset
+ models_dir: ${log_path}/${run_name}/models
+ 
+ save_dir: ${hydra:run.dir}
+diff --git a/memsearch/dataset.py b/memsearch/dataset.py
+index 3e10c37..c6145cb 100644
+--- a/memsearch/dataset.py
++++ b/memsearch/dataset.py
+@@ -5,6 +5,7 @@ import spacy
+ import functools
+ import numpy as np
+ import pickle 
++from pathlib import Path
+ 
+ from numpy import dot
+ from numpy.linalg import norm
+@@ -287,7 +288,9 @@ def networkx_to_pyg(graph, node_featurizer, edge_featurizer, include_labels, het
+         return networkx_to_pyg_homogeneous(graph, node_featurizer, edge_featurizer, include_labels, reverse_edges)
+ 
+ def networkx_file_to_pyg(file_name, node_featurizer, edge_featurizer, include_labels, heterogenous=False, graph_metadata=None, reverse_edges=True):
+-    return networkx_to_pyg(pickle.load(file_name), node_featurizer, edge_featurizer, include_labels, heterogenous, graph_metadata, reverse_edges)
++    with open(file_name, 'rb') as stream:
++        graph = pickle.load(stream)
++    return networkx_to_pyg(graph, node_featurizer, edge_featurizer, include_labels, heterogenous, graph_metadata, reverse_edges)
+ 
+ def combine_features_to_vec(features_dict, features):
+     features_list = []
+@@ -308,11 +311,11 @@ class NodeFeaturizer(object):
+         self.temporal_feature_multiplier = scene_avg_num_nodes/10.0 #hacky way to normalize features
+         if features=='all':
+             features = POSSIBLE_NODE_FEATURES
++        self.embed_text_with_transformer = embed_text_with_transformer
+         self.text_embeddings_cache = self.load_text_embedding_dict()
+         self.features = features
+-        self.embed_text_with_transformer = embed_text_with_transformer
+         if embed_text_with_transformer:
+-            self.text_embedder = SentenceTransformer('all-MiniLM-L6-v2')
++            self.text_embedder = SentenceTransformer(os.environ.get('FYP_TEXT_MODEL_PATH', 'all-MiniLM-L6-v2'))
+         else:
+             self.text_embedder = spacy.load("en_core_web_sm")
+         if 'text_embedding' in features:
+@@ -334,16 +337,25 @@ class NodeFeaturizer(object):
+             self.features_size+=5
+ 
+     def load_text_embedding_dict(self):
+-        if os.path.isfile('outputs/text_embed_cache.pkl'):
+-            with open('outputs/text_embed_cache.pkl','rb') as f:
++        if os.path.isfile(self.text_cache_path):
++            with open(self.text_cache_path,'rb') as f:
+                 return pickle.load(f)
+         else:
+             return {}
+ 
+     def save_text_embedding_dict(self):
+-        with open('outputs/text_embed_cache.pkl','wb') as f:
++        self.text_cache_path.parent.mkdir(parents=True, exist_ok=True)
++        with open(self.text_cache_path,'wb') as f:
+             return pickle.dump(self.text_embeddings_cache, f)
+ 
++    @property
++    def text_cache_path(self):
++        cache_dir = os.environ.get('FYP_TEXT_CACHE_DIR')
++        if cache_dir:
++            backend = 'minilm' if self.embed_text_with_transformer else 'spacy'
++            return Path(cache_dir) / ('text_embed_%s.pkl' % backend)
++        return Path('outputs/text_embed_cache.pkl')
++
+     def get_node_text_embedding(self, node):
+         node_description = node.label#' '.join(node.description.split('_'))
+         if node_description in self.text_embeddings_cache:
+@@ -637,7 +649,7 @@ class SGMDataset(InMemoryDataset):
+         data, slices = self.collate(data_list)
+         torch.save((data, slices), self.processed_paths[0])
+ 
+-def make_featurizers(cfg, for_data_collection, steps_per_scene=100, scene_avg_num_nodes=200, scene_avg_num_edges=400):
++def make_featurizers(cfg, for_data_collection, steps_per_scene=100, scene_avg_num_nodes=200, scene_avg_num_edges=500):
+     if cfg.model_name == 'hgtt':
+         if 'node_type' in node_featurizer.features:
+             node_featurizer.features.remove('node_type')
+diff --git a/memsearch/running.py b/memsearch/running.py
+index 3f47431..28e92fa 100644
+--- a/memsearch/running.py
++++ b/memsearch/running.py
+@@ -34,7 +34,7 @@ def run(cfg,
+     Path(images_dir).mkdir(exist_ok=True)
+ 
+     scene_sampler, scene_evolver = make_scene_sampler_and_evolver(cfg.scene_gen)
+-    node_featurizer, edge_featurizer = make_featurizers(cfg.model, for_data_collection, cfg.task.num_steps)
++    node_featurizer, edge_featurizer = make_featurizers(cfg.model, for_data_collection, cfg.task.eps_per_scene)
+ 
+     agents_cfg = cfg.agents
+     if 'sgm' in agent_type or for_data_collection:
+@@ -162,6 +162,9 @@ def run(cfg,
+             node_featurizer.save_text_embedding_dict()
+         return sgm_graphs
+     else:
++        if score_history:
++            score_histories.append(np.array(score_history))
++        writer.close()
+         if 'sgm' in agent_type:
+             node_featurizer.save_text_embedding_dict()
+         return score_histories
+@@ -204,7 +207,7 @@ def eval_agent(cfg,
+                task_type = TaskType.PREDICT_LOC,
+                agent_type = 'random'):
+     worker_num = cfg.agents.agent_types.index(agent_type)
+-    random.seed(0)
++    random.seed(cfg.get('eval_seed', 0))
+     return run(cfg, 
+                logger,
+                output_dir,
+diff --git a/memsearch/tasks.py b/memsearch/tasks.py
+index 2f48d70..6f61666 100644
+--- a/memsearch/tasks.py
++++ b/memsearch/tasks.py
+@@ -137,6 +137,8 @@ class PredictLocationsTask(Task):
+             for child in predicted_parent_node.get_children_nodes():
+                 if child.description == goal_node_description:
+                     reward += 1
++                    # A queried description contributes at most one correct prediction.
++                    break
+         reward = float(reward / len(action))
+         done = True
+         info = {}
+diff --git a/scripts/collect_data.py b/scripts/collect_data.py
+index 09360af..a7548b7 100644
+--- a/scripts/collect_data.py
++++ b/scripts/collect_data.py
+@@ -42,7 +42,7 @@ def run_data_collection(cfg):
+     configure_logging(cfg.log_path)
+     save_graphs_path=cfg.collect_data_dir
+     if cfg.process_graphs_after_collection:
+-        node_featurizer, edge_featurizer = make_featurizers(cfg.model, True, cfg.task.num_steps)
++        node_featurizer, edge_featurizer = make_featurizers(cfg.model, True, cfg.task.eps_per_scene)
+     if not cfg.process_graphs_after_collection and not os.path.isdir(save_graphs_path):
+         os.makedirs(save_graphs_path+'/train')
+         os.makedirs(save_graphs_path+'/test')
+diff --git a/scripts/gen_prior_graphs.py b/scripts/gen_prior_graphs.py
+index 3c9fa8a..a1412c6 100644
+--- a/scripts/gen_prior_graphs.py
++++ b/scripts/gen_prior_graphs.py
+@@ -1,5 +1,7 @@
+ import yaml
+-import prior
++import argparse
++from pathlib import Path
++from memsearch.local_data import load_procthor
+ from memsearch.graphs import *
+ from collections import defaultdict
+ from shapely.geometry import Point
+@@ -81,7 +83,7 @@ def gen_priors_graph(group_by_parent=True):
+                 break
+ 
+     print('Loading procthor-10k...')
+-    dataset = prior.load_dataset("procthor-10k")['train']
++    dataset = load_procthor()['train']
+     room_furniture_counts = defaultdict(lambda: defaultdict(lambda: 0))
+     furniture_object_counts = defaultdict(lambda: defaultdict(lambda: 0))
+     room_furniture_object_counts = defaultdict(lambda: defaultdict(lambda: defaultdict(lambda: 0)))
+@@ -273,14 +275,18 @@ def enrich_graph_with_metadata(graph):
+         graph.add_node(node)
+ 
+ if __name__ == "__main__":
++    parser = argparse.ArgumentParser()
++    parser.add_argument('--output-dir', type=Path, default=Path('priors'))
++    args = parser.parse_args()
++    args.output_dir.mkdir(parents=True, exist_ok=True)
+     print('Generating coarse priors graph...')
+     print('---------------------------------')
+     graph = gen_priors_graph(group_by_parent=False)
+     print('Coase priors graph has %d nodes and %d edges'%(len(graph.nodes), len(graph.get_edges())))
+     enrich_graph_with_metadata(graph)
+     print('Coarse priors graph with metadata has %d nodes and %d edges\n'%(len(graph.nodes), len(graph.get_edges())))
+-    save_graph(graph,'priors/coarse_prior_graph.pickle')
+-    graph.save_png('priors/coarse_priors_graph.png')
++    save_graph(graph, str(args.output_dir / 'coarse_prior_graph.pickle'))
++    graph.save_png(str(args.output_dir / 'coarse_priors_graph.png'))
+ 
+     print('Generating detailed priors graph...')
+     print('---------------------------------')
+@@ -288,5 +294,5 @@ if __name__ == "__main__":
+     print('Detailed priors graph has %d nodes and %d edges'%(len(graph.nodes), len(graph.get_edges())))
+     enrich_graph_with_metadata(graph)
+     print('Detailed priors graph with metadata has %d nodes and %d edges'%(len(graph.nodes), len(graph.get_edges())))
+-    save_graph(graph,'priors/detailed_prior_graph.pickle')
+-    graph.save_png('priors/detailed_priors_graph.png')
++    save_graph(graph, str(args.output_dir / 'detailed_prior_graph.pickle'))
++    graph.save_png(str(args.output_dir / 'detailed_priors_graph.png'))
+diff --git a/scripts/train.py b/scripts/train.py
+index 2aa995e..3a40836 100644
+--- a/scripts/train.py
++++ b/scripts/train.py
+@@ -8,7 +8,7 @@ from memsearch.dataset import make_featurizers
+ 
+ def run_training(cfg):
+     logger = configure_logging(name='train')
+-    node_featurizer, edge_featurizer = make_featurizers(cfg.model, False, cfg.task.num_steps)
++    node_featurizer, edge_featurizer = make_featurizers(cfg.model, False, cfg.task.eps_per_scene)
+     random.seed('training seed')
+     model = train(cfg = cfg,
+                   num_epochs = cfg.num_train_epochs,

@@ -1,0 +1,13 @@
+torch==2.3.1
+numpy==1.26.4
+transformers==4.44.2
+huggingface-hub==0.26.5
+tokenizers==0.19.1
+sentencepiece==0.2.0
+safetensors==0.4.5
+einops==0.8.0
+PyYAML==6.0.2
+tqdm==4.67.1
+matplotlib==3.9.4
+pytest==8.3.5
+
