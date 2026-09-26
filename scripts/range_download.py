@@ -1,6 +1,7 @@
 """Resumable public artifact download with verified HTTP ranges and SHA256."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import fcntl
 import hashlib
 import os
 from pathlib import Path
@@ -16,6 +17,10 @@ parser.add_argument('--workers', type=int, default=8)
 args = parser.parse_args()
 path = Path(args.output)
 path.parent.mkdir(parents=True, exist_ok=True)
+# A second downloader may encounter this shard while the first is assembling it.
+# The lock also makes resume safe across independent download processes.
+lock_fd = os.open(str(path) + '.lock', os.O_CREAT | os.O_RDWR, 0o644)
+fcntl.flock(lock_fd, fcntl.LOCK_EX)
 parts = path.with_name(path.name + '.parts')
 parts.mkdir(exist_ok=True)
 chunk_size = 8 * 1024 * 1024

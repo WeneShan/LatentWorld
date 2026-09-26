@@ -1,4 +1,5 @@
 .venv/
+.venv-glm-chat/
 .venv_bootstrap_incomplete/
 .bootstrap.lock
 __pycache__/

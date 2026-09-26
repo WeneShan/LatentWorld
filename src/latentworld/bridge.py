@@ -1,5 +1,6 @@
 """Persistent JSON RPC to the isolated SGM dependency environment."""
 import json
+from pathlib import Path
 import subprocess
 from .common import ROOT, SGM, SGM_PYTHON, worker_environment
 
@@ -8,7 +9,7 @@ class SGMBridge:
     def __init__(self, log_path, model_dir=None):
         self.log = open(log_path, 'a')
         command = [SGM_PYTHON, '-u', '-m', 'latentworld.sgm_worker', 'rpc']
-        if model_dir: command += ['--model-dir', str(model_dir)]
+        if model_dir: command += ['--model-dir', str(Path(model_dir).resolve())]
         self.process = subprocess.Popen(command, env=worker_environment(), cwd=SGM,
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.log, text=True, bufsize=1)
 

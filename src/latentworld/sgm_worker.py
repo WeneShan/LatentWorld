@@ -297,6 +297,35 @@ class Replay:
                 result = graph_records(agent)
                 if node is not None: agent.remove_prior_hyp_edges(node)
             return {'records': result}
+        if command == 'predict_scores':
+            import torch
+            agent = self.agents.get('heat')
+            if agent is None:
+                raise ValueError('SGM main method requires a trained NEP-HEAT checkpoint')
+            allowed = [n for n in self.options if n.unique_id not in request.get('ignore', [])]
+            if not allowed:
+                return {'location': None, 'scores': {}}
+            with random_stream(self.rngs['heat']), torch.no_grad():
+                try:
+                    probabilities = agent.predict_location(query_node(request['query']), allowed,
+                        return_probs=True, ignore_nodes=request.get('ignore', []))
+                except NoCandidateEdges:
+                    probabilities = {}
+                if probabilities:
+                    choice = max(probabilities, key=probabilities.get)
+                    scores = {n.unique_id: float(probabilities.get(n, 0.0)) for n in allowed}
+                else:
+                    choice = random.choice(allowed)
+                    scores = {n.unique_id: 1.0 / len(allowed) for n in allowed}
+            assert choice in allowed
+            return {'location': choice.unique_id, 'scores': scores}
+        if command == 'memory_stats':
+            import pickle
+            agent = self.agents.get('heat')
+            if agent is None:
+                raise ValueError('No NEP-HEAT model loaded')
+            return {'serialized_bytes': len(pickle.dumps(agent.sgm_graph, protocol=4)),
+                    'nodes': len(agent.sgm_graph.nodes), 'edges': len(agent.sgm_graph.get_edges())}
         if command == 'predict':
             name = request['agent']
             agent = self.agents[name]
@@ -360,7 +389,8 @@ def heat_prepare(args):
         del graphs
     write_json(Path(args.output) / 'manifest.json', {'collected_graphs': counts, 'validation_used_as_test': True,
                 'retained_graphs': retained,
-                'filter': '<225 nodes, <2500 edges, upstream filter', 'training_trajectory_source': args.dataset})
+                'filter': '<225 nodes, <2500 edges, upstream filter', 'training_trajectory_source': args.dataset,
+                'dataset_id': digest(Trajectories(args.dataset, 'train').manifest)})
 
 
 def main():

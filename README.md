@@ -1,61 +1,111 @@
-# LatentWorld
+# LatentWorld v2
 
-SGM 动态部分观测环境上的统一潜在记忆首版。一个 ELF-B 主干共享 `WRITE`、状态/历史读取与语言生成；主方法内部不维护实体绑定的图记忆。
+按照 [GitHub 架构设计](LatentWorld_完整架构设计.md) 实现的动态世界潜在记忆系统。训练时由冻结的 ChatGLM3-6B-32K 读取已观测历史、生成固定容量目标；在线使用 ELF Flow Writer 更新 `128×512` 记忆，再由冻结的 Structured Reader 输出位置和历史判断。
 
-实施约定见 [PLAN.md](PLAN.md)。本仓库的实验以完整运行报告为准，代码存在或作业提交成功不等于实验通过。
+当前只比较 **LatentWorld 主方法**与**原始 SGM＋NEP-HEAT**。用户最新范围优先于架构文档中的对照和消融章节：不运行其他方法、容量扫描或自由语言生成。
 
-## 环境与来源
+实现与验收见 [v2 实现说明](docs/IMPLEMENTATION_V2.md)，GLM 下载和本地接入见 [部署说明](docs/GLM_DEPLOYMENT.md)。旧实验说明保留在 [legacy 文档](docs/LEGACY_V1.md)，原始 `STATUS.md` 与历史结果保留。
 
-- `vendor/elf`：官方 PyTorch 分支 `b29d8833609e9ab7f67cd9da39435ac5cea04837`，保留 MIT 许可证。
-- `vendor/sgm`：原复现版本 `74e5f9d722469f2d1148fe131aa85dfb049da7cb` 加已有兼容性修正；原始差异在 vendor 内保存。
-- `vendor/manifest.json` 记录源文件校验值。新实现集中在 `src/latentworld`。
-- ELF 使用新的 Python 3.10/PyTorch 2.3.1 环境；SGM worker 使用现有 Python 3.8 环境，不覆盖旧依赖。
-- ELF/T5 下载到工作区 `dataset/latentworld/models`，固定 revision 和 SHA256；训练和测试无需网络。
-- ELF 输出词表使用 tokenizer 的 32100 项，区别于 T5 预留的 32128 个嵌入行；答案使用官方 XSum 配置的 EOS 填充与 `decoder_noise_scale=5.0`。记忆和问题条件仍保持干净。
+## 安装与轻量检查
+
+在项目根目录执行：
 
 ```bash
-bash scripts/install.sh
 source scripts/activate.sh
-python scripts/download_models.py
+python -m pip install -r requirements-flow.txt
 python -m pytest -q tests
+python -m latentworld.cli --help
+python scripts/download_models.py --model glm --list
 ```
 
-## 运行
+测试使用微型随机 GLM 和 ELF，在 CPU 上验证接口、梯度、缓存、训练恢复及部署导出；不下载完整 GLM。`--list` 不访问网络或写入权重。
 
-GPU 训练和推理必须使用已分配的 Slurm GPU。提交前按工作区 HPC 规则重新查询权限、资源和队列。
+ELF/T5 放在 `dataset/latentworld/models`，GLM 放在工作区根目录的 `model/chatglm3-6b-32k`。显式下载命令：
+
+```bash
+python scripts/download_models.py --model existing
+python scripts/download_models.py --model glm \
+  --target-dir /gpfs/work/cpt/haoranzheng23/model/chatglm3-6b-32k --weight-mirror modelscope
+```
+
+## 正式主方法比较
+
+正式配置 `configs/flow_formal.json` 使用全部 100/20/100 条 train/val/test 轨迹，Teacher 2,000 次更新、Student 4,000 次、rollout 2,500 次、SGM 25 epochs。全部 20 条验证轨迹每 500 次更新用于选择检查点；仅比较两种主方法。
+
+独立预检和正式作业使用 `scripts/run_main_comparison.slurm`。入口 `python -m latentworld.main_comparison --stage preflight|run --run-dir PATH` 支持正式阶段 `--resume --auto-resubmit`。预检检查真实 GLM 输入梯度、完整 Teacher、完整尺寸 rollout 和 SGM；正式作业必须依赖预检成功。每轮保存 `run.json`、`pipeline.json`、作业日志、比较报告、训练曲线和部署检查点。完整命令及恢复约定见 [正式运行说明](docs/FORMAL_COMPARISON.md)。
+
+## 分阶段运行
+
+生产训练与 GPU 检查必须在已验证的 Slurm GPU 分配中执行。`scripts/run_flow.slurm` 每次只运行一个明确阶段，不自动下载、安装或启动其他实验。提交前重新确认 Account、QoS、资源与剩余时间；当前模板使用 `gordonboateng_fyp / gpu4090 / 1gpu`，单 GPU、64GB 主机内存。
 
 ```bash
 mkdir -p runs/slurm
-bash -n scripts/run.slurm
-sbatch scripts/run.slurm lw_YYYYMMDD_HHMMSS
+bash -n scripts/run_flow.slurm
+sbatch --time=01:00:00 scripts/run_flow.slurm glm-check \
+  --output runs/glm_check.json --length 256
 ```
 
-作业依次执行 GPU/源码契约检查、预训练模型梯度与玩具拟合检查、轨迹采集、SGM-HEAT 训练、吞吐测量、三个 ELF 变体训练、在线与固定轨迹评估、诊断和报告。任一必需检查失败会停止。
+下面的更新次数是可复现的起始运行配置，不是已经验证充分收敛的训练预算。每一步完成后再启动依赖它的下一步，使用新的运行目录：
 
-数据放在 `dataset/latentworld/trajectories/<run_name>`；输出放在 `runs/<run_name>`。`status.json` 记录当前步骤和完整日志路径。训练权重包含优化器、随机状态、轨迹位置及窗口边界记忆，支持 `scripts/pipeline.py <run_name> --resume`；总预算会扣除前次运行时间。
+```bash
+# 1. Teacher：GLM 冻结；训练投影、瓶颈和 Reader。
+sbatch scripts/run_flow.slurm teacher --config configs/flow.json \
+  --dataset ../dataset/latentworld/trajectories/pilot_v1 \
+  --output runs/flow_v2/teacher --updates 2000
 
-`budget.json` 在正式训练前确定共同更新次数；测试结果不参与此决定。24 GPU 小时是整条流水线预算，正式作业保留终止缓冲。
+# 2. 选取验证集最优 Teacher，冻结整个目标空间，缓存 train/val 前缀。
+sbatch scripts/run_flow.slurm cache --teacher runs/flow_v2/teacher/best.pt \
+  --dataset ../dataset/latentworld/trajectories/pilot_v1 \
+  --output ../dataset/latentworld/targets/flow_v2
 
-## 观测和实验边界
+# 3. 单步流蒸馏；该阶段不加载 GLM。
+sbatch scripts/run_flow.slurm student --teacher runs/flow_v2/teacher/best.pt \
+  --cache ../dataset/latentworld/targets/flow_v2 \
+  --output runs/flow_v2/student --updates 4000
 
-公开轨迹文件仅保存已知静态布局、查询和已检测事实；完整世界状态保存在单独的标签文件，仅由监督器和评价器读取。`latentworld.common.sensor` 是感知边界，所有新模型只接收序列化事件。
+# 4. Student 自身记忆 rollout。
+sbatch scripts/run_flow.slurm rollout --checkpoint runs/flow_v2/student/best.pt \
+  --cache ../dataset/latentworld/targets/flow_v2 \
+  --output runs/flow_v2/rollout --updates 1000
+```
 
-显式图对照使用同一批观察产生的原 SGM 图与历史统计。潜在记忆及无语言消融不会读取图记录；语言读出不把图输出作为条件。
+训练保存 `checkpoint.pt`、验证最优的 `best.pt`、`training.jsonl`、`run.json` 和 `status.json`。`--updates` 是该阶段总更新数；继续已有阶段时添加 `--resume`，配置、数据和目标空间必须一致。Student 验证使用自己的连续记忆，不使用 Teacher 旧记忆。训练在分配到期前至少预留 30 分钟，`time_limit` 状态表示需要恢复，不表示阶段已完成。
 
-同 ELF 主干的显式图对照关闭 SGM 的额外手工语义先验，只保留相同静态布局、查询和观测产生的图统计，避免引入主方法没有的额外信息。独立的原 SGM-HEAT 和 Bayesian 基线保留自己的先验机制。
+缓存中 `M[0]` 只来自公开布局；`M[p]` 来自前 `p` 条观测。每条缓存绑定 Teacher/Reader 权重、配置和数据摘要；不缓存测试集。更换 Teacher 后必须使用新的缓存目录。
 
-共享主干使用 BF16；小型适配器、记忆门控与递归状态算术、候选分类头使用 FP32，保留相近观测和候选之间的数值差异。图读出头将查询投影与主干读出归一化后做逐元素交互，再进行候选比较；三个 ELF 变体使用同一读出头。这属于新增读出适配设计。
+## SGM 主方法与统一比较
 
-写入门控先归一化主干隐藏表示，权重从零初始化、偏置为 -2，使初始更新比例为约 0.119。观测段使用显式的 `observation_scale=8`，避免少量新记录在 128 个记忆向量中失去影响。该尺度是首版实现超参数，尚无消融结论。
+保留 SGM 原始 HEAT 网络、语义先验、特征、训练损失和尺寸过滤。在同一批部分观测上构造它的训练图；验证划分传给上游名为 `test` 的训练验证入口，最终测试划分不参与训练。
 
-观测与查询中的公开位置编号使用相同的 64 维确定性内容编码，与 T5 语义表示和时间特征一起送入适配器。编号编码由公开字符串生成，支持未见编号，不读取监督标签，不给记忆槽分配实体。显式图对照和无语言消融使用相同编码。此改动针对小样本诊断中数字引用差异在读出层被压缩的问题，其效果仍需实际验证。
+```bash
+sbatch scripts/run_flow.slurm sgm prepare \
+  --dataset ../dataset/latentworld/trajectories/pilot_v1 \
+  --output ../dataset/latentworld/sgm_heat/flow_v2
 
-小样本验证先单独拟合结构化标签，再加入语言损失；三个情景均衡累积梯度，并关闭小样本验证中的候选 dropout。验证设置单独记录在 `gpu_validation_<job_id>.json`。验证权重只用于诊断，正式实验始终重新加载官方初始化，使用 `configs/default.json` 的共同训练设置。
+sbatch scripts/run_flow.slurm sgm train \
+  --dataset ../dataset/latentworld/trajectories/pilot_v1 \
+  --prepared ../dataset/latentworld/sgm_heat/flow_v2 \
+  --output runs/flow_v2/sgm
 
-SGM 的描述匹配允许同描述对象同时出现在多个候选位置，因此采用多标签位置关系监督。漏检不产生确认不存在的标签；没有历史证据时使用 unknown。
+sbatch scripts/run_flow.slurm compare \
+  --checkpoint runs/flow_v2/rollout/best.pt \
+  --heat-dir runs/flow_v2/sgm \
+  --dataset ../dataset/latentworld/trajectories/pilot_v1 \
+  --split test --output runs/flow_v2/comparison
+```
 
-时间与感知随机源、动作策略随机源分离。在线搜索按固定世界演化记录推进，模型只能通过所选访问获得新证据。集合置换测试只验证同次输入的排列性质。
+`compare` 只运行两种完整方法的固定轨迹预测、在线位置预测和对象搜索，保存逐场景 Accuracy、NDCG、搜索成功率/动作数、写入延迟与 `RESULTS_zh.md`。搜索失败代价为该次动作上限加一（通常为 11），不把未找到对象的提前停止算成功。世界演化与检测随机源独立于方法。沿用 SGM 任务定义，搜索成功按所访问位置的对象真值判定；检测概率控制可写入记忆的观测证据。
 
-SGM 适配层固定上游对象集合的遍历顺序，并隔离世界与 agent 创建 UUID 的随机源。`scripts/sgm_contract_check.py` 检查重复采集、世界与感知独立、采集/回放等价和去重；`scripts/sgm_gpu_check.py` 用实际 HEAT 张量检查连续搜索排除已访问位置。HEAT 的正式训练数据保留原尺寸过滤条件，实际保留图数量另存于数据 manifest。
+内存大小口径分别为连续张量字节数和 SGM 序列化图字节数，报告明确标注，不将它们当成相同的 Python 运行时内存测量。延迟包括各自特征处理或 RPC 开销。历史查询只用于检查 LatentWorld 的功能，按已知/未知样本分别报告。
 
-结果包括 `RESULTS_zh.md`、CSV、图表、每场景指标、原始英文回答、权重、配置和代码清单。单种子初步结果不宣称多种子稳定性，也不预设优于基线。
+## 导出与接口
+
+```bash
+python -m latentworld.cli export \
+  --checkpoint runs/flow_v2/rollout/best.pt \
+  --output runs/flow_v2/online.pt
+```
+
+导出文件只含 Student、冻结 Reader、槽位坐标及配置；外部依赖只有已有冻结 T5 特征编码器，不需要 GLM、Teacher 瓶颈或观测历史。`FlowStudent` 的接口是 `reset(layout)`、`write(memory, observation)`、`read(memory, Query)`；写入返回新张量，查询不改写记忆。
+
+旧检查点和 CLI 继续通过 `python -m latentworld.legacy_cli ...` 使用，旧 `scripts/pipeline.py` 已显式指向 legacy 入口。新流水线不调用旧变体训练。

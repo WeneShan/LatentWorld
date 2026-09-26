@@ -1,0 +1,30 @@
+{
+  "repo": "zai-org/chatglm3-6b-32k",
+  "revision": "5e12a231fe1640a5bac73363de0044be6e20b54a",
+  "files": {
+    "configuration_chatglm.py": {
+      "url": "https://huggingface.co/zai-org/chatglm3-6b-32k/resolve/5e12a231fe1640a5bac73363de0044be6e20b54a/configuration_chatglm.py",
+      "sha256": "17b855ae4ff921398af1bfc662e0dac7851c6eb0bd5ae58269e56217ce94ea5c"
+    },
+    "modeling_chatglm.py": {
+      "url": "https://huggingface.co/zai-org/chatglm3-6b-32k/resolve/5e12a231fe1640a5bac73363de0044be6e20b54a/modeling_chatglm.py",
+      "sha256": "7edeca684e734f759e9fb7e89987305838fe744e2db9f1563b1988fba8639390"
+    },
+    "quantization.py": {
+      "url": "https://huggingface.co/zai-org/chatglm3-6b-32k/resolve/5e12a231fe1640a5bac73363de0044be6e20b54a/quantization.py",
+      "sha256": "7a690346ab3866ebdc361fb5d7389ecf6e3e8fe62f50868d28a5bcbff52ecd20"
+    },
+    "tokenization_chatglm.py": {
+      "url": "https://huggingface.co/zai-org/chatglm3-6b-32k/resolve/5e12a231fe1640a5bac73363de0044be6e20b54a/tokenization_chatglm.py",
+      "sha256": "ba3f783cd0ee0f8e2f52efe6753a782b9dafaa27293e0a561bed34b258d55d55"
+    },
+    "MODEL_LICENSE": {
+      "url": "https://huggingface.co/zai-org/chatglm3-6b-32k/resolve/5e12a231fe1640a5bac73363de0044be6e20b54a/MODEL_LICENSE",
+      "sha256": "3bce513e070a59114b35a99f0d5a66afecb86f6b07898cd924a8d6155e61994c"
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/zai-org/ChatGLM3/732294f42e2625509000daa87a9c3748d0bbb957/LICENSE",
+      "sha256": "9fa37544fb2730efd4e631848b57eb44fa4d706693ce232e958a05626fe7079d"
+    }
+  }
+}

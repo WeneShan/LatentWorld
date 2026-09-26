@@ -1,0 +1,2 @@
+-r requirements.txt
+accelerate==0.29.2

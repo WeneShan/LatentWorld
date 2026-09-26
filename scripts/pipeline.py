@@ -73,7 +73,7 @@ def execute(name, command, env=None, cwd=ROOT):
 
 
 def cli(name, command, *arguments):
-    execute(name, [sys.executable, '-u', '-m', 'latentworld.cli', command, '--config', str(config_path)] + list(map(str, arguments)))
+    execute(name, [sys.executable, '-u', '-m', 'latentworld.legacy_cli', command, '--config', str(config_path)] + list(map(str, arguments)))
 
 
 class ValidationComplete(Exception):

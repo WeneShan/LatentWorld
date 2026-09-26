@@ -1,11 +1,19 @@
 """Exercise actual HEAT tensors and exclusion handling; no accuracy claims."""
 import os
+import argparse
 import subprocess
 import torch
 from latentworld.common import ROOT, sensor, write_json
 from latentworld.sgm_worker import Replay, collect_scene, config
 from memsearch.dataset import make_featurizers
 from memsearch.models import make_model
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output', default=str(ROOT / 'runs/sgm_gpu_contracts.json'))
+args = parser.parse_args()
+from pathlib import Path
+if Path(args.output).exists():
+    raise FileExistsError(args.output)
 
 job = os.environ['SLURM_JOB_ID']
 details = subprocess.check_output(['scontrol', 'show', 'job', job, '-o'], text=True)
@@ -31,7 +39,7 @@ with torch.no_grad():
             replay.dispatch({'command': 'observe', 'event': event})
         choices.append(visited)
         replay.dispatch({'command': 'advance'})
-write_json(ROOT / 'runs/sgm_gpu_contracts.json', {'status': 'passed', 'job_id': job,
+write_json(args.output, {'status': 'passed', 'job_id': job,
     'device': torch.cuda.get_device_name(), 'torch': torch.__version__,
     'scope': 'Untrained HEAT interface/exclusion check, not evaluation', 'choices': choices})
 print('Actual HEAT GPU candidate checks passed', choices, flush=True)

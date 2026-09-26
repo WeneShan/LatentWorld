@@ -7,6 +7,7 @@ from .common import DATA, read_json
 
 class Trajectories:
     def __init__(self, directory=None, split='train'):
+        self.split = split
         self.directory = Path(directory or DATA / 'trajectories/v1')
         self.manifest = read_json(self.directory / 'manifest.json')
         self.entries = self.manifest['splits'][split]

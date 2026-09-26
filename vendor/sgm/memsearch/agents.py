@@ -797,16 +797,19 @@ class SGMAgent(Agent):
         # TODO: Does this get normalized if we assign by reference?
         sgm_query_node.normalize_sgm_probs()
 
-        if return_probs:
-            raise Exception("Return probs not supported")
-            # node_prob_dict = {
-            #     self.SGM_to_scene_node_map[node_choice]: pred_prob 
-            #     for (node_choice, pred_prob) in zip(node_candidates[key], out)
-            # }
-            # return node_prob_dict
         out = np.concatenate(list(output_keys.values()))
         nodes = np.concatenate(list(node_candidates.values()))
         choice = nodes[np.argmax(out)]
+        if return_probs:
+            # Expose the existing raw candidate scores for ranking evaluation.
+            # Several relation types can point to one location: the maximum
+            # reproduces the original argmax over candidate edges. Put the
+            # original winner first so ties preserve the original decision.
+            node_prob_dict = {self.SGM_to_scene_node_map[choice]: float(np.max(out))}
+            for node, score in zip(nodes, out):
+                mapped = self.SGM_to_scene_node_map[node]
+                node_prob_dict[mapped] = max(node_prob_dict.get(mapped, 0.0), float(score))
+            return node_prob_dict
         return self.SGM_to_scene_node_map[choice]
 
     def predict_location_homogeneous(self, target_node, node_options, return_probs, ignore_nodes):

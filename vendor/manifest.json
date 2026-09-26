@@ -72,7 +72,7 @@
     "vendor/sgm/configs/data_gen/5k.yaml": "0560d09709d2dde746ae82b7d5f9cc685af93c9b43d4eaa2467b1b6a74e09b2d",
     "vendor/sgm/configs/data_gen/10k.yaml": "b235c8eed357a2832135209e95ef9a920172ad8415092b2c26476b81ef632119",
     "vendor/sgm/memsearch/igridson_env.py": "4f177e07c1a40828ece3d8178f23a96a305608b850939d972b2b0573f66a902a",
-    "vendor/sgm/memsearch/agents.py": "fb80c3e6c05a4d33584af5bf9fcb9c06ef03d7a3cc31ce6e13c595146342e289",
+    "vendor/sgm/memsearch/agents.py": "fe16f17d271806a009222a4c61714b6379157ba64513c3e784b74eb7d667e65d",
     "vendor/sgm/memsearch/training.py": "ac759001b2fbd521900b99be551d0decc0342204314cbdaf2b9e9fbf564b8afe",
     "vendor/sgm/memsearch/running.py": "fd7bb9724ec28ec35e55ff62187d80db526c099f77b81826a89ed36350f2ae6e",
     "vendor/sgm/memsearch/models.py": "7bda75505778d01e78fa5f984645893ce18b694854c37fe38fa4a40d79253fe6",
@@ -97,6 +97,20 @@
     "vendor/sgm/scripts/submit_slurm_job.sh": "b4d4212a5e34df867711e53a8127f745f5119db071b8483956ef8df2ba82253f",
     "vendor/sgm/scripts/train.py": "7053088382f8338ca1ac954d595b1883f129d5ed7f65f228010a9a54fdce15a2",
     "vendor/sgm/scripts/eval.py": "413edd1d17b6c54e74512c4c107bd84a46b99de5f191e8c5996be0c200f6c9a9",
-    "vendor/sgm/scripts/run_experiment.sh": "d6534caf48ee134600d25be6d00971d40574585287b51b5770604bc6f799d9e3"
+    "vendor/sgm/scripts/run_experiment.sh": "d6534caf48ee134600d25be6d00971d40574585287b51b5770604bc6f799d9e3",
+    "vendor/chatglm3/tokenization_chatglm.py": "ba3f783cd0ee0f8e2f52efe6753a782b9dafaa27293e0a561bed34b258d55d55",
+    "vendor/chatglm3/LICENSE": "9fa37544fb2730efd4e631848b57eb44fa4d706693ce232e958a05626fe7079d",
+    "vendor/chatglm3/configuration_chatglm.py": "17b855ae4ff921398af1bfc662e0dac7851c6eb0bd5ae58269e56217ce94ea5c",
+    "vendor/chatglm3/__init__.py": "8ef551ef4c36b43153e1a6e65de73b661909761627f72cec288e2e5d22ca42f7",
+    "vendor/chatglm3/MODEL_LICENSE": "3bce513e070a59114b35a99f0d5a66afecb86f6b07898cd924a8d6155e61994c",
+    "vendor/chatglm3/quantization.py": "7a690346ab3866ebdc361fb5d7389ecf6e3e8fe62f50868d28a5bcbff52ecd20",
+    "vendor/chatglm3/modeling_chatglm.py": "7edeca684e734f759e9fb7e89987305838fe744e2db9f1563b1988fba8639390",
+    "vendor/chatglm3/PROVENANCE.json": "9ed1c5a51aa259cee2c4464ee094a6f20e16025e47c0fdb00b36af1288f62fb3",
+    "vendor/sgm/v2_score_export.patch": "293bfada9888f8c284974ed42d42120bf21741e5c1cdbc1db8f72980e3f3b176"
+  },
+  "glm_repo": "zai-org/chatglm3-6b-32k",
+  "glm_revision": "5e12a231fe1640a5bac73363de0044be6e20b54a",
+  "pre_v2_files": {
+    "vendor/sgm/memsearch/agents.py": "fb80c3e6c05a4d33584af5bf9fcb9c06ef03d7a3cc31ce6e13c595146342e289"
   }
 }
