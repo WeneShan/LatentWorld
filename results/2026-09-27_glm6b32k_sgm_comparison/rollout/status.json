@@ -1,0 +1,17 @@
+{
+  "status": "completed",
+  "phase": "rollout",
+  "updates": 2500,
+  "pending_validation": false,
+  "metrics": {
+    "state": 0.09564019739627838,
+    "history": 0.14792662858963013,
+    "rollout": 0.00010618288069963455,
+    "update": 2500,
+    "total": 0.24367301166057587,
+    "grad_norm": 0.005772999953478575,
+    "seconds": 19182.595868751407,
+    "validation": 0.34673579438488084
+  },
+  "seconds": 19803.83633097075
+}

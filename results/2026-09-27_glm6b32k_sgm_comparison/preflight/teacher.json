@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "part": "teacher",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "torch": "2.3.1+cu121",
+  "job_id": "2990625",
+  "slurm_details": "JobId=2990625 JobName=lw-preflight UserId=haoranzheng23(4207) GroupId=cpt(5500) MCS_label=N/A Priority=6594 Nice=0 Account=gordonboateng_fyp QOS=1gpu JobState=RUNNING Reason=None Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:05 TimeLimit=01:00:00 TimeMin=N/A SubmitTime=2026-09-26T12:37:14 EligibleTime=2026-09-26T12:37:14 AccrueTime=2026-09-26T12:37:14 StartTime=2026-09-26T12:37:42 EndTime=2026-09-26T13:37:42 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-09-26T12:37:42 Scheduler=Backfill Partition=gpu4090 AllocNode:Sid=xpszlogin2:3067833 ReqNodeList=(null) ExcNodeList=(null) NodeList=gpu4090n2 BatchHost=gpu4090n2 NumNodes=1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=1,mem=64G,node=1,billing=1,gres/gpu=1 AllocTRES=cpu=1,node=1,billing=1,gres/gpu=1 Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=1 MinMemoryNode=64G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null) Command=/gpfs/work/cpt/haoranzheng23/LatentWorld/scripts/run_main_comparison.slurm WorkDir=/gpfs/work/cpt/haoranzheng23/LatentWorld StdErr=/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/slurm/preflight-2990625.err StdIn=/dev/null StdOut=/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/slurm/preflight-2990625.out Power= TresPerNode=gres:gpu:1 \n",
+  "measurements": {
+    "loading": {
+      "seconds": 71.9832431152463,
+      "peak_gpu_bytes": 13066038784,
+      "peak_reserved_bytes": 13077839872,
+      "peak_host_rss_bytes": 14652063744
+    },
+    "bounds": {
+      "max_prefix_records": 701,
+      "longest_train_index": 5,
+      "longest_train_records": 701
+    },
+    "glm": [
+      {
+        "length": 256,
+        "shape": [
+          1,
+          256,
+          4096
+        ],
+        "seconds": 2.6313391514122486,
+        "peak_gpu_bytes": 13217724928,
+        "peak_reserved_bytes": 13264486400,
+        "peak_host_rss_bytes": 14652063744
+      },
+      {
+        "length": 701,
+        "shape": [
+          1,
+          701,
+          4096
+        ],
+        "seconds": 0.21912898495793343,
+        "peak_gpu_bytes": 13446421504,
+        "peak_reserved_bytes": 13532921856,
+        "peak_host_rss_bytes": 14652063744
+      }
+    ],
+    "teacher_update": {
+      "loss": 1.24380362033844,
+      "grad_norm": 3.3268043994903564,
+      "seconds": 2.755570298060775,
+      "peak_gpu_bytes": 14543746560,
+      "peak_reserved_bytes": 14659092480,
+      "peak_host_rss_bytes": 14652063744
+    }
+  }
+}

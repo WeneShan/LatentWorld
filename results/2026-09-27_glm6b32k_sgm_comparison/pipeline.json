@@ -1,0 +1,254 @@
+{
+  "status": "completed",
+  "stages": {
+    "teacher": {
+      "status": "completed",
+      "updates": 2000,
+      "best_update": 1000,
+      "best_validation": 0.24656166372199853,
+      "checkpoint": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/teacher/best.pt",
+      "checkpoint_sha256": "e44bbcd8511c80bb46394f0d3e0d093afb0ce9042bc7cdc48132eb048ae8c151"
+    },
+    "cache": {
+      "status": "completed",
+      "path": "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/targets/flow_main_20260926_121013_seed0_bf16fix",
+      "scenes": 120,
+      "prefixes": 12120
+    },
+    "student": {
+      "status": "completed",
+      "updates": 4000,
+      "best_update": 2000,
+      "best_validation": 0.3467350796086363,
+      "checkpoint": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/student/best.pt",
+      "checkpoint_sha256": "20bef824e5541783c0a047a99401f9f67c171cb97726ade6dfcab4668be182a9"
+    },
+    "rollout": {
+      "status": "completed",
+      "updates": 2500,
+      "best_update": 2500,
+      "best_validation": 0.34673579438488084,
+      "checkpoint": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/rollout/best.pt",
+      "checkpoint_sha256": "1e90bca5654a376856d2fad497d13c58f00e911d059fe2f9e2a1543540eadfce"
+    },
+    "sgm_prepare": {
+      "status": "completed",
+      "path": "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_heat/flow_main_20260926_121013_seed0_bf16fix/attempt_001",
+      "artifact_sha256": "661625453547ed3a8b1f313931c794ac4fbaa62062a5fbfdbbaace12a0e4fe2a"
+    },
+    "sgm_train": {
+      "status": "completed",
+      "path": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/sgm/attempt_001",
+      "artifact_sha256": "bf43281f4d9b7eb9297b51f4d604569788e2bb4ec7f0447a41fea34a72e304a5"
+    },
+    "comparison": {
+      "status": "completed",
+      "path": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/comparison/RESULTS_zh.md"
+    },
+    "export": {
+      "status": "completed",
+      "path": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/online.pt"
+    }
+  },
+  "attempts": [
+    {
+      "stage": "teacher",
+      "job_id": "2990626",
+      "command": [
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/.venv/bin/python",
+        "-u",
+        "-m",
+        "latentworld.cli",
+        "teacher",
+        "--dataset",
+        "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/trajectories/pilot_v1",
+        "--output",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/teacher",
+        "--updates",
+        "2000",
+        "--deadline",
+        "1790482244.5045984",
+        "--config",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/config.json"
+      ],
+      "started_unix": 1790397644.5064602,
+      "log": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/logs/000_teacher_2990626.log",
+      "returncode": 0,
+      "finished_unix": 1790399183.1514053,
+      "status": "completed"
+    },
+    {
+      "stage": "cache",
+      "job_id": "2990626",
+      "command": [
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/.venv/bin/python",
+        "-u",
+        "-m",
+        "latentworld.cli",
+        "cache",
+        "--teacher",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/teacher/best.pt",
+        "--dataset",
+        "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/trajectories/pilot_v1",
+        "--output",
+        "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/targets/flow_main_20260926_121013_seed0_bf16fix",
+        "--deadline",
+        "1790482244.5045984"
+      ],
+      "started_unix": 1790399187.0654833,
+      "log": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/logs/001_cache_2990626.log",
+      "returncode": 0,
+      "finished_unix": 1790400402.9111898,
+      "status": "completed"
+    },
+    {
+      "stage": "student",
+      "job_id": "2990626",
+      "command": [
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/.venv/bin/python",
+        "-u",
+        "-m",
+        "latentworld.cli",
+        "student",
+        "--dataset",
+        "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/trajectories/pilot_v1",
+        "--output",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/student",
+        "--updates",
+        "4000",
+        "--deadline",
+        "1790482244.5045984",
+        "--teacher",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/teacher/best.pt",
+        "--cache",
+        "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/targets/flow_main_20260926_121013_seed0_bf16fix"
+      ],
+      "started_unix": 1790400406.3096807,
+      "log": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/logs/002_student_2990626.log",
+      "returncode": 0,
+      "finished_unix": 1790407481.137654,
+      "status": "completed"
+    },
+    {
+      "stage": "rollout",
+      "job_id": "2990626",
+      "command": [
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/.venv/bin/python",
+        "-u",
+        "-m",
+        "latentworld.cli",
+        "rollout",
+        "--dataset",
+        "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/trajectories/pilot_v1",
+        "--output",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/rollout",
+        "--updates",
+        "2500",
+        "--deadline",
+        "1790482244.5045984",
+        "--checkpoint",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/student/best.pt",
+        "--cache",
+        "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/targets/flow_main_20260926_121013_seed0_bf16fix"
+      ],
+      "started_unix": 1790407488.9236567,
+      "log": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/logs/003_rollout_2990626.log",
+      "returncode": 0,
+      "finished_unix": 1790427304.3944423,
+      "status": "completed"
+    },
+    {
+      "stage": "sgm_prepare",
+      "job_id": "2990626",
+      "command": [
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/.venv/bin/python",
+        "-u",
+        "-m",
+        "latentworld.cli",
+        "sgm",
+        "prepare",
+        "--dataset",
+        "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/trajectories/pilot_v1",
+        "--output",
+        "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_heat/flow_main_20260926_121013_seed0_bf16fix/attempt_001"
+      ],
+      "started_unix": 1790427307.2063205,
+      "log": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/logs/004_sgm_prepare_2990626.log",
+      "returncode": 0,
+      "finished_unix": 1790427637.00269,
+      "status": "completed"
+    },
+    {
+      "stage": "sgm_train",
+      "job_id": "2990626",
+      "command": [
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/.venv/bin/python",
+        "-u",
+        "-m",
+        "latentworld.cli",
+        "sgm",
+        "train",
+        "--dataset",
+        "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/trajectories/pilot_v1",
+        "--output",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/sgm/attempt_001",
+        "--prepared",
+        "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_heat/flow_main_20260926_121013_seed0_bf16fix/attempt_001"
+      ],
+      "started_unix": 1790427637.0048294,
+      "log": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/logs/005_sgm_train_2990626.log",
+      "returncode": 0,
+      "finished_unix": 1790427796.19526,
+      "status": "completed"
+    },
+    {
+      "stage": "comparison",
+      "job_id": "2990626",
+      "command": [
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/.venv/bin/python",
+        "-u",
+        "-m",
+        "latentworld.cli",
+        "compare",
+        "--checkpoint",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/rollout/best.pt",
+        "--heat-dir",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/sgm/attempt_001",
+        "--dataset",
+        "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/trajectories/pilot_v1",
+        "--split",
+        "test",
+        "--output",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/comparison",
+        "--deadline",
+        "1790482244.5045984"
+      ],
+      "started_unix": 1790427796.1977758,
+      "log": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/logs/006_comparison_2990626.log",
+      "returncode": 0,
+      "finished_unix": 1790454261.0271401,
+      "status": "completed"
+    },
+    {
+      "stage": "export",
+      "job_id": "2990626",
+      "command": [
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/.venv/bin/python",
+        "-u",
+        "-m",
+        "latentworld.cli",
+        "export",
+        "--checkpoint",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/rollout/best.pt",
+        "--output",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/online.pt"
+      ],
+      "started_unix": 1790454261.0515277,
+      "log": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/logs/007_export_2990626.log",
+      "returncode": 0,
+      "finished_unix": 1790454271.7011642,
+      "status": "completed"
+    }
+  ],
+  "job_id": "2990626"
+}

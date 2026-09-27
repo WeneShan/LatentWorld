@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "checkpoint": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/rollout/best.pt",
+  "checkpoint_sha256": "1e90bca5654a376856d2fad497d13c58f00e911d059fe2f9e2a1543540eadfce",
+  "sgm_checkpoint_sha256": "bf43281f4d9b7eb9297b51f4d604569788e2bb4ec7f0447a41fea34a72e304a5",
+  "heat_dir": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/sgm/attempt_001",
+  "dataset": "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/trajectories/pilot_v1",
+  "dataset_id": "e1e63efef6c9def3130bd4347e62f6f0e71dec71e2a3af4f2edfffdcc304d708",
+  "split": "test",
+  "scene_limit": null,
+  "job_id": "2990626",
+  "slurm_details": "JobId=2990626 JobName=lw-main UserId=haoranzheng23(4207) GroupId=cpt(5500) MCS_label=N/A Priority=6609 Nice=0 Account=gordonboateng_fyp QOS=1gpu JobState=RUNNING Reason=None Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=08:22:34 TimeLimit=1-00:00:00 TimeMin=N/A SubmitTime=2026-09-26T12:37:14 EligibleTime=2026-09-26T12:40:18 AccrueTime=2026-09-26T12:37:14 StartTime=2026-09-26T12:40:42 EndTime=2026-09-27T12:40:42 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-09-26T12:40:42 Scheduler=Backfill Partition=gpu4090 AllocNode:Sid=xpszlogin2:3067833 ReqNodeList=(null) ExcNodeList=(null) NodeList=gpu4090n2 BatchHost=gpu4090n2 NumNodes=1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=1,mem=64G,node=1,billing=1,gres/gpu=1 AllocTRES=cpu=1,node=1,billing=1,gres/gpu=1 Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=1 MinMemoryNode=64G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null) Command=/gpfs/work/cpt/haoranzheng23/LatentWorld/scripts/run_main_comparison.slurm WorkDir=/gpfs/work/cpt/haoranzheng23/LatentWorld StdErr=/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/slurm/main-2990626.err StdIn=/dev/null StdOut=/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/flow_main_20260926_121013_seed0_bf16fix/slurm/main-2990626.out Power= TresPerNode=gres:gpu:1 \n",
+  "target_space_id": "9e5a874cd93101d193e816c8d4baa1e61c2828453ecbe3e0b940139e02aa838b"
+}

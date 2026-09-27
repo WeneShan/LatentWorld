@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "phase": "student",
+  "updates": 4000,
+  "pending_validation": false,
+  "metrics": {
+    "state": 0.14016719162464142,
+    "history": 0.12280889600515366,
+    "kd": 9.061386307962493e-09,
+    "flow": 0.0026328107342123985,
+    "update": 4000,
+    "total": 0.26560887694358826,
+    "grad_norm": 0.07071858644485474,
+    "seconds": 6445.711729675531,
+    "validation": 0.34673814977897277
+  },
+  "seconds": 7061.731776885688
+}

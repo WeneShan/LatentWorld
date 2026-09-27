@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "phase": "teacher",
+  "updates": 2000,
+  "pending_validation": false,
+  "metrics": {
+    "state": 0.10232583433389664,
+    "history": 0.17579087615013123,
+    "update": 2000,
+    "total": 0.27811670303344727,
+    "grad_norm": 0.8899352550506592,
+    "seconds": 1492.6796729676425,
+    "validation": 0.2555874309192101
+  },
+  "seconds": 1504.8786325789988
+}

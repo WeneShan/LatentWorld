@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "job_id": "2990625",
+  "device": "NVIDIA GeForce RTX 4090",
+  "torch": "1.13.0+cu117",
+  "scope": "Untrained HEAT interface/exclusion check, not evaluation",
+  "choices": [
+    [
+      "location 54",
+      "location 55",
+      "location 59"
+    ],
+    [
+      "location 55",
+      "location 59",
+      "location 54"
+    ]
+  ]
+}
