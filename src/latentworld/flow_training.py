@@ -11,7 +11,7 @@ from torch.nn import functional as F
 from .common import digest, read_json, write_json
 from .data import Trajectories
 from .flow_artifacts import (FORMAT, asset_identity, atomic_save, load_teacher_state, model_state,
-                             read_checkpoint, restore_rng, rng_state, source_manifest, state_id)
+                             read_checkpoint, require_flow_target, restore_rng, rng_state, source_manifest, state_id)
 from .flow_data import layout_records, observation_records, prefix_supervision
 from .flow_model import task_losses
 
@@ -22,6 +22,8 @@ class ValidationDeadline(TimeoutError):
 
 def amp(model):
     device = next(model.parameters()).device
+    if getattr(model, 'teacher_fp32', False):
+        return torch.autocast(device.type, enabled=False)
     # Self-conditioning mixes no_grad and differentiable forwards of the same
     # weights. Cached BF16 casts from no_grad break checkpoint recomputation
     # (and can drop weight gradients). Keep the casts local to each forward.
@@ -161,6 +163,12 @@ class TargetCache:
 def cache_teacher(model, teacher_saved, dataset_dir, output, splits=('train', 'val'), resume=False, deadline=None):
     if teacher_saved['phase'] != 'teacher' or 'target_space_id' not in teacher_saved:
         raise ValueError('A trained Teacher checkpoint is required')
+    if teacher_saved['format_version'] == 3 and not teacher_saved.get('quality_gate', {}).get('passed'):
+        raise ValueError('v3 Teacher has not passed its quality gate')
+    if teacher_saved.get('quality_gate', {}).get('authorizes_flow') is False:
+        raise ValueError('Teacher-only pilot cannot create a production Flow target cache')
+    if model.cfg.get('teacher_backend') == 'task_history':
+        require_flow_target(teacher_saved)
     identity = state_id(model_state(model), {'config': model.cfg, 'assets': teacher_saved['asset_identity']})
     if identity != teacher_saved['target_space_id']:
         raise ValueError('Teacher weights/config do not match the frozen target space')
@@ -169,7 +177,7 @@ def cache_teacher(model, teacher_saved, dataset_dir, output, splits=('train', 'v
     if output.exists() and any(output.iterdir()) and not resume:
         raise FileExistsError(output)
     output.mkdir(parents=True, exist_ok=True)
-    manifest = {'format_version': FORMAT, 'status': 'running', 'target_space_id': teacher_saved['target_space_id'],
+    manifest = {'format_version': teacher_saved['format_version'], 'status': 'running', 'target_space_id': teacher_saved['target_space_id'],
                 'dataset_id': digest(Trajectories(dataset_dir, splits[0]).manifest),
                 'memory_shape': [model.cfg['slots'], model.cfg['dimension']], 'splits': list(splits), 'entries': {}}
     if resume and path.exists():
@@ -220,6 +228,8 @@ def cache_teacher(model, teacher_saved, dataset_dir, output, splits=('train', 'v
 
 def train_stage(model, dataset_dir, output, phase, updates, resume=False, cache_dir=None,
                 target_space_id=None, deadline=None):
+    if model.cfg.get('format_version') == 3:
+        raise ValueError('Use latentworld.cli v3 for v3 training and quality gates')
     if phase not in ('teacher', 'student', 'rollout') or updates < 1:
         raise ValueError('Invalid training stage or update count')
     cfg, output = model.cfg, Path(output)

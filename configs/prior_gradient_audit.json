@@ -1,0 +1,19 @@
+{
+  "diagnostic": "prior_gradient_audit",
+  "seed": 0,
+  "train_scenes": 100,
+  "validation_scenes": 20,
+  "text_encoder_path": "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/models/t5_small",
+  "indices_checkpoint": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/d1_reproduction_active2_seed0/indices.json",
+  "e3_checkpoint": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/d1_reproduction_active2_seed0/e3_mixed_bridge/checkpoint.pt",
+  "historical_e3_evaluation": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/d1_reproduction_active2_seed0/e3_mixed_bridge/evaluation.json",
+  "dimension": 512,
+  "reader_hidden": 256,
+  "reference_dimension": 64,
+  "reference_dim": 64,
+  "object_dim": 128,
+  "category_dim": 32,
+  "semantic_dim": 512,
+  "probe_samples": 8,
+  "allocation_minutes": 30
+}

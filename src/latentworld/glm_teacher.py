@@ -93,3 +93,33 @@ class FrozenGLM(nn.Module):
             attention_mask=mask.long(), use_cache=False,
             output_hidden_states=False, return_dict=True)
         return result.last_hidden_state.transpose(0, 1).float()
+
+    def embed(self, ids):
+        return self.core.get_input_embeddings()(ids)
+
+    def logits(self, embeddings):
+        hidden = self(embeddings)
+        head = self.core.output_layer
+        return head(hidden.to(head.weight.dtype)).float()
+
+    @torch.no_grad()
+    def cached_next(self, embeddings, past=None):
+        """Pinned native KV-cache call, without the HF generation wrapper."""
+        batch, length, width = embeddings.shape
+        offset = past[0][0].shape[0] if past is not None else 0
+        if width != self.dimension or offset + length > self.max_length:
+            raise ValueError('Invalid cached GLM input/context length')
+        weight = next(self.core.parameters())
+        positions = torch.arange(offset, offset + length, device=embeddings.device)[None].expand(batch, -1)
+        result = self.core(input_ids=torch.zeros((batch, length), device=embeddings.device, dtype=torch.long),
+                           inputs_embeds=embeddings.to(weight.dtype).transpose(0, 1).contiguous(),
+                           position_ids=positions, past_key_values=past, use_cache=True, return_dict=True)
+        head = self.core.output_layer
+        logits = head(result.last_hidden_state[-1].to(head.weight.dtype)).float()
+        return logits, result.past_key_values
+
+
+def local_tokenizer(directory):
+    official_classes()  # put the pinned vendor package on sys.path
+    from chatglm3.tokenization_chatglm import ChatGLMTokenizer
+    return ChatGLMTokenizer.from_pretrained(str(directory), local_files_only=True)

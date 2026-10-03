@@ -1,0 +1,21 @@
+{
+  "diagnostic": "effective_observed_update_matrix",
+  "seed": 0,
+  "train_scenes": 100,
+  "validation_scenes": 20,
+  "text_encoder_path": "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/models/t5_small",
+  "indices_checkpoint": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/d1_reproduction_active2_seed0/indices.json",
+  "dimension": 512,
+  "reader_hidden": 256,
+  "reference_dimension": 64,
+  "reference_dim": 64,
+  "object_dim": 128,
+  "category_dim": 32,
+  "semantic_dim": 512,
+  "observed_updates": 250,
+  "total_updates": 250,
+  "probe_every": 50,
+  "learning_rate": 0.0003,
+  "grad_clip": 1.0,
+  "allocation_minutes": 90
+}

@@ -19,13 +19,14 @@ from modules.layers import rotate_half
 
 class TextEncoder:
     """Frozen T5 with bounded CPU caches; cache entries contain text only."""
-    def __init__(self, device, path=None):
+    def __init__(self, device, path=None, pool_max_length=64):
         from transformers import AutoTokenizer, T5EncoderModel
         path = str(path or DATA / 'models/t5_small')
         self.tokenizer = AutoTokenizer.from_pretrained(path, local_files_only=True)
         self.model = T5EncoderModel.from_pretrained(path, local_files_only=True).to(device).eval()
         self.model.requires_grad_(False)
         self.device, self.cache = device, {}
+        self.pool_max_length = pool_max_length
         # T5 reserves 32128 embedding rows, but the ELF checkpoint predicts
         # the tokenizer's 32100 entries. Reserved encoder rows are not words.
         self.dimension, self.vocab_size = 512, len(self.tokenizer)
@@ -49,7 +50,7 @@ class TextEncoder:
         unseen = list(dict.fromkeys(t for t in texts if ('pool', t) not in self.cache))
         for start in range(0, len(unseen), 64):
             part = unseen[start:start + 64]
-            batch = self.tokenizer(part, return_tensors='pt', padding=True, truncation=True, max_length=64).to(self.device)
+            batch = self.tokenizer(part, return_tensors='pt', padding=True, truncation=True, max_length=self.pool_max_length).to(self.device)
             with torch.no_grad(), torch.autocast('cuda', dtype=torch.bfloat16, enabled=self.device.type == 'cuda'):
                 encoded = self.model(**batch).last_hidden_state.float() / .2
                 mask = batch.attention_mask.unsqueeze(-1)

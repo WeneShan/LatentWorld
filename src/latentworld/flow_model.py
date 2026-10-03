@@ -11,6 +11,15 @@ from .flow_data import layout_records, observation_records, prefix_records, quer
 from .model import SharedELF
 
 
+def location_reference_code(text, dimension):
+    names = sorted(set(re.findall(r'\blocation\s+(\d+)\b', text.lower())))
+    code = torch.zeros(dimension)
+    for name in names:
+        raw = hashlib.shake_256(('location:%d' % int(name)).encode()).digest(dimension)
+        code += torch.tensor([2. * (b & 1) - 1 for b in raw])
+    return code / max(1, len(names)) ** .5
+
+
 class FeatureProjector(nn.Module):
     def __init__(self, cfg, encoder, output_dimension):
         super().__init__()
@@ -23,14 +32,7 @@ class FeatureProjector(nn.Module):
         device = self.project[0].weight.device
         text = self.encoder.pool([r['text'] for r in records]).to(device).float()
         features = torch.tensor([r['features'] for r in records], device=device, dtype=torch.float32)
-        refs = []
-        for record in records:
-            names = sorted(set(re.findall(r'\blocation\s+(\d+)\b', record['text'].lower())))
-            code = torch.zeros(self.references)
-            for name in names:
-                raw = hashlib.shake_256(('location:%d' % int(name)).encode()).digest(self.references)
-                code += torch.tensor([2. * (b & 1) - 1 for b in raw])
-            refs.append(code / max(1, len(names)) ** .5)
+        refs = [location_reference_code(record['text'], self.references) for record in records]
         inputs = torch.cat([text, features, torch.stack(refs).to(device)], -1)
         with torch.autocast('cuda', enabled=False):
             return self.project(inputs).unsqueeze(0)
@@ -91,6 +93,73 @@ class StructuredReader(nn.Module):
             return self.head(self.comparison(reference + reference * read)).squeeze(-1)
 
 
+class MemoryReader(nn.Module):
+    """Candidate queries only control attention; values always come from memory.
+
+    No candidate/slot positions, query residual to the classifier, or K/V biases.
+    In particular, zero memory produces identical logits for every candidate.
+    """
+    def __init__(self, cfg, encoder):
+        super().__init__()
+        width = cfg.get('reader_hidden', 256)
+        self.adapter = FeatureProjector(cfg, encoder, width)
+        self.memory_norm = nn.LayerNorm(cfg['dimension'], elementwise_affine=False)
+        self.keys = nn.Linear(cfg['dimension'], width, bias=False)
+        self.values = nn.Linear(cfg['dimension'], width, bias=False)
+        self.attention = nn.ModuleList([
+            nn.MultiheadAttention(width, cfg.get('reader_heads', 4), dropout=0.,
+                                  bias=False, batch_first=True)
+            for _ in range(cfg.get('reader_depth', 2))])
+        self.query_norm = nn.LayerNorm(width)
+        self.head = nn.Sequential(nn.LayerNorm(width), nn.Linear(width, width),
+                                  nn.GELU(), nn.Linear(width, 1))
+        self.rank_weight = cfg.get('rank_weight', 1.)
+        self.frozen = False
+
+    freeze = StructuredReader.freeze
+
+    def train(self, mode=True):
+        return super().train(False if self.frozen else mode)
+
+    def forward(self, memory, query):
+        with torch.autocast(memory.device.type, enabled=False):
+            query_values = self.adapter(query_records(query)).float()
+            normalized = self.memory_norm(memory.float())
+            keys, values = self.keys(normalized), self.values(normalized)
+            read = torch.zeros_like(query_values)
+            for attention in self.attention:
+                read, _ = attention(self.query_norm(query_values + read), keys, values,
+                                    need_weights=False)
+            return self.head(read).squeeze(-1)
+
+
+def make_reader(cfg, encoder):
+    kind = cfg.get('reader_type', 'elf_legacy')
+    if kind == 'memory_cross_attention':
+        return MemoryReader(cfg, encoder)
+    if kind == 'fact_time_attention':
+        from .temporal_model import TemporalReader
+        return TemporalReader(cfg, encoder)
+    if kind == 'elf_legacy':
+        return StructuredReader(cfg, encoder)
+    raise ValueError('Unknown Reader: ' + kind)
+
+
+class AlignedProjector(FeatureProjector):
+    """Unit-normalized soft tokens start at the native GLM embedding RMS."""
+    def __init__(self, cfg, encoder, llm):
+        super().__init__(cfg, encoder, llm.dimension)
+        weight = llm.core.get_input_embeddings().weight
+        with torch.no_grad():
+            squares = sum(chunk.float().square().sum() for chunk in weight.split(1024))
+            rms = (squares / weight.numel()).sqrt().float()
+        self.register_buffer('native_rms', rms.detach().clone())
+        self.log_scale = nn.Parameter(torch.zeros(()))
+
+    def forward(self, records):
+        return super().forward(records) * self.native_rms * self.log_scale.exp()
+
+
 class LatentBottleneck(nn.Module):
     def __init__(self, cfg, teacher_dimension):
         super().__init__()
@@ -114,16 +183,25 @@ class FullHistoryTeacher(nn.Module):
         super().__init__()
         self.cfg = cfg
         self.llm = llm
-        self.adapter = FeatureProjector(cfg, encoder, llm.dimension)
+        self.adapter = (AlignedProjector(cfg, encoder, llm) if cfg.get('format_version') == 3
+                        else FeatureProjector(cfg, encoder, llm.dimension))
         self.bottleneck = LatentBottleneck(cfg, llm.dimension)
-        self.reader = StructuredReader(cfg, encoder)
+        self.reader = make_reader(cfg, encoder)
 
     def forward(self, context, events, time):
         records = prefix_records(context, events, time)
         if len(records) > self.llm.max_length:
             raise ValueError('Full observation prefix exceeds GLM context; truncation is forbidden')
         encoded = self.adapter(records)
-        return self.bottleneck(self.llm(encoded))
+        if self.cfg.get('format_version') == 3:
+            prefix = self.cfg.get('glm_prefix_ids', [64790, 64792])
+            native = self.llm.embed(torch.tensor([prefix], device=encoded.device)).float()
+            encoded = torch.cat([native, encoded], 1)
+        hidden = self.llm(encoded)
+        if self.cfg.get('format_version') != 3:
+            return self.bottleneck(hidden)
+        with torch.autocast(hidden.device.type, enabled=False):
+            return self.bottleneck(hidden.float())
 
     def freeze(self):
         self.requires_grad_(False)
@@ -216,12 +294,21 @@ def target_labels(query, positives, device):
     return torch.tensor([[float(c in positives) for c in query.candidates]], device=device)
 
 
+def ranking_loss(logits, target):
+    """Mean all positive/negative pairs, including multi-location positives."""
+    positives, negatives = logits[target.bool()], logits[~target.bool()]
+    if positives.numel() == 0 or negatives.numel() == 0:
+        return logits.sum() * 0
+    return F.softplus(negatives[:, None] - positives[None, :]).mean()
+
+
 def task_losses(reader, memory, examples, teacher_memory=None):
     state, history, kd = [], [], []
     for query, positives in examples:
         logits = reader(memory, query).float()
         target = target_labels(query, positives, memory.device)
         loss = F.binary_cross_entropy_with_logits(logits, target)
+        loss = loss + getattr(reader, 'rank_weight', 0.) * ranking_loss(logits, target)
         (state if query.kind == 'current_location' else history).append(loss)
         if teacher_memory is not None:
             with torch.no_grad():

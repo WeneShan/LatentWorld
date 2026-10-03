@@ -50,6 +50,13 @@ def training_deadline(allocation, requested=None):
 
 
 def main(argv=None):
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    if arguments and arguments[0] in ('v3', 'diagnose', 'align', 'evaluate-teacher'):
+        from .v3_cli import main as v3_main
+        result = v3_main(arguments[1:] if arguments[0] == 'v3' else arguments)
+        if result.get('status') not in ('passed', 'completed'):
+            raise SystemExit(2 if result.get('status') == 'quality_gate_failed' else 3)
+        return result
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
     for stage in ('teacher', 'student', 'rollout'):
