@@ -1,0 +1,15 @@
+{
+  "schema": "sgm_node_memory_v1",
+  "latent_dim": 64,
+  "width": 256,
+  "depth": 4,
+  "seed": 41,
+  "lr": 0.0002,
+  "weight_decay": 0.0001,
+  "batch_graphs": 4,
+  "cpu_threads": 4,
+  "preflight_updates": 2000,
+  "teacher_updates": 10000,
+  "flow_updates": 10000,
+  "rollout_updates": 5000
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "sgm_agent_graph_memory_teacher_v1",
+  "slots": 32,
+  "latent_dim": 256,
+  "input_code_dim": 32,
+  "width": 256,
+  "heads": 8,
+  "negative_edges": 256,
+  "unroll": 8,
+  "teacher_updates": 10000,
+  "teacher_targets": "sgm_agent_graph_snapshots",
+  "primary_metrics": ["node_f1", "edge_f1", "edge_recall", "delta_f1"],
+  "flow_starts_only_after_graph_gate": true,
+  "test_accessed": false
+}

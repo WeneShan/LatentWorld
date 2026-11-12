@@ -1,0 +1,25 @@
+{
+  "repository": "https://github.com/asiraudin/LG-Flow",
+  "commit": "89cb0e06eaf23ecede639a4f21bfc1001142ded9",
+  "license": "MIT",
+  "scope": "Official models and graph transforms used by LatentWorld; not the full upstream distribution.",
+  "local_changes": [
+    "models/decoder.py: add missing torch.nn.functional import",
+    "models/decoder.py: resolve optional undirected nn.RMSNorm lazily for torch 2.3.1"
+  ],
+  "files": {
+    "LICENSE": "496ddd5bfe5f44d50a1b1da30dda09de8950393649466f4924e8ba2f0bdcb0f5",
+    "datasets/utils.py": "b3053007f36c222051f89c8374d27d2048c829bf2d709c6a7e80a0da9203afa2",
+    "models/__init__.py": "648e97f7992855cc54f3e2f3a3c5599d7936bfeb6c55551ef74b7c264d6e795d",
+    "models/autoencoder.py": "ae2fadb4fb15054435fd298d413b0fb1177a612de5b647d397da2ee0bbb3c71a",
+    "models/decoder.py": "7fa4356cd18e4cc917b8909b3c5af8e1ddb238ee3f1fecb6c00f5dd348c2fabf",
+    "models/encoders.py": "a519819f08c9971ac512dbbbb74cab5459d7aadbe37320db1881910a552b1658",
+    "models/modules/__init__.py": "6941638ba561eb6c17691339f58f3ee8b9696701928efe29ade337d0baed5b03",
+    "models/modules/gat.py": "fcca2ed4eac5c6e5c6324bda271851f5fc41bcaf3e6cecc419ec43da18bc0bd4",
+    "models/modules/gin.py": "011dfa5f559472441dc414afc4f79adc973ca8a70d4a2d2e208f5c82aac5d2a2",
+    "models/modules/mlp.py": "b75f039c4c273a7f1cdb4457ef7e21d81613f69acbfb9c8cd489b17de8ab7fbd",
+    "models/modules/phi.py": "68c5b510deef7afe767c9cd3988cdebd212089d9a9f2c578c3c7b4f392aaaa4b",
+    "models/modules/ppgn.py": "7be636541f93fb804363ce42212984cd549b41b8333ebfb3f3290053f18d4905",
+    "models/transformer.py": "bf62d2d69a39a076937a2aeaa8e8a4b8d07b4b1d98a0ed06126974b70cd10cec"
+  }
+}

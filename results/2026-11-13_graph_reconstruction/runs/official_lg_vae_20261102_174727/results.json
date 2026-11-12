@@ -1,0 +1,340 @@
+{
+  "checkpoint_update": 2000,
+  "flow_started": false,
+  "test_accessed": false,
+  "scope": "SGM topology + relation types + node types; excludes history attributes",
+  "seeded_evaluations": {
+    "1501": {
+      "train": {
+        "graphs": 8,
+        "exact_graphs": 7,
+        "whole_graph_accuracy": 0.875,
+        "whole_edge_graph_accuracy": 0.875,
+        "node_type_accuracy": 1.0,
+        "all_pair_accuracy": 0.9999645234913614,
+        "all": {
+          "tp": 1187,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.9949706621961442,
+          "recall": 1.0,
+          "f1": 0.9974789915966387
+        },
+        "dynamic": {
+          "tp": 950,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.9937238493723849,
+          "recall": 1.0,
+          "f1": 0.9968520461699895
+        },
+        "static": {
+          "tp": 237,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "val": {
+        "graphs": 20,
+        "exact_graphs": 0,
+        "whole_graph_accuracy": 0.0,
+        "whole_edge_graph_accuracy": 0.0,
+        "node_type_accuracy": 1.0,
+        "all_pair_accuracy": 0.994958206503358,
+        "all": {
+          "tp": 2627,
+          "fp": 1892,
+          "fn": 231,
+          "precision": 0.5813233016154017,
+          "recall": 0.9191742477256823,
+          "f1": 0.7122136369798021
+        },
+        "dynamic": {
+          "tp": 2058,
+          "fp": 1722,
+          "fn": 205,
+          "precision": 0.5444444444444444,
+          "recall": 0.9094122845779938,
+          "f1": 0.6811186496773126
+        },
+        "static": {
+          "tp": 569,
+          "fp": 170,
+          "fn": 26,
+          "precision": 0.7699594046008119,
+          "recall": 0.9563025210084034,
+          "f1": 0.8530734632683659
+        }
+      }
+    },
+    "1502": {
+      "train": {
+        "graphs": 8,
+        "exact_graphs": 7,
+        "whole_graph_accuracy": 0.875,
+        "whole_edge_graph_accuracy": 0.875,
+        "node_type_accuracy": 1.0,
+        "all_pair_accuracy": 0.9999645234913614,
+        "all": {
+          "tp": 1187,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.9949706621961442,
+          "recall": 1.0,
+          "f1": 0.9974789915966387
+        },
+        "dynamic": {
+          "tp": 950,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.9937238493723849,
+          "recall": 1.0,
+          "f1": 0.9968520461699895
+        },
+        "static": {
+          "tp": 237,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "val": {
+        "graphs": 20,
+        "exact_graphs": 0,
+        "whole_graph_accuracy": 0.0,
+        "whole_edge_graph_accuracy": 0.0,
+        "node_type_accuracy": 1.0,
+        "all_pair_accuracy": 0.9949606223124124,
+        "all": {
+          "tp": 2627,
+          "fp": 1891,
+          "fn": 231,
+          "precision": 0.581451969898185,
+          "recall": 0.9191742477256823,
+          "f1": 0.7123101952277657
+        },
+        "dynamic": {
+          "tp": 2058,
+          "fp": 1722,
+          "fn": 205,
+          "precision": 0.5444444444444444,
+          "recall": 0.9094122845779938,
+          "f1": 0.6811186496773126
+        },
+        "static": {
+          "tp": 569,
+          "fp": 169,
+          "fn": 26,
+          "precision": 0.7710027100271003,
+          "recall": 0.9563025210084034,
+          "f1": 0.8537134283570893
+        }
+      }
+    },
+    "1503": {
+      "train": {
+        "graphs": 8,
+        "exact_graphs": 7,
+        "whole_graph_accuracy": 0.875,
+        "whole_edge_graph_accuracy": 0.875,
+        "node_type_accuracy": 1.0,
+        "all_pair_accuracy": 0.9999645234913614,
+        "all": {
+          "tp": 1187,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.9949706621961442,
+          "recall": 1.0,
+          "f1": 0.9974789915966387
+        },
+        "dynamic": {
+          "tp": 950,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.9937238493723849,
+          "recall": 1.0,
+          "f1": 0.9968520461699895
+        },
+        "static": {
+          "tp": 237,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "val": {
+        "graphs": 20,
+        "exact_graphs": 0,
+        "whole_graph_accuracy": 0.0,
+        "whole_edge_graph_accuracy": 0.0,
+        "node_type_accuracy": 1.0,
+        "all_pair_accuracy": 0.9949606223124124,
+        "all": {
+          "tp": 2627,
+          "fp": 1891,
+          "fn": 231,
+          "precision": 0.581451969898185,
+          "recall": 0.9191742477256823,
+          "f1": 0.7123101952277657
+        },
+        "dynamic": {
+          "tp": 2058,
+          "fp": 1722,
+          "fn": 205,
+          "precision": 0.5444444444444444,
+          "recall": 0.9094122845779938,
+          "f1": 0.6811186496773126
+        },
+        "static": {
+          "tp": 569,
+          "fp": 169,
+          "fn": 26,
+          "precision": 0.7710027100271003,
+          "recall": 0.9563025210084034,
+          "f1": 0.8537134283570893
+        }
+      }
+    }
+  },
+  "zero_latent": {
+    "train": {
+      "graphs": 8,
+      "exact_graphs": 0,
+      "whole_graph_accuracy": 0.0,
+      "whole_edge_graph_accuracy": 0.0,
+      "node_type_accuracy": 0.6165090283748925,
+      "all_pair_accuracy": 0.005522509844731147,
+      "all": {
+        "tp": 934,
+        "fp": 168192,
+        "fn": 253,
+        "precision": 0.005522509844731147,
+        "recall": 0.7868576242628476,
+        "f1": 0.010968041194741446
+      },
+      "dynamic": {
+        "tp": 934,
+        "fp": 103271,
+        "fn": 16,
+        "precision": 0.008963101578619069,
+        "recall": 0.9831578947368421,
+        "f1": 0.01776425276972089
+      },
+      "static": {
+        "tp": 0,
+        "fp": 64921,
+        "fn": 237,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "val": {
+      "graphs": 20,
+      "exact_graphs": 0,
+      "whole_graph_accuracy": 0.0,
+      "whole_edge_graph_accuracy": 0.0,
+      "node_type_accuracy": 0.5908460471567267,
+      "all_pair_accuracy": 0.0053365222012852105,
+      "all": {
+        "tp": 2209,
+        "fp": 411731,
+        "fn": 649,
+        "precision": 0.0053365222012852105,
+        "recall": 0.7729181245626312,
+        "f1": 0.010599858924467008
+      },
+      "dynamic": {
+        "tp": 2209,
+        "fp": 242508,
+        "fn": 54,
+        "precision": 0.009026753351830891,
+        "recall": 0.9761378700839594,
+        "f1": 0.017888088104299944
+      },
+      "static": {
+        "tp": 0,
+        "fp": 169223,
+        "fn": 595,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "latents_only_reload_reconstruction": {
+    "train": {
+      "graphs": 8,
+      "exact_graphs": 7,
+      "whole_graph_accuracy": 0.875,
+      "whole_edge_graph_accuracy": 0.875,
+      "node_type_accuracy": 1.0,
+      "all_pair_accuracy": 0.9999645234913614,
+      "all": {
+        "tp": 1187,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0.9949706621961442,
+        "recall": 1.0,
+        "f1": 0.9974789915966387
+      },
+      "dynamic": {
+        "tp": 950,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0.9937238493723849,
+        "recall": 1.0,
+        "f1": 0.9968520461699895
+      },
+      "static": {
+        "tp": 237,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "val": {
+      "graphs": 20,
+      "exact_graphs": 0,
+      "whole_graph_accuracy": 0.0,
+      "whole_edge_graph_accuracy": 0.0,
+      "node_type_accuracy": 1.0,
+      "all_pair_accuracy": 0.9949606223124124,
+      "all": {
+        "tp": 2627,
+        "fp": 1891,
+        "fn": 231,
+        "precision": 0.581451969898185,
+        "recall": 0.9191742477256823,
+        "f1": 0.7123101952277657
+      },
+      "dynamic": {
+        "tp": 2058,
+        "fp": 1722,
+        "fn": 205,
+        "precision": 0.5444444444444444,
+        "recall": 0.9094122845779938,
+        "f1": 0.6811186496773126
+      },
+      "static": {
+        "tp": 569,
+        "fp": 169,
+        "fn": 26,
+        "precision": 0.7710027100271003,
+        "recall": 0.9563025210084034,
+        "f1": 0.8537134283570893
+      }
+    }
+  },
+  "tiny_reconstruction_passed": false,
+  "history_reconstruction_verified": false
+}

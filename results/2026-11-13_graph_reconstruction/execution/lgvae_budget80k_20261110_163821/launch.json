@@ -1,0 +1,41 @@
+{
+  "source_run": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_data1000_20261110_112400",
+  "output": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_data1000_budget80k_20261110_163821",
+  "source_checkpoint_update": 40000,
+  "target_updates": 80000,
+  "additional_updates": 40000,
+  "batch_graphs": 8,
+  "train_graphs": 100000,
+  "equivalent_epochs_before": 3.2,
+  "equivalent_epochs_after": 6.4,
+  "schedule": "Original decay finishes at 40000; continuation holds lr=1e-5, no reset",
+  "evaluation": "same 20 validation scenes / 2000 graphs every 2000 updates; historical best retained",
+  "test_accessed": false,
+  "flow_started": false,
+  "source_hashes": {
+    "scripts/train_official_lg_vae.py": "0c2bf4f7c99371fcbbedd18ab89192e476aa696ad0a74894c73a0ca71db66cbc",
+    "scripts/run_lg_vae_budget80k.slurm": "8c5a7267f761d4ed96990513c570521c256ea5d9696833fd5959f9f2e42a99b9",
+    "scripts/run_official_lg_vae.sh": "7bff7e47fa604d8d5386ed916cfcef9a109f07b8bbb6e50a4d8fc02ab9044d74",
+    "configs/lg_vae_sgm_1000_80k.json": "4d84359adcd996aa5c37f6f208a84937fafecdcf31de4ed2bbcdbde0ea4ae6d6",
+    "src/latentworld/lg_vae_sgm.py": "5161293cf7df61a629c44603de12083811a4056e3e2ad2da37e31a317a284606",
+    "tests/test_lg_vae_budget_extension.py": "7b12e29139e8ca5ba381156c26b34e46eb351a7bd0da6fdf09e9334a29bb7d59"
+  },
+  "script": "/gpfs/work/cpt/haoranzheng23/LatentWorld/scripts/run_lg_vae_budget80k.slurm",
+  "submission_command": [
+    "sbatch",
+    "--parsable",
+    "/gpfs/work/cpt/haoranzheng23/LatentWorld/scripts/run_lg_vae_budget80k.slurm",
+    "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_data1000_20261110_112400",
+    "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_data1000_budget80k_20261110_163821"
+  ],
+  "resource_reason": "Prior 1000-scene MaxRSS 21523276K exceeds current Jupyter 20000M request; request independent 64G GPU job",
+  "validation": "33 tests passed, including exact continuation equivalence and no LR restart",
+  "job_id": "3166836",
+  "submitted_at": "2026-11-10T16:38:30.258607",
+  "state": "PENDING",
+  "stdout": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/slurm/lgvae-budget80k-3166836.out",
+  "stderr": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/slurm/lgvae-budget80k-3166836.err",
+  "reason": "Priority",
+  "checked_at": "2026-11-10T16:39:01.586614",
+  "application_started": false
+}

@@ -1,0 +1,568 @@
+{
+  "schema": "lgvae_result_archive_v1",
+  "runs": [
+    "official_lg_vae_20261102_174727",
+    "official_lg_vae_full_20261103_181600",
+    "lg_vae_repair100_20261104_180600",
+    "lg_vae_data500_20261104_180600",
+    "lg_vae_data1000_20261110_112400",
+    "lg_vae_data1000_budget80k_20261110_163821",
+    "lg_vae_decoder_diagnostic_20261110_112400",
+    "lg_vae_joint_refinement_20261110_172507",
+    "lg_vae_encoder_refinement_20261111_000133"
+  ],
+  "files": [
+    {
+      "source": "runs/official_lg_vae_20261102_174727/status.json",
+      "archive": "runs/official_lg_vae_20261102_174727/status.json",
+      "bytes": 91,
+      "sha256": "03a9d7d3599367e4e2cdeabc6da96fd755f510cfe5002f4b55fcd230e534a5e3"
+    },
+    {
+      "source": "runs/official_lg_vae_20261102_174727/results.json",
+      "archive": "runs/official_lg_vae_20261102_174727/results.json",
+      "bytes": 8504,
+      "sha256": "7ca9e7b80358f336f76f1142b2b7cddd0efa0328b6cae410b03416bde322ee0b"
+    },
+    {
+      "source": "runs/official_lg_vae_20261102_174727/protocol.json",
+      "archive": "runs/official_lg_vae_20261102_174727/protocol.json",
+      "bytes": 9799,
+      "sha256": "56246ff734e3c1712527c3d0e279c99aeca50fabcbeaadaeee33ff0a7e461002"
+    },
+    {
+      "source": "runs/official_lg_vae_20261102_174727/latest_metrics.json",
+      "archive": "runs/official_lg_vae_20261102_174727/latest_metrics.json",
+      "bytes": 1421,
+      "sha256": "08fb382fc3b7d59daa7a684ca29caa557295eb3d8990e60c7f4fd73c5dc0f1f9"
+    },
+    {
+      "source": "runs/official_lg_vae_full_20261103_181600/status.json",
+      "archive": "runs/official_lg_vae_full_20261103_181600/status.json",
+      "bytes": 86,
+      "sha256": "1d013b17e2b645c006bda57d1b29b8d324ab7fb16597823ae553cb25fad90e55"
+    },
+    {
+      "source": "runs/official_lg_vae_full_20261103_181600/results.json",
+      "archive": "runs/official_lg_vae_full_20261103_181600/results.json",
+      "bytes": 9484,
+      "sha256": "4b294086caadf3073b3ff233ec7e85b43ae931253b870314aa36143cea65bf49"
+    },
+    {
+      "source": "runs/official_lg_vae_full_20261103_181600/protocol.json",
+      "archive": "runs/official_lg_vae_full_20261103_181600/protocol.json",
+      "bytes": 185583,
+      "sha256": "96608a34a1abfff79ad736b14706549ab08c5c9e86ed25702c29ce1f1c26c2b5"
+    },
+    {
+      "source": "runs/official_lg_vae_full_20261103_181600/latest_metrics.json",
+      "archive": "runs/official_lg_vae_full_20261103_181600/latest_metrics.json",
+      "bytes": 1532,
+      "sha256": "2ae8cc7595591a57bdb2c570db80ec99cfc494b67f4723c6a76115f510ae07ad"
+    },
+    {
+      "source": "runs/lg_vae_repair100_20261104_180600/status.json",
+      "archive": "runs/lg_vae_repair100_20261104_180600/status.json",
+      "bytes": 86,
+      "sha256": "1d013b17e2b645c006bda57d1b29b8d324ab7fb16597823ae553cb25fad90e55"
+    },
+    {
+      "source": "runs/lg_vae_repair100_20261104_180600/results.json",
+      "archive": "runs/lg_vae_repair100_20261104_180600/results.json",
+      "bytes": 9768,
+      "sha256": "18c8414c5c84992e5df7918752f323de912bfd8c1f6824631bbddd602936f837"
+    },
+    {
+      "source": "runs/lg_vae_repair100_20261104_180600/protocol.json",
+      "archive": "runs/lg_vae_repair100_20261104_180600/protocol.json",
+      "bytes": 185653,
+      "sha256": "f2feecd10d9971e0933f7d3a3f8027126b73229a017117e22b5f8355ed90825a"
+    },
+    {
+      "source": "runs/lg_vae_repair100_20261104_180600/latest_metrics.json",
+      "archive": "runs/lg_vae_repair100_20261104_180600/latest_metrics.json",
+      "bytes": 1518,
+      "sha256": "7538f847977d20705dac624a9269a2c1f490d363a2b5801d547adcb13b4f48dd"
+    },
+    {
+      "source": "runs/lg_vae_data500_20261104_180600/status.json",
+      "archive": "runs/lg_vae_data500_20261104_180600/status.json",
+      "bytes": 86,
+      "sha256": "1d013b17e2b645c006bda57d1b29b8d324ab7fb16597823ae553cb25fad90e55"
+    },
+    {
+      "source": "runs/lg_vae_data500_20261104_180600/results.json",
+      "archive": "runs/lg_vae_data500_20261104_180600/results.json",
+      "bytes": 9540,
+      "sha256": "cc36afd6fd558a2b8bfa0eabdc56027030195190fa1127f229a2a2f296f48d21"
+    },
+    {
+      "source": "runs/lg_vae_data500_20261104_180600/protocol.json",
+      "archive": "runs/lg_vae_data500_20261104_180600/protocol.json",
+      "bytes": 764871,
+      "sha256": "8e4ac154bc01dd52948fc4b0efb829b5090cb06da0163b7b4c92afba2fbc4152"
+    },
+    {
+      "source": "runs/lg_vae_data500_20261104_180600/latest_metrics.json",
+      "archive": "runs/lg_vae_data500_20261104_180600/latest_metrics.json",
+      "bytes": 1535,
+      "sha256": "276a9b28c48be41cdfe4f28daacf6a2a4fb8526433e4f0c10d073db745bea408"
+    },
+    {
+      "source": "runs/lg_vae_data1000_20261110_112400/status.json",
+      "archive": "runs/lg_vae_data1000_20261110_112400/status.json",
+      "bytes": 86,
+      "sha256": "1d013b17e2b645c006bda57d1b29b8d324ab7fb16597823ae553cb25fad90e55"
+    },
+    {
+      "source": "runs/lg_vae_data1000_20261110_112400/results.json",
+      "archive": "runs/lg_vae_data1000_20261110_112400/results.json",
+      "bytes": 9581,
+      "sha256": "90f4884f7732cff8bd51df84a5835ae1035fdcbfea4843808408733568461380"
+    },
+    {
+      "source": "runs/lg_vae_data1000_20261110_112400/protocol.json",
+      "archive": "runs/lg_vae_data1000_20261110_112400/protocol.json",
+      "bytes": 1498394,
+      "sha256": "68e5878e9b0a690cc380b25aeebd460a6c896eae85a2e2cddb7de8e532488dfe"
+    },
+    {
+      "source": "runs/lg_vae_data1000_20261110_112400/latest_metrics.json",
+      "archive": "runs/lg_vae_data1000_20261110_112400/latest_metrics.json",
+      "bytes": 1543,
+      "sha256": "601c358bb484b81ffeddcb5ce5cdd093c93ebc4e5ae732fb6a52bba0fb8638b5"
+    },
+    {
+      "source": "runs/lg_vae_data1000_budget80k_20261110_163821/status.json",
+      "archive": "runs/lg_vae_data1000_budget80k_20261110_163821/status.json",
+      "bytes": 86,
+      "sha256": "1d013b17e2b645c006bda57d1b29b8d324ab7fb16597823ae553cb25fad90e55"
+    },
+    {
+      "source": "runs/lg_vae_data1000_budget80k_20261110_163821/results.json",
+      "archive": "runs/lg_vae_data1000_budget80k_20261110_163821/results.json",
+      "bytes": 10349,
+      "sha256": "ecc45e7f6ed56f572ab2d14193bbbca022b8fbe48a9fa71847c5d2686c573a3f"
+    },
+    {
+      "source": "runs/lg_vae_data1000_budget80k_20261110_163821/protocol.json",
+      "archive": "runs/lg_vae_data1000_budget80k_20261110_163821/protocol.json",
+      "bytes": 1499137,
+      "sha256": "f9c12add818d2dde459b1f6553dc874975fbf034d3a6defbb2bda0a80ec8d5e7"
+    },
+    {
+      "source": "runs/lg_vae_data1000_budget80k_20261110_163821/latest_metrics.json",
+      "archive": "runs/lg_vae_data1000_budget80k_20261110_163821/latest_metrics.json",
+      "bytes": 1546,
+      "sha256": "b5864cfc8d8560d7eb060a27b2b09cc1981c568d7b1e42f78416dbec4a10bfa6"
+    },
+    {
+      "source": "runs/lg_vae_decoder_diagnostic_20261110_112400/status.json",
+      "archive": "runs/lg_vae_decoder_diagnostic_20261110_112400/status.json",
+      "bytes": 52,
+      "sha256": "72de8bee030d46f404bfd89881e344077e18058621441885cca84b33395bd762"
+    },
+    {
+      "source": "runs/lg_vae_decoder_diagnostic_20261110_112400/results.json",
+      "archive": "runs/lg_vae_decoder_diagnostic_20261110_112400/results.json",
+      "bytes": 1518789,
+      "sha256": "d92b469095883c165d812277e878e038dfa736e0cb2feb93d0e28c28b08531ea"
+    },
+    {
+      "source": "runs/lg_vae_decoder_diagnostic_20261110_112400/protocol.json",
+      "archive": "runs/lg_vae_decoder_diagnostic_20261110_112400/protocol.json",
+      "bytes": 23753,
+      "sha256": "65880dcc001d5c7d983935362ab86696577b3bde0b421d6ed828c264d8e7325a"
+    },
+    {
+      "source": "runs/lg_vae_decoder_diagnostic_20261110_112400/baseline.json",
+      "archive": "runs/lg_vae_decoder_diagnostic_20261110_112400/baseline.json",
+      "bytes": 379971,
+      "sha256": "653011aaaa620d6a87fd6b7f2d46106ba617fc5560e00284effa988b15703d3d"
+    },
+    {
+      "source": "runs/lg_vae_joint_refinement_20261110_172507/status.json",
+      "archive": "runs/lg_vae_joint_refinement_20261110_172507/status.json",
+      "bytes": 83,
+      "sha256": "0a3093713448467f127ed23cddbc499905fdabc8e5ff8404c6b1c8c0babfbe41"
+    },
+    {
+      "source": "runs/lg_vae_joint_refinement_20261110_172507/results.json",
+      "archive": "runs/lg_vae_joint_refinement_20261110_172507/results.json",
+      "bytes": 84116,
+      "sha256": "76ed7e7782d22640b4b1ce1bdd3a38895be9228bcef2e509a82a6e3cfa875995"
+    },
+    {
+      "source": "runs/lg_vae_joint_refinement_20261110_172507/protocol.json",
+      "archive": "runs/lg_vae_joint_refinement_20261110_172507/protocol.json",
+      "bytes": 2894,
+      "sha256": "803e59c882aa2d93eb4d6e0e6c62595bfbd8e33f1a3a17d50e411e4bbc37d987"
+    },
+    {
+      "source": "runs/lg_vae_joint_refinement_20261110_172507/latest_metrics.json",
+      "archive": "runs/lg_vae_joint_refinement_20261110_172507/latest_metrics.json",
+      "bytes": 15540,
+      "sha256": "49a9bcbf88075dd5a6acd3b12428d12379c14c0991f910e8eca06b54139400c7"
+    },
+    {
+      "source": "runs/lg_vae_joint_refinement_20261110_172507/baseline.json",
+      "archive": "runs/lg_vae_joint_refinement_20261110_172507/baseline.json",
+      "bytes": 24041,
+      "sha256": "f6b3ceba27ad4efd5c720cf5d2359a86344f804105c63cd4dca57c822264ea1b"
+    },
+    {
+      "source": "runs/lg_vae_encoder_refinement_20261111_000133/status.json",
+      "archive": "runs/lg_vae_encoder_refinement_20261111_000133/status.json",
+      "bytes": 83,
+      "sha256": "0a3093713448467f127ed23cddbc499905fdabc8e5ff8404c6b1c8c0babfbe41"
+    },
+    {
+      "source": "runs/lg_vae_encoder_refinement_20261111_000133/results.json",
+      "archive": "runs/lg_vae_encoder_refinement_20261111_000133/results.json",
+      "bytes": 84406,
+      "sha256": "fb31e9d8c19cc491e9e678c962c6db9739c8f70ea090cda3a8887397e82a6b00"
+    },
+    {
+      "source": "runs/lg_vae_encoder_refinement_20261111_000133/protocol.json",
+      "archive": "runs/lg_vae_encoder_refinement_20261111_000133/protocol.json",
+      "bytes": 2992,
+      "sha256": "caf34c654588c7fbe7269d2a1851c8fb7721334479d89d7d7c9917220280a5a9"
+    },
+    {
+      "source": "runs/lg_vae_encoder_refinement_20261111_000133/latest_metrics.json",
+      "archive": "runs/lg_vae_encoder_refinement_20261111_000133/latest_metrics.json",
+      "bytes": 15573,
+      "sha256": "8ba59ba4907ab15d759bf754d9532d94bf7dbee12a5f0b39c7fa726e7e7e0b6a"
+    },
+    {
+      "source": "runs/lg_vae_encoder_refinement_20261111_000133/baseline.json",
+      "archive": "runs/lg_vae_encoder_refinement_20261111_000133/baseline.json",
+      "bytes": 24041,
+      "sha256": "f6b3ceba27ad4efd5c720cf5d2359a86344f804105c63cd4dca57c822264ea1b"
+    },
+    {
+      "source": "runs/lg_vae_encoder_refinement_20261111_000133/decoder_integrity.json",
+      "archive": "runs/lg_vae_encoder_refinement_20261111_000133/decoder_integrity.json",
+      "bytes": 227,
+      "sha256": "2b61bf5ee42f3ba1b9745b7126339bac13186f3ea6496f7bdb7f6b7994803193"
+    },
+    {
+      "source": "runs/lgvae_parallel_20261104_180600/launch.json",
+      "archive": "execution/lgvae_parallel_20261104_180600/launch.json",
+      "bytes": 4315,
+      "sha256": "d99634f562f908149dc61df09f531baa1225cfcd4e644758474b49f831b28c1e"
+    },
+    {
+      "source": "runs/lgvae_parallel_20261104_180600/source_snapshot/configs/lg_vae_sgm_500.json",
+      "archive": "execution/lgvae_parallel_20261104_180600/source_snapshot/configs/lg_vae_sgm_500.json",
+      "bytes": 713,
+      "sha256": "6db9930f703524f8fdaf3ca255dc1d3caa19fc0bd0609657a3b01333fd6cff33"
+    },
+    {
+      "source": "runs/lgvae_parallel_20261104_180600/source_snapshot/configs/lg_vae_sgm_hard_edges.json",
+      "archive": "execution/lgvae_parallel_20261104_180600/source_snapshot/configs/lg_vae_sgm_hard_edges.json",
+      "bytes": 779,
+      "sha256": "5755734fa0cfadd817bacb85c7295a58bf1e2ce8037c225c2f2b71cda06d30a8"
+    },
+    {
+      "source": "runs/lgvae_parallel_20261104_180600/source_snapshot/scripts/expand_sgm_graph_training.py",
+      "archive": "execution/lgvae_parallel_20261104_180600/source_snapshot/scripts/expand_sgm_graph_training.py",
+      "bytes": 8967,
+      "sha256": "5b43affdd26a19fa32263580aab8224fb69957ecc6ddc5d2220c68d6d01bf91f"
+    },
+    {
+      "source": "runs/lgvae_parallel_20261104_180600/source_snapshot/scripts/run_lg_vae_data500.slurm",
+      "archive": "execution/lgvae_parallel_20261104_180600/source_snapshot/scripts/run_lg_vae_data500.slurm",
+      "bytes": 1927,
+      "sha256": "1c698db021783751c0f88c779c015173fce1176b1d582fb29e4175d2529f509c"
+    },
+    {
+      "source": "runs/lgvae_parallel_20261104_180600/source_snapshot/scripts/run_lg_vae_repair100.sh",
+      "archive": "execution/lgvae_parallel_20261104_180600/source_snapshot/scripts/run_lg_vae_repair100.sh",
+      "bytes": 701,
+      "sha256": "3f02d3c6cae8f2560e4b97b0505d103ce58bad78c2a5cfb1ca8b86d7f414579b"
+    },
+    {
+      "source": "runs/lgvae_parallel_20261104_180600/source_snapshot/scripts/train_official_lg_vae.py",
+      "archive": "execution/lgvae_parallel_20261104_180600/source_snapshot/scripts/train_official_lg_vae.py",
+      "bytes": 24213,
+      "sha256": "89af0ac45fbb7ccc39bc66f6ad921f43f7f30a738482c5be672248a0002710d3"
+    },
+    {
+      "source": "runs/lgvae_parallel_20261104_180600/source_snapshot/src/latentworld/lg_vae_sgm.py",
+      "archive": "execution/lgvae_parallel_20261104_180600/source_snapshot/src/latentworld/lg_vae_sgm.py",
+      "bytes": 9398,
+      "sha256": "5161293cf7df61a629c44603de12083811a4056e3e2ad2da37e31a317a284606"
+    },
+    {
+      "source": "runs/lgvae_scale_diagnose_20261110_112400/launch.json",
+      "archive": "execution/lgvae_scale_diagnose_20261110_112400/launch.json",
+      "bytes": 5071,
+      "sha256": "0bd81c50d1ac5861fdd936890a7aaf741fc4a0189ed211e46dc6bf971aa3498e"
+    },
+    {
+      "source": "runs/lgvae_scale_diagnose_20261110_112400/source_snapshot/configs/lg_vae_decoder_diagnostic.json",
+      "archive": "execution/lgvae_scale_diagnose_20261110_112400/source_snapshot/configs/lg_vae_decoder_diagnostic.json",
+      "bytes": 503,
+      "sha256": "dc69340287f1f6c856dd23dfc9c35e61d162346d68d97df0aebf4a166441658b"
+    },
+    {
+      "source": "runs/lgvae_scale_diagnose_20261110_112400/source_snapshot/configs/lg_vae_sgm_1000.json",
+      "archive": "execution/lgvae_scale_diagnose_20261110_112400/source_snapshot/configs/lg_vae_sgm_1000.json",
+      "bytes": 714,
+      "sha256": "26dd0fc794869332bdcc793037a65f769dc320162685a4280062aa0521e78579"
+    },
+    {
+      "source": "runs/lgvae_scale_diagnose_20261110_112400/source_snapshot/scripts/diagnose_lg_vae_decoder.py",
+      "archive": "execution/lgvae_scale_diagnose_20261110_112400/source_snapshot/scripts/diagnose_lg_vae_decoder.py",
+      "bytes": 14425,
+      "sha256": "0e02f26ad42c557b84d5d60fc2c25646c80442c4a82687a45dfb47f5a52477e1"
+    },
+    {
+      "source": "runs/lgvae_scale_diagnose_20261110_112400/source_snapshot/scripts/expand_sgm_graph_training.py",
+      "archive": "execution/lgvae_scale_diagnose_20261110_112400/source_snapshot/scripts/expand_sgm_graph_training.py",
+      "bytes": 12246,
+      "sha256": "5832af2d286ce702018d82e8e36ac22b33d515f87f3a020415a3e9bd48b8ee9b"
+    },
+    {
+      "source": "runs/lgvae_scale_diagnose_20261110_112400/source_snapshot/scripts/run_lg_vae_data1000.slurm",
+      "archive": "execution/lgvae_scale_diagnose_20261110_112400/source_snapshot/scripts/run_lg_vae_data1000.slurm",
+      "bytes": 1970,
+      "sha256": "540bce63a56659f7760d0d7a79c355785f32d7d8751d1f7f3a34b501e9523745"
+    },
+    {
+      "source": "runs/lgvae_scale_diagnose_20261110_112400/source_snapshot/scripts/run_lg_vae_diagnostic.sh",
+      "archive": "execution/lgvae_scale_diagnose_20261110_112400/source_snapshot/scripts/run_lg_vae_diagnostic.sh",
+      "bytes": 685,
+      "sha256": "1393f7e7127ffe14da529ac4a58228d6270ef6de3e931aa4afd6ab414ea4428e"
+    },
+    {
+      "source": "runs/lgvae_scale_diagnose_20261110_112400/source_snapshot/scripts/train_official_lg_vae.py",
+      "archive": "execution/lgvae_scale_diagnose_20261110_112400/source_snapshot/scripts/train_official_lg_vae.py",
+      "bytes": 24213,
+      "sha256": "89af0ac45fbb7ccc39bc66f6ad921f43f7f30a738482c5be672248a0002710d3"
+    },
+    {
+      "source": "runs/lgvae_scale_diagnose_20261110_112400/source_snapshot/src/latentworld/lg_vae_diagnostic.py",
+      "archive": "execution/lgvae_scale_diagnose_20261110_112400/source_snapshot/src/latentworld/lg_vae_diagnostic.py",
+      "bytes": 5628,
+      "sha256": "16420252e52e22592738483c778b8289681df7d76c2f6f73d5f4774bc10339ac"
+    },
+    {
+      "source": "runs/lgvae_scale_diagnose_20261110_112400/source_snapshot/src/latentworld/lg_vae_sgm.py",
+      "archive": "execution/lgvae_scale_diagnose_20261110_112400/source_snapshot/src/latentworld/lg_vae_sgm.py",
+      "bytes": 9398,
+      "sha256": "5161293cf7df61a629c44603de12083811a4056e3e2ad2da37e31a317a284606"
+    },
+    {
+      "source": "runs/lgvae_budget80k_20261110_163821/launch.json",
+      "archive": "execution/lgvae_budget80k_20261110_163821/launch.json",
+      "bytes": 2358,
+      "sha256": "48a8c3273b9da32b55bb06723ec9e369f91dafb14da9ae4fbc7a14a76ee6a2aa"
+    },
+    {
+      "source": "runs/lgvae_budget80k_20261110_163821/source_snapshot/configs/lg_vae_sgm_1000_80k.json",
+      "archive": "execution/lgvae_budget80k_20261110_163821/source_snapshot/configs/lg_vae_sgm_1000_80k.json",
+      "bytes": 714,
+      "sha256": "4d84359adcd996aa5c37f6f208a84937fafecdcf31de4ed2bbcdbde0ea4ae6d6"
+    },
+    {
+      "source": "runs/lgvae_budget80k_20261110_163821/source_snapshot/scripts/run_lg_vae_budget80k.slurm",
+      "archive": "execution/lgvae_budget80k_20261110_163821/source_snapshot/scripts/run_lg_vae_budget80k.slurm",
+      "bytes": 1201,
+      "sha256": "8c5a7267f761d4ed96990513c570521c256ea5d9696833fd5959f9f2e42a99b9"
+    },
+    {
+      "source": "runs/lgvae_budget80k_20261110_163821/source_snapshot/scripts/run_official_lg_vae.sh",
+      "archive": "execution/lgvae_budget80k_20261110_163821/source_snapshot/scripts/run_official_lg_vae.sh",
+      "bytes": 393,
+      "sha256": "7bff7e47fa604d8d5386ed916cfcef9a109f07b8bbb6e50a4d8fc02ab9044d74"
+    },
+    {
+      "source": "runs/lgvae_budget80k_20261110_163821/source_snapshot/scripts/train_official_lg_vae.py",
+      "archive": "execution/lgvae_budget80k_20261110_163821/source_snapshot/scripts/train_official_lg_vae.py",
+      "bytes": 29299,
+      "sha256": "0c2bf4f7c99371fcbbedd18ab89192e476aa696ad0a74894c73a0ca71db66cbc"
+    },
+    {
+      "source": "runs/lgvae_budget80k_20261110_163821/source_snapshot/src/latentworld/lg_vae_sgm.py",
+      "archive": "execution/lgvae_budget80k_20261110_163821/source_snapshot/src/latentworld/lg_vae_sgm.py",
+      "bytes": 9398,
+      "sha256": "5161293cf7df61a629c44603de12083811a4056e3e2ad2da37e31a317a284606"
+    },
+    {
+      "source": "runs/lgvae_budget80k_20261110_163821/source_snapshot/tests/test_lg_vae_budget_extension.py",
+      "archive": "execution/lgvae_budget80k_20261110_163821/source_snapshot/tests/test_lg_vae_budget_extension.py",
+      "bytes": 3683,
+      "sha256": "7b12e29139e8ca5ba381156c26b34e46eb351a7bd0da6fdf09e9334a29bb7d59"
+    },
+    {
+      "source": "runs/lgvae_refinement_20261110_172507/launch.json",
+      "archive": "execution/lgvae_refinement_20261110_172507/launch.json",
+      "bytes": 2788,
+      "sha256": "09955afd1ecc74ba908b9e2802a6eba155f9a79ec996920862e31040fbd5dd3f"
+    },
+    {
+      "source": "runs/lgvae_refinement_20261110_172507/gpu_preflight.json",
+      "archive": "execution/lgvae_refinement_20261110_172507/gpu_preflight.json",
+      "bytes": 2252,
+      "sha256": "908b18c5bf4ffb8a51b59954fa296af2aceab496a9654c793f786dafdfcd93a4"
+    },
+    {
+      "source": "runs/lgvae_refinement_20261110_172507/source_snapshot/configs/lg_vae_joint_refinement.json",
+      "archive": "execution/lgvae_refinement_20261110_172507/source_snapshot/configs/lg_vae_joint_refinement.json",
+      "bytes": 685,
+      "sha256": "962b70a648be935f6ce6c241f64fcc2d3ff8f312471a7235caff70f126b9917f"
+    },
+    {
+      "source": "runs/lgvae_refinement_20261110_172507/source_snapshot/scripts/run_lg_vae_refinement.slurm",
+      "archive": "execution/lgvae_refinement_20261110_172507/source_snapshot/scripts/run_lg_vae_refinement.slurm",
+      "bytes": 1134,
+      "sha256": "c224b1ecb96ad8512f2baaa1662e026b36fc455981583cff7d9a57fec119a327"
+    },
+    {
+      "source": "runs/lgvae_refinement_20261110_172507/source_snapshot/scripts/train_lg_vae_refinement.py",
+      "archive": "execution/lgvae_refinement_20261110_172507/source_snapshot/scripts/train_lg_vae_refinement.py",
+      "bytes": 14569,
+      "sha256": "3840305dee7201753605a633de78f44f85c1ab23b4cd56fd7161bf965322f393"
+    },
+    {
+      "source": "runs/lgvae_refinement_20261110_172507/source_snapshot/scripts/train_official_lg_vae.py",
+      "archive": "execution/lgvae_refinement_20261110_172507/source_snapshot/scripts/train_official_lg_vae.py",
+      "bytes": 29299,
+      "sha256": "0c2bf4f7c99371fcbbedd18ab89192e476aa696ad0a74894c73a0ca71db66cbc"
+    },
+    {
+      "source": "runs/lgvae_refinement_20261110_172507/source_snapshot/src/latentworld/lg_vae_refinement.py",
+      "archive": "execution/lgvae_refinement_20261110_172507/source_snapshot/src/latentworld/lg_vae_refinement.py",
+      "bytes": 8644,
+      "sha256": "21b24ede6e7cf23492054a6b06c45c9386ab5d0f7390de4ec2a147c0061282da"
+    },
+    {
+      "source": "runs/lgvae_refinement_20261110_172507/source_snapshot/src/latentworld/lg_vae_sgm.py",
+      "archive": "execution/lgvae_refinement_20261110_172507/source_snapshot/src/latentworld/lg_vae_sgm.py",
+      "bytes": 9398,
+      "sha256": "5161293cf7df61a629c44603de12083811a4056e3e2ad2da37e31a317a284606"
+    },
+    {
+      "source": "runs/lgvae_refinement_20261110_172507/source_snapshot/tests/test_lg_vae_refinement.py",
+      "archive": "execution/lgvae_refinement_20261110_172507/source_snapshot/tests/test_lg_vae_refinement.py",
+      "bytes": 8881,
+      "sha256": "7c327fd0c0bd8490bfd7c0fe1f749301d95b6bee6ddfc3684a9e67ea559aaae0"
+    },
+    {
+      "source": "runs/lgvae_encoder_refinement_20261111_000133/launch.json",
+      "archive": "execution/lgvae_encoder_refinement_20261111_000133/launch.json",
+      "bytes": 3888,
+      "sha256": "26f1af2722b5ab771280f80b843a3529b850b6381f61d8f8755ad09c330770df"
+    },
+    {
+      "source": "runs/lgvae_encoder_refinement_20261111_000133/gpu_preflight.json",
+      "archive": "execution/lgvae_encoder_refinement_20261111_000133/gpu_preflight.json",
+      "bytes": 2306,
+      "sha256": "6d1c0da15a992a00546ae181d7705357b2d5e04353bbc45bb16536371d926d85"
+    },
+    {
+      "source": "runs/lgvae_encoder_refinement_20261111_000133/exit_code",
+      "archive": "execution/lgvae_encoder_refinement_20261111_000133/exit_code",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "source": "runs/lgvae_encoder_refinement_20261111_000133/source_snapshot/configs/lg_vae_encoder_refinement.json",
+      "archive": "execution/lgvae_encoder_refinement_20261111_000133/source_snapshot/configs/lg_vae_encoder_refinement.json",
+      "bytes": 731,
+      "sha256": "62140f8d643b325d4db8983456f0899f4a1a4650ae525e9582b952b0ff18184d"
+    },
+    {
+      "source": "runs/lgvae_encoder_refinement_20261111_000133/source_snapshot/docs/LG_VAE_ENCODER_ONLY_REFINEMENT.md",
+      "archive": "execution/lgvae_encoder_refinement_20261111_000133/source_snapshot/docs/LG_VAE_ENCODER_ONLY_REFINEMENT.md",
+      "bytes": 2209,
+      "sha256": "cb5285c2fc6e66396a6486ed2df55b9c3fea21e9de33aaa148e83dbc1fb12759"
+    },
+    {
+      "source": "runs/lgvae_encoder_refinement_20261111_000133/source_snapshot/scripts/run_lg_vae_encoder_refinement.slurm",
+      "archive": "execution/lgvae_encoder_refinement_20261111_000133/source_snapshot/scripts/run_lg_vae_encoder_refinement.slurm",
+      "bytes": 1299,
+      "sha256": "a6c3bcc031ed766f831026f86e2ec5b202e33eeea6bc8b7b8d5cde5676557742"
+    },
+    {
+      "source": "runs/lgvae_encoder_refinement_20261111_000133/source_snapshot/scripts/train_lg_vae_refinement.py",
+      "archive": "execution/lgvae_encoder_refinement_20261111_000133/source_snapshot/scripts/train_lg_vae_refinement.py",
+      "bytes": 17814,
+      "sha256": "0cc4908af22ff13d2add0dd78515d286d5f6a3e4b3f0e0e5885649b1208fe990"
+    },
+    {
+      "source": "runs/lgvae_encoder_refinement_20261111_000133/source_snapshot/scripts/train_official_lg_vae.py",
+      "archive": "execution/lgvae_encoder_refinement_20261111_000133/source_snapshot/scripts/train_official_lg_vae.py",
+      "bytes": 29299,
+      "sha256": "0c2bf4f7c99371fcbbedd18ab89192e476aa696ad0a74894c73a0ca71db66cbc"
+    },
+    {
+      "source": "runs/lgvae_encoder_refinement_20261111_000133/source_snapshot/src/latentworld/lg_vae_refinement.py",
+      "archive": "execution/lgvae_encoder_refinement_20261111_000133/source_snapshot/src/latentworld/lg_vae_refinement.py",
+      "bytes": 8644,
+      "sha256": "21b24ede6e7cf23492054a6b06c45c9386ab5d0f7390de4ec2a147c0061282da"
+    },
+    {
+      "source": "runs/lgvae_encoder_refinement_20261111_000133/source_snapshot/src/latentworld/lg_vae_sgm.py",
+      "archive": "execution/lgvae_encoder_refinement_20261111_000133/source_snapshot/src/latentworld/lg_vae_sgm.py",
+      "bytes": 9398,
+      "sha256": "5161293cf7df61a629c44603de12083811a4056e3e2ad2da37e31a317a284606"
+    },
+    {
+      "source": "runs/lgvae_encoder_refinement_20261111_000133/source_snapshot/tests/test_lg_vae_refinement.py",
+      "archive": "execution/lgvae_encoder_refinement_20261111_000133/source_snapshot/tests/test_lg_vae_refinement.py",
+      "bytes": 11580,
+      "sha256": "b2f34a444a953e09566083dad234f68dc2fe0e35202342367df303161b0a2031"
+    }
+  ],
+  "data_or_checkpoints_loaded": false,
+  "test_accessed": false,
+  "note": "Raw reports are copied verbatim. Paths/hashes identify local artifacts, not downloadable weights.",
+  "original_progress": [
+    {
+      "source": "runs/official_lg_vae_20261102_174727/progress.jsonl",
+      "sha256": "d4eb2b51fbdc79a1386a61574c90186dfe633bd7d8eed70d56515cb2a06de96a"
+    },
+    {
+      "source": "runs/official_lg_vae_full_20261103_181600/progress.jsonl",
+      "sha256": "b6196802996aeaa6767851305f0fbf7a83b7fe84812dfa983b50d7d644ffe500"
+    },
+    {
+      "source": "runs/lg_vae_repair100_20261104_180600/progress.jsonl",
+      "sha256": "21b35f03f0edcdb68958d330a2fd11430e302e01975d438bb5e14d1fd8390cea"
+    },
+    {
+      "source": "runs/lg_vae_data500_20261104_180600/progress.jsonl",
+      "sha256": "a47404ff35a40a4edf025da3a3db8d702ed515060a76acb71dd0da02d85c86bd"
+    },
+    {
+      "source": "runs/lg_vae_data1000_20261110_112400/progress.jsonl",
+      "sha256": "aa3928c39fba52277045ab89954a25d2a65d9b17d23e3f0e1b688e3e205f068e"
+    },
+    {
+      "source": "runs/lg_vae_data1000_budget80k_20261110_163821/progress.jsonl",
+      "sha256": "70d97438c22bb8ba2ec3110baf20ec257fc0aec49a27fe936e853f8039e4910b"
+    },
+    {
+      "source": "runs/lg_vae_decoder_diagnostic_20261110_112400/progress.jsonl",
+      "sha256": "e2a06667d6bd79d29807dc79a235213d43e8c6a7cd1158740fb0e993886fbf29"
+    },
+    {
+      "source": "runs/lg_vae_joint_refinement_20261110_172507/progress.jsonl",
+      "sha256": "0147a4319b34fba9602c0ea4be3778e5e0fbb0ac53ca1a14028c1b6be37f5a8e"
+    },
+    {
+      "source": "runs/lg_vae_encoder_refinement_20261111_000133/progress.jsonl",
+      "sha256": "5d0165e9c88978c8c9af70c8045158c5ce66763bd582b6ed5bc54aef639bde64"
+    }
+  ],
+  "generated": {
+    "summary.json": "e722d2272ef7d9998bff18641ac9de7112c4119499bf4a10d2765724ca284ab4",
+    "summary.csv": "053b34c399bf59c8bebebcda8b0de475d10147d9f0e197296b5074ea7c22aabd",
+    "learning_curves.json": "d7cb5f780a0102a379a8107222b80a69665dbbc06434ee004c7408e2ea0e227d",
+    "learning_curves.csv": "4a64a8ad5dbf585567c600713d669d0ff38af07a801f5b886423221b177620e5",
+    "training_samples.json": "c2f069724b4149bbe5dc942c844761277edf893bcba4b917975afb92699b4884"
+  }
+}

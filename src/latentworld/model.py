@@ -103,7 +103,12 @@ class SetTextRoPE:
 
 class SharedELF(ELF):
     def __init__(self, cfg, vocab_size):
-        super().__init__(text_encoder_dim=cfg['dimension'], max_length=128,
+        # v4 structured world records can contain the public layout plus the
+        # complete privileged state.  Keep the old 128-token default for the
+        # legacy paths, but allow the belief model to declare its audited
+        # maximum explicitly.
+        super().__init__(text_encoder_dim=cfg['dimension'],
+                         max_length=cfg.get('set_max_length', 128),
                          hidden_size=cfg['hidden'], depth=cfg['depth'], num_heads=cfg['heads'],
                          bottleneck_dim=min(128, cfg['dimension']), num_time_tokens=4,
                          num_self_cond_cfg_tokens=4, num_model_mode_tokens=4,

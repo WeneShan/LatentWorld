@@ -1,0 +1,21 @@
+diff --git a/models/decoder.py b/models/decoder.py
+index b06b5a3..d2abc7b 100644
+--- a/models/decoder.py
++++ b/models/decoder.py
+@@ -1,6 +1,6 @@
+ import torch
+ from torch import nn
+-from torch.nn import RMSNorm
++import torch.nn.functional as F
+ from torch_geometric.utils import to_dense_batch
+ import math
+ 
+@@ -118,7 +118,7 @@ class DecoderUnDirected(nn.Module):
+         else:
+             self.node_out_proj = nn.Identity()
+         self.max_num_nodes = max_num_nodes
+-        self.node_rms_norm = RMSNorm(pe_dim) if use_rms_norm else nn.Identity()
++        self.node_rms_norm = nn.RMSNorm(pe_dim) if use_rms_norm else nn.Identity()
+ 
+     def forward(
+         self,

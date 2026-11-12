@@ -1,0 +1,77 @@
+{
+  "status": "completed",
+  "scope": "controlled_training_only",
+  "buckets": {
+    "known_latest_time": {
+      "count": 206,
+      "accuracy": 0.941747572815534,
+      "errors": 12,
+      "top1_ids": {
+        "location 03": 47,
+        "location 00": 57,
+        "location 01": 48,
+        "location 02": 53,
+        "unknown": 1
+      }
+    },
+    "known_earlier_time": {
+      "count": 82,
+      "accuracy": 0.6097560975609756,
+      "errors": 32,
+      "top1_ids": {
+        "location 00": 18,
+        "location 01": 21,
+        "location 03": 15,
+        "location 02": 28
+      }
+    },
+    "unknown_time_for_seen_object": {
+      "count": 180,
+      "accuracy": 0.9777777777777777,
+      "errors": 4,
+      "top1_ids": {
+        "unknown": 176,
+        "location 00": 1,
+        "location 01": 2,
+        "location 02": 1
+      }
+    },
+    "object_never_seen": {
+      "count": 108,
+      "accuracy": 1.0,
+      "errors": 0,
+      "top1_ids": {
+        "unknown": 108
+      }
+    }
+  },
+  "cells": {
+    "known_latest_time": 0.941747572815534,
+    "known_earlier_time": 0.6097560975609756,
+    "unknown_time_for_seen_object": 0.9777777777777777,
+    "object_never_seen": 1.0,
+    "temporal_pair": 0.75
+  },
+  "queries": 576,
+  "expected_queries": 576,
+  "pairs": 40,
+  "expected_pairs": 40,
+  "pair_accuracy": 0.75,
+  "known_errors": 44,
+  "known_errors_returned_latest": 1,
+  "gate": {
+    "passed": false,
+    "checks": {
+      "complete": true,
+      "query_coverage": true,
+      "pair_coverage": true,
+      "known_latest_time": false,
+      "known_earlier_time": false,
+      "unknown_time_for_seen_object": true,
+      "object_never_seen": true,
+      "temporal_pair": false
+    },
+    "threshold": 0.95,
+    "authorizes_flow": false
+  }
+}

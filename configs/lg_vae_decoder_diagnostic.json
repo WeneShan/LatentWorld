@@ -1,0 +1,23 @@
+{
+  "schema": "lgvae_frozen_latent_diagnostic_v1",
+  "seed": 41,
+  "updates": 10000,
+  "batch_graphs": 8,
+  "lr": 0.0002,
+  "min_lr": 1e-05,
+  "warmup": 100,
+  "weight_decay": 0.0001,
+  "evaluate_every": 1000,
+  "log_every": 100,
+  "train_probe_graphs": 2000,
+  "pair_mlp_width": 128,
+  "oracle_steps": 300,
+  "oracle_lr": 0.01,
+  "oracle_times": [
+    25,
+    50,
+    75,
+    100
+  ],
+  "scope": "decoder probes on cached latents; oracle is per-graph privileged diagnostic, never a deployable model"
+}

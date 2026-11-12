@@ -1,0 +1,20 @@
+{
+  "schema": "sgm_agent_graph_snapshot_teacher_v2",
+  "slots": 32,
+  "latent_dim": 512,
+  "input_code_dim": 64,
+  "width": 512,
+  "heads": 8,
+  "depth": 2,
+  "negative_edges": 64,
+  "negative_nodes": 64,
+  "record_dropout": 0.05,
+  "rank_weight": 0.5,
+  "attribute_weight": 0.1,
+  "contrast_weight": 0.5,
+  "diversity_weight": 0.01,
+  "target": "sgm_agent_graph_snapshots",
+  "flow_starts_only_after_graph_gate": true,
+  "flow_manual_start": true,
+  "test_accessed": false
+}

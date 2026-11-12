@@ -1,0 +1,97 @@
+{
+  "status": "completed",
+  "phase": "direct_observed_at_probe",
+  "tasks": [
+    "current_location",
+    "last_seen",
+    "observed_at"
+  ],
+  "updates": 4000,
+  "gate": {
+    "passed": false,
+    "checks": {
+      "complete_task_cells": true,
+      "current_location": true,
+      "observed_at/unknown": false,
+      "last_seen/unknown": true,
+      "observed_at/known": false,
+      "last_seen/known": true,
+      "location/location 00": true,
+      "location/location 01": true,
+      "location/location 02": true,
+      "location/location 03": true,
+      "paired_fact_change": true,
+      "retain/current_location": true,
+      "memory_set_invariance": true,
+      "zero_has_no_query_path": true,
+      "zero_logits": true,
+      "zero_accuracy_drop": true,
+      "swapped_logits": true,
+      "swapped_accuracy_drop": true,
+      "ndcg_over_zero": true,
+      "temporal/complete": true,
+      "temporal/query_coverage": true,
+      "temporal/pair_coverage": true,
+      "temporal/known_latest_time": true,
+      "temporal/known_earlier_time": false,
+      "temporal/unknown_time_for_seen_object": false,
+      "temporal/object_never_seen": true,
+      "temporal/temporal_pair": false,
+      "candidate_sanity": true,
+      "latest_fact_change": true,
+      "temporal_location_ids": false
+    },
+    "threshold": 0.95,
+    "current_threshold": 0.98,
+    "maximum_regression": 0.02,
+    "scope": "controlled_binding_diagnostic",
+    "authorizes_flow": false
+  },
+  "authorizes_flow": false,
+  "best_key": [
+    0,
+    0.175,
+    0.8731042586284713
+  ],
+  "seconds": 1337.8707299232483,
+  "pending_validation": false,
+  "pending_final": true,
+  "metrics": {
+    "update": 4000,
+    "grad_norm": 0.044973503798246384,
+    "seconds": 1204.9399898052216,
+    "losses": {
+      "current_location/known": 0.00010812110849656165,
+      "last_seen/known": 0.0008966181194409728,
+      "last_seen/unknown": 0.0003737783699762076,
+      "observed_at/known": 0.0004801698087248951,
+      "observed_at/unknown": 0.03717230260372162
+    },
+    "total": 0.006787936330511002,
+    "pair_loss": 2.598189894342795e-07,
+    "moving_loss": 0.0031382152810692787,
+    "counterfactual_loss": 0.00025451689725741744,
+    "transition": "location 01 -> location 00",
+    "transition_counts": {
+      "location 02 -> location 01": 334,
+      "location 01 -> location 03": 332,
+      "location 03 -> location 01": 334,
+      "location 03 -> location 02": 334,
+      "location 00 -> location 01": 334,
+      "location 01 -> location 00": 333,
+      "location 02 -> location 03": 333,
+      "location 03 -> location 00": 333,
+      "location 00 -> location 03": 334,
+      "location 02 -> location 00": 333,
+      "location 00 -> location 02": 333,
+      "location 01 -> location 02": 333
+    },
+    "subject_counts": {
+      "blue_book": 2002,
+      "red_cup": 1998
+    }
+  },
+  "diagnostic_complete": true,
+  "task_gate_passed": false,
+  "authorizes_compression": false
+}

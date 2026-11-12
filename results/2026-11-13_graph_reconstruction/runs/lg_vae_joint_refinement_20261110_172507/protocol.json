@@ -1,0 +1,98 @@
+{
+  "schema": "lgvae_joint_latent_refinement_v1",
+  "config": {
+    "schema": "lgvae_joint_latent_refinement_v1",
+    "seed": 41,
+    "expected_source_updates": 80000,
+    "expected_graph_counts": {
+      "train": 100000,
+      "val": 2000
+    },
+    "updates": 20000,
+    "batch_graphs": 8,
+    "inner_steps": 30,
+    "inner_lr": 0.01,
+    "anchor_weight": 0.1,
+    "max_relative_displacement": 0.1,
+    "latent_weight": 0.1,
+    "refined_rec_weight": 0.5,
+    "kl_weight": 1e-06,
+    "lr": 1e-05,
+    "min_lr": 1e-06,
+    "warmup": 200,
+    "decay_updates": 20000,
+    "weight_decay": 0.0001,
+    "evaluate_every": 2000,
+    "log_every": 100,
+    "train_probe_graphs": 2000,
+    "evaluation_seeds": [
+      1501,
+      1502,
+      1503
+    ],
+    "cpu_threads": 1,
+    "required_exact_gain": 0.05,
+    "allowed_f1_drop": 0.001
+  },
+  "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_data1000_budget80k_20261110_163821",
+  "source_protocol_sha256": "f9c12add818d2dde459b1f6553dc874975fbf034d3a6defbb2bda0a80ec8d5e7",
+  "source_best_sha256": "283e123b39f779eb2f07d0ff12ddc45853ed2db362b13aa551d944d5cac12a42",
+  "source_best_update": 38000,
+  "graph_counts": {
+    "train": 100000,
+    "val": 2000
+  },
+  "model_config": {
+    "schema": "official_lg_vae_sgm_full_v1",
+    "seed": 41,
+    "num_vecs": 64,
+    "latent_dim": 24,
+    "width": 256,
+    "layers": 12,
+    "ds_dim": 24,
+    "modulation": 0.05,
+    "kl_weight": 1e-06,
+    "lr": 0.0002,
+    "min_lr": 1e-05,
+    "weight_decay": 0.0001,
+    "warmup": 100,
+    "decay_updates": 40000,
+    "updates": 80000,
+    "batch_graphs": 8,
+    "evaluate_every": 2000,
+    "log_every": 100,
+    "train_scenes": 1000,
+    "val_scenes": 20,
+    "snapshot_selection": "all",
+    "snapshots_per_scene": 100,
+    "sampling": "epoch_shuffle",
+    "checkpoint_split": "val",
+    "intermediate_train_graphs": 2000,
+    "cache_preprocessing": true,
+    "reconstruction_examples_per_split": 20,
+    "cpu_threads": 1,
+    "early_stop_exact_evaluations": 0
+  },
+  "relations": [
+    "contains",
+    "under"
+  ],
+  "code": {
+    "scripts/train_lg_vae_refinement.py": "3840305dee7201753605a633de78f44f85c1ab23b4cd56fd7161bf965322f393",
+    "src/latentworld/lg_vae_refinement.py": "21b24ede6e7cf23492054a6b06c45c9386ab5d0f7390de4ec2a147c0061282da",
+    "src/latentworld/lg_vae_sgm.py": "5161293cf7df61a629c44603de12083811a4056e3e2ad2da37e31a317a284606",
+    "scripts/train_official_lg_vae.py": "0c2bf4f7c99371fcbbedd18ab89192e476aa696ad0a74894c73a0ca71db66cbc"
+  },
+  "test_accessed": false,
+  "flow_started": false,
+  "target_generation_split": "train",
+  "validation": "one encode/decode, no latent optimization",
+  "control_run": false,
+  "history_attributes_reconstructed": false,
+  "decoder_inputs": [
+    "node latents",
+    "batch/registry",
+    "q"
+  ],
+  "fingerprint": "ab0ce5f5577da784c47003474b81c04aa9ce750d0cfa7fce521f7d6867b0324f"
+}

@@ -1,0 +1,4637 @@
+{
+  "version": "short-history-v1",
+  "episodes": [
+    {
+      "seed": 0,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 8,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 10,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 12,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 13,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 14,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 15,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 16,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 18,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 20,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 21,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 22,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 23,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 24,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 25,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 26,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 27,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 28,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 30,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 31,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 32,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 33,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 34,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 35,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 36,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 37,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 38,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 39,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 40,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 41,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 44,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 45,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 46,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 47,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 48,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 49,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 50,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 51,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 52,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 53,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 54,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 55,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 56,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 57,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 58,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 59,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:3",
+          "time": 3,
+          "location": "location 00",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:4",
+          "time": 4,
+          "location": "location 01",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "blue_book",
+              "label": "book",
+              "category": "book",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 60,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 61,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 62,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 02",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 63,
+      "context": {
+        "nodes": [
+          {
+            "id": "location 00",
+            "type": "furniture",
+            "description": "table",
+            "label": "table",
+            "category": "table"
+          },
+          {
+            "id": "location 01",
+            "type": "furniture",
+            "description": "cabinet",
+            "label": "cabinet",
+            "category": "cabinet"
+          },
+          {
+            "id": "location 02",
+            "type": "furniture",
+            "description": "shelf",
+            "label": "shelf",
+            "category": "shelf"
+          },
+          {
+            "id": "location 03",
+            "type": "furniture",
+            "description": "counter",
+            "label": "counter",
+            "category": "counter"
+          }
+        ],
+        "edges": []
+      },
+      "events": [
+        {
+          "event_id": "toy:1",
+          "time": 1,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        },
+        {
+          "event_id": "toy:2",
+          "time": 2,
+          "location": "location 03",
+          "exhaustive": false,
+          "detection_probability": 0.75,
+          "records": [
+            {
+              "description": "red_cup",
+              "label": "cup",
+              "category": "cup",
+              "relation": "onTop"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pool_sizes": {
+    "current_location/known": 206,
+    "last_seen/known": 206,
+    "last_seen/unknown": 214,
+    "observed_at/known": 288,
+    "observed_at/unknown": 288,
+    "observed_location_changed/known": 82,
+    "observed_location_changed/unknown": 262
+  },
+  "purpose": "controlled_training_only_not_benchmark"
+}

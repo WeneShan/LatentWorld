@@ -1,0 +1,215 @@
+{
+  "schema": "official_lg_vae_sgm_reconstruction_v1",
+  "config": {
+    "schema": "official_lg_vae_sgm_reconstruction_v1",
+    "seed": 41,
+    "num_vecs": 64,
+    "latent_dim": 24,
+    "width": 256,
+    "layers": 12,
+    "ds_dim": 24,
+    "modulation": 0.05,
+    "kl_weight": 1e-06,
+    "lr": 0.0002,
+    "min_lr": 1e-05,
+    "weight_decay": 0.0001,
+    "warmup": 100,
+    "decay_updates": 40000,
+    "updates": 8000,
+    "batch_graphs": 8,
+    "evaluate_every": 250,
+    "train_scenes": 8,
+    "val_scenes": 20,
+    "cpu_threads": 1,
+    "early_stop_exact_evaluations": 3
+  },
+  "files": {
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/train/scene_000000.pt": {
+      "sha256": "628c1530b5b7fbee2be41a91f0a207aab0aeb72454105d07eadccf8c8865941e",
+      "step": 51,
+      "scene": 0
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/train/scene_000001.pt": {
+      "sha256": "fc61d60cd4310cee63cc1a7597a71497df64b52e84c2eb911443e90214d85f4d",
+      "step": 51,
+      "scene": 1
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/train/scene_000002.pt": {
+      "sha256": "ef2ca161a916a77aa52f1dd73dd5bceec7530fc248b451bc9a846f0f2e1090d3",
+      "step": 51,
+      "scene": 2
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/train/scene_000003.pt": {
+      "sha256": "44db79a30f6c508b3ff5e1226011132d553efdd04ab492d188eeb685fd016b95",
+      "step": 51,
+      "scene": 3
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/train/scene_000004.pt": {
+      "sha256": "a8ecfd3e71618133e8076411bc652d140c399ca1584ea4bcbfe62f31612ecfb6",
+      "step": 51,
+      "scene": 4
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/train/scene_000005.pt": {
+      "sha256": "a520286a61b1e676874d3eceab3473dde283230da6f6f475b0d8b4ef26049b87",
+      "step": 51,
+      "scene": 5
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/train/scene_000006.pt": {
+      "sha256": "a731b411cd949954cf3c6db5ce288badc1e4a4e05065229b2d897077b6a8c707",
+      "step": 51,
+      "scene": 6
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/train/scene_000007.pt": {
+      "sha256": "96a826e1490841c6a5f672d0d206b61cce7a5fef77c8ca34f655e000344289f7",
+      "step": 51,
+      "scene": 7
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010000.pt": {
+      "sha256": "8f85970ebc7f471073504fbfbf0c3dcc81ecebd6abff28fc9bde0f8cf92cc76b",
+      "step": 51,
+      "scene": 10000
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010001.pt": {
+      "sha256": "7edef3f48052be9778e97ed6fd94bc3fdda708f868f8e83a03179a847e92c6a1",
+      "step": 51,
+      "scene": 10001
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010002.pt": {
+      "sha256": "724fdb3be268ce0ba8b9d7374b33f8e1938691df549bb9ab8b3082894e2c616d",
+      "step": 51,
+      "scene": 10002
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010003.pt": {
+      "sha256": "971aaeabe2c7e16e5b596af2b1e7ac1b26ed89df92a5e36aa2f7058b7c1b4359",
+      "step": 51,
+      "scene": 10003
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010004.pt": {
+      "sha256": "d7bb30d0808fbaf724b59220b095c499d8c5b29a8847f129e1ceb9906da86281",
+      "step": 51,
+      "scene": 10004
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010005.pt": {
+      "sha256": "975e8638139de9bc33a87e5559fdcb488f40ac9b736b2968ad6870a9eed09282",
+      "step": 51,
+      "scene": 10005
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010006.pt": {
+      "sha256": "e5934f8c79025ca30a52548272e78993b1fdaca97a39a5ef31aed791826590dd",
+      "step": 51,
+      "scene": 10006
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010007.pt": {
+      "sha256": "9f07612be033d70c5896d9af59ba93e35878381c83e92aefc0c034780568fcf8",
+      "step": 51,
+      "scene": 10007
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010008.pt": {
+      "sha256": "beddf38db82948bc22b79bb0f083c2cbb265782f16b580a6687bd2350227118a",
+      "step": 51,
+      "scene": 10008
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010009.pt": {
+      "sha256": "21ec237a61664e4a8a143d793a48f6d3c3dda5ca89bf86ffc5a45c1e36cab220",
+      "step": 51,
+      "scene": 10009
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010010.pt": {
+      "sha256": "1f129d20a4e3eebaba5d66ea912db02a885592334cd720a1f90372d9406c370a",
+      "step": 51,
+      "scene": 10010
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010011.pt": {
+      "sha256": "7eb1fb1fc82a0f7eabc438d1e75407da12f6af43029fcd65c0a40731a8e6fd55",
+      "step": 51,
+      "scene": 10011
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010012.pt": {
+      "sha256": "4734ffda670c0592984fa266bb2ce621bd1b0853777f1a269bab37912493fd11",
+      "step": 51,
+      "scene": 10012
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010013.pt": {
+      "sha256": "76c748982ed73aaface49922974eff70df181008bed67d4f4909c008cb7bfb07",
+      "step": 51,
+      "scene": 10013
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010014.pt": {
+      "sha256": "8b77bcc77632216b6d084eae67693a0de7d96ad3eaadef70731019d75ad8338c",
+      "step": 51,
+      "scene": 10014
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010015.pt": {
+      "sha256": "ff6cdcc45863d7a8c3f7905464da63cd950266d1f6bb9f7f09c0a9a1d95c38d7",
+      "step": 51,
+      "scene": 10015
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010016.pt": {
+      "sha256": "4b7e5422b889161e18e924a36fe81e4bd08d3a80a315a653146b18ac7bb95367",
+      "step": 51,
+      "scene": 10016
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010017.pt": {
+      "sha256": "6c8c5ec296a8afde4df9d5a9096c99ff7127f03829817d17e544608c673f46a2",
+      "step": 51,
+      "scene": 10017
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010018.pt": {
+      "sha256": "23842dd45e1b723d0279ee5146cf18b6ae8b98b15d74bd46aeb443171f55b256",
+      "step": 51,
+      "scene": 10018
+    },
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_v1/val/scene_010019.pt": {
+      "sha256": "24bd83c161fd00247e9e4c0f00e559f90b410e898b95f0f9dfbd503d6220173c",
+      "step": 51,
+      "scene": 10019
+    }
+  },
+  "relations": [
+    "contains",
+    "under"
+  ],
+  "official_repository": "https://github.com/asiraudin/LG-Flow",
+  "official_commit": "89cb0e06eaf23ecede639a4f21bfc1001142ded9",
+  "code": {
+    "scripts/train_official_lg_vae.py": "43b8653f9c4b83b99a41e65ad1602d604f5f3b0efa0d403efdf6dd45b021e574",
+    "src/latentworld/lg_vae_sgm.py": "a92a8683a7a2fcabc39f7af6a17e687d0e84c20c0d7ea300459b152b285dc85f",
+    "vendor/lg_flow/models/__init__.py": "648e97f7992855cc54f3e2f3a3c5599d7936bfeb6c55551ef74b7c264d6e795d",
+    "vendor/lg_flow/models/autoencoder.py": "ae2fadb4fb15054435fd298d413b0fb1177a612de5b647d397da2ee0bbb3c71a",
+    "vendor/lg_flow/models/decoder.py": "7fa4356cd18e4cc917b8909b3c5af8e1ddb238ee3f1fecb6c00f5dd348c2fabf",
+    "vendor/lg_flow/models/encoders.py": "a519819f08c9971ac512dbbbb74cab5459d7aadbe37320db1881910a552b1658",
+    "vendor/lg_flow/models/modules/__init__.py": "6941638ba561eb6c17691339f58f3ee8b9696701928efe29ade337d0baed5b03",
+    "vendor/lg_flow/models/modules/gat.py": "fcca2ed4eac5c6e5c6324bda271851f5fc41bcaf3e6cecc419ec43da18bc0bd4",
+    "vendor/lg_flow/models/modules/gin.py": "011dfa5f559472441dc414afc4f79adc973ca8a70d4a2d2e208f5c82aac5d2a2",
+    "vendor/lg_flow/models/modules/mlp.py": "b75f039c4c273a7f1cdb4457ef7e21d81613f69acbfb9c8cd489b17de8ab7fbd",
+    "vendor/lg_flow/models/modules/phi.py": "68c5b510deef7afe767c9cd3988cdebd212089d9a9f2c578c3c7b4f392aaaa4b",
+    "vendor/lg_flow/models/modules/ppgn.py": "7be636541f93fb804363ce42212984cd549b41b8333ebfb3f3290053f18d4905",
+    "vendor/lg_flow/models/transformer.py": "bf62d2d69a39a076937a2aeaa8e8a4b8d07b4b1d98a0ed06126974b70cd10cec",
+    "vendor/lg_flow/datasets/utils.py": "b3053007f36c222051f89c8374d27d2048c829bf2d709c6a7e80a0da9203afa2"
+  },
+  "test_accessed": false,
+  "flow_started": false,
+  "decoder_side_information": [
+    "node count / row registry",
+    "one magnetic charge scalar q"
+  ],
+  "targets": [
+    "all directed non-diagonal adjacency entries",
+    "edge relation classes",
+    "node types"
+  ],
+  "excluded_targets": [
+    "history attributes",
+    "node names",
+    "simulator truth"
+  ],
+  "differences_from_tpu_recipe": [
+    "SGM graph dataset and relation one-hot inputs",
+    "8-graph diagnostic training; 20 held-out scenes, not a full benchmark",
+    "batch 8 instead of 256; FP32 instead of mixed precision",
+    "8000-update limit (configurable) instead of 40000; original 40000-step LR decay",
+    "fix missing F import; lazy unused RMSNorm for torch 2.3 compatibility",
+    "own transparent metrics/runner; no wandb or official test loader"
+  ],
+  "fingerprint": "6ddf4c1c9ebe468cc72c4e63dac950bf884b6e1455513ec7a257f610a85ba3d4"
+}

@@ -1,0 +1,19 @@
+{
+  "method": "sgm_recursive_predictive_adapter_v2",
+  "artifact_schema": "sgm_heat_recursive_predictive_v2",
+  "memory_schema": "hierarchical_predictive_memory_v2",
+  "slots": 64,
+  "fast_slots": 32,
+  "latent_dim": 512,
+  "adapter_width": 256,
+  "decoder_width": 256,
+  "reference_dim": 64,
+  "heads": 8,
+  "unroll": 8,
+  "future_weight": 0.5,
+  "rate_weight": 0.001,
+  "slow_gate_weight": 0.01,
+  "heat_weight": 0.05,
+  "test_accessed": false,
+  "flow_starts_only_after_teacher_gate": true
+}

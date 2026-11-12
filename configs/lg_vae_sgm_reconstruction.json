@@ -1,0 +1,23 @@
+{
+  "schema": "official_lg_vae_sgm_reconstruction_v1",
+  "seed": 41,
+  "num_vecs": 64,
+  "latent_dim": 24,
+  "width": 256,
+  "layers": 12,
+  "ds_dim": 24,
+  "modulation": 0.05,
+  "kl_weight": 0.000001,
+  "lr": 0.0002,
+  "min_lr": 0.00001,
+  "weight_decay": 0.0001,
+  "warmup": 100,
+  "decay_updates": 40000,
+  "updates": 8000,
+  "batch_graphs": 8,
+  "evaluate_every": 250,
+  "train_scenes": 8,
+  "val_scenes": 20,
+  "cpu_threads": 1,
+  "early_stop_exact_evaluations": 3
+}

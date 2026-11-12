@@ -1,0 +1,97 @@
+{
+  "schema": "lgvae_parallel_launch_v1",
+  "baseline": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/official_lg_vae_full_20261103_181600",
+  "test_accessed": false,
+  "flow_started": false,
+  "tests": "23 passed",
+  "arm_b": {
+    "job_id": "3123040",
+    "command": [
+      "sbatch",
+      "--parsable",
+      "/gpfs/work/cpt/haoranzheng23/LatentWorld/scripts/run_lg_vae_data500.slurm",
+      "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_500_20261104",
+      "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_data500_20261104_180600"
+    ],
+    "script": "/gpfs/work/cpt/haoranzheng23/LatentWorld/scripts/run_lg_vae_data500.slurm",
+    "config": "/gpfs/work/cpt/haoranzheng23/LatentWorld/configs/lg_vae_sgm_500.json",
+    "output": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_data500_20261104_180600",
+    "dataset": "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/sgm_agent_graph_memory_500_20261104",
+    "stdout": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/slurm/lgvae-data500-3123040.out",
+    "stderr": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/slurm/lgvae-data500-3123040.err",
+    "changes": {
+      "train_scenes": [
+        100,
+        500
+      ]
+    },
+    "updates": 40000,
+    "observed_state": "RUNNING",
+    "node": "gpu4090n9",
+    "gpu": "RTX 4090",
+    "observed_application_stage": "collecting_new_training_scenes",
+    "new_training_scenes_observed": 78,
+    "collect_then_extract_then_train": true
+  },
+  "generator_preflight": {
+    "training_scene": 0,
+    "historical_public_hash": "c798520903f37c6c8ab7d729befd885a81bebc23fa7ce1fca24115ae02c41baf",
+    "reproduced": true
+  },
+  "source_sha256": {
+    "scripts/train_official_lg_vae.py": "89af0ac45fbb7ccc39bc66f6ad921f43f7f30a738482c5be672248a0002710d3",
+    "scripts/expand_sgm_graph_training.py": "5b43affdd26a19fa32263580aab8224fb69957ecc6ddc5d2220c68d6d01bf91f",
+    "src/latentworld/lg_vae_sgm.py": "5161293cf7df61a629c44603de12083811a4056e3e2ad2da37e31a317a284606",
+    "scripts/run_lg_vae_data500.slurm": "1c698db021783751c0f88c779c015173fce1176b1d582fb29e4175d2529f509c",
+    "scripts/run_lg_vae_repair100.sh": "3f02d3c6cae8f2560e4b97b0505d103ce58bad78c2a5cfb1ca8b86d7f414579b",
+    "configs/lg_vae_sgm_hard_edges.json": "5755734fa0cfadd817bacb85c7295a58bf1e2ce8037c225c2f2b71cda06d30a8",
+    "configs/lg_vae_sgm_500.json": "6db9930f703524f8fdaf3ca255dc1d3caa19fc0bd0609657a3b01333fd6cff33"
+  },
+  "arm_a": {
+    "allocation": "3122216",
+    "node": "gpu3090n4",
+    "allocated_gpus": 1,
+    "visible_gpus": 1,
+    "gpu": "RTX 3090",
+    "visible_gpu_uuid": "GPU-594c4882-eca0-6975-c0c8-dafa814395f2",
+    "command": [
+      "srun",
+      "--jobid=3122216",
+      "--exact",
+      "--ntasks=1",
+      "--cpus-per-task=1",
+      "--gres=gpu:1",
+      "--time=03:00:00",
+      "--job-name=lgvae-repair100",
+      "/bin/bash",
+      "/gpfs/work/cpt/haoranzheng23/LatentWorld/scripts/run_lg_vae_repair100.sh",
+      "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_repair100_20261104_180600"
+    ],
+    "pid": 3093506,
+    "script": "/gpfs/work/cpt/haoranzheng23/LatentWorld/scripts/run_lg_vae_repair100.sh",
+    "config": "/gpfs/work/cpt/haoranzheng23/LatentWorld/configs/lg_vae_sgm_hard_edges.json",
+    "output": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_repair100_20261104_180600",
+    "stdout": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lgvae_parallel_20261104_180600/repair100.out",
+    "stderr": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lgvae_parallel_20261104_180600/repair100.err",
+    "updates": 40000,
+    "train_scenes": 100,
+    "train_graphs": 10000,
+    "changes": {
+      "hard_edge_weight": 0.25,
+      "hard_negatives_per_positive": 1.0
+    },
+    "job_step": "3122216.1",
+    "observed_state": "RUNNING",
+    "observed_application_stage": "loading_data"
+  },
+  "replay_preflight": {
+    "training_scene": 0,
+    "snapshots": 100,
+    "historical_topology_match": true
+  },
+  "source_snapshot": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lgvae_parallel_20261104_180600/source_snapshot",
+  "results_files": {
+    "arm_a": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_repair100_20261104_180600/results.json",
+    "arm_b": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_data500_20261104_180600/results.json"
+  }
+}

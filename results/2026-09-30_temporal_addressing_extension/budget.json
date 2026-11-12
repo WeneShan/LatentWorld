@@ -1,0 +1,49 @@
+{
+  "limit_gpu_hours": 24,
+  "round_gpu_hours": 8,
+  "diagnostic_gpu_hours": 4,
+  "jobs": [
+    "2992087",
+    "2992088",
+    "2992092",
+    "2992093",
+    "2995004",
+    "2995282",
+    "2995624",
+    "2996535",
+    "2996817",
+    "2997109"
+  ],
+  "round_jobs": [
+    "2995282",
+    "2995624",
+    "2996535",
+    "2996817",
+    "2997109"
+  ],
+  "diagnostic_jobs": [
+    "2996535",
+    "2996817",
+    "2997109"
+  ],
+  "charged_diagnostic_gpu_seconds": 2653,
+  "diagnostic_remaining_gpu_seconds": 7986.395331144333,
+  "inherited_stage_seconds": {
+    "preflight": 26.0169894695282,
+    "toy": 305.0868253707886,
+    "binding/preflight": 75.20596647262573,
+    "binding/direct_current": 268.9386420249939,
+    "binding/direct_sanity": 58.256430864334106,
+    "binding/bottleneck_current": 366.2768485546112,
+    "binding/last_seen": 479.4458727836609,
+    "binding/observed_at": 1390.0155148506165
+  },
+  "charged_prior_gpu_seconds": 14261,
+  "charged_round_gpu_seconds": 2995,
+  "remaining_gpu_seconds": 68378.39533114433,
+  "round_remaining_gpu_seconds": 22044.395331144333,
+  "active_job": "2997109",
+  "deadline": 1790766348.635853,
+  "completion_buffer_seconds": 1800,
+  "active_elapsed_gpu_seconds": 3760.604668855667
+}

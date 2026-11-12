@@ -1,0 +1,110 @@
+{
+  "stages": [
+    {
+      "name": "temporal/preflight",
+      "status": "completed",
+      "started": 1790757359.6397243,
+      "deadline": 1790757659.6396663,
+      "job_id": "2997109",
+      "allocation_start": 1790757346.0,
+      "command": [
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/.venv/bin/python",
+        "-u",
+        "-m",
+        "latentworld.temporal_pipeline",
+        "worker",
+        "--run",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/temporal_20260930_163441_seed0",
+        "--stage",
+        "preflight",
+        "--deadline",
+        "1790757659.6396663"
+      ],
+      "log": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/temporal_20260930_163441_seed0/logs/00_preflight_2997109.log",
+      "finished": 1790757403.6171508,
+      "exit_code": 0
+    },
+    {
+      "name": "temporal/direct_observed_at_probe",
+      "status": "completed",
+      "started": 1790757403.618876,
+      "deadline": 1790759203.6188169,
+      "job_id": "2997109",
+      "allocation_start": 1790757346.0,
+      "command": [
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/.venv/bin/python",
+        "-u",
+        "-m",
+        "latentworld.temporal_pipeline",
+        "worker",
+        "--run",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/temporal_20260930_163441_seed0",
+        "--stage",
+        "direct_observed_at_probe",
+        "--deadline",
+        "1790759203.6188169"
+      ],
+      "log": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/temporal_20260930_163441_seed0/logs/01_direct_observed_at_probe_2997109.log",
+      "finished": 1790758747.053121,
+      "exit_code": 0
+    },
+    {
+      "name": "temporal/direct_observed_at",
+      "status": "completed",
+      "started": 1790758747.0563047,
+      "deadline": 1790761447.0562363,
+      "job_id": "2997109",
+      "allocation_start": 1790757346.0,
+      "command": [
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/.venv/bin/python",
+        "-u",
+        "-m",
+        "latentworld.temporal_pipeline",
+        "worker",
+        "--run",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/temporal_20260930_163441_seed0",
+        "--stage",
+        "direct_observed_at",
+        "--deadline",
+        "1790761447.0562363"
+      ],
+      "log": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/temporal_20260930_163441_seed0/logs/02_direct_observed_at_2997109.log",
+      "finished": 1790759121.588127,
+      "exit_code": 0
+    },
+    {
+      "name": "temporal/bottleneck_observed_at",
+      "status": "quality_gate_failed",
+      "started": 1790759121.5889924,
+      "deadline": 1790761521.5889325,
+      "job_id": "2997109",
+      "allocation_start": 1790757346.0,
+      "command": [
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/.venv/bin/python",
+        "-u",
+        "-m",
+        "latentworld.temporal_pipeline",
+        "worker",
+        "--run",
+        "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/temporal_20260930_163441_seed0",
+        "--stage",
+        "bottleneck_observed_at",
+        "--deadline",
+        "1790761521.5889325"
+      ],
+      "log": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/temporal_20260930_163441_seed0/logs/03_bottleneck_observed_at_2997109.log",
+      "finished": 1790761106.6031344,
+      "exit_code": 2
+    }
+  ],
+  "status": "quality_gate_failed",
+  "job_id": "2997109",
+  "allocation": {
+    "job_id": "2997109",
+    "slurm_details": "JobId=2997109 JobName=lw-temporal UserId=haoranzheng23(4207) GroupId=cpt(5500) MCS_label=N/A Priority=6324 Nice=0 Account=gordonboateng_fyp QOS=1gpu JobState=RUNNING Reason=None Dependency=(null) Requeue=0 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:11 TimeLimit=03:00:00 TimeMin=N/A SubmitTime=2026-09-30T16:35:46 EligibleTime=2026-09-30T16:35:46 AccrueTime=2026-09-30T16:35:46 StartTime=2026-09-30T16:35:46 EndTime=2026-09-30T19:35:46 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-09-30T16:35:46 Scheduler=Main Partition=gpu3090 AllocNode:Sid=xpszlogin2:3418088 ReqNodeList=(null) ExcNodeList=(null) NodeList=gpu3090n1 BatchHost=gpu3090n1 NumNodes=1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=1,mem=64G,node=1,billing=1,gres/gpu=1 AllocTRES=cpu=1,node=1,billing=1,gres/gpu=1 Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=1 MinMemoryNode=64G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null) Command=/gpfs/work/cpt/haoranzheng23/LatentWorld/scripts/run_temporal_diagnostic.slurm WorkDir=/gpfs/work/cpt/haoranzheng23/LatentWorld StdErr=/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/slurm/lw-temporal-2997109.err StdIn=/dev/null StdOut=/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/slurm/lw-temporal-2997109.out Power= TresPerNode=gres:gpu:1 \n"
+  },
+  "authorizes_flow": false,
+  "stopped_at": "bottleneck_observed_at",
+  "error": "bottleneck_observed_at: quality_gate_failed, exit 2; downstream stages were not launched",
+  "finished": "2026-09-30T17:38:26.604043"
+}

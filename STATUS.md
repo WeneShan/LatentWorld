@@ -1,75 +1,12 @@
-# 执行状态
+# Current status — 2026-11-13
 
-## 2026-09-23：正式实验完成，效果未达目标
+最新工作为 SGM Agent 图记忆重建与 latent-refinement 训练，详细结果见[实验归档](results/2026-11-13_graph_reconstruction/README.md)。
 
-正式作业 **2984638** 于 2026-09-22 23:10:53 启动、2026-09-23 14:59:00 结束，Slurm 状态 COMPLETED，退出码 0:0，分配耗时 15:48:07。流水线全部阶段通过，含前期调试累计记录约 17.30 GPU 小时。当前无排队或运行中的本用户作业（本次复核时）。
+- 固定 decoder 训练完成：20,000 outer updates，验证最后一步整图正确率 44.25%，新训练 checkpoint 最好为 47.55%（6k）；均未超过同起点 48.30%。
+- 对照联合训练最后一步为 38.25%，新 checkpoint 最好 46.40%。
+- 两轮 best checkpoint 都保留 update 0；不得把保留起点误报为提升。
+- 冻结轮次 decoder 参数／缓冲区 SHA-256 完全一致；任务 3163643.6 正常 exit 0。
+- 最新这些图重建实验没有启动 Flow、没有读取 test；逐图 oracle 使用验证标签，只能说明可解码 latent 的存在，不能当作泛化成绩或 Flow 训练目标。
+- 当前表示是 N×24 加注册表/q，未达成固定容量完整世界记忆；历史属性保留仍未验证。
 
-- 轨迹：训练 100、验证 20、测试 100 个场景，各 100 步。三个 ELF 变体各完成 888 次优化器更新，检查点均已保存。
-- 已核对 12 组在线评估：均完成 100 个场景 × 100 步，各方法的世界演化哈希一致。三个固定轨迹评估各保存 800 个原始回答。
-- 在线位置预测：LatentWorld 5.51%，显式 SGM+ELF 4.82%，无语言消融 5.07%，Random 2.69%，Bayesian 21.51%，SGM-HEAT 31.02%。
-- 搜索成功率：LatentWorld 40.16%，SGM-HEAT 92.40%。当前新方法明显落后于原基线。
-- LatentWorld 语言事实正确率 18.375%；当前状态问题仅 1/200 正确，最后一次观察位置问题 0/200 正确。可解析回答中的图文矛盾率按场景平均为 75.13%，无法解析率 44.625%。小样本拟合通过未转化为完整场景上的可靠表现。
-- 前 10 个相同测试场景，固定轨迹位置准确率为 6.7%，每次观测前清空记忆后为 6.4%；两者历史准确率均为 45%。这组诊断未显示明显的长期记忆收益，但不能据此断言记忆完全未被使用。
-
-完整结果：[RESULTS_zh.md](runs/pilot_v1/RESULTS_zh.md)。原始指标：`runs/pilot_v1/metrics.csv`。正式日志：`runs/slurm/latentworld-2984638.out`，运行脚本：`scripts/run.slurm`。本次仅复核结果，没有追加训练。
-
-## 2026-09-22 调试记录（历史）
-
-截至 2026-09-22 20:34（Asia/Shanghai），结构化与英文回答的小样本联合验证已通过。**正式作业正在排队；正式训练、对照评估和最终指标尚未完成。**
-
-## 已验证
-
-- ELF / T5 固定版本权重已下载并通过 SHA256 校验；Python 3.10 / PyTorch 2.3.1+cu121 环境就绪，pip check 通过。
-- 12 项行为契约测试通过。最新记录：`runs/reference_adapter_contracts.log`，包含新增位置引用编码。
-- 真实 ELF 权重键及维度匹配；此前 GPU 检查确认四项损失均能反向传到写入器。梯度连接成立不代表模型已学会任务。
-- SGM 集成检查通过：重复采集一致、感知不改变世界演化、采集/回放一致、观测去重和候选过滤。见 `runs/sgm_contracts.json`。
-- 实际 HEAT 在分配的 RTX 3090 上通过连续搜索接口检查；这是未训练模型的接口验证，不是准确率评估。
-- 两个完整 100 步场景采集及 HEAT 张量转换通过；训练、验证各 100 个图均保留，监督标签有正例、特征有限。见 `runs/heat_label_contracts.json`。
-- 2984759 的结构化玩具拟合通过：第 150、200 次检查均为三个情景分类正确；第 200 次正确候选概率为 0.941、0.966、0.954，平均 BCE 为 0.0267。这是玩具训练集验证，不是正式测试指标。
-- 随后的 300 次语言联合更新通过：位置 00、位置 01、unknown 三个情景在共同随机种子 0、1 下，6 个英文回答的事实均正确，图预测均正确。真实 ELF 的四条损失梯度均有限、非零，记忆行置换的最大 logit 差为 2.24e-8。
-- 验证作业 2984759 已 COMPLETED，退出码 0:0，分配耗时 12 分 02 秒。报告：`runs/pilot_v1/gpu_validation_2984759.json`；诊断权重：同名 `.pt`，不用于正式初始化。
-
-## 当前作业
-
-| 作业 | 脚本 | 最近观察状态 | 用途 |
-|---|---|---|---|
-| 2984759 | `scripts/validate.slurm` | COMPLETED，gpu3090n1 | 所有验证通过，已释放 GPU |
-| 2984638 | `scripts/run.slurm` | PENDING，Priority，依赖已解除 | 正式轨迹采集、训练、对照评估与报告，最多 22 小时 |
-
-均使用 gordonboateng_fyp。验证用 gpudebug QoS，正式实验用 1gpu。顺序使用 GPU；流水线扣除此前分配时间，并同时受剩余总预算和本次 Slurm 时限约束。目前累计计入约 1.51 GPU 小时。正式作业继续使用 gpu3090；gpu4090 的试排估计更晚，且所有估计都不保证实际启动时间。
-
-最新日志：
-
-- `runs/slurm/latentworld-check-2984759.out`
-- `runs/slurm/latentworld-check-2984759.err`
-- `runs/pilot_v1/logs/pretrained_and_toy_2984759.log`
-- 验证报告：`runs/pilot_v1/gpu_validation_2984759.json`
-- 正式作业日志目标：`runs/slurm/latentworld-2984638.out`、`runs/slurm/latentworld-2984638.err`；启动后各阶段日志写入 `runs/pilot_v1/logs/*_2984638.log`。
-
-2984750 因重复 editable 安装的隔离构建程序长时间阻塞在临时 setuptools wheel 的 GPFS 读取而取消，尚未开始模型验证。已去掉该不必要步骤（`activate.sh` 已提供源码路径），保留日志，并将实际分配的 302 秒计入总预算。
-
-## 已解决的问题与实验边界
-
-前几轮小样本拟合未通过：模型倾向输出同一候选；一次较高学习率诊断触发非有限梯度检查。测试停止了流程，正式实验未放行。
-
-迭代修改包括：对齐官方 ELF 词表、解码噪声及答案 EOS 监督；小型模块采用 FP32；查询和读出特征交互；门控输入归一化、零权重初始化及显式观测尺度。小样本验证采用均衡累积并关闭 dropout；加入统一位置引用编码后通过联合拟合。对完整场景的泛化效果尚待正式实验。
-
-2984678 在 400 次结构化更新后失败：unknown 情景预测正确，两个位置仍接近各 0.5。失败检查点已保存。`runs/pilot_v1/toy_diagnosis_2984678.json` 记录对该检查点的只读逐层诊断：输入和记忆保有位置区别，但读出后的候选表示接近。当前增加观测和查询共用的 64 维公开位置引用编码，记忆槽仍不绑定实体；旧配置保留为 `config.before_reference_adapter.json`。
-
-旧玩具日志中的 `loss` 只记录最后一个样本，不能解释为三个情景的平均损失。已修正后续日志为均值，并保存每个样本的损失；旧文件保留原样。
-
-语言联合训练第 100、200 次检查仍有事实错误（分别为 1/6、5/6 正确）；第 300 次达到 6/6。检查使用同一组采样种子对比不同记忆，没有用图预测替换语言输出或手工修正生成的事实。此结果只证明这三个受控样本可以拟合，不是开放域语言能力或正式测试准确率。
-
-失败报告保留在 `runs/pilot_v1/gpu_validation.json`、`gpu_validation_2984627.json`、`gpu_validation_2984650.json` 及对应日志。`batch_probe.log` 是随失败分配结束而中止的辅助诊断，不算通过。
-
-验证权重不作为正式实验初始化。正式配置在 `runs/pilot_v1/config.json`，调整前配置保留为 `config.before_writer_calibration.json`。
-
-## 后续产物
-
-运行状态：`runs/pilot_v1/status.json`。正式轨迹目标：工作区 `dataset/latentworld/trajectories/pilot_v1`。最终报告目标：`runs/pilot_v1/RESULTS_zh.md`，目前尚未生成。
-
-```bash
-squeue -j 2984759,2984638
-tail -n 40 runs/pilot_v1/logs/pretrained_and_toy_2984759.log
-cat runs/pilot_v1/status.json
-```
+旧状态记录见 [LEGACY_STATUS](docs/LEGACY_STATUS.md)。

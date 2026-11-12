@@ -1,0 +1,59 @@
+{
+  "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_data1000_budget80k_20261110_163821",
+  "output": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_joint_refinement_20261110_172507",
+  "dependency": "afterok:3166836",
+  "outer_updates": 20000,
+  "inner_steps_max": 30,
+  "batch_graphs": 8,
+  "train_graphs": 100000,
+  "val_graphs": 2000,
+  "only_new_scheme": true,
+  "flow_started": false,
+  "test_accessed": false,
+  "script": "/gpfs/work/cpt/haoranzheng23/LatentWorld/scripts/run_lg_vae_refinement.slurm",
+  "submission_command": [
+    "sbatch",
+    "--parsable",
+    "--dependency=afterok:3166836",
+    "--kill-on-invalid-dep=yes",
+    "/gpfs/work/cpt/haoranzheng23/LatentWorld/scripts/run_lg_vae_refinement.slurm",
+    "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_data1000_budget80k_20261110_163821",
+    "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_joint_refinement_20261110_172507"
+  ],
+  "source_hashes": {
+    "src/latentworld/lg_vae_refinement.py": "21b24ede6e7cf23492054a6b06c45c9386ab5d0f7390de4ec2a147c0061282da",
+    "scripts/train_lg_vae_refinement.py": "3840305dee7201753605a633de78f44f85c1ab23b4cd56fd7161bf965322f393",
+    "configs/lg_vae_joint_refinement.json": "962b70a648be935f6ce6c241f64fcc2d3ff8f312471a7235caff70f126b9917f",
+    "scripts/run_lg_vae_refinement.slurm": "c224b1ecb96ad8512f2baaa1662e026b36fc455981583cff7d9a57fec119a327",
+    "tests/test_lg_vae_refinement.py": "7c327fd0c0bd8490bfd7c0fe1f749301d95b6bee6ddfc3684a9e67ea559aaae0",
+    "src/latentworld/lg_vae_sgm.py": "5161293cf7df61a629c44603de12083811a4056e3e2ad2da37e31a317a284606",
+    "scripts/train_official_lg_vae.py": "0c2bf4f7c99371fcbbedd18ab89192e476aa696ad0a74894c73a0ca71db66cbc"
+  },
+  "validation": "21 CPU tests passed; exact checkpoint resume equivalence; real training-graph GPU forward/backward preflight passed",
+  "gpu_preflight": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lgvae_refinement_20261110_172507/gpu_preflight.json",
+  "expected_results": [
+    "baseline.json",
+    "latest_metrics.json",
+    "progress.jsonl",
+    "best.pt",
+    "checkpoint.pt",
+    "results.json",
+    "latents_train.pt",
+    "latents_val.pt"
+  ],
+  "resource_plan": {
+    "gpus": 1,
+    "cpus": 1,
+    "mem": "64G",
+    "wall": "8h",
+    "trainer_max_seconds": 21600,
+    "note": "Wait for 80000-step source; memory request exceeds 20000M current interactive request, so separate batch job"
+  },
+  "submitted_at": "2026-11-10T17:28:48.686493",
+  "job_id": "3167489",
+  "state": "PENDING",
+  "stdout": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/slurm/lgvae-refinement-3167489.out",
+  "stderr": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/slurm/lgvae-refinement-3167489.err",
+  "reason": "(Dependency)",
+  "checked_at": "2026-11-10T17:29:07.732672"
+}

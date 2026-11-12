@@ -1,0 +1,28 @@
+{
+  "job_id": "2997109",
+  "submitted": "2026-09-30T16:36:05.532705",
+  "script": "/gpfs/work/cpt/haoranzheng23/LatentWorld/scripts/run_temporal_diagnostic.slurm",
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--partition=gpu4090,gpu3090",
+    "scripts/run_temporal_diagnostic.slurm",
+    "--run",
+    "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/temporal_20260930_163441_seed0"
+  ],
+  "account": "gordonboateng_fyp",
+  "qos": "1gpu",
+  "gpus": 1,
+  "wall_minutes": 180,
+  "stdout": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/slurm/lw-temporal-2997109.out",
+  "stderr": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/slurm/lw-temporal-2997109.err",
+  "cpu_validation": "98 passed in 20.88s; CUDA_VISIBLE_DEVICES empty",
+  "expected_results": [
+    "RESULTS.md",
+    "pipeline.json",
+    "*/status.json",
+    "*/temporal.json",
+    "*/temporal_renaming.json.gz",
+    "*/best.pt"
+  ]
+}

@@ -1,0 +1,4 @@
+LAUNCH preflight log /gpfs/work/cpt/haoranzheng23/LatentWorld/runs/temporal_20260930_163441_seed0/logs/00_preflight_2997109.log
+LAUNCH direct_observed_at_probe log /gpfs/work/cpt/haoranzheng23/LatentWorld/runs/temporal_20260930_163441_seed0/logs/01_direct_observed_at_probe_2997109.log
+LAUNCH direct_observed_at log /gpfs/work/cpt/haoranzheng23/LatentWorld/runs/temporal_20260930_163441_seed0/logs/02_direct_observed_at_2997109.log
+LAUNCH bottleneck_observed_at log /gpfs/work/cpt/haoranzheng23/LatentWorld/runs/temporal_20260930_163441_seed0/logs/03_bottleneck_observed_at_2997109.log

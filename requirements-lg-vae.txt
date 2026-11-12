@@ -1,0 +1,5 @@
+# Reconstruction experiments; base versions match the recorded environment.
+-r requirements.txt
+torch-geometric==2.6.1
+loguru==0.7.3
+networkx==3.4.2

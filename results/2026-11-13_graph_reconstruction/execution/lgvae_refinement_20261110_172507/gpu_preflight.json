@@ -1,0 +1,81 @@
+{
+  "job": "3163643",
+  "step": "4",
+  "device": "NVIDIA GeForce RTX 3090",
+  "source": "500-scene training graphs for execution preflight only; no optimizer model update/checkpoint",
+  "graphs": 8,
+  "nodes": [
+    172,
+    199,
+    166,
+    174,
+    197,
+    193,
+    177,
+    178
+  ],
+  "checks": [
+    {
+      "seconds": 1.7438821904361248,
+      "gradient_norms": {
+        "encoder": 0.012774854898452759,
+        "decoder": 0.008736323565244675
+      },
+      "inner_steps": 10,
+      "graphs": 8,
+      "loss": 0.0002597871934995055,
+      "direct_rec": 0.0001629373145988211,
+      "refined_rec": 2.3584989321534522e-05,
+      "latent_loss": 7.646331505384296e-05,
+      "kl": 77.41105651855469,
+      "errors_before": 11,
+      "errors_after": 0,
+      "accepted_graphs": 5,
+      "mean_relative_displacement": 0.006324036046862602,
+      "max_relative_displacement": 0.016371170058846474
+    },
+    {
+      "seconds": 0.2133939079940319,
+      "gradient_norms": {
+        "encoder": 0.013142144307494164,
+        "decoder": 0.010201537050306797
+      },
+      "inner_steps": 10,
+      "graphs": 8,
+      "loss": 0.00026227161288261414,
+      "direct_rec": 0.00016422971384599805,
+      "refined_rec": 2.62799203483155e-05,
+      "latent_loss": 7.414880383294076e-05,
+      "kl": 77.48704528808594,
+      "errors_before": 10,
+      "errors_after": 0,
+      "accepted_graphs": 5,
+      "mean_relative_displacement": 0.0062821246683597565,
+      "max_relative_displacement": 0.015306353569030762
+    },
+    {
+      "seconds": 0.21199703216552734,
+      "gradient_norms": {
+        "encoder": 0.013270643539726734,
+        "decoder": 0.009679717011749744
+      },
+      "inner_steps": 10,
+      "graphs": 8,
+      "loss": 0.0002564773603808135,
+      "direct_rec": 0.00015985048958100379,
+      "refined_rec": 2.288637188030407e-05,
+      "latent_loss": 7.770479714963585e-05,
+      "kl": 77.4132080078125,
+      "errors_before": 10,
+      "errors_after": 0,
+      "accepted_graphs": 5,
+      "mean_relative_displacement": 0.006322494708001614,
+      "max_relative_displacement": 0.01707378402352333
+    }
+  ],
+  "gpu_peak_bytes": 1060857856,
+  "max_rss_kb": 1828976,
+  "flow_started": false,
+  "val_accessed": false,
+  "test_accessed": false
+}

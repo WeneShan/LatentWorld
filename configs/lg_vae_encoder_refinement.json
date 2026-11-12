@@ -1,0 +1,35 @@
+{
+  "schema": "lgvae_joint_latent_refinement_v1",
+  "seed": 41,
+  "expected_source_updates": 80000,
+  "expected_graph_counts": {
+    "train": 100000,
+    "val": 2000
+  },
+  "updates": 20000,
+  "batch_graphs": 8,
+  "inner_steps": 30,
+  "inner_lr": 0.01,
+  "anchor_weight": 0.1,
+  "max_relative_displacement": 0.1,
+  "latent_weight": 0.1,
+  "refined_rec_weight": 0.5,
+  "kl_weight": 1e-06,
+  "lr": 1e-05,
+  "min_lr": 1e-06,
+  "warmup": 200,
+  "decay_updates": 20000,
+  "weight_decay": 0.0001,
+  "evaluate_every": 2000,
+  "log_every": 100,
+  "train_probe_graphs": 2000,
+  "evaluation_seeds": [
+    1501,
+    1502,
+    1503
+  ],
+  "cpu_threads": 1,
+  "required_exact_gain": 0.05,
+  "allowed_f1_drop": 0.001,
+  "train_decoder": false
+}
