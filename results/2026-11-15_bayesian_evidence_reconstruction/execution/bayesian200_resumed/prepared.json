@@ -1,0 +1,21 @@
+{
+  "script": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_resume_launch_20261115_190326/run.sh",
+  "output": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_resume_20261115_190326",
+  "stdout": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_resume_launch_20261115_190326/training.out",
+  "stderr": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_resume_launch_20261115_190326/training.err",
+  "resume_checkpoint": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_20261113_160841/codec_last.pt",
+  "resume_update": 13500,
+  "target_update": 40000,
+  "flow_started": false,
+  "source_sha256": {
+    "scripts/train_bayesian_evidence.py": "6c3f9b2afa4ae0e95eadf1670b444cdc7c848e24e1be26d4038747d0499990de",
+    "configs/lg_bayesian_evidence_200.json": "93bfdbb03e52a32d02d5e6d3599cab78e9702bfbf124065dc47201a796c394cc",
+    "src/latentworld/bayesian_evidence.py": "5ff93c01e90023608d63a8d200178a0617822a85d066586eea4f2ad7cc8bc723",
+    "src/latentworld/lg_evidence.py": "70749b5283036df1a399d095db26c717a742de2dc992721ad87c207e0c48de96",
+    "tests/test_bayesian_resume.py": "322ac6d0a99baa5498441329ce35ff68885500f9617e8b230a97a9fe0d362492"
+  },
+  "expected_seconds": 1500,
+  "application_max_seconds": 3600,
+  "step_limit_seconds": 5400,
+  "required_buffer_seconds": 1800
+}

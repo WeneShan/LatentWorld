@@ -1,0 +1,133 @@
+{
+  "scope": "CPU algebra/module checks, synthetic encoded observations; no SGM training or accuracy claim",
+  "bayesian_repeat_evidence": [
+    {
+      "n": 1,
+      "ba_mean": 1.0,
+      "ba_variance": 0.5,
+      "ba_precision": 2.0,
+      "ma_latent_mean": 1.0
+    },
+    {
+      "n": 2,
+      "ba_mean": 1.0,
+      "ba_variance": 0.3333333432674408,
+      "ba_precision": 3.0,
+      "ma_latent_mean": 1.0
+    },
+    {
+      "n": 5,
+      "ba_mean": 1.0,
+      "ba_variance": 0.1666666716337204,
+      "ba_precision": 6.0,
+      "ma_latent_mean": 1.0
+    },
+    {
+      "n": 10,
+      "ba_mean": 1.0,
+      "ba_variance": 0.09090909361839294,
+      "ba_precision": 11.0,
+      "ma_latent_mean": 1.0
+    }
+  ],
+  "bayesian_stream_batch_max_error": 1.1920928955078125e-07,
+  "bayesian_opposite_order_collision_without_time_features": [
+    {
+      "events": [
+        1.0,
+        -1.0
+      ],
+      "mean": 0.3333333134651184,
+      "variance": 0.3333333432674408
+    },
+    {
+      "events": [
+        -1.0,
+        1.0
+      ],
+      "mean": 0.3333333134651184,
+      "variance": 0.3333333432674408
+    }
+  ],
+  "tgn_batch_aggregation_repeat_collision": {
+    "LastMessageAggregator": [
+      {
+        "n": 1,
+        "message": [
+          [
+            1.0,
+            2.0
+          ]
+        ],
+        "last_timestamp": [
+          1.0
+        ]
+      },
+      {
+        "n": 10,
+        "message": [
+          [
+            1.0,
+            2.0
+          ]
+        ],
+        "last_timestamp": [
+          1.0
+        ]
+      }
+    ],
+    "MeanMessageAggregator": [
+      {
+        "n": 1,
+        "message": [
+          [
+            1.0,
+            2.0
+          ]
+        ],
+        "last_timestamp": [
+          1.0
+        ]
+      },
+      {
+        "n": 10,
+        "message": [
+          [
+            1.0,
+            2.0
+          ]
+        ],
+        "last_timestamp": [
+          1.0
+        ]
+      }
+    ]
+  },
+  "rkn_observation_reliability": [
+    {
+      "observation_variance": 0.1,
+      "posterior_observed_mean": 0.9090908765792847,
+      "posterior_observed_variance": 0.09090912342071533
+    },
+    {
+      "observation_variance": 10.0,
+      "posterior_observed_mean": 0.09090909361839294,
+      "posterior_observed_variance": 0.9090908765792847
+    }
+  ],
+  "rkn_missing_observation_preserves_prior_at_update": true,
+  "saved_mean_variance_roundtrip_exact": true,
+  "source_sha256": {
+    "twitter-research/tgn/modules/message_aggregator.py": "ff128bf109d571aa37da8d9ac151c48177654b5e102585158036571384af6d4f",
+    "ALRhub/rkn_share/util/ConfigDict.py": "b2e3a201b6ee528ba13f001b3e54ec9e5d67eaff1be747b8fd45b621ed53f4da",
+    "ALRhub/rkn_share/rkn_cell/RKNCell.py": "4a2ecc0ce60dd196f49c3071568a0b9aadddfae6f097845edb3da85f9a8933a1",
+    "boschresearch/bayesian-context-aggregation/bayesian_aggregation/bayesian_aggregation/aggregator.py": "539e661193178b0c1f3b202a07ebcc43c689f502649167b16a54d578b2304936"
+  },
+  "limitations": [
+    "TGN probe tests its batch aggregator, not the entire recurrent TGN.",
+    "BA precision is not an exact per-relation count for learned unequal observation variances.",
+    "BA is order-invariant with fixed encoded inputs; last-state/age need explicit time/recency encoding.",
+    "RKN masked update skips correction; its later prediction can still evolve mean/covariance.",
+    "None of these checks demonstrates learned graph evidence reconstruction or calibrated probabilities."
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "lg_relation_bayesian_reconstruction_v1",
+  "config": {
+    "schema": "lg_relation_bayesian_reconstruction_v1",
+    "seed": 41,
+    "train_scenes": 200,
+    "val_scenes": 5,
+    "steps": 40,
+    "batch_graphs": 2,
+    "ae_updates": 40000,
+    "ae_lr": 0.0002,
+    "evaluate_every": 500,
+    "evidence_width": 128
+  },
+  "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_data500_20261104_180600",
+  "dataset": "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence200_20261113_160841",
+  "source_checkpoint_sha256": "f1307b7ead62198a70c1ca3904630f7619f856d566c768a964f9a21a001cab01",
+  "base_config": {
+    "schema": "official_lg_vae_sgm_full_v1",
+    "seed": 41,
+    "num_vecs": 64,
+    "latent_dim": 24,
+    "width": 256,
+    "layers": 12,
+    "ds_dim": 24,
+    "modulation": 0.05,
+    "kl_weight": 1e-06,
+    "lr": 0.0002,
+    "min_lr": 1e-05,
+    "weight_decay": 0.0001,
+    "warmup": 100,
+    "decay_updates": 40000,
+    "updates": 40000,
+    "batch_graphs": 8,
+    "evaluate_every": 2000,
+    "log_every": 100,
+    "train_scenes": 500,
+    "val_scenes": 20,
+    "snapshot_selection": "all",
+    "snapshots_per_scene": 100,
+    "sampling": "epoch_shuffle",
+    "checkpoint_split": "val",
+    "intermediate_train_graphs": 1000,
+    "cache_preprocessing": true,
+    "reconstruction_examples_per_split": 20,
+    "cpu_threads": 1,
+    "early_stop_exact_evaluations": 0
+  },
+  "relations": [
+    "contains",
+    "under"
+  ],
+  "official_lg_revision": "89cb0e06eaf23ecede639a4f21bfc1001142ded9",
+  "code_sha256": {
+    "src/latentworld/bayesian_evidence.py": "5ff93c01e90023608d63a8d200178a0617822a85d066586eea4f2ad7cc8bc723",
+    "src/latentworld/lg_evidence.py": "70749b5283036df1a399d095db26c717a742de2dc992721ad87c207e0c48de96",
+    "src/latentworld/relation_evidence.py": "352e992bca6aa1e6bea4759b9a47fd7fcce19a9624266fd880d786c66ee6fc35",
+    "scripts/train_bayesian_evidence.py": "751d691cb7a506f75387706ecab4580ca00add16c82a52431ea9dd4570edcccb",
+    "scripts/train_lg_evidence_flow.py": "fa6ff887f480e23d39ca68dcfa0391721e8a2bdea35daf9ecf3770e3de254ca8"
+  },
+  "references": {
+    "BA": "https://openreview.net/forum?id=ufZN2-aehFa",
+    "TGN": "https://arxiv.org/abs/2006.10637"
+  },
+  "adaptation": "BA precision-weighted factors; TGN-inspired directed endpoint/relation/time binding",
+  "not_implemented": [
+    "full TGN",
+    "RKN dynamics",
+    "Flow",
+    "online recursive posterior update"
+  ],
+  "representation": {
+    "topology_dim": 24,
+    "evidence_mean_dim": 12,
+    "evidence_log_precision_dim": 12,
+    "total_dim_per_node": 48
+  },
+  "parameter_counts": {
+    "total": 5827366,
+    "trainable": 73056
+  },
+  "aggregation": "recompute snapshot from unique relation summaries; counts weight support/contradiction factors",
+  "decoder_boundary": "reloaded latent + query pair/relation + batch + q; no raw history or graph",
+  "precision_semantics": "learned pseudo-observation precision, not calibrated world probability",
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "clip_grad_norm": 1.0
+  },
+  "loss": "same balanced SmoothL1 log attributes + .25 BCE last status + 1e-6 Gaussian KL",
+  "selection": "same val mean log-MAE + .25*(1-last-status-accuracy)",
+  "tolerance": {
+    "support": 0.5,
+    "contradict": 0.5,
+    "age": 1.0,
+    "last_status": "exact"
+  },
+  "test_accessed": false,
+  "flow_started": false,
+  "smoke_only": false,
+  "comparison_mode": "scaling",
+  "initialization": "same seed, fresh evidence encoder/head; frozen topology source",
+  "slurm_job_id": "3175065",
+  "slurm_step_id": "11"
+}

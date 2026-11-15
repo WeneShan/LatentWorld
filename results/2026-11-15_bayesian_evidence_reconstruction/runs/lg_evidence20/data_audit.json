@@ -1,0 +1,53 @@
+{
+  "test_accessed": false,
+  "schema": "relation_evidence_v1",
+  "files": {
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700000.pt": "1616a26fe1e9e6c470d4ccab44fd226a9937581afcbfbad40cde26ca884bf540",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700001.pt": "86c9a2494331fea15f5a40c50a5451ccc5a809aa37ddee25ed0567bc3dc4a257",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700002.pt": "f4bd4c9fa7a7f0ab7b7fa44062b0faffab8eaaed56139644acd7a6e991537a15",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700003.pt": "f730493d9655ec92f27321b972734cc81f45201604cd898116cd38b9b53f5268",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700004.pt": "40ce44fe7098c06e26cf017ab144ebc2f7d766c31deb0b2a80e24d4c5a5a8258",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700005.pt": "58cba628e0d7fc9acb3fe2ef1db4cf849696e217e4a621485dcaa30fc4277d5a",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700006.pt": "445ff3e5d07ae00488cf79ed622edb3fc163371396842373a6c3325a2af1aba5",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700007.pt": "aeb53cab3e63055a32348fab0c61a19010c3459151fb6399c36d98fec7d66ad6",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700008.pt": "0435eb0c3d17f484abc1b51c6d6ab5f3e768052dd7448ff585bc4a496fbf16e2",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700009.pt": "096a9552568b592ca92c7392a12837d63635c9b23f5f8c43c5094efcf1218ac3",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700010.pt": "ade995318fc472f35f64db1d898131df25cdea47d143c659ea32b8856e3663f1",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700011.pt": "6cc931dd260d70a3dff23ab92c4cfd42ff8ac9339258f0d16359cb1f77454263",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700012.pt": "38ef8b14c4832c958d28d6252552f3cd1788cb611443397eb5e2dae3e03326fb",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700013.pt": "599b740c7df149ef949605b234f1bd162c721b394c4fc334a0cee68090ef1cec",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700014.pt": "365ce31673a8c52ea3611d8269ceb0c513aa21337711531ac45dd79ac533b117",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700015.pt": "58fda05ef8b75038e33dd75b205f8c47e0c00d2cc71335538c2be28130bf11b9",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700016.pt": "52759e53072019953e53180511e353f9d2b6cdf61b9fa844fff93d762a233842",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700017.pt": "1528abbd030a86182dc5976bdc086f6b3ce9d304b50e7093c4f551a50e5ca9f0",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700018.pt": "8125bd948f790205e739e5d92e82e753d3dfc465df8b2f22b63e4dcb8699d53d",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/train/scene_700019.pt": "f6f98da0f981bb38792eac35a3e1299292aca5c36ab2944e529f8e27c240fc70",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/val/scene_710000.pt": "e6c916145ce1271b1867c5377ebb78d048d71cf24339178ea20f19a07be9ca22",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/val/scene_710001.pt": "501c96ab0b0fcc67ce8dc818ebd5cb2aac13229da5bc1af130ce60b3f5aa9a6e",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/val/scene_710002.pt": "bd4ee16c78af9c56c38569219960733aa6fa9415c82701a2c377c0e9cc4e4418",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/val/scene_710003.pt": "09a87cf7d9ba39d076a0a1f264111ff11239926c4d6b412c870a0f1d22dd6f21",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000/graphs/val/scene_710004.pt": "82053aef3fd72b7e0aae71d76f35d2b6115696df9c525bb6f521443285698d19"
+  },
+  "splits": {
+    "train": {
+      "scenes": 20,
+      "snapshots": 800,
+      "unique_topologies": 671,
+      "support_events": 3965,
+      "contradiction_events": 1529,
+      "max_support": 9.0,
+      "max_contradict": 8.0,
+      "full_negative_validation_available": true
+    },
+    "val": {
+      "scenes": 5,
+      "snapshots": 200,
+      "unique_topologies": 149,
+      "support_events": 974,
+      "contradiction_events": 406,
+      "max_support": 8.0,
+      "max_contradict": 9.0,
+      "full_negative_validation_available": true
+    }
+  }
+}

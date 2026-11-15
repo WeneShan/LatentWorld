@@ -1,0 +1,615 @@
+{
+  "train": {
+    "structure": {
+      "graphs": 800,
+      "exact_graphs": 585,
+      "whole_graph_accuracy": 0.73125,
+      "whole_edge_graph_accuracy": 0.73125,
+      "node_type_accuracy": 0.9972977781731646,
+      "all_pair_accuracy": 0.9999119901490058,
+      "all": {
+        "tp": 73710,
+        "fp": 525,
+        "fn": 408,
+        "precision": 0.9929278642149929,
+        "recall": 0.9944952643082652,
+        "f1": 0.9937109461891569
+      },
+      "dynamic": {
+        "tp": 50136,
+        "fp": 297,
+        "fn": 62,
+        "precision": 0.9941109987508179,
+        "recall": 0.9987648910315152,
+        "f1": 0.9964325108564955
+      },
+      "static": {
+        "tp": 23574,
+        "fp": 228,
+        "fn": 346,
+        "precision": 0.9904209730274767,
+        "recall": 0.9855351170568561,
+        "f1": 0.9879720045262144
+      }
+    },
+    "evidence_records": 50198,
+    "whole_memory_accuracy": 0.02125,
+    "evidence_log_mae": [
+      0.19383562140751848,
+      0.10240563132808957,
+      0.2148856372605914
+    ],
+    "evidence_raw_mae": [
+      0.5577540781088163,
+      0.1899621012035504,
+      1.9424351928532635
+    ],
+    "last_supported_accuracy": 0.9654767122196103,
+    "attribute_tolerance_accuracy": 0.23799752978206304,
+    "joint_edge_attribute_recall": 0.23785808199529862,
+    "all_attributes_within_tolerance_graph_rate": 0.053952321204516936,
+    "q_relative_mae": 0.0,
+    "last_state_subsets": {
+      "supported": {
+        "correct": 38231,
+        "count": 39712,
+        "accuracy": 0.9627064867042707
+      },
+      "contradicted": {
+        "correct": 10234,
+        "count": 10486,
+        "accuracy": 0.9759679572763685
+      }
+    },
+    "attribute_metric_scope": "query all GT evidence records; joint metric additionally requires correctly decoded edge"
+  },
+  "val": {
+    "structure": {
+      "graphs": 200,
+      "exact_graphs": 159,
+      "whole_graph_accuracy": 0.795,
+      "whole_edge_graph_accuracy": 0.795,
+      "node_type_accuracy": 0.9967093400649116,
+      "all_pair_accuracy": 0.9998855487245614,
+      "all": {
+        "tp": 17286,
+        "fp": 176,
+        "fn": 113,
+        "precision": 0.9899209712518612,
+        "recall": 0.9935053738720616,
+        "f1": 0.9917099337368406
+      },
+      "dynamic": {
+        "tp": 11514,
+        "fp": 111,
+        "fn": 5,
+        "precision": 0.9904516129032258,
+        "recall": 0.9995659345429291,
+        "f1": 0.9949879018320082
+      },
+      "static": {
+        "tp": 5772,
+        "fp": 65,
+        "fn": 108,
+        "precision": 0.9888641425389755,
+        "recall": 0.9816326530612245,
+        "f1": 0.9852351284458479
+      }
+    },
+    "evidence_records": 11519,
+    "whole_memory_accuracy": 0.02,
+    "evidence_log_mae": [
+      0.2216378375984892,
+      0.12502136394964944,
+      0.2388383231449742
+    ],
+    "evidence_raw_mae": [
+      0.6620768138503167,
+      0.25301815123879484,
+      2.149032173425215
+    ],
+    "last_supported_accuracy": 0.9444396214949214,
+    "attribute_tolerance_accuracy": 0.21112943831929856,
+    "joint_edge_attribute_recall": 0.21112943831929856,
+    "all_attributes_within_tolerance_graph_rate": 0.05527638190954774,
+    "q_relative_mae": 0.0,
+    "last_state_subsets": {
+      "supported": {
+        "correct": 8651,
+        "count": 9089,
+        "accuracy": 0.9518098800748157
+      },
+      "contradicted": {
+        "correct": 2228,
+        "count": 2430,
+        "accuracy": 0.9168724279835391
+      }
+    },
+    "attribute_metric_scope": "query all GT evidence records; joint metric additionally requires correctly decoded edge"
+  },
+  "base_parameters_and_buffers_unchanged": true,
+  "decoded_from_reloaded_latents_only": true,
+  "interventions": {
+    "normal": {
+      "structure": {
+        "graphs": 160,
+        "exact_graphs": 125,
+        "whole_graph_accuracy": 0.78125,
+        "whole_edge_graph_accuracy": 0.78125,
+        "node_type_accuracy": 0.9959920939936313,
+        "all_pair_accuracy": 0.9998851840127007,
+        "all": {
+          "tp": 13768,
+          "fp": 142,
+          "fn": 101,
+          "precision": 0.9897915168943207,
+          "recall": 0.9927175715624774,
+          "f1": 0.9912523848950646
+        },
+        "dynamic": {
+          "tp": 9104,
+          "fp": 95,
+          "fn": 5,
+          "precision": 0.9896727905207088,
+          "recall": 0.9994510923262707,
+          "f1": 0.994537906925934
+        },
+        "static": {
+          "tp": 4664,
+          "fp": 47,
+          "fn": 96,
+          "precision": 0.9900233496073021,
+          "recall": 0.9798319327731092,
+          "f1": 0.9849012775842044
+        }
+      },
+      "evidence_records": 9109,
+      "whole_memory_accuracy": 0.025,
+      "evidence_log_mae": [
+        0.23038048905956718,
+        0.12816535708232643,
+        0.2366689331841817
+      ],
+      "evidence_raw_mae": [
+        0.6969754383113541,
+        0.26203629258847916,
+        2.107259538640979
+      ],
+      "last_supported_accuracy": 0.9384125590075749,
+      "attribute_tolerance_accuracy": 0.20649906685695466,
+      "joint_edge_attribute_recall": 0.20649906685695466,
+      "all_attributes_within_tolerance_graph_rate": 0.06289308176100629,
+      "q_relative_mae": 0.0,
+      "last_state_subsets": {
+        "supported": {
+          "correct": 6820,
+          "count": 7211,
+          "accuracy": 0.9457772847039245
+        },
+        "contradicted": {
+          "correct": 1728,
+          "count": 1898,
+          "accuracy": 0.9104320337197049
+        }
+      },
+      "attribute_metric_scope": "query all GT evidence records; joint metric additionally requires correctly decoded edge"
+    },
+    "zero": {
+      "structure": {
+        "graphs": 160,
+        "exact_graphs": 0,
+        "whole_graph_accuracy": 0.0,
+        "whole_edge_graph_accuracy": 0.0,
+        "node_type_accuracy": 0.43340287690787305,
+        "all_pair_accuracy": 0.993446983835988,
+        "all": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 13869,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "dynamic": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 9109,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "static": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4760,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      "evidence_records": 9109,
+      "whole_memory_accuracy": 0.0,
+      "evidence_log_mae": [
+        0.26767712029919744,
+        0.5794096710731907,
+        1.1419152322801203
+      ],
+      "evidence_raw_mae": [
+        0.7991218966701732,
+        0.9329960644866779,
+        6.618940285760049
+      ],
+      "last_supported_accuracy": 0.2178065649357778,
+      "attribute_tolerance_accuracy": 0.011417279613568998,
+      "joint_edge_attribute_recall": 0.0,
+      "all_attributes_within_tolerance_graph_rate": 0.0,
+      "q_relative_mae": 0.0,
+      "last_state_subsets": {
+        "supported": {
+          "correct": 94,
+          "count": 7211,
+          "accuracy": 0.01303563999445292
+        },
+        "contradicted": {
+          "correct": 1890,
+          "count": 1898,
+          "accuracy": 0.9957850368809273
+        }
+      },
+      "attribute_metric_scope": "query all GT evidence records; joint metric additionally requires correctly decoded edge"
+    },
+    "foreign": {
+      "structure": {
+        "graphs": 160,
+        "exact_graphs": 0,
+        "whole_graph_accuracy": 0.0,
+        "whole_edge_graph_accuracy": 0.0,
+        "node_type_accuracy": 0.821456022839574,
+        "all_pair_accuracy": 0.985563425201873,
+        "all": {
+          "tp": 931,
+          "fp": 17636,
+          "fn": 12938,
+          "precision": 0.0501427263424355,
+          "recall": 0.06712812747854928,
+          "f1": 0.05740535207793809
+        },
+        "dynamic": {
+          "tp": 615,
+          "fp": 11697,
+          "fn": 8494,
+          "precision": 0.04995126705653021,
+          "recall": 0.06751564386870128,
+          "f1": 0.05742028850193735
+        },
+        "static": {
+          "tp": 316,
+          "fp": 5939,
+          "fn": 4444,
+          "precision": 0.05051958433253397,
+          "recall": 0.06638655462184874,
+          "f1": 0.05737630503858375
+        }
+      },
+      "evidence_records": 9109,
+      "whole_memory_accuracy": 0.0,
+      "evidence_log_mae": [
+        0.2826416755706736,
+        0.43002817501599344,
+        1.0291169762336563
+      ],
+      "evidence_raw_mae": [
+        0.8376641062929047,
+        0.7470342400686737,
+        6.291660645434985
+      ],
+      "last_supported_accuracy": 0.5887583708420244,
+      "attribute_tolerance_accuracy": 0.035788780327148974,
+      "joint_edge_attribute_recall": 0.0010978153474585574,
+      "all_attributes_within_tolerance_graph_rate": 0.0,
+      "q_relative_mae": 0.0,
+      "last_state_subsets": {
+        "supported": {
+          "correct": 4718,
+          "count": 7211,
+          "accuracy": 0.6542781861045625
+        },
+        "contradicted": {
+          "correct": 645,
+          "count": 1898,
+          "accuracy": 0.3398314014752371
+        }
+      },
+      "attribute_metric_scope": "query all GT evidence records; joint metric additionally requires correctly decoded edge"
+    },
+    "scope": "same q/registry; foreign rows cyclically resized; donor scene excluded when possible"
+  },
+  "same_topology_probe": {
+    "scope": "controlled attribute perturbation, not an extra simulator trajectory",
+    "records": [
+      {
+        "scene": 710000,
+        "step": 1,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          0.9683386087417603,
+          0.9723358154296875
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 2,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          1.1069625616073608,
+          1.1327301263809204
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 3,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          1.2612457275390625,
+          1.3288061618804932
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 4,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          1.309420108795166,
+          1.384061336517334
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 5,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          1.2945445775985718,
+          1.3712536096572876
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 6,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          1.2220479249954224,
+          1.273836374282837
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 7,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          1.0708744525909424,
+          1.1384273767471313
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 8,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          0.9886015057563782,
+          1.061981439590454
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 9,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          0.7300893068313599,
+          0.7458420991897583
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 10,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          0.869371235370636,
+          0.8988499641418457
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 11,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          0.9251826405525208,
+          0.9486973285675049
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 12,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          0.9806367754936218,
+          1.0151766538619995
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 13,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          1.0325652360916138,
+          1.0774978399276733
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 14,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          1.039104700088501,
+          1.0840245485305786
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 15,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          1.0418219566345215,
+          1.0899115800857544
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 16,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          1.1593055725097656,
+          1.168634295463562
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 17,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          1.0265532732009888,
+          1.0504130125045776
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 18,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          0.9874992370605469,
+          1.0137205123901367
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 19,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          0.9518468379974365,
+          0.9795719385147095
+        ],
+        "ordered": true,
+        "within_one": false
+      },
+      {
+        "scene": 710000,
+        "step": 20,
+        "target_support": [
+          1.0,
+          10.0
+        ],
+        "predicted_support": [
+          1.073685646057129,
+          1.0963698625564575
+        ],
+        "ordered": true,
+        "within_one": false
+      }
+    ]
+  },
+  "codec_update": 3500,
+  "codec_gate_passed": false,
+  "gate_scope": "attribute recoverability only; structural errors reported independently"
+}

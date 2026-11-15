@@ -1,0 +1,55 @@
+{
+  "baseline": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_relation_evidence_flow_20261113_040400",
+  "same_dataset_file_hashes": true,
+  "same_frozen_topology_checkpoint": true,
+  "same_budget": true,
+  "capacity": "both N x 48 + q + registry",
+  "smoke_not_comparable": false,
+  "val": {
+    "whole_memory_accuracy": {
+      "baseline": 0.02,
+      "bayesian": 0.105
+    },
+    "attribute_tolerance_accuracy": {
+      "baseline": 0.21112943831929856,
+      "bayesian": 0.6166333883149578
+    },
+    "last_supported_accuracy": {
+      "baseline": 0.9444396214949214,
+      "bayesian": 0.9656220157999826
+    },
+    "evidence_raw_mae": {
+      "baseline": [
+        0.6620768138503167,
+        0.25301815123879484,
+        2.149032173425215
+      ],
+      "bayesian": [
+        0.3422839277806263,
+        0.112314508918536,
+        0.654719975041954
+      ]
+    },
+    "evidence_log_mae": {
+      "baseline": [
+        0.2216378375984892,
+        0.12502136394964944,
+        0.2388383231449742
+      ],
+      "bayesian": [
+        0.10868430057430094,
+        0.04998696666773289,
+        0.06596047241457097
+      ]
+    },
+    "joint_edge_attribute_recall": {
+      "baseline": 0.21112943831929856,
+      "bayesian": 0.6165465752235437
+    },
+    "whole_graph_accuracy": {
+      "baseline": 0.795,
+      "bayesian": 0.795
+    }
+  },
+  "scope": "single seed; validation-selected checkpoints, no test/generalization claim"
+}

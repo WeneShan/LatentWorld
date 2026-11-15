@@ -1,0 +1,28 @@
+{
+  "command": [
+    "srun",
+    "--jobid=3175065",
+    "--overlap",
+    "--exact",
+    "--nodes=1",
+    "--ntasks=1",
+    "--cpus-per-task=1",
+    "--gres=gpu:1",
+    "--time=01:30:00",
+    "/bin/bash",
+    "/gpfs/work/cpt/haoranzheng23/LatentWorld/scripts/run_bayesian_evidence.sh",
+    "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000",
+    "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence_20261113_132719"
+  ],
+  "pid": 1999074,
+  "allocation": "3175065",
+  "output": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence_20261113_132719",
+  "stdout": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_evidence_launch_20261113_132719/training.out",
+  "stderr": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_evidence_launch_20261113_132719/training.err",
+  "application_max_seconds": 3600,
+  "step_max_seconds": 5400,
+  "flow_started": false,
+  "launched_at": "2026-11-13T13:27:19.511880",
+  "allocation_end": "2026-11-13T17:30:05",
+  "reuse_buffer_seconds": 1800
+}

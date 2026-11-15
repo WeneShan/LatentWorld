@@ -1,5 +1,9 @@
 # LatentWorld：统一潜在记忆首版实施计划
 
+> 历史首版计划，保留用于追溯。当前主线已选择 LG-VAE 的节点表示，参见
+> [当前架构决定与实施方向](docs/LG_VAE_NODE_MEMORY.md)；下文的 `128×512`、
+> 共享 ELF 主干及首轮实验安排不作为当前执行指令。
+
 ## 1. 目标与工程组织
 
 在 `/gpfs/work/cpt/haoranzheng23/LatentWorld` 新建独立工程，实现：

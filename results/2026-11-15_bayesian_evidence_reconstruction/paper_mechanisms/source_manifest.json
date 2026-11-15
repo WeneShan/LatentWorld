@@ -1,0 +1,51 @@
+[
+  {
+    "repo": "boschresearch/bayesian-context-aggregation",
+    "path": "bayesian_aggregation/bayesian_aggregation/aggregator.py",
+    "tree_sha": "20cfb5230e7be2f980365a992dab138ddd027070",
+    "blob_sha": "bb4fffad021f4bfdf4fa451ea9be0762c546eb5c",
+    "url": "https://github.com/boschresearch/bayesian-context-aggregation/blob/master/bayesian_aggregation/bayesian_aggregation/aggregator.py"
+  },
+  {
+    "repo": "twitter-research/tgn",
+    "path": "modules/message_aggregator.py",
+    "tree_sha": "d55bbe678acabb9fc3879c408fd1f2e15919667c",
+    "blob_sha": "0c610dcaac2143b61446e31c080bad34fce63f10",
+    "url": "https://github.com/twitter-research/tgn/blob/master/modules/message_aggregator.py"
+  },
+  {
+    "repo": "ALRhub/rkn_share",
+    "path": "rkn_cell/RKNCell.py",
+    "tree_sha": "7cb29e1c57307a87729fd5e20ca60a22f5798da5",
+    "blob_sha": "b673ba2db446f0e7ab9005903b8fd1193d613fbd",
+    "url": "https://github.com/ALRhub/rkn_share/blob/master/rkn_cell/RKNCell.py"
+  },
+  {
+    "repo": "ALRhub/rkn_share",
+    "path": "util/ConfigDict.py",
+    "tree_sha": "7cb29e1c57307a87729fd5e20ca60a22f5798da5",
+    "blob_sha": "0d74b1269bcf962f98977e98d97f167bba641beb",
+    "url": "https://github.com/ALRhub/rkn_share/blob/master/util/ConfigDict.py"
+  },
+  {
+    "repo": "boschresearch/bayesian-context-aggregation",
+    "path": "LICENSE",
+    "tree_sha": "20cfb5230e7be2f980365a992dab138ddd027070",
+    "blob_sha": "0ad25db4bd1d86c452db3f9602ccdbe172438f52",
+    "url": "https://github.com/boschresearch/bayesian-context-aggregation/blob/master/LICENSE"
+  },
+  {
+    "repo": "twitter-research/tgn",
+    "path": "LICENSE",
+    "tree_sha": "d55bbe678acabb9fc3879c408fd1f2e15919667c",
+    "blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "url": "https://github.com/twitter-research/tgn/blob/master/LICENSE"
+  },
+  {
+    "repo": "ALRhub/rkn_share",
+    "path": "LICENSE",
+    "tree_sha": "7cb29e1c57307a87729fd5e20ca60a22f5798da5",
+    "blob_sha": "e183e0338004ef6e108a98be70c049f9bcc95ccb",
+    "url": "https://github.com/ALRhub/rkn_share/blob/master/LICENSE"
+  }
+]

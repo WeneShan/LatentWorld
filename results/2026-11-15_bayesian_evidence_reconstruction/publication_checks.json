@@ -1,0 +1,17 @@
+{
+  "scope": "Local publication checks; no training or test-split access",
+  "tests": {
+    "command": "env PYTHONPATH=src:.deps/lg_vae PYTHONNOUSERSITE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_bayesian_resume.py tests/test_bayesian_scaling.py tests/test_bayesian_evidence.py tests/test_relation_evidence.py",
+    "result": "28 passed in 8.48s"
+  },
+  "archive_checks": {
+    "copied_files_sha256_verified": 76,
+    "generated_files_sha256_verified": 3,
+    "json_and_jsonl_parsed": true,
+    "entry_document_relative_links_checked": true,
+    "large_model_and_data_files_excluded": true,
+    "known_credential_patterns_scan": "passed"
+  },
+  "core_source_matches_completed_run": true,
+  "previous_repository_commit": "07b6899c9e1166f77047b69b35d0095fdb146923"
+}

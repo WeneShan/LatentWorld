@@ -1,0 +1,53 @@
+{
+  "dataset": "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence200_20261113_160841",
+  "output": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_20261113_160841",
+  "script": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_launch_20261113_160841/run.sh",
+  "stdout": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_launch_20261113_160841/pipeline.out",
+  "stderr": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_launch_20261113_160841/pipeline.err",
+  "source_sha256": {
+    "scripts/collect_relation_evidence.py": "c2fddf2a263d582b3af37406e12b282d7381b6455f2a7dc60df2edd4357f91a7",
+    "scripts/train_bayesian_evidence.py": "751d691cb7a506f75387706ecab4580ca00add16c82a52431ea9dd4570edcccb",
+    "scripts/train_lg_evidence_flow.py": "fa6ff887f480e23d39ca68dcfa0391721e8a2bdea35daf9ecf3770e3de254ca8",
+    "src/latentworld/bayesian_evidence.py": "5ff93c01e90023608d63a8d200178a0617822a85d066586eea4f2ad7cc8bc723",
+    "src/latentworld/lg_evidence.py": "70749b5283036df1a399d095db26c717a742de2dc992721ad87c207e0c48de96",
+    "src/latentworld/relation_evidence.py": "352e992bca6aa1e6bea4759b9a47fd7fcce19a9624266fd880d786c66ee6fc35",
+    "configs/lg_bayesian_evidence_200.json": "93bfdbb03e52a32d02d5e6d3599cab78e9702bfbf124065dc47201a796c394cc"
+  },
+  "plan": {
+    "train_scenes": 200,
+    "val_scenes": 5,
+    "steps": 40,
+    "updates": 40000,
+    "flow": false,
+    "comparison": "same model; larger data and budget; frozen validation"
+  },
+  "estimated_seconds": 2100,
+  "total_soft_limit_seconds": 2400,
+  "step_limit_seconds": 2700,
+  "required_buffer_seconds": 1800,
+  "allocation_end": "2026-11-13T17:30:05",
+  "command": [
+    "srun",
+    "--jobid=3175065",
+    "--overlap",
+    "--exact",
+    "--nodes=1",
+    "--ntasks=1",
+    "--cpus-per-task=1",
+    "--gres=gpu:1",
+    "--time=00:45:00",
+    "/usr/bin/timeout",
+    "--signal=TERM",
+    "--kill-after=20s",
+    "2400",
+    "/bin/bash",
+    "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_launch_20261113_160841/run.sh"
+  ],
+  "pid": 2049885,
+  "allocation": "3175065",
+  "node": "gpu3090n5",
+  "allocated_gpus": 1,
+  "observed_visible_gpus": 1,
+  "remaining_at_launch_seconds": 4860.721792,
+  "launched_at": "2026-11-13T16:09:04.282775"
+}

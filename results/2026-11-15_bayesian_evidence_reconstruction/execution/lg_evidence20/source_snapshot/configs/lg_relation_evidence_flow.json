@@ -1,0 +1,20 @@
+{
+  "schema": "lg_node_relation_evidence_flow_v1",
+  "seed": 41,
+  "train_scenes": 20,
+  "val_scenes": 5,
+  "steps": 40,
+  "batch_graphs": 2,
+  "ae_updates": 4000,
+  "ae_lr": 0.0002,
+  "flow_updates": 4000,
+  "flow_lr": 0.0002,
+  "flow_width": 128,
+  "flow_depth": 3,
+  "flow_warmup": 500,
+  "decode_weight": 0.05,
+  "unroll": 4,
+  "training_ode_steps": 4,
+  "ode_steps": 16,
+  "evaluate_every": 500
+}

@@ -1,0 +1,3010 @@
+[
+  {
+    "scene": 710000,
+    "step": 40,
+    "graph": {
+      "nodes": [
+        {
+          "key": "floor 00",
+          "type": "object"
+        },
+        {
+          "key": "house 00",
+          "type": "house"
+        },
+        {
+          "key": "location 00",
+          "type": "furniture"
+        },
+        {
+          "key": "location 01",
+          "type": "object"
+        },
+        {
+          "key": "location 02",
+          "type": "furniture"
+        },
+        {
+          "key": "location 03",
+          "type": "furniture"
+        },
+        {
+          "key": "location 04",
+          "type": "furniture"
+        },
+        {
+          "key": "location 05",
+          "type": "object"
+        },
+        {
+          "key": "location 06",
+          "type": "object"
+        },
+        {
+          "key": "location 07",
+          "type": "furniture"
+        },
+        {
+          "key": "location 08",
+          "type": "furniture"
+        },
+        {
+          "key": "location 09",
+          "type": "furniture"
+        },
+        {
+          "key": "location 10",
+          "type": "object"
+        },
+        {
+          "key": "location 11",
+          "type": "furniture"
+        },
+        {
+          "key": "location 12",
+          "type": "furniture"
+        },
+        {
+          "key": "location 13",
+          "type": "object"
+        },
+        {
+          "key": "location 14",
+          "type": "furniture"
+        },
+        {
+          "key": "location 15",
+          "type": "furniture"
+        },
+        {
+          "key": "location 16",
+          "type": "furniture"
+        },
+        {
+          "key": "location 17",
+          "type": "object"
+        },
+        {
+          "key": "location 18",
+          "type": "furniture"
+        },
+        {
+          "key": "location 19",
+          "type": "object"
+        },
+        {
+          "key": "location 20",
+          "type": "furniture"
+        },
+        {
+          "key": "location 21",
+          "type": "object"
+        },
+        {
+          "key": "location 22",
+          "type": "object"
+        },
+        {
+          "key": "location 23",
+          "type": "object"
+        },
+        {
+          "key": "location 24",
+          "type": "object"
+        },
+        {
+          "key": "location 25",
+          "type": "object"
+        },
+        {
+          "key": "location 26",
+          "type": "furniture"
+        },
+        {
+          "key": "location 27",
+          "type": "object"
+        },
+        {
+          "key": "location 28",
+          "type": "object"
+        },
+        {
+          "key": "location 29",
+          "type": "object"
+        },
+        {
+          "key": "location 30",
+          "type": "furniture"
+        },
+        {
+          "key": "location 31",
+          "type": "object"
+        },
+        {
+          "key": "location 32",
+          "type": "object"
+        },
+        {
+          "key": "location 33",
+          "type": "object"
+        },
+        {
+          "key": "location 34",
+          "type": "object"
+        },
+        {
+          "key": "location 35",
+          "type": "object"
+        },
+        {
+          "key": "location 36",
+          "type": "furniture"
+        },
+        {
+          "key": "location 37",
+          "type": "object"
+        },
+        {
+          "key": "location 38",
+          "type": "object"
+        },
+        {
+          "key": "location 39",
+          "type": "furniture"
+        },
+        {
+          "key": "location 40",
+          "type": "furniture"
+        },
+        {
+          "key": "location 41",
+          "type": "object"
+        },
+        {
+          "key": "location 42",
+          "type": "furniture"
+        },
+        {
+          "key": "location 43",
+          "type": "object"
+        },
+        {
+          "key": "location 44",
+          "type": "furniture"
+        },
+        {
+          "key": "location 45",
+          "type": "furniture"
+        },
+        {
+          "key": "location 46",
+          "type": "furniture"
+        },
+        {
+          "key": "location 47",
+          "type": "furniture"
+        },
+        {
+          "key": "location 48",
+          "type": "object"
+        },
+        {
+          "key": "location 49",
+          "type": "object"
+        },
+        {
+          "key": "location 50",
+          "type": "object"
+        },
+        {
+          "key": "location 51",
+          "type": "furniture"
+        },
+        {
+          "key": "location 52",
+          "type": "furniture"
+        },
+        {
+          "key": "location 53",
+          "type": "furniture"
+        },
+        {
+          "key": "location 54",
+          "type": "furniture"
+        },
+        {
+          "key": "location 55",
+          "type": "furniture"
+        },
+        {
+          "key": "location 56",
+          "type": "furniture"
+        },
+        {
+          "key": "location 57",
+          "type": "furniture"
+        },
+        {
+          "key": "location 58",
+          "type": "furniture"
+        },
+        {
+          "key": "location 59",
+          "type": "furniture"
+        },
+        {
+          "key": "location 60",
+          "type": "furniture"
+        },
+        {
+          "key": "location 61",
+          "type": "object"
+        },
+        {
+          "key": "location 62",
+          "type": "furniture"
+        },
+        {
+          "key": "location 63",
+          "type": "object"
+        },
+        {
+          "key": "location 64",
+          "type": "object"
+        },
+        {
+          "key": "location 65",
+          "type": "object"
+        },
+        {
+          "key": "location 66",
+          "type": "object"
+        },
+        {
+          "key": "location 67",
+          "type": "object"
+        },
+        {
+          "key": "location 68",
+          "type": "object"
+        },
+        {
+          "key": "location 69",
+          "type": "object"
+        },
+        {
+          "key": "location 70",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-bar_of_soap::red_scented_bar_of_soap",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-bottle_of_soap::blue_unscented_bottle_of_soap",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-candle::black_candle",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-candle::large_pink_candle",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bathroom-candle::small_blue_candle",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-candles::large_red_candles",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bathroom-candles::scented_white_candles",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-house_plant::large_cactus_house_plant",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-tissue_box::large_white_tissue_box",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bathroom-tissue_box::small_white_tissue_box",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bathroom-toilet_paper::toilet_paper",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-alarm_clock::black_metal_alarm_clock",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-basket_ball::basket_ball",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-binder::red_hardcover_binder",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-binders::softcover_binders",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-book::black_hardcover_book",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-book::open_book",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-book::white_open_book",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-box::small_snack_box",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-cell_phone::android_phone",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-cell_phone::purple_iphone_phone",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-cell_smartphone::android_smartphone",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-debit_card::black_debit_card",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-document::softcover_document",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-documents::softcover_documents",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-mug::dirty_white_metal_mug",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-pc::HP_pc",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-pen::metal_pen",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-pencil::plastic_pencil",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-remote_control::tv_remote_control",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-wallet::white_wallet",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-baguette::sourdough_baguette",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-banana::large_banana",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-documents::black_hardcover_documents",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-documents::blue_hardcover_documents",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-lettuce::lettuce",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-paper_towel_roll::large_towel_roll",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-pepper_shaker::small_plastic_pepper_shaker",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-wallet::black_wallet",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-binder::softcover_binder",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-binders::red_open_binders",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-binders::white_open_binders",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-book::hardcover_book",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-book::red_hardcover_book",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-book::softcover_book",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-books::hardcover_books",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-books::softcover_books",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-box::small_tool_box",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-box::snack_box",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-candle::scented_black_candle",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-debit_card::red_debit_card",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-debit_card::white_debit_card",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-desk_lamp::black_desk_lamp",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-document::white_open_document",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-documents::hardcover_documents",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-laptop::large_grey_gaming_dell_laptop",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-newspaper::new_york_times_newspaper",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-newspaper::unopened_chicago_tribune_newspaper",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-pc::grey_gaming_asus_pc",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-pc::large_black_gaming_dell_pc",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-pc::work_apple_pc",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-pencil::used_wood_pencil",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-watch::electronic_watch",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-watch::plastic_watch",
+          "type": "furniture"
+        },
+        {
+          "key": "room 00",
+          "type": "furniture"
+        },
+        {
+          "key": "room 01",
+          "type": "object"
+        },
+        {
+          "key": "room 02",
+          "type": "furniture"
+        },
+        {
+          "key": "room 03",
+          "type": "object"
+        }
+      ],
+      "edges": [
+        {
+          "source": "house 00",
+          "target": "location 59",
+          "relation": "contains",
+          "support": 1.221529245376587,
+          "contradict": 0.18981489539146423,
+          "age": 0.7025741934776306,
+          "last_supported": true,
+          "evidence_score": 0.6512181573320884
+        },
+        {
+          "source": "location 03",
+          "target": "location 41",
+          "relation": "under",
+          "support": 1.1317251920700073,
+          "contradict": 0.3218841850757599,
+          "age": 7.576941967010498,
+          "last_supported": true,
+          "evidence_score": 0.6172455999733734
+        },
+        {
+          "source": "location 03",
+          "target": "object::bedroom-binder::red_hardcover_binder",
+          "relation": "under",
+          "support": 1.2698487043380737,
+          "contradict": 0.4009378254413605,
+          "age": 7.7134175300598145,
+          "last_supported": true,
+          "evidence_score": 0.618354863712127
+        },
+        {
+          "source": "location 03",
+          "target": "object::living_room-debit_card::red_debit_card",
+          "relation": "under",
+          "support": 1.4767974615097046,
+          "contradict": 0.02723165601491928,
+          "age": 6.148186206817627,
+          "last_supported": true,
+          "evidence_score": 0.7068427168948317
+        },
+        {
+          "source": "location 50",
+          "target": "object::bathroom-candle::black_candle",
+          "relation": "under",
+          "support": 1.2428056001663208,
+          "contradict": 1.7775704860687256,
+          "age": 1.0475422143936157,
+          "last_supported": false,
+          "evidence_score": 0.4467405552177025
+        }
+      ],
+      "q": 0.0006724867271259427,
+      "score_semantics": "smoothed historical support, not calibrated current-world probability"
+    }
+  },
+  {
+    "scene": 710001,
+    "step": 40,
+    "graph": {
+      "nodes": [
+        {
+          "key": "floor 00",
+          "type": "floor"
+        },
+        {
+          "key": "house 00",
+          "type": "object"
+        },
+        {
+          "key": "location 00",
+          "type": "object"
+        },
+        {
+          "key": "location 01",
+          "type": "furniture"
+        },
+        {
+          "key": "location 02",
+          "type": "object"
+        },
+        {
+          "key": "location 03",
+          "type": "furniture"
+        },
+        {
+          "key": "location 04",
+          "type": "furniture"
+        },
+        {
+          "key": "location 05",
+          "type": "object"
+        },
+        {
+          "key": "location 06",
+          "type": "object"
+        },
+        {
+          "key": "location 07",
+          "type": "furniture"
+        },
+        {
+          "key": "location 08",
+          "type": "furniture"
+        },
+        {
+          "key": "location 09",
+          "type": "furniture"
+        },
+        {
+          "key": "location 10",
+          "type": "furniture"
+        },
+        {
+          "key": "location 11",
+          "type": "furniture"
+        },
+        {
+          "key": "location 12",
+          "type": "object"
+        },
+        {
+          "key": "location 13",
+          "type": "object"
+        },
+        {
+          "key": "location 14",
+          "type": "furniture"
+        },
+        {
+          "key": "location 15",
+          "type": "object"
+        },
+        {
+          "key": "location 16",
+          "type": "furniture"
+        },
+        {
+          "key": "location 17",
+          "type": "furniture"
+        },
+        {
+          "key": "location 18",
+          "type": "object"
+        },
+        {
+          "key": "location 19",
+          "type": "object"
+        },
+        {
+          "key": "location 20",
+          "type": "furniture"
+        },
+        {
+          "key": "location 21",
+          "type": "furniture"
+        },
+        {
+          "key": "location 22",
+          "type": "furniture"
+        },
+        {
+          "key": "location 23",
+          "type": "object"
+        },
+        {
+          "key": "location 24",
+          "type": "object"
+        },
+        {
+          "key": "location 25",
+          "type": "furniture"
+        },
+        {
+          "key": "location 26",
+          "type": "furniture"
+        },
+        {
+          "key": "location 27",
+          "type": "furniture"
+        },
+        {
+          "key": "location 28",
+          "type": "object"
+        },
+        {
+          "key": "location 29",
+          "type": "object"
+        },
+        {
+          "key": "location 30",
+          "type": "furniture"
+        },
+        {
+          "key": "location 31",
+          "type": "object"
+        },
+        {
+          "key": "location 32",
+          "type": "object"
+        },
+        {
+          "key": "location 33",
+          "type": "furniture"
+        },
+        {
+          "key": "location 34",
+          "type": "object"
+        },
+        {
+          "key": "location 35",
+          "type": "furniture"
+        },
+        {
+          "key": "location 36",
+          "type": "object"
+        },
+        {
+          "key": "location 37",
+          "type": "furniture"
+        },
+        {
+          "key": "location 38",
+          "type": "furniture"
+        },
+        {
+          "key": "location 39",
+          "type": "furniture"
+        },
+        {
+          "key": "location 40",
+          "type": "object"
+        },
+        {
+          "key": "location 41",
+          "type": "object"
+        },
+        {
+          "key": "location 42",
+          "type": "furniture"
+        },
+        {
+          "key": "location 43",
+          "type": "object"
+        },
+        {
+          "key": "location 44",
+          "type": "furniture"
+        },
+        {
+          "key": "location 45",
+          "type": "object"
+        },
+        {
+          "key": "location 46",
+          "type": "object"
+        },
+        {
+          "key": "location 47",
+          "type": "furniture"
+        },
+        {
+          "key": "location 48",
+          "type": "object"
+        },
+        {
+          "key": "location 49",
+          "type": "object"
+        },
+        {
+          "key": "location 50",
+          "type": "object"
+        },
+        {
+          "key": "location 51",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-sponge::thick_green_sponge",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-sponge::yellow_sponge",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bathroom-spray_bottle::blue_spray_bottle",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-toilet_paper::toilet_paper",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-alarm_clock::plastic_alarm_clock",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-baseball_bat::wood_baseball_bat",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-basket_ball::basket_ball",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-binders::black_hardcover_binders",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-binders::open_binders",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-box::snack_box",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-cell_phone::blue_iphone_phone",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-cell_phone::iphone_phone",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-cell_phone::pink_iphone_phone",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-document::open_document",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-documents::black_open_documents",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-documents::black_softcover_documents",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-documents::softcover_documents",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-documents::white_open_documents",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-laptop::white_gaming_dell_laptop",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-pencil::plastic_pencil",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-remote_control::ac_remote_control",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-remote_control::apple_tv_remote_control",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-apple::small_apple",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-apples::large_apples",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-apples::small_apples",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-avocado::large_avocado",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-baguette::white_baguette",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-banana::small_banana",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-bananas::large_bananas",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-binders::black_open_binders",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-book::open_book",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-bottle::black_tea_bottle",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-bread::sourdough_bread",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-butter_knife::plastic_butter_knife",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-egg::white_egg",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-eggplant::eggplant",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-fork::dirty_metal_fork",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-fork::small_dirty_plastic_fork",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-grapes::large_grapes",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-house_plant::small_croton_house_plant",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-kale::kale",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-lemon::large_lemon",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-lemon::small_lemon",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-mug::clean_red_glass_mug",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-orange::small_orange",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-oranges::large_oranges",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-oranges::small_oranges",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-paprika_shaker::large_glass_paprika_shaker",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-pencil::wood_pencil",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-radish::radish",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-salt_shaker::large_glass_salt_shaker",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-salt_shaker::small_plastic_salt_shaker",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-soap_bottle::scented_soap_bottle",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-spray_bottle::black_spray_bottle",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-squash::squash",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-wallet::blue_wallet",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-wallet::red_wallet",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-wine_bottle::bubbly_wine_bottle",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-binder::open_binder",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-binders::softcover_binders",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-binders::white_hardcover_binders",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-book::softcover_book",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-books::blue_hardcover_books",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-box_of_tissues::large_opened_box_of_tissues",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-candle::scented_blue_candle",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-cell_smartphone::iphone_smartphone",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-document::hardcover_document",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-documents::black_hardcover_documents",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-documents::hardcover_documents",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-documents::open_documents",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-newspaper::unopened_los_angeles_times_newspaper",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-newspaper::unopened_new_york_times_newspaper",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-pc::dell_pc",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-pc::small_grey_gaming_HP_pc",
+          "type": "furniture"
+        },
+        {
+          "key": "room 00",
+          "type": "object"
+        },
+        {
+          "key": "room 01",
+          "type": "furniture"
+        },
+        {
+          "key": "room 02",
+          "type": "room"
+        },
+        {
+          "key": "room 03",
+          "type": "furniture"
+        }
+      ],
+      "edges": [
+        {
+          "source": "location 04",
+          "target": "object::bathroom-toilet_paper::toilet_paper",
+          "relation": "under",
+          "support": 1.2315257787704468,
+          "contradict": 0.046732090413570404,
+          "age": 1.0618993043899536,
+          "last_supported": true,
+          "evidence_score": 0.6807047730280871
+        },
+        {
+          "source": "room 03",
+          "target": "location 12",
+          "relation": "under",
+          "support": 1.3565688133239746,
+          "contradict": 0.24144543707370758,
+          "age": 6.968742370605469,
+          "last_supported": true,
+          "evidence_score": 0.6549637242441458
+        },
+        {
+          "source": "room 03",
+          "target": "location 19",
+          "relation": "under",
+          "support": 1.6012604236602783,
+          "contradict": 0.9015522003173828,
+          "age": 4.022629261016846,
+          "last_supported": false,
+          "evidence_score": 0.5776967955114233
+        },
+        {
+          "source": "room 03",
+          "target": "object::bathroom-toilet_paper::toilet_paper",
+          "relation": "under",
+          "support": 1.7131630182266235,
+          "contradict": 0.44869542121887207,
+          "age": 6.460011959075928,
+          "last_supported": true,
+          "evidence_score": 0.6519114135434436
+        },
+        {
+          "source": "room 03",
+          "target": "object::living_room-books::blue_hardcover_books",
+          "relation": "under",
+          "support": 1.3030716180801392,
+          "contradict": 0.8301725387573242,
+          "age": 3.3491125106811523,
+          "last_supported": false,
+          "evidence_score": 0.5572067680227064
+        },
+        {
+          "source": "room 03",
+          "target": "room 00",
+          "relation": "under",
+          "support": 1.4429566860198975,
+          "contradict": 0.543510377407074,
+          "age": 4.743931770324707,
+          "last_supported": true,
+          "evidence_score": 0.6128124595415085
+        }
+      ],
+      "q": 0.0008166732732206583,
+      "score_semantics": "smoothed historical support, not calibrated current-world probability"
+    }
+  },
+  {
+    "scene": 710002,
+    "step": 40,
+    "graph": {
+      "nodes": [
+        {
+          "key": "floor 00",
+          "type": "room"
+        },
+        {
+          "key": "house 00",
+          "type": "object"
+        },
+        {
+          "key": "location 00",
+          "type": "object"
+        },
+        {
+          "key": "location 01",
+          "type": "object"
+        },
+        {
+          "key": "location 02",
+          "type": "object"
+        },
+        {
+          "key": "location 03",
+          "type": "object"
+        },
+        {
+          "key": "location 04",
+          "type": "furniture"
+        },
+        {
+          "key": "location 05",
+          "type": "furniture"
+        },
+        {
+          "key": "location 06",
+          "type": "object"
+        },
+        {
+          "key": "location 07",
+          "type": "object"
+        },
+        {
+          "key": "location 08",
+          "type": "furniture"
+        },
+        {
+          "key": "location 09",
+          "type": "object"
+        },
+        {
+          "key": "location 10",
+          "type": "object"
+        },
+        {
+          "key": "location 11",
+          "type": "object"
+        },
+        {
+          "key": "location 12",
+          "type": "furniture"
+        },
+        {
+          "key": "location 13",
+          "type": "furniture"
+        },
+        {
+          "key": "location 14",
+          "type": "furniture"
+        },
+        {
+          "key": "location 15",
+          "type": "furniture"
+        },
+        {
+          "key": "location 16",
+          "type": "object"
+        },
+        {
+          "key": "location 17",
+          "type": "furniture"
+        },
+        {
+          "key": "location 18",
+          "type": "object"
+        },
+        {
+          "key": "location 19",
+          "type": "object"
+        },
+        {
+          "key": "location 20",
+          "type": "object"
+        },
+        {
+          "key": "location 21",
+          "type": "object"
+        },
+        {
+          "key": "location 22",
+          "type": "furniture"
+        },
+        {
+          "key": "location 23",
+          "type": "object"
+        },
+        {
+          "key": "location 24",
+          "type": "furniture"
+        },
+        {
+          "key": "location 25",
+          "type": "object"
+        },
+        {
+          "key": "location 26",
+          "type": "furniture"
+        },
+        {
+          "key": "location 27",
+          "type": "furniture"
+        },
+        {
+          "key": "location 28",
+          "type": "object"
+        },
+        {
+          "key": "location 29",
+          "type": "furniture"
+        },
+        {
+          "key": "location 30",
+          "type": "object"
+        },
+        {
+          "key": "location 31",
+          "type": "furniture"
+        },
+        {
+          "key": "location 32",
+          "type": "object"
+        },
+        {
+          "key": "location 33",
+          "type": "furniture"
+        },
+        {
+          "key": "location 34",
+          "type": "object"
+        },
+        {
+          "key": "location 35",
+          "type": "furniture"
+        },
+        {
+          "key": "location 36",
+          "type": "furniture"
+        },
+        {
+          "key": "location 37",
+          "type": "furniture"
+        },
+        {
+          "key": "location 38",
+          "type": "object"
+        },
+        {
+          "key": "location 39",
+          "type": "furniture"
+        },
+        {
+          "key": "location 40",
+          "type": "object"
+        },
+        {
+          "key": "location 41",
+          "type": "furniture"
+        },
+        {
+          "key": "location 42",
+          "type": "object"
+        },
+        {
+          "key": "location 43",
+          "type": "object"
+        },
+        {
+          "key": "location 44",
+          "type": "furniture"
+        },
+        {
+          "key": "location 45",
+          "type": "furniture"
+        },
+        {
+          "key": "location 46",
+          "type": "furniture"
+        },
+        {
+          "key": "location 47",
+          "type": "object"
+        },
+        {
+          "key": "location 48",
+          "type": "object"
+        },
+        {
+          "key": "location 49",
+          "type": "object"
+        },
+        {
+          "key": "location 50",
+          "type": "object"
+        },
+        {
+          "key": "location 51",
+          "type": "furniture"
+        },
+        {
+          "key": "location 52",
+          "type": "object"
+        },
+        {
+          "key": "location 53",
+          "type": "object"
+        },
+        {
+          "key": "location 54",
+          "type": "furniture"
+        },
+        {
+          "key": "location 55",
+          "type": "furniture"
+        },
+        {
+          "key": "location 56",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-dish_sponge::blue_dish_sponge",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-dish_sponge::thick_yellow_dish_sponge",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-dish_sponge::white_dish_sponge",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bathroom-soap_bottle::unscented_soap_bottle",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-sponge::white_sponge",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-binders::black_softcover_binders",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-binders::blue_open_binders",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-book::blue_open_book",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-books::open_books",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-books::white_softcover_books",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-cell_smartphone::iphone_smartphone",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-cell_smartphone::white_iphone_smartphone",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-debit_card::white_debit_card",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-document::open_document",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-pc::large_white_gaming_asus_pc",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-pc::small_black_gaming_samsung_pc",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-watch::electronic_watch",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-apple::large_apple",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-apple::small_apple",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-apples::large_apples",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-avocado::large_avocado",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-avocado::small_avocado",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-baguette::sourdough_baguette",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-banana::large_banana",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-banana::small_banana",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-bananas::large_bananas",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-bananas::small_bananas",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-binder::red_softcover_binder",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-binders::open_binders",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-bottle::soda_bottle",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-bottles::ipa_bottles",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-bread::sweet_bread",
+          "type": "room"
+        },
+        {
+          "key": "object::kitchen-bread::white_bread",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-butter::brown_butter",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-butter::white_butter",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-cell_smartphone::android_smartphone",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-coffee_machine::drip_coffee_machine",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-debit_card::blue_debit_card",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-garlic::small_garlic",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-grapes::large_grapes",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-grapes::small_grapes",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-kale::kale",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-pan::ceramtic_pan",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-pan::large_clean_stainless steel_pan",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-paprika_shaker::small_plastic_paprika_shaker",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-peach::large_peach",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-peach::small_peach",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-plate::clean_ceramic_plate",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-potato::potato",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-salt_shaker::small_glass_salt_shaker",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-soap_bottle::pink_scented_soap_bottle",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-spoon::fancy_coffee_spoon",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-spoons::large_table_spoons",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-spray_bottle::small_red_spray_bottle",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-toaster::plastic_toaster",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-wallet::blue_wallet",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-binder::hardcover_binder",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-binder::red_hardcover_binder",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-binders::black_hardcover_binders",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-binders::red_hardcover_binders",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-binders::white_softcover_binders",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-book::red_open_book",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-book::white_softcover_book",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-books::blue_softcover_books",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-books::hardcover_books",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-cell_phone::android_phone",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-house_plant::large_orchid_house_plant",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-laptop::large_white_gaming_HP_laptop",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-newspaper::opened_chicago_tribune_newspaper",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-newspaper::unopened_chicago_tribune_newspaper",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-newspaper::wall_street_journal_newspaper",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-pc::grey_gaming_lenovo_pc",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-plate::small_dirty_glass_plate",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-remote_control::roku_remote_control",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-remote_control::tv_remote_control",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-tissue_box::large_white_tissue_box",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-wallet::black_wallet",
+          "type": "room"
+        },
+        {
+          "key": "object::living_room-wallet::red_wallet",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-watch::plastic_watch",
+          "type": "furniture"
+        },
+        {
+          "key": "room 00",
+          "type": "furniture"
+        },
+        {
+          "key": "room 01",
+          "type": "object"
+        },
+        {
+          "key": "room 02",
+          "type": "room"
+        },
+        {
+          "key": "room 03",
+          "type": "object"
+        }
+      ],
+      "edges": [
+        {
+          "source": "floor 00",
+          "target": "room 02",
+          "relation": "contains",
+          "support": 0.8539891242980957,
+          "contradict": 0.39993903040885925,
+          "age": 0.2473357915878296,
+          "last_supported": true,
+          "evidence_score": 0.5697695327465101
+        }
+      ],
+      "q": 0.0007481918437406421,
+      "score_semantics": "smoothed historical support, not calibrated current-world probability"
+    }
+  },
+  {
+    "scene": 710003,
+    "step": 40,
+    "graph": {
+      "nodes": [
+        {
+          "key": "floor 00",
+          "type": "floor"
+        },
+        {
+          "key": "house 00",
+          "type": "object"
+        },
+        {
+          "key": "location 00",
+          "type": "furniture"
+        },
+        {
+          "key": "location 01",
+          "type": "object"
+        },
+        {
+          "key": "location 02",
+          "type": "object"
+        },
+        {
+          "key": "location 03",
+          "type": "furniture"
+        },
+        {
+          "key": "location 04",
+          "type": "furniture"
+        },
+        {
+          "key": "location 05",
+          "type": "object"
+        },
+        {
+          "key": "location 06",
+          "type": "furniture"
+        },
+        {
+          "key": "location 07",
+          "type": "furniture"
+        },
+        {
+          "key": "location 08",
+          "type": "furniture"
+        },
+        {
+          "key": "location 09",
+          "type": "furniture"
+        },
+        {
+          "key": "location 10",
+          "type": "object"
+        },
+        {
+          "key": "location 11",
+          "type": "object"
+        },
+        {
+          "key": "location 12",
+          "type": "object"
+        },
+        {
+          "key": "location 13",
+          "type": "object"
+        },
+        {
+          "key": "location 14",
+          "type": "furniture"
+        },
+        {
+          "key": "location 15",
+          "type": "furniture"
+        },
+        {
+          "key": "location 16",
+          "type": "furniture"
+        },
+        {
+          "key": "location 17",
+          "type": "object"
+        },
+        {
+          "key": "location 18",
+          "type": "object"
+        },
+        {
+          "key": "location 19",
+          "type": "object"
+        },
+        {
+          "key": "location 20",
+          "type": "object"
+        },
+        {
+          "key": "location 21",
+          "type": "object"
+        },
+        {
+          "key": "location 22",
+          "type": "furniture"
+        },
+        {
+          "key": "location 23",
+          "type": "object"
+        },
+        {
+          "key": "location 24",
+          "type": "object"
+        },
+        {
+          "key": "location 25",
+          "type": "furniture"
+        },
+        {
+          "key": "location 26",
+          "type": "object"
+        },
+        {
+          "key": "location 27",
+          "type": "furniture"
+        },
+        {
+          "key": "location 28",
+          "type": "furniture"
+        },
+        {
+          "key": "location 29",
+          "type": "object"
+        },
+        {
+          "key": "location 30",
+          "type": "furniture"
+        },
+        {
+          "key": "location 31",
+          "type": "object"
+        },
+        {
+          "key": "location 32",
+          "type": "furniture"
+        },
+        {
+          "key": "location 33",
+          "type": "object"
+        },
+        {
+          "key": "location 34",
+          "type": "furniture"
+        },
+        {
+          "key": "location 35",
+          "type": "object"
+        },
+        {
+          "key": "location 36",
+          "type": "furniture"
+        },
+        {
+          "key": "location 37",
+          "type": "furniture"
+        },
+        {
+          "key": "location 38",
+          "type": "furniture"
+        },
+        {
+          "key": "location 39",
+          "type": "furniture"
+        },
+        {
+          "key": "location 40",
+          "type": "object"
+        },
+        {
+          "key": "location 41",
+          "type": "furniture"
+        },
+        {
+          "key": "location 42",
+          "type": "object"
+        },
+        {
+          "key": "location 43",
+          "type": "furniture"
+        },
+        {
+          "key": "location 44",
+          "type": "object"
+        },
+        {
+          "key": "location 45",
+          "type": "furniture"
+        },
+        {
+          "key": "location 46",
+          "type": "object"
+        },
+        {
+          "key": "location 47",
+          "type": "object"
+        },
+        {
+          "key": "location 48",
+          "type": "furniture"
+        },
+        {
+          "key": "location 49",
+          "type": "furniture"
+        },
+        {
+          "key": "location 50",
+          "type": "furniture"
+        },
+        {
+          "key": "location 51",
+          "type": "furniture"
+        },
+        {
+          "key": "location 52",
+          "type": "furniture"
+        },
+        {
+          "key": "location 53",
+          "type": "room"
+        },
+        {
+          "key": "object::bathroom-bar_of_soap::scented_bar_of_soap",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-candle::large_pink_candle",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bathroom-cloth::thin_blue_cloth",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bathroom-dish_sponge::white_dish_sponge",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bathroom-soap::small_blue_unscented_soap",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-spray_bottle::red_spray_bottle",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bathroom-spray_bottle::small_new_spray_bottle",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-toilet_paper::toilet_paper",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-alarm_clock::blue_plastic_alarm_clock",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-basket_ball::basket_ball",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-binder::white_open_binder",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-binders::hardcover_binders",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-binders::red_open_binders",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-binders::white_open_binders",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-book::black_hardcover_book",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-book::hardcover_book",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-book::white_hardcover_book",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-books::black_softcover_books",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-box_of_tissues::large_white_box_of_tissues",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-cell_phone::iphone_phone",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-cell_smartphone::android_smartphone",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-cell_smartphone::white_iphone_smartphone",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-credit_card::blue_credit_card",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-document::open_document",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-documents::open_documents",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-documents::softcover_documents",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-house_plant::large_cactus_house_plant",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-pc::HP_pc",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-pen::black_plastic_pen",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-pen::calligraphy_pen",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-wallet::black_wallet",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-wallet::white_wallet",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-watch::electronic_watch",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-baguette::sourdough_baguette",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-banana::large_banana",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-bananas::large_bananas",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-bottle::large_orange_juice_bottle",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-bottles::orange_juice_bottles",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-butter::white_butter",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-butter_knife::plastic_butter_knife",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-coffee_machine::espresso_coffee_machine",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-egg::brown_egg",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-garlic::small_garlic",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-grapes::large_grapes",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-kale::kale",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-low-fat_milk::unopened_low fat_milk",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-low-fat_zero_fat_milk::opened_almon_zero_fat_milk",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-orange::large_orange",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-orange::small_orange",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-peach::large_peach",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-plates::glass_plates",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-pop::diet_coke_pop",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-soap_bottle::small_pink_scented_soap_bottle",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-spoon::plastic_spoon",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-spoon::tea_spoon",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-squash::squash",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-binder::black_softcover_binder",
+          "type": "room"
+        },
+        {
+          "key": "object::living_room-binder::hardcover_binder",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-binder::open_binder",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-binders::softcover_binders",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-box::makeup_box",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-candle::black_candle",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-candle::small_blue_candle",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-desk_lamp::black_desk_lamp",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-document::blue_hardcover_document",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-document::hardcover_document",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-document::red_open_document",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-document::white_softcover_document",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-documents::hardcover_documents",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-house_plant::succulent_house_plant",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-laptop::gaming_HP_laptop",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-laptop::grey_gaming_lenovo_laptop",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-newspaper::chicago_tribune_newspaper",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-newspaper::opened_wall_street_journal_newspaper",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-pencil::plastic_pencil",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-remote_control::roku_remote_control",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-remote_control::tv_remote_control",
+          "type": "furniture"
+        },
+        {
+          "key": "room 00",
+          "type": "object"
+        },
+        {
+          "key": "room 01",
+          "type": "furniture"
+        },
+        {
+          "key": "room 02",
+          "type": "furniture"
+        },
+        {
+          "key": "room 03",
+          "type": "furniture"
+        }
+      ],
+      "edges": [
+        {
+          "source": "floor 00",
+          "target": "location 53",
+          "relation": "contains",
+          "support": 1.1972265243530273,
+          "contradict": 0.4031089246273041,
+          "age": 0.8774101138114929,
+          "last_supported": true,
+          "evidence_score": 0.610283834795259
+        },
+        {
+          "source": "floor 00",
+          "target": "object::living_room-binder::black_softcover_binder",
+          "relation": "contains",
+          "support": 1.4252023696899414,
+          "contradict": 0.4386677145957947,
+          "age": 0.5310652852058411,
+          "last_supported": true,
+          "evidence_score": 0.6276614681102192
+        },
+        {
+          "source": "location 51",
+          "target": "object::kitchen-low-fat_milk::unopened_low fat_milk",
+          "relation": "under",
+          "support": 1.0876270532608032,
+          "contradict": 0.1000155657529831,
+          "age": 1.4446182250976562,
+          "last_supported": true,
+          "evidence_score": 0.6549125177359709
+        },
+        {
+          "source": "object::kitchen-grapes::large_grapes",
+          "target": "object::living_room-newspaper::chicago_tribune_newspaper",
+          "relation": "under",
+          "support": 1.297471046447754,
+          "contradict": 2.0311625003814697,
+          "age": 1.369321346282959,
+          "last_supported": false,
+          "evidence_score": 0.4311557599630495
+        },
+        {
+          "source": "object::kitchen-orange::small_orange",
+          "target": "location 13",
+          "relation": "under",
+          "support": 1.5361242294311523,
+          "contradict": 0.4841259717941284,
+          "age": 1.2972067594528198,
+          "last_supported": true,
+          "evidence_score": 0.6308374112283358
+        },
+        {
+          "source": "object::living_room-binder::black_softcover_binder",
+          "target": "location 38",
+          "relation": "contains",
+          "support": 0.9738790392875671,
+          "contradict": 2.305088758468628,
+          "age": 0.6446273326873779,
+          "last_supported": false,
+          "evidence_score": 0.37391382461672845
+        },
+        {
+          "source": "object::living_room-newspaper::opened_wall_street_journal_newspaper",
+          "target": "location 13",
+          "relation": "under",
+          "support": 1.9511781930923462,
+          "contradict": 0.680443286895752,
+          "age": 0.45054253935813904,
+          "last_supported": false,
+          "evidence_score": 0.6371803494399395
+        }
+      ],
+      "q": 0.0007894586306065321,
+      "score_semantics": "smoothed historical support, not calibrated current-world probability"
+    }
+  },
+  {
+    "scene": 710004,
+    "step": 40,
+    "graph": {
+      "nodes": [
+        {
+          "key": "floor 00",
+          "type": "object"
+        },
+        {
+          "key": "house 00",
+          "type": "house"
+        },
+        {
+          "key": "location 00",
+          "type": "object"
+        },
+        {
+          "key": "location 01",
+          "type": "furniture"
+        },
+        {
+          "key": "location 02",
+          "type": "furniture"
+        },
+        {
+          "key": "location 03",
+          "type": "object"
+        },
+        {
+          "key": "location 04",
+          "type": "furniture"
+        },
+        {
+          "key": "location 05",
+          "type": "furniture"
+        },
+        {
+          "key": "location 06",
+          "type": "furniture"
+        },
+        {
+          "key": "location 07",
+          "type": "furniture"
+        },
+        {
+          "key": "location 08",
+          "type": "object"
+        },
+        {
+          "key": "location 09",
+          "type": "object"
+        },
+        {
+          "key": "location 10",
+          "type": "furniture"
+        },
+        {
+          "key": "location 11",
+          "type": "object"
+        },
+        {
+          "key": "location 12",
+          "type": "object"
+        },
+        {
+          "key": "location 13",
+          "type": "object"
+        },
+        {
+          "key": "location 14",
+          "type": "object"
+        },
+        {
+          "key": "location 15",
+          "type": "furniture"
+        },
+        {
+          "key": "location 16",
+          "type": "furniture"
+        },
+        {
+          "key": "location 17",
+          "type": "object"
+        },
+        {
+          "key": "location 18",
+          "type": "furniture"
+        },
+        {
+          "key": "location 19",
+          "type": "object"
+        },
+        {
+          "key": "location 20",
+          "type": "object"
+        },
+        {
+          "key": "location 21",
+          "type": "object"
+        },
+        {
+          "key": "location 22",
+          "type": "furniture"
+        },
+        {
+          "key": "location 23",
+          "type": "furniture"
+        },
+        {
+          "key": "location 24",
+          "type": "object"
+        },
+        {
+          "key": "location 25",
+          "type": "furniture"
+        },
+        {
+          "key": "location 26",
+          "type": "object"
+        },
+        {
+          "key": "location 27",
+          "type": "object"
+        },
+        {
+          "key": "location 28",
+          "type": "object"
+        },
+        {
+          "key": "location 29",
+          "type": "object"
+        },
+        {
+          "key": "location 30",
+          "type": "furniture"
+        },
+        {
+          "key": "location 31",
+          "type": "furniture"
+        },
+        {
+          "key": "location 32",
+          "type": "furniture"
+        },
+        {
+          "key": "location 33",
+          "type": "object"
+        },
+        {
+          "key": "location 34",
+          "type": "furniture"
+        },
+        {
+          "key": "location 35",
+          "type": "furniture"
+        },
+        {
+          "key": "location 36",
+          "type": "furniture"
+        },
+        {
+          "key": "location 37",
+          "type": "object"
+        },
+        {
+          "key": "location 38",
+          "type": "object"
+        },
+        {
+          "key": "location 39",
+          "type": "furniture"
+        },
+        {
+          "key": "location 40",
+          "type": "object"
+        },
+        {
+          "key": "location 41",
+          "type": "furniture"
+        },
+        {
+          "key": "location 42",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bathroom-dish_sponge::green_dish_sponge",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bathroom-paper_towel_roll::small_towel_roll",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-soap_bar::red_scented_soap_bar",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-soap_bottle::red_scented_soap_bottle",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-soap_bottle::unscented_soap_bottle",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-spray_bottle::new_spray_bottle",
+          "type": "object"
+        },
+        {
+          "key": "object::bathroom-toilet_paper::toilet_paper",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-alarm_clock::blue_plastic_alarm_clock",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-baseball_bat::wood_baseball_bat",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-binder::hardcover_binder",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-binder::softcover_binder",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-binder::white_softcover_binder",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-binders::blue_hardcover_binders",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-binders::softcover_binders",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-book::white_hardcover_book",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-books::softcover_books",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-box_of_tissues::small_blue_box_of_tissues",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-box_of_tissues::small_unopened_box_of_tissues",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-credit_card::black_credit_card",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-credit_card::white_credit_card",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-document::softcover_document",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-document::white_open_document",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-mug::ceramic_mug",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-mug::glass_mug",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-remote_control::tv_remote_control",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-wallet::blue_wallet",
+          "type": "object"
+        },
+        {
+          "key": "object::bedroom-wallet::red_wallet",
+          "type": "furniture"
+        },
+        {
+          "key": "object::bedroom-watch::metal_watch",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-apple::small_apple",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-apples::large_apples",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-apples::small_apples",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-avocado::large_avocado",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-baguette::sweet_baguette",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-banana::small_banana",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-bananas::large_bananas",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-bananas::small_bananas",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-binder::white_open_binder",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-binders::black_softcover_binders",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-books::black_open_books",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-bottle::large_black_tea_bottle",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-bottle_of_soap::red_scented_bottle_of_soap",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-bottle_of_soap::red_unscented_bottle_of_soap",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-bread::white_bread",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-cell_smartphone::black_iphone_smartphone",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-cup::clean_large_water_cup",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-cup::red_water_cup",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-cup::small_plastic_cup",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-debit_card::red_debit_card",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-debit_card::white_debit_card",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-fork::dirty_metal_fork",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-fork::large_dirty_metal_fork",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-grapes::large_grapes",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-grapes::small_grapes",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-house_plant::small_succulent_house_plant",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-lemon::large_lemon",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-lemon::small_lemon",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-oranges::large_oranges",
+          "type": "object"
+        },
+        {
+          "key": "object::kitchen-pan::small_dirty_ceramtic_pan",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-peach::small_peach",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-pot::large_dirty_grill_pot",
+          "type": "furniture"
+        },
+        {
+          "key": "object::kitchen-radish::radish",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-binder::open_binder",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-book::blue_hardcover_book",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-book::open_book",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-book::red_hardcover_book",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-books::blue_hardcover_books",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-books::open_books",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-cell_smartphone::pink_android_smartphone",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-documents::white_hardcover_documents",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-laptop::dell_laptop",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-laptop::small_white_gaming_lenovo_laptop",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-newspaper::washington_post_newspaper",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-pc::gaming_lenovo_pc",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-pen::red_plastic_pen",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-pencil::plastic_pencil",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-pencil::wood_pencil",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-plates::ceramic_plates",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-plates::dirty_plastic_plates",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-remote_control::apple_tv_remote_control",
+          "type": "furniture"
+        },
+        {
+          "key": "object::living_room-remote_control::roku_remote_control",
+          "type": "object"
+        },
+        {
+          "key": "object::living_room-wallet::black_wallet",
+          "type": "furniture"
+        },
+        {
+          "key": "room 00",
+          "type": "object"
+        },
+        {
+          "key": "room 01",
+          "type": "room"
+        },
+        {
+          "key": "room 02",
+          "type": "room"
+        },
+        {
+          "key": "room 03",
+          "type": "furniture"
+        }
+      ],
+      "edges": [
+        {
+          "source": "floor 00",
+          "target": "object::bedroom-alarm_clock::blue_plastic_alarm_clock",
+          "relation": "contains",
+          "support": 1.215307593345642,
+          "contradict": 0.46435046195983887,
+          "age": 1.463348150253296,
+          "last_supported": true,
+          "evidence_score": 0.602041700628003
+        },
+        {
+          "source": "location 02",
+          "target": "object::kitchen-bottle::large_black_tea_bottle",
+          "relation": "under",
+          "support": 1.878516435623169,
+          "contradict": 0.075023353099823,
+          "age": 7.665950775146484,
+          "last_supported": true,
+          "evidence_score": 0.728085864681013
+        },
+        {
+          "source": "object::kitchen-pot::large_dirty_grill_pot",
+          "target": "location 11",
+          "relation": "under",
+          "support": 1.655181884765625,
+          "contradict": 0.09931326657533646,
+          "age": 10.116384506225586,
+          "last_supported": true,
+          "evidence_score": 0.7072007760663364
+        }
+      ],
+      "q": 0.0008064855355769396,
+      "score_semantics": "smoothed historical support, not calibrated current-world probability"
+    }
+  }
+]

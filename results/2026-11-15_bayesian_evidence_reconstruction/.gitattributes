@@ -1,0 +1,2 @@
+# Official source excerpts are preserved byte-for-byte, including upstream whitespace.
+paper_mechanisms/source/** -whitespace

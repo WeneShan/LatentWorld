@@ -1,0 +1,12 @@
+{
+  "schema": "lg_relation_bayesian_reconstruction_v1",
+  "seed": 41,
+  "train_scenes": 200,
+  "val_scenes": 5,
+  "steps": 40,
+  "batch_graphs": 2,
+  "ae_updates": 40000,
+  "ae_lr": 0.0002,
+  "evaluate_every": 500,
+  "evidence_width": 128
+}

@@ -1,0 +1,8 @@
+{
+  "stage": "completed",
+  "flow_started": true,
+  "codec_gate_passed": false,
+  "online_gate_passed": false,
+  "smoke_only": false,
+  "test_accessed": false
+}

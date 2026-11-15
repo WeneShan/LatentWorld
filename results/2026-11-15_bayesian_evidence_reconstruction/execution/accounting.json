@@ -1,0 +1,13 @@
+{
+  "command": [
+    "sacct",
+    "-j",
+    "3175065.7,3175065.10,3175065.11,3192862.0",
+    "--format=JobID,State,Elapsed,ExitCode,NodeList",
+    "--noheader",
+    "--parsable2"
+  ],
+  "exit_code": 0,
+  "stdout": "3175065.7|COMPLETED|00:14:11|0:0|gpu3090n5\n3175065.10|COMPLETED|00:02:30|0:0|gpu3090n5\n3175065.11|FAILED|00:14:12|1:0|gpu3090n5\n3192862.0|COMPLETED|00:17:45|0:0|gpu3090n1\n",
+  "stderr": ""
+}

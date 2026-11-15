@@ -1,0 +1,673 @@
+{
+  "schema": "evidence_result_archive_v1",
+  "copied_files": [
+    {
+      "archive": "runs/lg_evidence20/data_audit.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_relation_evidence_flow_20261113_040400/data_audit.json",
+      "bytes": 5371,
+      "sha256": "28f115c4c2458d7264bc8245cefe0f89fe01ae025e1599bb9221d9eb98c12b9a"
+    },
+    {
+      "archive": "runs/lg_evidence20/decoded_examples.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_relation_evidence_flow_20261113_040400/decoded_examples.json",
+      "bytes": 295867,
+      "sha256": "7aeac6afb1539683a6dce982c460c8e0e8a8eae5e0d20060f7c55b5b8a7351c0"
+    },
+    {
+      "archive": "runs/lg_evidence20/online.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_relation_evidence_flow_20261113_040400/online.json",
+      "bytes": 166401,
+      "sha256": "c3bd7131c651ea3b54bd511763c28707d3bda38d6ebe37148347f7bae76233ca"
+    },
+    {
+      "archive": "runs/lg_evidence20/online_decoded_examples.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_relation_evidence_flow_20261113_040400/online_decoded_examples.json",
+      "bytes": 76453,
+      "sha256": "f58e2ffb75becddeda4441425e574eebbe6480d0183696f912f70eeb3428b567"
+    },
+    {
+      "archive": "runs/lg_evidence20/progress.jsonl",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_relation_evidence_flow_20261113_040400/progress.jsonl",
+      "bytes": 27623,
+      "sha256": "64a9b0d3e594d44b2a1b75e4d1dd46ff8fc5d9d9fc17a9b786180e506dbf7387"
+    },
+    {
+      "archive": "runs/lg_evidence20/protocol.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_relation_evidence_flow_20261113_040400/protocol.json",
+      "bytes": 2943,
+      "sha256": "3c0e63e97948ddd156a2f5ce0e3a3b392b6768c24af3c6b4a6d4df6f3006f773"
+    },
+    {
+      "archive": "runs/lg_evidence20/reconstruction.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_relation_evidence_flow_20261113_040400/reconstruction.json",
+      "bytes": 15366,
+      "sha256": "5ed23786f9ee77ddbbdd710d856b85eef58fcfd2a6310ee799ba9c24507a72d5"
+    },
+    {
+      "archive": "runs/lg_evidence20/results.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_relation_evidence_flow_20261113_040400/results.json",
+      "bytes": 194709,
+      "sha256": "df0a1155016147f0892c867a0696918a37cbbf55afc3f750b7f7ee6e6219bfec"
+    },
+    {
+      "archive": "runs/lg_evidence20/rollout_steps.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_relation_evidence_flow_20261113_040400/rollout_steps.json",
+      "bytes": 53813,
+      "sha256": "f6f71852914ca362958c13a29c0d5d671e3f6ad1bc43cc04848ce5a884ae1a74"
+    },
+    {
+      "archive": "runs/lg_evidence20/status.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_relation_evidence_flow_20261113_040400/status.json",
+      "bytes": 161,
+      "sha256": "e6892902e5c3f542f36e915eb4ee13840d87c36cc4163646f37cb3d9d72f20f1"
+    },
+    {
+      "archive": "execution/lg_evidence20/collect.sh",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/collect.sh",
+      "bytes": 1113,
+      "sha256": "424f9465bc77fb763a9e291dff70b3a7670d2f1bcfe16ffe89285cfd1aa79afb"
+    },
+    {
+      "archive": "execution/lg_evidence20/collection_launch.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/collection_launch.json",
+      "bytes": 626,
+      "sha256": "59cc1fae2b7bed4abfdc0fa5dde90434f1eef57751d5344b086ec91c799073fe"
+    },
+    {
+      "archive": "execution/lg_evidence20/source_snapshot/configs/lg_relation_evidence_flow.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/source_snapshot/configs/lg_relation_evidence_flow.json",
+      "bytes": 402,
+      "sha256": "52443cb1810560ee70ab4b2003f8d19af4cb3cf635d9c78210c30093bf304de3"
+    },
+    {
+      "archive": "execution/lg_evidence20/source_snapshot/scripts/collect_relation_evidence.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/source_snapshot/scripts/collect_relation_evidence.py",
+      "bytes": 3659,
+      "sha256": "97036ceb0abce29a75f786ccec4d7c59c1e1d104060a30fe73a6fea25e951112"
+    },
+    {
+      "archive": "execution/lg_evidence20/source_snapshot/scripts/extract_sgm_agent_memory.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/source_snapshot/scripts/extract_sgm_agent_memory.py",
+      "bytes": 9075,
+      "sha256": "42ac23aef9b009b8494c1130c731f54a701708ec7839f0aac85d04ad5dd1a4e8"
+    },
+    {
+      "archive": "execution/lg_evidence20/source_snapshot/scripts/run_lg_evidence_flow.sh",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/source_snapshot/scripts/run_lg_evidence_flow.sh",
+      "bytes": 880,
+      "sha256": "4367c08642323b6740c6a020460d2c26d7d0f4e3a21d3ed5a171d3d81f0efedd"
+    },
+    {
+      "archive": "execution/lg_evidence20/source_snapshot/scripts/train_lg_evidence_flow.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/source_snapshot/scripts/train_lg_evidence_flow.py",
+      "bytes": 31184,
+      "sha256": "fa6ff887f480e23d39ca68dcfa0391721e8a2bdea35daf9ecf3770e3de254ca8"
+    },
+    {
+      "archive": "execution/lg_evidence20/source_snapshot/src/latentworld/common.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/source_snapshot/src/latentworld/common.py",
+      "bytes": 2672,
+      "sha256": "76c9edabbb338aeeb168dc60a98652ce7b8ded8c8790184ef3a9633c9297dbf1"
+    },
+    {
+      "archive": "execution/lg_evidence20/source_snapshot/src/latentworld/lg_evidence.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/source_snapshot/src/latentworld/lg_evidence.py",
+      "bytes": 11773,
+      "sha256": "70749b5283036df1a399d095db26c717a742de2dc992721ad87c207e0c48de96"
+    },
+    {
+      "archive": "execution/lg_evidence20/source_snapshot/src/latentworld/lg_vae_sgm.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/source_snapshot/src/latentworld/lg_vae_sgm.py",
+      "bytes": 9398,
+      "sha256": "5161293cf7df61a629c44603de12083811a4056e3e2ad2da37e31a317a284606"
+    },
+    {
+      "archive": "execution/lg_evidence20/source_snapshot/src/latentworld/relation_evidence.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/source_snapshot/src/latentworld/relation_evidence.py",
+      "bytes": 6626,
+      "sha256": "352e992bca6aa1e6bea4759b9a47fd7fcce19a9624266fd880d786c66ee6fc35"
+    },
+    {
+      "archive": "execution/lg_evidence20/source_snapshot/src/latentworld/sgm_worker.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/source_snapshot/src/latentworld/sgm_worker.py",
+      "bytes": 20361,
+      "sha256": "874606b4c09c90ced3d6428b5fb5af6e4b397d7e69737d2e14546a91032d5610"
+    },
+    {
+      "archive": "execution/lg_evidence20/source_snapshot/tests/test_relation_evidence.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/source_snapshot/tests/test_relation_evidence.py",
+      "bytes": 8261,
+      "sha256": "95418af121ec0646dd026b8ed79f1701951bf03ceeb73d01e3bd0d5cd35b1674"
+    },
+    {
+      "archive": "execution/lg_evidence20/training_launch.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/training_launch.json",
+      "bytes": 2740,
+      "sha256": "a99aab5d2d5df6623bfef4ce2c77fb3378645f5be921093a30e69cd078d2ff4c"
+    },
+    {
+      "archive": "runs/bayesian20/comparison.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence_20261113_132719/comparison.json",
+      "bytes": 1433,
+      "sha256": "6702a747d1a61b7269db02183feaa92d10a2a53a72db4a39a5dbbcbd26cb5102"
+    },
+    {
+      "archive": "runs/bayesian20/data_audit.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence_20261113_132719/data_audit.json",
+      "bytes": 5371,
+      "sha256": "28f115c4c2458d7264bc8245cefe0f89fe01ae025e1599bb9221d9eb98c12b9a"
+    },
+    {
+      "archive": "runs/bayesian20/decoded_examples.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence_20261113_132719/decoded_examples.json",
+      "bytes": 296263,
+      "sha256": "dbeee64d386ef551dc19a3abb984203cb8f2b6410e69f1699d89d0b94c6cee08"
+    },
+    {
+      "archive": "runs/bayesian20/progress.jsonl",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence_20261113_132719/progress.jsonl",
+      "bytes": 22280,
+      "sha256": "8567c88815b6456bdacca3228e38ff8ba2fe6ab5ee7825435e4234d774912d3c"
+    },
+    {
+      "archive": "runs/bayesian20/protocol.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence_20261113_132719/protocol.json",
+      "bytes": 3498,
+      "sha256": "ea7e0f939f5e63726f4f356c4f1a011728d032b40aa91b6114d09f191dc6ab60"
+    },
+    {
+      "archive": "runs/bayesian20/reconstruction.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence_20261113_132719/reconstruction.json",
+      "bytes": 21349,
+      "sha256": "6d0196e5b2e5f65ae9ceb49d093276c03b28d5f9b00e94946c8ba345485fed34"
+    },
+    {
+      "archive": "runs/bayesian20/status.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence_20261113_132719/status.json",
+      "bytes": 131,
+      "sha256": "ae31588e8071032f14c15338d9add46e46df39bbbec465f752719e38751df87f"
+    },
+    {
+      "archive": "execution/bayesian20/launch.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_evidence_launch_20261113_132719/launch.json",
+      "bytes": 1056,
+      "sha256": "babd7a26578dd03f2d028885d124baec1b72dfca9431ab91a5d5581bfdcba59a"
+    },
+    {
+      "archive": "runs/bayesian200_interrupted/comparison_preflight.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_20261113_160841/comparison_preflight.json",
+      "bytes": 327,
+      "sha256": "182df5c1c2112d5d5b6818d483fd53d7482c1cfe9fa815ca460c0b7a282cbb13"
+    },
+    {
+      "archive": "runs/bayesian200_interrupted/data_audit.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_20261113_160841/data_audit.json",
+      "bytes": 39578,
+      "sha256": "7f013b62a0c072046cfc11719d899b944120d949b29d96d3cc06a649f3ed32fa"
+    },
+    {
+      "archive": "runs/bayesian200_interrupted/failure.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_20261113_160841/failure.json",
+      "bytes": 117,
+      "sha256": "b96f7400fe0cc5d31bfdd4ce3a212e97d7bd453babf4a28c6d6c8b05ed729233"
+    },
+    {
+      "archive": "runs/bayesian200_interrupted/failure_diagnosis.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_20261113_160841/failure_diagnosis.json",
+      "bytes": 711,
+      "sha256": "f554fe3c86ffaa956755a0e174e8624e0b1b51d7acc986a5c4e14436822908eb"
+    },
+    {
+      "archive": "runs/bayesian200_interrupted/interim_comparison.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_20261113_160841/interim_comparison.json",
+      "bytes": 5907,
+      "sha256": "8578e33bebed2cc75899c2737151c373f39a04eb011ee222484b9b6801795d85"
+    },
+    {
+      "archive": "runs/bayesian200_interrupted/progress.jsonl",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_20261113_160841/progress.jsonl",
+      "bytes": 86331,
+      "sha256": "6d6834dd810e7c0d6223ac1be4ae9b25d4f934f787a5a3fd0997b4f1818163c0"
+    },
+    {
+      "archive": "runs/bayesian200_interrupted/protocol.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_20261113_160841/protocol.json",
+      "bytes": 3618,
+      "sha256": "50adec48f50a7bc0f5ab547e59dbaad9fa830c01205be3de77ff5335630466bd"
+    },
+    {
+      "archive": "runs/bayesian200_interrupted/status.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_20261113_160841/status.json",
+      "bytes": 57,
+      "sha256": "5ec8449225bd7259d13b555df39c4f6c10d6a8e06308d58acd2269fc8ac5f75a"
+    },
+    {
+      "archive": "execution/bayesian200_interrupted/launch.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_launch_20261113_160841/launch.json",
+      "bytes": 2314,
+      "sha256": "f47f5db43d7f3299b1c0de3506f72f4f3283e900f4014dfe71e92a96d46e4e20"
+    },
+    {
+      "archive": "execution/bayesian200_interrupted/prepared.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_launch_20261113_160841/prepared.json",
+      "bytes": 1712,
+      "sha256": "df27616aba4044bbd236d65d4985c2adbf779c10ce876c8007dbc1f89277283e"
+    },
+    {
+      "archive": "execution/bayesian200_interrupted/run.sh",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_launch_20261113_160841/run.sh",
+      "bytes": 2070,
+      "sha256": "2f66544d1eb9df1c8b7e9cb0b500151a73d75450e72d9abf4db4fabd201a94b4"
+    },
+    {
+      "archive": "execution/bayesian200_interrupted/source_snapshot/configs/lg_bayesian_evidence_200.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_launch_20261113_160841/source_snapshot/configs/lg_bayesian_evidence_200.json",
+      "bytes": 241,
+      "sha256": "93bfdbb03e52a32d02d5e6d3599cab78e9702bfbf124065dc47201a796c394cc"
+    },
+    {
+      "archive": "execution/bayesian200_interrupted/source_snapshot/scripts/collect_relation_evidence.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_launch_20261113_160841/source_snapshot/scripts/collect_relation_evidence.py",
+      "bytes": 6935,
+      "sha256": "c2fddf2a263d582b3af37406e12b282d7381b6455f2a7dc60df2edd4357f91a7"
+    },
+    {
+      "archive": "execution/bayesian200_interrupted/source_snapshot/scripts/train_bayesian_evidence.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_launch_20261113_160841/source_snapshot/scripts/train_bayesian_evidence.py",
+      "bytes": 16156,
+      "sha256": "751d691cb7a506f75387706ecab4580ca00add16c82a52431ea9dd4570edcccb"
+    },
+    {
+      "archive": "execution/bayesian200_interrupted/source_snapshot/scripts/train_lg_evidence_flow.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_launch_20261113_160841/source_snapshot/scripts/train_lg_evidence_flow.py",
+      "bytes": 31184,
+      "sha256": "fa6ff887f480e23d39ca68dcfa0391721e8a2bdea35daf9ecf3770e3de254ca8"
+    },
+    {
+      "archive": "execution/bayesian200_interrupted/source_snapshot/src/latentworld/bayesian_evidence.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_launch_20261113_160841/source_snapshot/src/latentworld/bayesian_evidence.py",
+      "bytes": 5057,
+      "sha256": "5ff93c01e90023608d63a8d200178a0617822a85d066586eea4f2ad7cc8bc723"
+    },
+    {
+      "archive": "execution/bayesian200_interrupted/source_snapshot/src/latentworld/lg_evidence.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_launch_20261113_160841/source_snapshot/src/latentworld/lg_evidence.py",
+      "bytes": 11773,
+      "sha256": "70749b5283036df1a399d095db26c717a742de2dc992721ad87c207e0c48de96"
+    },
+    {
+      "archive": "execution/bayesian200_interrupted/source_snapshot/src/latentworld/relation_evidence.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_launch_20261113_160841/source_snapshot/src/latentworld/relation_evidence.py",
+      "bytes": 6626,
+      "sha256": "352e992bca6aa1e6bea4759b9a47fd7fcce19a9624266fd880d786c66ee6fc35"
+    },
+    {
+      "archive": "runs/bayesian200_resumed/comparison.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_resume_20261115_190326/comparison.json",
+      "bytes": 1654,
+      "sha256": "c364b85bc2e69f69a5e2341417fd490782f8b40f21410deb3e9eac7b52be8728"
+    },
+    {
+      "archive": "runs/bayesian200_resumed/comparison_preflight.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_resume_20261115_190326/comparison_preflight.json",
+      "bytes": 327,
+      "sha256": "182df5c1c2112d5d5b6818d483fd53d7482c1cfe9fa815ca460c0b7a282cbb13"
+    },
+    {
+      "archive": "runs/bayesian200_resumed/data_audit.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_resume_20261115_190326/data_audit.json",
+      "bytes": 39578,
+      "sha256": "7f013b62a0c072046cfc11719d899b944120d949b29d96d3cc06a649f3ed32fa"
+    },
+    {
+      "archive": "runs/bayesian200_resumed/decoded_examples.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_resume_20261115_190326/decoded_examples.json",
+      "bytes": 296579,
+      "sha256": "03ae7ad813ee16791061c37de8a77b42fd725f1794e4658d8d90c737a0a851b6"
+    },
+    {
+      "archive": "runs/bayesian200_resumed/progress.jsonl",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_resume_20261115_190326/progress.jsonl",
+      "bytes": 165352,
+      "sha256": "918e621963837632c32fc26a84cc8deb4fddebaa36b5b9e0836047aa0ce01189"
+    },
+    {
+      "archive": "runs/bayesian200_resumed/protocol.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_resume_20261115_190326/protocol.json",
+      "bytes": 4293,
+      "sha256": "4eef1056596564c8ea64d93654789d15db8fe158861b896ceeecbc975b68bf4f"
+    },
+    {
+      "archive": "runs/bayesian200_resumed/reconstruction.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_resume_20261115_190326/reconstruction.json",
+      "bytes": 21549,
+      "sha256": "00f3d0ef3d879680123485967dd48dda6bdbbfad0ab83e4cc453985184da4481"
+    },
+    {
+      "archive": "runs/bayesian200_resumed/status.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_resume_20261115_190326/status.json",
+      "bytes": 131,
+      "sha256": "ae31588e8071032f14c15338d9add46e46df39bbbec465f752719e38751df87f"
+    },
+    {
+      "archive": "execution/bayesian200_resumed/launch.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_resume_launch_20261115_190326/launch.json",
+      "bytes": 1893,
+      "sha256": "3b8f8a719d59919f0f119aa1675f97b842cc46d30e33379a59d210f0cf029e4d"
+    },
+    {
+      "archive": "execution/bayesian200_resumed/prepared.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_resume_launch_20261115_190326/prepared.json",
+      "bytes": 1373,
+      "sha256": "c56c887d374293f0308fb420f08a5f62962c2114abd11655aed684bf021c9a02"
+    },
+    {
+      "archive": "execution/bayesian200_resumed/run.sh",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_resume_launch_20261115_190326/run.sh",
+      "bytes": 1185,
+      "sha256": "04a6fd392780853d26f676e8b3dbe6de94c0d28fecbf8778645af74ff4724c8a"
+    },
+    {
+      "archive": "execution/bayesian200_resumed/source_snapshot/configs/lg_bayesian_evidence_200.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_resume_launch_20261115_190326/source_snapshot/configs/lg_bayesian_evidence_200.json",
+      "bytes": 241,
+      "sha256": "93bfdbb03e52a32d02d5e6d3599cab78e9702bfbf124065dc47201a796c394cc"
+    },
+    {
+      "archive": "execution/bayesian200_resumed/source_snapshot/scripts/train_bayesian_evidence.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_resume_launch_20261115_190326/source_snapshot/scripts/train_bayesian_evidence.py",
+      "bytes": 21279,
+      "sha256": "6c3f9b2afa4ae0e95eadf1670b444cdc7c848e24e1be26d4038747d0499990de"
+    },
+    {
+      "archive": "execution/bayesian200_resumed/source_snapshot/src/latentworld/bayesian_evidence.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_resume_launch_20261115_190326/source_snapshot/src/latentworld/bayesian_evidence.py",
+      "bytes": 5057,
+      "sha256": "5ff93c01e90023608d63a8d200178a0617822a85d066586eea4f2ad7cc8bc723"
+    },
+    {
+      "archive": "execution/bayesian200_resumed/source_snapshot/src/latentworld/lg_evidence.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_resume_launch_20261115_190326/source_snapshot/src/latentworld/lg_evidence.py",
+      "bytes": 11773,
+      "sha256": "70749b5283036df1a399d095db26c717a742de2dc992721ad87c207e0c48de96"
+    },
+    {
+      "archive": "execution/bayesian200_resumed/source_snapshot/tests/test_bayesian_resume.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_resume_launch_20261115_190326/source_snapshot/tests/test_bayesian_resume.py",
+      "bytes": 4365,
+      "sha256": "322ac6d0a99baa5498441329ce35ff68885500f9617e8b230a97a9fe0d362492"
+    },
+    {
+      "archive": "paper_mechanisms/mechanism_probe.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/paper_memory_review_20261113/mechanism_probe.json",
+      "bytes": 3460,
+      "sha256": "30225698f3e000bc4c5da54ab9cc64cc7e9804c2e65953536a32b6eb76cc5bdc"
+    },
+    {
+      "archive": "paper_mechanisms/review.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/paper_memory_review_20261113/review.json",
+      "bytes": 4000,
+      "sha256": "0990dc979e5fc832fc3aa185f71b06e9e1a271c65b9af8b70e71e52239d2dd22"
+    },
+    {
+      "archive": "paper_mechanisms/source/ALRhub/rkn_share/LICENSE",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/paper_memory_review_20261113/source/ALRhub/rkn_share/LICENSE",
+      "bytes": 1111,
+      "sha256": "7cf89b08a60e34e873b42f1e5d80679410fde6176de1d7df0ec21768c82155bd"
+    },
+    {
+      "archive": "paper_mechanisms/source/ALRhub/rkn_share/rkn_cell/RKNCell.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/paper_memory_review_20261113/source/ALRhub/rkn_share/rkn_cell/RKNCell.py",
+      "bytes": 12204,
+      "sha256": "4a2ecc0ce60dd196f49c3071568a0b9aadddfae6f097845edb3da85f9a8933a1"
+    },
+    {
+      "archive": "paper_mechanisms/source/ALRhub/rkn_share/util/ConfigDict.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/paper_memory_review_20261113/source/ALRhub/rkn_share/util/ConfigDict.py",
+      "bytes": 3016,
+      "sha256": "b2e3a201b6ee528ba13f001b3e54ec9e5d67eaff1be747b8fd45b621ed53f4da"
+    },
+    {
+      "archive": "paper_mechanisms/source/boschresearch/bayesian-context-aggregation/LICENSE",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/paper_memory_review_20261113/source/boschresearch/bayesian-context-aggregation/LICENSE",
+      "bytes": 34524,
+      "sha256": "8d56b405468aad11f87ab5763f901e276e08d9646ff5c8481b1762b6b789e9ed"
+    },
+    {
+      "archive": "paper_mechanisms/source/boschresearch/bayesian-context-aggregation/bayesian_aggregation/bayesian_aggregation/aggregator.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/paper_memory_review_20261113/source/boschresearch/bayesian-context-aggregation/bayesian_aggregation/bayesian_aggregation/aggregator.py",
+      "bytes": 11206,
+      "sha256": "539e661193178b0c1f3b202a07ebcc43c689f502649167b16a54d578b2304936"
+    },
+    {
+      "archive": "paper_mechanisms/source/twitter-research/tgn/LICENSE",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/paper_memory_review_20261113/source/twitter-research/tgn/LICENSE",
+      "bytes": 11359,
+      "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac"
+    },
+    {
+      "archive": "paper_mechanisms/source/twitter-research/tgn/modules/message_aggregator.py",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/paper_memory_review_20261113/source/twitter-research/tgn/modules/message_aggregator.py",
+      "bytes": 3255,
+      "sha256": "ff128bf109d571aa37da8d9ac151c48177654b5e102585158036571384af6d4f"
+    },
+    {
+      "archive": "paper_mechanisms/source_manifest.json",
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/paper_memory_review_20261113/source_manifest.json",
+      "bytes": 2080,
+      "sha256": "899a6c827da3a5bf5ed952854cfffaecdbc99789e50c40a74831379823ccb339"
+    }
+  ],
+  "local_only_artifacts": [
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_relation_evidence_flow_20261113_040400/codec_best.pt",
+      "bytes": 46779902,
+      "sha256": "1a749261b71a775c1f143e2e21d666aced48585dc9e1617e28ba01bf166c5ca7"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_relation_evidence_flow_20261113_040400/codec_last.pt",
+      "bytes": 46779902,
+      "sha256": "176165cd9c4cfd22f203e733807eb59a4684a6439963945f65acbcdf13d38d56"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_relation_evidence_flow_20261113_040400/flow_last.pt",
+      "bytes": 7656186,
+      "sha256": "971e2af6aa828c4f826b812a8d4e95e1f444172cd6fde36666293cc262d2c93b"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_relation_evidence_flow_20261113_040400/latents_only.pt",
+      "bytes": 25523558,
+      "sha256": "dbf1c3822ace6901fd784f1711644a1fae5209696afad35c95fde74aec923691"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/collection.err",
+      "bytes": 726,
+      "sha256": "397725b58869529e866b61b867f3943f99be51a207bf08e4e876b2811c46645b"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/collection.out",
+      "bytes": 2821,
+      "sha256": "9ff08cda1a7f528b6736fbb2e4f110412b268e1a6cb83e0f68c6b79a40c062b0"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/smoke.err",
+      "bytes": 3164,
+      "sha256": "2bd6249ae0fe45aac36bfb89aa3d53d4f1ab95e90047e4dfa8eba46e1c1517e1"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/smoke.out",
+      "bytes": 3340,
+      "sha256": "addc1b8849026b37ea0b936196055dc114ede4d7b887bbe8c98bd8eb8d0c4987"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/smoke2.err",
+      "bytes": 3164,
+      "sha256": "150ed43840fbf1299bed7a729cbda85029afa3e2fdcaf661dbaef11d8a2e6021"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/smoke2.out",
+      "bytes": 3667,
+      "sha256": "1e2452b6e84ad44ce39c0ac24a86c580b710b386566e4a2ee6d284d68d8ba792"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/smoke3.err",
+      "bytes": 3164,
+      "sha256": "daf5cf991055446ffe637609eea26f1c9bb9c556b43d0ec64f2a0aa2343d5c0f"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/smoke3.out",
+      "bytes": 3724,
+      "sha256": "007ca5656ff9056134915a983779afb6574009592d6fe1c4549a34534369cc62"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/smoke_final.err",
+      "bytes": 3164,
+      "sha256": "b97135e1868ed0cb091d0dd3aef0f8374aeb4d7a51468951f6423e69d042f6e5"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/smoke_final.out",
+      "bytes": 3729,
+      "sha256": "0b32eee93841259502acfe48dc44ac7b1078f2fb1f88293239870b395ba726af"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/training.err",
+      "bytes": 89835,
+      "sha256": "63d084c94402645029253d90e27527ee7f3e9879ca34d88be58bb7552b96bf79"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/training.out",
+      "bytes": 27788,
+      "sha256": "d1e9874e079ac7d99706f35c1d50c84aee5b1549b8e591060e7725f31a7ee81a"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence_20261113_132719/codec_best.pt",
+      "bytes": 24014574,
+      "sha256": "f488b7cd565a91f34538ea90b9986f0e29d9bb764ee4043d2b72d7271c02af8b"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence_20261113_132719/codec_last.pt",
+      "bytes": 24014574,
+      "sha256": "86d82b3be49b5253c99092f3d7f608bf929fa26f09dabcbc00d1b6abd8886a22"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence_20261113_132719/latents_only.pt",
+      "bytes": 25523558,
+      "sha256": "0b4a5d505a7fbf2840d6448500dc4e2680a6b63c76579b107536e0cb04818980"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_evidence_launch_20261113_132719/training.err",
+      "bytes": 89835,
+      "sha256": "08017db0c3fc5656b93de6661dae582c20f5cfbd1e126bd9a73004f0816fdc25"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_evidence_launch_20261113_132719/training.out",
+      "bytes": 22341,
+      "sha256": "1ebcaea6d5f660f5854031347d5900643b95a11796e8541393acac69c36497f6"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_20261113_160841/codec_best.pt",
+      "bytes": 24014702,
+      "sha256": "c3e4174078eb679e075757ca3903b4db0a1471a6c7586efd1dceeb34e36cd746"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_20261113_160841/codec_last.pt",
+      "bytes": 24014702,
+      "sha256": "df3c3a5391dc3ad6c0da8e2ecbbf12502bd5d075525fc6dd07577e9ed8fdeb8c"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_launch_20261113_160841/pipeline.err",
+      "bytes": 742540,
+      "sha256": "21d8eef36a296b8024695e812a020dc8259887b42533a0da65e45bc53b98c77c"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_launch_20261113_160841/pipeline.out",
+      "bytes": 109783,
+      "sha256": "15523c75e395ee7cef52e6a65078bc21e42c86bc3387db62c7166c555530a3e1"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_resume_20261115_190326/codec_best.pt",
+      "bytes": 24024944,
+      "sha256": "004083b4d251ffcf1df6e7a5fad864179cec02227424d1b0c7ec6e8a9e40b8a8"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_resume_20261115_190326/codec_last.pt",
+      "bytes": 24024944,
+      "sha256": "d0c2bd526f658025615a7075a3a6a7488ee9d0cd00635870e72fab277d6b6c7d"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_resume_20261115_190326/latents_only.pt",
+      "bytes": 208953504,
+      "sha256": "c95257e58ef313f5cdaded5d20f427f0af97c1133e81e9294e768e7a367b7979"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_resume_launch_20261115_190326/training.err",
+      "bytes": 740828,
+      "sha256": "04d8edcb750761d3c6e1eb0cf6aa23b63d0424e29a8521310399bc2f680445b0"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/bayesian_scale200_resume_launch_20261115_190326/training.out",
+      "bytes": 165412,
+      "sha256": "36c6b897b35b3cbb59379a83e4783dcd97e0a3e0782901afe4a8d5ad179cd31b"
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_vae_data500_20261104_180600/best.pt",
+      "bytes": 23096891,
+      "sha256": "f1307b7ead62198a70c1ca3904630f7619f856d566c768a964f9a21a001cab01"
+    }
+  ],
+  "current_code": [
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/src/latentworld/bayesian_evidence.py",
+      "bytes": 5057,
+      "sha256": "5ff93c01e90023608d63a8d200178a0617822a85d066586eea4f2ad7cc8bc723",
+      "path": "src/latentworld/bayesian_evidence.py",
+      "matches_completed_run": true
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/src/latentworld/lg_evidence.py",
+      "bytes": 11773,
+      "sha256": "70749b5283036df1a399d095db26c717a742de2dc992721ad87c207e0c48de96",
+      "path": "src/latentworld/lg_evidence.py",
+      "matches_completed_run": true
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/src/latentworld/relation_evidence.py",
+      "bytes": 6626,
+      "sha256": "352e992bca6aa1e6bea4759b9a47fd7fcce19a9624266fd880d786c66ee6fc35",
+      "path": "src/latentworld/relation_evidence.py",
+      "matches_completed_run": true
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/scripts/train_bayesian_evidence.py",
+      "bytes": 21279,
+      "sha256": "6c3f9b2afa4ae0e95eadf1670b444cdc7c848e24e1be26d4038747d0499990de",
+      "path": "scripts/train_bayesian_evidence.py",
+      "matches_completed_run": true
+    },
+    {
+      "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/scripts/train_lg_evidence_flow.py",
+      "bytes": 31184,
+      "sha256": "fa6ff887f480e23d39ca68dcfa0391721e8a2bdea35daf9ecf3770e3de254ca8",
+      "path": "scripts/train_lg_evidence_flow.py",
+      "matches_completed_run": true
+    }
+  ],
+  "scope": "Report packaging only; no tensor load, dataset read, training or test evaluation.",
+  "generated_files": [
+    {
+      "path": "summary.json",
+      "bytes": 41030,
+      "sha256": "84b6efb71f42a2e68cd2887c2c44c507b59e24bfb7115ffcb7fdca94bb622e7f"
+    },
+    {
+      "path": "learning_curves.csv",
+      "bytes": 6684,
+      "sha256": "3ea839181ffd48c58e74c85cb6c93e5c4770b73abf5c5375d17e3ea4b54f0cb0"
+    },
+    {
+      "path": "execution/accounting.json",
+      "bytes": 410,
+      "sha256": "57167098ca472b152336f1e6e266427e21d6328bdfda2c8ca37d24bd825481c7"
+    }
+  ]
+}

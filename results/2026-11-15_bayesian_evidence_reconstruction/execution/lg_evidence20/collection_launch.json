@@ -1,0 +1,20 @@
+{
+  "pid": 1718562,
+  "command": [
+    "srun",
+    "--jobid=3175065",
+    "--overlap",
+    "--exact",
+    "--nodes=1",
+    "--ntasks=1",
+    "--cpus-per-task=1",
+    "--gres=gpu:1",
+    "--time=00:30:00",
+    "/bin/bash",
+    "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000/collect.sh"
+  ],
+  "dataset": "/gpfs/work/cpt/haoranzheng23/dataset/latentworld/relation_evidence_v1_20261113_035000",
+  "launch": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/relation_evidence_launch_20261113_035000",
+  "job_id": "3175065",
+  "purpose": "public observation collection and SGM graph replay"
+}

@@ -1,0 +1,21 @@
+{
+  "stage": "failed",
+  "last_saved_update": 13500,
+  "best_saved_update": 12500,
+  "first_all_empty_batch": 13576,
+  "empty_samples": [
+    [
+      700151,
+      1
+    ],
+    [
+      700137,
+      1
+    ]
+  ],
+  "total_train_snapshots": 8000,
+  "snapshots_without_evidence": 23,
+  "cause": "No relation evidence in both graphs: frozen topology and fixed evidence prior yield a zero loss with no grad_fn; unconditional backward raised RuntimeError.",
+  "fix": "skip only all-empty evidence batches, do not advance optimizer/update budget; resume model and optimizer in a new output directory",
+  "resume_output": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence200_resume_20261115_190326"
+}

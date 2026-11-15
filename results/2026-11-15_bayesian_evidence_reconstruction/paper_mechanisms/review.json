@@ -1,0 +1,60 @@
+{
+  "scope": "Paper/code review and official-module CPU mechanism validation; not a trained SGM improvement",
+  "papers": [
+    {
+      "name": "Temporal Graph Networks",
+      "paper": "https://arxiv.org/abs/2006.10637",
+      "repo": "twitter-research/tgn",
+      "tree_sha": "d55bbe678acabb9fc3879c408fd1f2e15919667c",
+      "usefulness": "event-driven node updates / time encoding / causal identity routing",
+      "caveats": [
+        "default batch-last discards other messages for a node; mean does not expose multiplicity",
+        "attention embedding reads temporal neighbor index; must remove history access for latent-only reconstruction",
+        "link-prediction results do not prove graph/counter reconstruction"
+      ]
+    },
+    {
+      "name": "Bayesian Context Aggregation for Neural Processes",
+      "paper": "https://openreview.net/forum?id=ufZN2-aehFa",
+      "repo": "boschresearch/bayesian-context-aggregation",
+      "tree_sha": "20cfb5230e7be2f980365a992dab138ddd027070",
+      "usefulness": "first integration candidate: learned per-fact observations and uncertainty, precision-aware node evidence summaries",
+      "caveats": [
+        "one sample or posterior mean alone can discard evidence amount",
+        "not exact counts unless likelihood variances fixed; learned uncertainty needs reconstruction supervision",
+        "order invariance means last-event/age need explicit time or separate temporal path",
+        "independence/stationarity assumptions do not automatically hold for repeated frames or moving objects"
+      ]
+    },
+    {
+      "name": "Recurrent Kalman Networks",
+      "paper": "https://proceedings.mlr.press/v97/becker19a.html",
+      "repo": "LCAS/RKN",
+      "tree_sha": "81902ad12f728fc75d7a1bbda824520e7d70eb5d",
+      "pytorch_repo": "ALRhub/rkn_share",
+      "pytorch_tree_sha": "7cb29e1c57307a87729fd5e20ca60a22f5798da5",
+      "usefulness": "later online evidence fusion: prediction/correction, missing-observation mask, covariance-aware gain",
+      "caveats": [
+        "Gaussian latent filtering not exact historical event archive",
+        "current-state belief uncertainty differs from stored observation count",
+        "full RKN dynamics would overlap with Flow; adapt correction/conditioning rather than silently replace Flow"
+      ]
+    }
+  ],
+  "current_code_findings": {
+    "codec": "src/latentworld/lg_evidence.py:encode",
+    "deterministic_target": "topology mean + evidence mean; logvar used by KL, not decoder state",
+    "aggregation": "official LG-VAE directed GINE uses summed messages and BatchNorm; whole current encoder is NOT just mean pooling",
+    "no_capacity_diagnosis": "similar decoded counts do not establish low mutual information or insufficient node dimension",
+    "label_policy": "keep relation_evidence_v1 and existing tolerances fixed for a comparable first experiment"
+  },
+  "integration_proposal": {
+    "phase1": "freeze topology branch; replace evidence snapshot encoder with relation-bound context encoder + Bayesian aggregation + attributes decoder reading mean and log precision",
+    "capacity_matching": "24 topology +12 evidence mean+12 log precision =48 per node; proposed experiment, not guaranteed sufficient",
+    "temporal_features": "explicit directed roles, counterpart identity, event/check timestamps, relation and reliability; separately verify last-state and age",
+    "no_shortcut": "decode with persisted state/registry/q only; no raw counts/edges/history or temporal neighbor index",
+    "phase2": "TGN-style event dispatch/identity timing; preserve all valid event messages, avoid last-message batching loss; no repeated cumulative-evidence double count",
+    "phase3": "Flow predicts target deterministic memory parameters including uncertainty representation; RKN correction optional after same-codec evidence retention passes",
+    "no_claim": "Gaussian aggregated latent variance is not automatically calibrated relation probability or multimodal world belief"
+  }
+}

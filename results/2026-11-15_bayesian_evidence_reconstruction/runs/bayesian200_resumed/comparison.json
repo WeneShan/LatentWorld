@@ -1,0 +1,62 @@
+{
+  "baseline": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/lg_bayesian_evidence_20261113_132719",
+  "comparison_mode": "scaling",
+  "same_dataset_file_hashes": false,
+  "same_validation_file_hashes": true,
+  "old_train_preserved": true,
+  "same_frozen_topology_checkpoint": true,
+  "same_budget": false,
+  "baseline_train_scenes": 20,
+  "current_train_scenes": 200,
+  "baseline_updates": 4000,
+  "current_updates": 40000,
+  "capacity": "both N x 48 + q + registry",
+  "smoke_not_comparable": false,
+  "val": {
+    "whole_memory_accuracy": {
+      "baseline": 0.105,
+      "bayesian": 0.295
+    },
+    "attribute_tolerance_accuracy": {
+      "baseline": 0.6166333883149578,
+      "bayesian": 0.9183088809792517
+    },
+    "last_supported_accuracy": {
+      "baseline": 0.9656220157999826,
+      "bayesian": 0.997221981074746
+    },
+    "evidence_raw_mae": {
+      "baseline": [
+        0.3422839277806263,
+        0.112314508918536,
+        0.654719975041954
+      ],
+      "bayesian": [
+        0.10850998240012305,
+        0.04013188821598941,
+        0.20634816073316847
+      ]
+    },
+    "evidence_log_mae": {
+      "baseline": [
+        0.10868430057430094,
+        0.04998696666773289,
+        0.06596047241457097
+      ],
+      "bayesian": [
+        0.03604109907783623,
+        0.01613372780099008,
+        0.018833143295393096
+      ]
+    },
+    "joint_edge_attribute_recall": {
+      "baseline": 0.6165465752235437,
+      "bayesian": 0.9178748155221808
+    },
+    "whole_graph_accuracy": {
+      "baseline": 0.795,
+      "bayesian": 0.795
+    }
+  },
+  "scope": "single seed; validation-selected checkpoints, no test/generalization claim"
+}

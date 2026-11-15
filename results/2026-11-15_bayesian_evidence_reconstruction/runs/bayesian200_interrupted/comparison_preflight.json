@@ -1,0 +1,12 @@
+{
+  "comparison_mode": "scaling",
+  "same_dataset_file_hashes": false,
+  "same_validation_file_hashes": true,
+  "old_train_preserved": true,
+  "same_frozen_topology_checkpoint": true,
+  "same_budget": false,
+  "baseline_train_scenes": 20,
+  "current_train_scenes": 200,
+  "baseline_updates": 4000,
+  "current_updates": 40000
+}
