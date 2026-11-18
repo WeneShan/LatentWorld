@@ -1,16 +1,22 @@
 # LatentWorld
 
-研究目标：使用 SGM 生成器提供的动态环境数据，学习可保存图世界信息的连续表示，再探索用 Flow Matching 随新观测更新这种表示。
+## 四个物品的联合位置预测
 
-**当前完成的是 SGM Agent 图记忆的结构及关系证据保存／恢复实验。** 使用 LG-VAE 节点表示，并新增 Bayesian evidence aggregation。旧的 GLM、128×512 slots、Direct Reader 和其他实验分支保留供复核，不代表当前主线。
+从 SGM 生成的房屋和部分观测出发，程序逐步更新图记忆。编码器把结构和观测证据压缩为每节点 48 维连续表示。条件离散 Flow 从这份记忆中一次生成四个物品在下一时刻的位置。搜索时，模型在八个位置中选定一组，目标是一次找齐四件物品。[研究想法](joint_location_prediction_idea.md) · [评估协议](docs/JOINT_NEP_BENCHMARK_V2.md)
 
-**当前架构已选择 LG-VAE 节点表示。** 后续主线为“旧节点 latent＋新观测→条件 Flow→新节点 latent”；容量随节点数增长，固定总容量与非实体绑定槽位不再是主线约束。决定、接口边界和待实现步骤见[节点记忆架构](docs/LG_VAE_NODE_MEMORY.md)。
+2026-11-18 的正式版本使用 300 个训练场景、20 个验证场景和 20 个独立测试场景。允许检查 4 个位置时，Flow 实际找齐率为 **71.11%**，NEP 为 **47.78%**。测试记忆图的结构完全重建率为 **98.42%**，所有历史属性也同时达标的比例为 **12.75%**。[测试报告](results/2026-11-18_joint_location_flow_300/comparison_report.md)
 
-**最新结果（2026-11-15）：** 200 个训练场景、40,000 次有效更新后，属性容差准确率 **91.83%**，整张记忆正确率 **29.5%**，结构整图正确率 **79.5%**。表示为每节点 `24d 结构 + 12d 证据均值 + 12d log precision`，另外保存 registry 和 `q`。1 次/10 次确认的受控计数探针仍未通过，因此质量门为 false；**本轮 Bayesian 重建没有启动 Flow**。更早的短 Flow 诊断已完成但未通过，不代表在线更新成功。
+| 入口 | 内容 |
+|---|---|
+| [正式实验与复现步骤](results/2026-11-18_joint_location_flow_300/README.md) | 数据划分、运行命令、三种子结果、权重与校验方法 |
+| [版本下载](https://github.com/WeneShan/LatentWorld/releases/tag/joint-location-300-v1) | 训练、验证和测试数据，以及训练起点、最终模型、normalizer 和缓存 |
+| [实验配置](configs/joint_nep_300.json) · [训练入口](scripts/run_joint_benchmark.py) | 数据生成、记忆重建、NEP 与 Flow 训练、冻结选择及最终评估 |
+| [模型源码](src/latentworld/) · [第三方实现](vendor/) · [测试](tests/) | 编码器、关系证据、离散 Flow 和官方 NEP 适配 |
+| [实验归档](results/README.md) · [进展记录](STATUS.md) | 历史版本、诊断与原始指标 |
 
-## 最新实验结果
+## 历史实验 · 2026-11-15 关系证据重建
 
-[最新报告与原始指标：关系证据重建及 200 场景扩展](results/2026-11-15_bayesian_evidence_reconstruction/README.md)
+[报告与原始指标：关系证据重建及 200 场景扩展](results/2026-11-15_bayesian_evidence_reconstruction/README.md)
 
 | 方法 | 训练场景 / 更新 | 属性联合容差准确率 | 整张记忆正确率 |
 |---|---:|---:|---:|
@@ -35,7 +41,7 @@
 
 以上为同一 evaluation seed 1501、2,000 张验证图。延长训练和两轮 latent 蒸馏的 `best.pt` 均保留了更早的 48.30% 模型，不能把它算作新训练的收益。其他 decoder 诊断、80/80 oracle latent fitting 的适用边界、三组评估种子与完整曲线见报告。
 
-## 数据与表示
+## 关系证据重建的数据与表示
 
 ```text
 SGM Dynamic House Simulator
@@ -75,7 +81,7 @@ Decoder 额外使用节点数、行注册表及磁拉普拉斯参数 `q`，不�
 | `results/2026-11-13_graph_reconstruction/` | 报告、机器可读指标、曲线、历史源码快照 |
 | `results/2026-11-15_bayesian_evidence_reconstruction/` | 证据重建、200 场景扩展、中断及续训记录 |
 
-仓库包含代码、配置、许可证和小型结果文件。训练数据、缓存、模型权重与 latent tensor 留在本地集群；位置和哈希记录在实验 protocol/manifest 中。
+2026-11-15 及更早实验的大型文件按各自报告归档。本次 300 场景实验的数据和权重可从页面顶部的版本下载入口获取。
 
 ## 第三方实现
 

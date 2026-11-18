@@ -1,0 +1,8 @@
+{
+  "source": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/joint_nep_v2_3197751/codec_best.pt",
+  "scope": "full_window_codec",
+  "source_update": 38000,
+  "sha256": "da732e3b6cd0e147ad5194c18b7215f139bbf72425d8860fbf1c39a0923446bb",
+  "optimizer": "fresh AdamW",
+  "additional_updates": 80000
+}

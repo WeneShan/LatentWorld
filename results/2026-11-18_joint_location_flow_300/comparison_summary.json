@@ -1,0 +1,260 @@
+{
+  "paired_household_bootstrap": {
+    "unbiased_joint_Brier_delta_lower_better": {
+      "mean": -0.06515096921319245,
+      "ci95": [
+        -0.16030966760953455,
+        0.03662293821627374
+      ]
+    },
+    "accuracy_delta_higher_better": {
+      "mean": 0.00972222222222222,
+      "ci95": [
+        -0.03749999999999999,
+        0.05833333333333333
+      ]
+    },
+    "search2_delta": {
+      "mean": 0.03376678421692807,
+      "ci95": [
+        0.009502135451281982,
+        0.056151461402698034
+      ]
+    },
+    "search3_delta": {
+      "mean": 0.07786643098729665,
+      "ci95": [
+        0.044223781514287505,
+        0.11549837518213421
+      ]
+    },
+    "search4_delta": {
+      "mean": 0.12325158675935315,
+      "ci95": [
+        0.08075435060687698,
+        0.16747665248182647
+      ]
+    }
+  },
+  "per_seed": [
+    {
+      "nep_product": {
+        "contexts": 60,
+        "mean": {
+          "tv": 0.8003790836955991,
+          "tv_equal_sample_budget": 0.853403934651978,
+          "oracle_sample_tv_floor": 0.14022604796557628,
+          "marginal_accuracy": 0.525,
+          "brier": 0.6158307627869427,
+          "marginal_nll": 1.4576797852890262,
+          "joint_exact_top1": 0.3333333333333333,
+          "joint_brier": 0.8745352599915844,
+          "joint_brier_unbiased": 0.8745352599915844
+        },
+        "search": {
+          "2": {
+            "success": 0.3,
+            "expected_success": 0.357867599533278,
+            "regret": 0.09227477855719256,
+            "oracle_optimum": 0.4501423780904706
+          },
+          "3": {
+            "success": 0.36666666666666664,
+            "expected_success": 0.4518734519845776,
+            "regret": 0.11440818568920881,
+            "oracle_optimum": 0.5662816376737863
+          },
+          "4": {
+            "success": 0.48333333333333334,
+            "expected_success": 0.5232471353561972,
+            "regret": 0.17659308663781642,
+            "oracle_optimum": 0.6998402219940139
+          }
+        }
+      },
+      "latent_dfm": {
+        "contexts": 60,
+        "mean": {
+          "tv": 0.5141371015373809,
+          "tv_equal_sample_budget": 0.5141371015373809,
+          "oracle_sample_tv_floor": 0.14022604796557628,
+          "marginal_accuracy": 0.5416666666666666,
+          "brier": 0.6457324107487996,
+          "marginal_nll": 1.4449774939208675,
+          "joint_exact_top1": 0.35,
+          "joint_brier": 0.825200366973877,
+          "joint_brier_unbiased": 0.824514773490958
+        },
+        "search": {
+          "2": {
+            "success": 0.35,
+            "expected_success": 0.3924061687562617,
+            "regret": 0.057736209334208886,
+            "oracle_optimum": 0.4501423780904706
+          },
+          "3": {
+            "success": 0.5666666666666667,
+            "expected_success": 0.5251266473416165,
+            "regret": 0.04115499033216992,
+            "oracle_optimum": 0.5662816376737863
+          },
+          "4": {
+            "success": 0.7666666666666667,
+            "expected_success": 0.6621757474080628,
+            "regret": 0.0376644745859508,
+            "oracle_optimum": 0.6998402219940139
+          }
+        }
+      }
+    },
+    {
+      "nep_product": {
+        "contexts": 60,
+        "mean": {
+          "tv": 0.7922549857787722,
+          "tv_equal_sample_budget": 0.8451557968327538,
+          "oracle_sample_tv_floor": 0.1388860260371475,
+          "marginal_accuracy": 0.5333333333333333,
+          "brier": 0.6180572343223629,
+          "marginal_nll": 1.461968568446155,
+          "joint_exact_top1": 0.35,
+          "joint_brier": 0.8642337796020879,
+          "joint_brier_unbiased": 0.8642337796020879
+        },
+        "search": {
+          "2": {
+            "success": 0.3,
+            "expected_success": 0.3574496435092273,
+            "regret": 0.0926927345812432,
+            "oracle_optimum": 0.4501423780904706
+          },
+          "3": {
+            "success": 0.36666666666666664,
+            "expected_success": 0.4501849849572407,
+            "regret": 0.11609665271654569,
+            "oracle_optimum": 0.5662816376737863
+          },
+          "4": {
+            "success": 0.4666666666666667,
+            "expected_success": 0.525608522775502,
+            "regret": 0.17423169921851167,
+            "oracle_optimum": 0.6998402219940139
+          }
+        }
+      },
+      "latent_dfm": {
+        "contexts": 60,
+        "mean": {
+          "tv": 0.5071685111758122,
+          "tv_equal_sample_budget": 0.5071685111758122,
+          "oracle_sample_tv_floor": 0.1388860260371475,
+          "marginal_accuracy": 0.5583333333333333,
+          "brier": 0.5974853118260701,
+          "marginal_nll": 1.364140607499397,
+          "joint_exact_top1": 0.38333333333333336,
+          "joint_brier": 0.770864709218343,
+          "joint_brier_unbiased": 0.7700978408072661
+        },
+        "search": {
+          "2": {
+            "success": 0.36666666666666664,
+            "expected_success": 0.38853084140043326,
+            "regret": 0.06161153669003728,
+            "oracle_optimum": 0.4501423780904706
+          },
+          "3": {
+            "success": 0.5666666666666667,
+            "expected_success": 0.5261462250884116,
+            "regret": 0.04013541258537488,
+            "oracle_optimum": 0.5662816376737863
+          },
+          "4": {
+            "success": 0.7,
+            "expected_success": 0.6399153718739468,
+            "regret": 0.05992485012006699,
+            "oracle_optimum": 0.6998402219940139
+          }
+        }
+      }
+    },
+    {
+      "nep_product": {
+        "contexts": 60,
+        "mean": {
+          "tv": 0.7961259235718011,
+          "tv_equal_sample_budget": 0.8493831909430091,
+          "oracle_sample_tv_floor": 0.13674455446545342,
+          "marginal_accuracy": 0.5291666666666667,
+          "brier": 0.6234418568488012,
+          "marginal_nll": 1.4783082539340124,
+          "joint_exact_top1": 0.35,
+          "joint_brier": 0.8693762530858203,
+          "joint_brier_unbiased": 0.8693762530858203
+        },
+        "search": {
+          "2": {
+            "success": 0.3,
+            "expected_success": 0.3589355281306729,
+            "regret": 0.09120684995979768,
+            "oracle_optimum": 0.4501423780904706
+          },
+          "3": {
+            "success": 0.38333333333333336,
+            "expected_success": 0.4534059103230811,
+            "regret": 0.11287572735070533,
+            "oracle_optimum": 0.5662816376737863
+          },
+          "4": {
+            "success": 0.48333333333333334,
+            "expected_success": 0.537977830091944,
+            "regret": 0.16186239190206958,
+            "oracle_optimum": 0.6998402219940139
+          }
+        }
+      },
+      "latent_dfm": {
+        "contexts": 60,
+        "mean": {
+          "tv": 0.5196020664314072,
+          "tv_equal_sample_budget": 0.5196020664314072,
+          "oracle_sample_tv_floor": 0.13674455446545342,
+          "marginal_accuracy": 0.5166666666666667,
+          "brier": 0.6414639949798584,
+          "marginal_nll": 1.4469319166916839,
+          "joint_exact_top1": 0.3333333333333333,
+          "joint_brier": 0.8188073794047038,
+          "joint_brier_unbiased": 0.8180797707416911
+        },
+        "search": {
+          "2": {
+            "success": 0.35,
+            "expected_success": 0.39461611366726757,
+            "regret": 0.055526264423203076,
+            "oracle_optimum": 0.4501423780904706
+          },
+          "3": {
+            "success": 0.5333333333333333,
+            "expected_success": 0.5377907677967613,
+            "regret": 0.028490869877025107,
+            "oracle_optimum": 0.5662816376737863
+          },
+          "4": {
+            "success": 0.6666666666666666,
+            "expected_success": 0.6544971292196934,
+            "regret": 0.0453430927743204,
+            "oracle_optimum": 0.6998402219940139
+          }
+        }
+      }
+    }
+  ],
+  "notes": [
+    "NEP product is an explicit extension of NEP marginals, not an original joint NEP output.",
+    "Budgeted search is a nonadaptive set of inspections with world frozen during execution, not online replanning.",
+    "Full-history oracle defines TV; neither learned method receives the oracle or hidden family.",
+    "Sparse 4096-state empirical TV is not a primary ranking metric. Equal-sample NEP TV and oracle sampling floor are included.",
+    "Joint Brier uses an unbiased iid-sample estimator for DFM and exact product probabilities for NEP.",
+    "DFM sample estimates have Monte Carlo noise; 3 seeds and household-cluster CI are reported.",
+    "System comparison does not separately isolate representation, co-evidence, and generator contributions."
+  ]
+}

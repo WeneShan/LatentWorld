@@ -1,0 +1,12 @@
+{
+  "checkpoint_sha256": {
+    "codec_best.pt": "820142af7b0340380a01017a147b21bb49fef7d5a7d57b1449e4cf46e1049ecf",
+    "dfm_seed41_best.pt": "432d26cd163ac1c1998144913bb5d22acecaf7228f3484c972d063b970a744da",
+    "dfm_seed42_best.pt": "0ea564edb9b2b131582709c9bc1f73524e1eb777daeb3a76667a7691af9c436b",
+    "dfm_seed43_best.pt": "6fb76c7807fdf2dbb76b3cd83a87fbf9f1d5e596971e8dbb5742e7721cfe6c8f",
+    "nep_seed41/best.pt": "52c921c1827e82045933289ebd5194010f880b20cf8f17633dd6a70f99a6f2a9",
+    "nep_seed42/best.pt": "e2a66d2e434a9531b9858831fa1c851838be7fb8ccc1f5d2bfe1f2b6e7ccafc0",
+    "nep_seed43/best.pt": "ecd8adfc1c1833c7f3e6ebe4a1c79c9a4c9436f2d2795119251300831ce673ad"
+  },
+  "test_accessed": false
+}

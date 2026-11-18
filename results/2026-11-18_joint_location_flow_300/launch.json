@@ -1,0 +1,33 @@
+{
+  "job_step": "3204536.1",
+  "allocation_owner": "haoranzheng23",
+  "account": "yushanpan_fyp",
+  "partition": "gpu3090",
+  "node": "gpu3090n3",
+  "gpu": "RTX 3090 24 GB",
+  "allocated_gpus": 1,
+  "visible_gpus": 1,
+  "launch_command": [
+    "/usr/bin/srun",
+    "--overlap",
+    "--jobid=3204536",
+    "--nodes=1",
+    "--ntasks=1",
+    "--cpus-per-task=1",
+    "--gres=gpu:1",
+    "--job-name=lw-joint-300",
+    "/bin/bash",
+    "/gpfs/work/cpt/haoranzheng23/LatentWorld/scripts/run_joint_benchmark.sh",
+    "--config",
+    "/gpfs/work/cpt/haoranzheng23/LatentWorld/configs/joint_nep_300.json",
+    "--dataset",
+    "/gpfs/work/cpt/haoranzheng23/dataset/joint_nep_300_3204536",
+    "--output",
+    "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/joint_nep_300_3204536",
+    "--max-seconds",
+    "28800"
+  ],
+  "stdout": "/gpfs/work/cpt/haoranzheng23/LatentWorld/logs/joint_nep_300/3204536.out",
+  "stderr": "/gpfs/work/cpt/haoranzheng23/LatentWorld/logs/joint_nep_300/3204536.err",
+  "expected_report": "/gpfs/work/cpt/haoranzheng23/LatentWorld/runs/joint_nep_300_3204536/comparison_report.md"
+}

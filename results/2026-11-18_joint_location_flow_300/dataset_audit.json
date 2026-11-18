@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "single_object_marginal_max_error": 2.8449465006019636e-15,
+  "sgm_scene_sampler": true,
+  "sgm_move_object": true,
+  "sgm_agent_replay": true,
+  "dynamics": "Custom controlled extension, not original SGM evolver",
+  "test_training_access": false,
+  "nep_label_features": false,
+  "private_field_mutation_invariant": true,
+  "reused_households": 140,
+  "generated_households": 200
+}

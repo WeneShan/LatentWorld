@@ -2,7 +2,7 @@
   "repository": "https://github.com/asiraudin/LG-Flow",
   "commit": "89cb0e06eaf23ecede639a4f21bfc1001142ded9",
   "license": "MIT",
-  "scope": "Official models and graph transforms used by LatentWorld; not the full upstream distribution.",
+  "scope": "Upstream source tree with the local decoder changes below. The file digests cover the model and transform subset checked by the reconstruction runner.",
   "local_changes": [
     "models/decoder.py: add missing torch.nn.functional import",
     "models/decoder.py: resolve optional undirected nn.RMSNorm lazily for torch 2.3.1"

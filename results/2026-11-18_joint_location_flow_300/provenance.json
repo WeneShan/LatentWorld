@@ -1,0 +1,29 @@
+{
+  "sources": {
+    "scripts/run_joint_benchmark.py": "383b36cf848858314b45e10b19c1114614c8b047cde19b2356f880c26fbeac7c",
+    "scripts/collect_joint_benchmark.py": "af2eba260646ddf57da419e34d853c7bcc9f32939b538d19626a708ec8ad613a",
+    "scripts/train_joint_nep.py": "42fb1f36c0825a3f27d4f88f698a2b354d30b088d1a44c2f95fce5f7a6d802e9",
+    "src/latentworld/joint_benchmark.py": "d4c8227495135358c572aa6b07b8f888f5375a88a18cb9e04fd5de650f1b5d0e",
+    "src/latentworld/joint_pair_codec.py": "112ce941fec0d3b0b60c154af352be259957b7ed93e8d4855c701198913b7c9e",
+    "src/latentworld/joint_discrete_flow.py": "6f2fd7bd0e49353954e21c03da9c6419394499e42d203d6bdf9b69b77d9e9e6a",
+    "scripts/run_joint_location.py": "a770b667bc041e4c1231fc2d864e0580fb4eef784ec43a67ecc3af503a9d6c32",
+    "scripts/extract_sgm_agent_memory.py": "42ac23aef9b009b8494c1130c731f54a701708ec7839f0aac85d04ad5dd1a4e8",
+    "src/latentworld/sgm_worker.py": "874606b4c09c90ced3d6428b5fb5af6e4b397d7e69737d2e14546a91032d5610",
+    "src/latentworld/joint_codec.py": "c65dcef9bd5902082b07e263a86ae51ab4433c284e4190e36227fba46225c25d",
+    "src/latentworld/bayesian_evidence.py": "5ff93c01e90023608d63a8d200178a0617822a85d066586eea4f2ad7cc8bc723",
+    "src/latentworld/lg_evidence.py": "70749b5283036df1a399d095db26c717a742de2dc992721ad87c207e0c48de96",
+    "src/latentworld/lg_vae_sgm.py": "5161293cf7df61a629c44603de12083811a4056e3e2ad2da37e31a317a284606",
+    "src/latentworld/relation_evidence.py": "352e992bca6aa1e6bea4759b9a47fd7fcce19a9624266fd880d786c66ee6fc35",
+    "src/latentworld/common.py": "76c9edabbb338aeeb168dc60a98652ce7b8ded8c8790184ef3a9633c9297dbf1",
+    "vendor/sgm/memsearch/models.py": "7bda75505778d01e78fa5f984645893ce18b694854c37fe38fa4a40d79253fe6",
+    "vendor/sgm/memsearch/dataset.py": "09b8500003750f31782504772a96b9de2fc1dd4d81ca388a000885f0b14cb4ce",
+    "vendor/sgm/memsearch/agents.py": "fe16f17d271806a009222a4c61714b6379157ba64513c3e784b74eb7d667e65d",
+    "vendor/sgm/memsearch/scene.py": "692b0ad9b3945d1853618d2b17c4f2dcea2c95ea7d3ec8a220d5facb06a30204"
+  },
+  "job": "3204536",
+  "step": "1",
+  "config_hash": "16c4bae8f187b008066552adf025bf5f8a285b0736045d3e8376f96786403373",
+  "test_selection": "Model and calibration selected on val only; test evaluated once after all fits",
+  "comparison": "system-level; NEP uses explicit SGM memory, ours encodes richer public window evidence",
+  "no_claim": "Not an isolated causal attribution of all gains to Flow or latent compression"
+}

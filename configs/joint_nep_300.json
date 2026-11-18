@@ -1,0 +1,50 @@
+{
+  "schema": "sgm_joint_nep_v2",
+  "seed": 41,
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "train_scenes": 300,
+  "val_scenes": 20,
+  "test_scenes": 20,
+  "steps": 60,
+  "locations": 8,
+  "objects": 4,
+  "inspections_per_step": 2,
+  "redraw_probability": 0.2,
+  "exception_probability": 0.15,
+  "codec_updates": 80000,
+  "codec_batch": 4,
+  "codec_eval_every": 1000,
+  "prediction_updates": 20000,
+  "prediction_batch": 16,
+  "evaluate_every": 500,
+  "lr": 0.0002,
+  "nep_lr": 0.0001,
+  "early_stop_evaluations": 8,
+  "flow_width": 128,
+  "flow_layers": 4,
+  "flow_heads": 4,
+  "sampling_steps": 64,
+  "evaluation_samples": 1024,
+  "evaluation_times": [
+    10,
+    30,
+    60
+  ],
+  "search_budgets": [
+    2,
+    3,
+    4
+  ],
+  "codec_validation_scenes": 8,
+  "codec_validation_stride": 5,
+  "codec_checkpoint": "runs/joint_nep_v2_3197751/codec_best.pt",
+  "codec_protocol": "runs/joint_location_v1_20261116_0030/protocol.json",
+  "flow_revision": "11568d37f8d5a080e12aa7b5305d9c35ae07d136",
+  "extend_dataset": "../dataset/joint_nep_v2_20261116",
+  "codec_initialization": "full_window_codec",
+  "flow_start_policy": "after_codec_training"
+}

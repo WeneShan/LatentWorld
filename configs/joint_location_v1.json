@@ -1,0 +1,10 @@
+{
+  "schema": "sgm_joint_location_v1", "seed": 41,
+  "train_scenes": 64, "val_scenes": 16, "steps": 40,
+  "codec_updates": 20000, "probe_updates": 2000, "flow_updates": 10000,
+  "batch_graphs": 8, "flow_batch": 32, "lr": 0.0002,
+  "evaluate_every": 500, "flow_width": 128, "flow_layers": 4,
+  "flow_heads": 4, "sampling_steps": 64, "evaluation_samples": 2048,
+  "flow_revision": "11568d37f8d5a080e12aa7b5305d9c35ae07d136",
+  "checkpoint": "runs/lg_bayesian_evidence200_80k_20261115_224423/codec_best.pt"
+}

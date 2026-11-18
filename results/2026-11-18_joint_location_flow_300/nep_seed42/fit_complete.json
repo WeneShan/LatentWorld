@@ -1,0 +1,9 @@
+{
+  "test_accessed": false,
+  "seed": 42,
+  "steps": 8500,
+  "parameters": 173709,
+  "train_scenes": 300,
+  "model": "pinned official memsearch.models.HEAT + public reference features",
+  "model_sha256": "7bda75505778d01e78fa5f984645893ce18b694854c37fe38fa4a40d79253fe6"
+}

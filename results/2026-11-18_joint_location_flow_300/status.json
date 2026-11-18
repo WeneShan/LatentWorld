@@ -1,0 +1,22 @@
+{
+  "stage": "complete",
+  "elapsed": 11826.40314845927,
+  "test_accessed": true,
+  "flow_started": true,
+  "gate": {
+    "passed": false,
+    "checks": {
+      "whole_graph": true,
+      "dynamic_f1": true,
+      "edge_counts_age": false,
+      "co_counts": false,
+      "co_age": false,
+      "edge_last_status": true,
+      "co_known": true,
+      "positive_counts": false,
+      "permutation": true,
+      "serialization": true
+    }
+  },
+  "flow_start_policy": "after_codec_training"
+}

@@ -98,6 +98,22 @@ without RNG state replay their original seeded draw sequence; new checkpoints
 store sampler and Torch RNG states. The completed historical run resumed from
 13,500 and finished with 40,001 draws, one skip and 40,000 effective updates.
 
+## Extending the completed budget from 40k to 80k
+
+Use `configs/lg_bayesian_evidence_200_80k.json`,
+`--comparison-mode budget_extension`, and the completed 40k run as `--baseline`.
+Set `--resume-checkpoint` to that run's **codec_last.pt**, not its best checkpoint,
+and choose a new output directory. This continues 40,000 additional effective
+updates with the same 200 train / 5 val scenes, batch size, constant 2e-4 LR and
+500-step validation interval. Adam state and sampler RNG continue unchanged;
+the old best at update 39,500 remains eligible for checkpoint selection.
+
+Only `ae_updates` may change. Model/evidence/evaluation sources, input hashes,
+loss and tolerances must match. Ordinary resume still rejects a changed budget.
+The extension writes its provenance to `protocol.json:budget_extension` and
+continues to stop without launching Flow. If the new budget produces no better
+validation score, the carried checkpoint remains best; report that explicitly.
+
 ## Verification and reporting
 
 ```bash

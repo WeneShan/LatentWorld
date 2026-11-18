@@ -1,0 +1,28 @@
+{"stage": "nep_started", "seed": 43, "loss": 0.6896039247512817, "parameters": 173709}
+{"update": 500, "val_nll": 1.5819203853607178, "calibration": {"kind": "softmax_logit", "temperature": 1.5, "nll": 1.5819203853607178}, "elapsed": 13.320687277242541}
+{"update": 1000, "val_nll": 1.4984495639801025, "calibration": {"kind": "normalized_sigmoid", "temperature": 1.0, "nll": 1.4984495639801025}, "elapsed": 31.501412035897374}
+{"update": 1500, "val_nll": 1.484133005142212, "calibration": {"kind": "normalized_sigmoid", "temperature": 1.0, "nll": 1.484133005142212}, "elapsed": 43.77431193180382}
+{"update": 2000, "val_nll": 1.4630526304244995, "calibration": {"kind": "softmax_logit", "temperature": 1.5, "nll": 1.4630526304244995}, "elapsed": 56.19707516953349}
+{"update": 2500, "val_nll": 1.4547772407531738, "calibration": {"kind": "softmax_logit", "temperature": 1.5, "nll": 1.4547772407531738}, "elapsed": 68.78990351967514}
+{"update": 3000, "val_nll": 1.4517661333084106, "calibration": {"kind": "normalized_sigmoid", "temperature": 1.0, "nll": 1.4517661333084106}, "elapsed": 81.199796019122}
+{"update": 3500, "val_nll": 1.4489953517913818, "calibration": {"kind": "softmax_logit", "temperature": 1.5, "nll": 1.4489953517913818}, "elapsed": 93.51041182689369}
+{"update": 4000, "val_nll": 1.4514695405960083, "calibration": {"kind": "normalized_sigmoid", "temperature": 1.0, "nll": 1.4514695405960083}, "elapsed": 105.81886383146048}
+{"update": 4500, "val_nll": 1.4656753540039062, "calibration": {"kind": "normalized_sigmoid", "temperature": 1.0, "nll": 1.4656753540039062}, "elapsed": 118.18100183084607}
+{"update": 5000, "val_nll": 1.4505155086517334, "calibration": {"kind": "normalized_sigmoid", "temperature": 1.0, "nll": 1.4505155086517334}, "elapsed": 130.462462823838}
+{"update": 5500, "val_nll": 1.4500056505203247, "calibration": {"kind": "normalized_sigmoid", "temperature": 1.0, "nll": 1.4500056505203247}, "elapsed": 142.75274851731956}
+{"update": 6000, "val_nll": 1.448988914489746, "calibration": {"kind": "softmax_logit", "temperature": 1.5, "nll": 1.448988914489746}, "elapsed": 155.00062187202275}
+{"update": 6500, "val_nll": 1.4495755434036255, "calibration": {"kind": "normalized_sigmoid", "temperature": 1.0, "nll": 1.4495755434036255}, "elapsed": 167.2733115181327}
+{"update": 7000, "val_nll": 1.4487509727478027, "calibration": {"kind": "softmax_logit", "temperature": 1.5, "nll": 1.4487509727478027}, "elapsed": 179.59617240540683}
+{"update": 7500, "val_nll": 1.448830008506775, "calibration": {"kind": "softmax_logit", "temperature": 1.5, "nll": 1.448830008506775}, "elapsed": 191.9346133749932}
+{"update": 8000, "val_nll": 1.4516730308532715, "calibration": {"kind": "normalized_sigmoid", "temperature": 1.0, "nll": 1.4516730308532715}, "elapsed": 204.26538550667465}
+{"update": 8500, "val_nll": 1.4425086975097656, "calibration": {"kind": "softmax_logit", "temperature": 1.5, "nll": 1.4425086975097656}, "elapsed": 216.6550601515919}
+{"update": 9000, "val_nll": 1.4439772367477417, "calibration": {"kind": "normalized_sigmoid", "temperature": 1.0, "nll": 1.4439772367477417}, "elapsed": 229.04602007567883}
+{"update": 9500, "val_nll": 1.4469882249832153, "calibration": {"kind": "softmax_logit", "temperature": 1.5, "nll": 1.4469882249832153}, "elapsed": 241.40475489385426}
+{"update": 10000, "val_nll": 1.4445030689239502, "calibration": {"kind": "softmax_logit", "temperature": 1.5, "nll": 1.4445030689239502}, "elapsed": 253.75905745849013}
+{"update": 10500, "val_nll": 1.4488730430603027, "calibration": {"kind": "normalized_sigmoid", "temperature": 1.0, "nll": 1.4488730430603027}, "elapsed": 266.1987321600318}
+{"update": 11000, "val_nll": 1.453755259513855, "calibration": {"kind": "normalized_sigmoid", "temperature": 1.0, "nll": 1.453755259513855}, "elapsed": 278.55739061161876}
+{"update": 11500, "val_nll": 1.4609038829803467, "calibration": {"kind": "normalized_sigmoid", "temperature": 1.0, "nll": 1.4609038829803467}, "elapsed": 290.83100231550634}
+{"update": 12000, "val_nll": 1.447134017944336, "calibration": {"kind": "softmax_logit", "temperature": 1.5, "nll": 1.447134017944336}, "elapsed": 303.0999764986336}
+{"update": 12500, "val_nll": 1.4455217123031616, "calibration": {"kind": "normalized_sigmoid", "temperature": 1.0, "nll": 1.4455217123031616}, "elapsed": 315.3907236661762}
+{"stage": "val_predictions_complete", "contexts": 60, "test_accessed": false}
+{"stage": "test_predictions_complete", "contexts": 60, "test_accessed": true}

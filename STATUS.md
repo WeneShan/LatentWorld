@@ -1,4 +1,42 @@
-# Current status — 2026-11-15
+# Current status — 2026-11-18
+
+## 300 个训练场景的联合位置预测
+
+作业 `3204536.1` 已完成。重建训练增加 80,000 次更新，第 79,000 次更新的 checkpoint 被选中。冻结该编码器后，三个种子的 NEP 和离散 Flow 均已完成最终测试。测试集整图结构正确率 98.42%，全记忆达标率 12.75%。允许检查四个位置时，Flow 和 NEP 的实际找齐率分别为 71.11% 和 47.78%。[正式结果与复现](results/2026-11-18_joint_location_flow_300/README.md)
+
+## 已完成：仅延长训练预算至 80k
+
+用户要求将最新 200 场景重建训练预算加倍。step **3192862.4** 已 COMPLETED，
+exit 0，用时 **22分18秒**；gpu3090n1、单张 RTX 3090。本次仅查询完成结果，
+没有持续轮询，也没有启动新训练。
+
+从已完成的 update **40000 last checkpoint** 恢复模型、Adam 和抽样序列，
+继续至 **80000 次有效更新**；保留旧 best **39500** 参与同一指标的选择。
+200 train / 5 val、seed 41、batch 2、LR 2e-4、每 500 步验证、模型／损失／
+容差均保持不变；只增加更新预算，未重新采集数据，仍不启动 Flow。
+新增 `budget_extension` 校验仅允许增加 `ae_updates`；普通 resume 仍严格检查配置。
+38 项相关测试通过，GPU 及 checkpoint preflight 通过，原目录保持不变。
+
+按原定验证分数选中 **update 80000**，也是最后一步。相同 5 场景／200 快照上：
+属性联合容差 **91.83% → 95.15%**，整张记忆 **29.5% → 35.5%（71/200）**，
+最近支持状态 **99.72% → 99.80%**。支持／反对／年龄 MAE 分别降至
+**0.07485 / 0.03168 / 0.14204**。结构冻结，整图仍 **79.5%**，边 F1 **99.17%**。
+train 属性 **96.90%**、整张记忆 **44.26%**；保存后重载解码与冻结检查通过。
+
+同图计数 1/10 探针平均预测 **0.986 / 5.030**，仍为 **0/20** 对同时满足 ±1；
+比 40k 的高计数预测 5.346 更低估。干预子集属性 normal/zero/foreign 为
+**94.77% / 6.40% / 4.25%**，支持 decoder 依赖证据内容。codec gate 仍 false，
+没有启动 Flow，未访问 test。累计抽样 80001 次、有效更新 80000 次、跳过 1 次。
+训练曲线有波动，80k 选为 best 不足以证明继续加倍必然提高；按整张记忆单一指标
+的峰值为 61000 步 36%，该指标不是 checkpoint 选择规则。
+
+配置：`configs/lg_bayesian_evidence_200_80k.json`。
+脚本、实际 srun 命令、preflight、stdout/stderr：
+`runs/bayesian200_80k_launch_20261115_224423/`。
+新结果目录：`runs/lg_bayesian_evidence200_80k_20261115_224423/`。
+应用上限 90 分钟、Slurm step 上限 2 小时；实际在 22分18秒完成。
+
+## 已完成：40k 结果
 
 最新工作为 Bayesian evidence aggregation 的关系证据保存／恢复验证，代码与结果见[2026-11-15 归档](results/2026-11-15_bayesian_evidence_reconstruction/README.md)。之前的 SGM Agent 图记忆重建与 latent-refinement 结果见[历史归档](results/2026-11-13_graph_reconstruction/README.md)。
 
@@ -58,3 +96,51 @@ COMPLETED（exit 0，17分45秒，gpu3090n1 单 RTX 3090）。从原 last checkp
 - 当前表示是 N×24 加注册表/q，容量随节点数增长；历史属性保留与在线 Flow 更新仍未验证。
 
 旧状态记录见 [LEGACY_STATUS](docs/LEGACY_STATUS.md)。
+
+## 2026-11-16: Joint location v1 implementation and launch
+
+New staged pipeline: SGM native audit -> controlled two-object/four-location
+trajectories -> frozen 80k memory retest -> co-inspection evidence reconstruction
+-> hard preservation gate -> independent classifier and conditional discrete Flow.
+Details: `docs/JOINT_LOCATION_V1.md`; config: `configs/joint_location_v1.json`.
+23 tests passed. Smoke step 3192862.7 completed and correctly blocked Flow after
+only two training updates. The smoke result is not a reconstruction benchmark.
+Production step **3192862.8** started on gpu3090n1 (one RTX3090 in the existing
+yushanpan_fyp allocation); 64 train / 16 val trajectories, 40 steps; no test.
+Run: `runs/joint_location_v1_20261116_0030`. Logs:
+`logs/joint_location/20261116_0030.{out,err}`. Four-hour runtime bound.
+Flow may start only after every preservation gate passes; otherwise the run
+ends at `stopped_at_preservation_gate`. No continuous job polling requested.
+
+## 2026-11-16: SGM-derived joint benchmark versus NEP
+
+- Protocol: `docs/JOINT_NEP_BENCHMARK_V2.md`; locked defaults in
+  `configs/joint_nep_benchmark_v2.json`.
+- Dataset generated at `/gpfs/work/cpt/haoranzheng23/dataset/joint_nep_v2_20261116`:
+  100 train / 20 val / 20 test households, 60 forecast contexts each
+  (6000 / 1200 / 1200), four objects and eight furniture locations.
+- Four balanced controlled dynamics families have matched one-object marginals,
+  15% independent exceptions and identical local observation budgets. SGM provides
+  sampled houses, movement operations and explicit memory updates; the correlated
+  dynamics are an explicitly documented extension, not the original benchmark.
+- Added same-window cross-location co-evidence codec and generalized discrete
+  Flow to four categorical outputs. NEP imports the pinned official HEAT model
+  and featurizers, with documented public reference/candidate adaptation.
+- 15 targeted tests passed. GPU smoke **3192862.11** completed on gpu3090n1 and
+  correctly stopped before Flow after two codec updates. Data collection step
+  **3192862.12** completed in 5m18s; private-label mutation did not change NEP
+  features, and equal-marginal audit error was below 3e-15.
+- Production job **3197751** was submitted with
+  `scripts/run_joint_nep_v2.slurm`, account `gordonboateng_fyp`, QoS `1gpu`.
+  Scheduler confirmed RUNNING on gpu3090n3, one RTX3090, at 13:16 on Nov 16.
+  Run: `runs/joint_nep_v2_3197751`; stdout/stderr:
+  `logs/joint_nep_v2/3197751.{out,err}`. 12h allocation, 10h application bound.
+- Three training seeds per method, validation-only checkpoint selection, sealed
+  test evaluated after all selections. Flow is conditional on memory preservation
+  passing; a failure is reported without relaxing the gate.
+- Final outputs: `comparison_report.md`, `comparison_summary.json`, per-seed
+  comparisons and family breakdowns. Joint Brier is sample-bias corrected for
+  DFM; finite-budget set-search and household bootstrap accompany ordinary
+  location accuracy. Raw sparse empirical TV is diagnostic, not the main ranking.
+- No claim that LatentWorld beats NEP is made before this experiment completes;
+  any advantage is a system-level result, not an isolated Flow ablation.

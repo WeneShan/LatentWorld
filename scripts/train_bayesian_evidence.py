@@ -72,6 +72,18 @@ def comparison_contract(previous_protocol, protocol, old_audit, new_audit, mode=
                   protocol['config']['ae_updates'] > previous_protocol['config']['ae_updates'])
         if not (same_checkpoint and same_val and train_superset and same_recipe and same_models and same_contract and larger):
             raise ValueError('Scaling requires identical model/recipe/validation, inherited train data, and a larger budget')
+    if mode == 'budget_extension':
+        old_cfg, new_cfg = previous_protocol['config'], protocol['config']
+        same_recipe = ({k: v for k, v in old_cfg.items() if k != 'ae_updates'} ==
+                       {k: v for k, v in new_cfg.items() if k != 'ae_updates'})
+        files = ('src/latentworld/bayesian_evidence.py', 'src/latentworld/lg_evidence.py',
+                 'src/latentworld/relation_evidence.py', 'scripts/train_lg_evidence_flow.py')
+        same_models = all(protocol['code_sha256'][k] == previous_protocol['code_sha256'][k] for k in files)
+        same_contract = all(protocol[k] == previous_protocol[k] for k in
+                            ('representation', 'optimizer', 'loss', 'selection', 'tolerance'))
+        if not (same_files and same_checkpoint and same_recipe and same_models and same_contract and
+                new_cfg['ae_updates'] > old_cfg['ae_updates']):
+            raise ValueError('Budget extension requires identical data/model/recipe and only a larger ae_updates')
     return {'comparison_mode': mode, 'same_dataset_file_hashes': same_files,
             'same_validation_file_hashes': same_val, 'old_train_preserved': train_superset,
             'same_frozen_topology_checkpoint': same_checkpoint, 'same_budget': same_budget,
@@ -130,9 +142,16 @@ def restore_sampler(rng, checkpoint, pool_size, batch_graphs):
     return attempts, checkpoint.get('empty_batches_skipped', 0)
 
 
-def resume_contract(checkpoint, protocol, old_audit, new_audit):
+def resume_contract(checkpoint, protocol, old_audit, new_audit, allow_budget_extension=False):
     old = checkpoint['protocol']
-    for key in ('config', 'source_checkpoint_sha256', 'base_config', 'relations', 'representation',
+    old_cfg, new_cfg = old['config'], protocol['config']
+    if old_cfg != new_cfg:
+        budget_only = ({k: v for k, v in old_cfg.items() if k != 'ae_updates'} ==
+                       {k: v for k, v in new_cfg.items() if k != 'ae_updates'} and
+                       new_cfg['ae_updates'] > old_cfg['ae_updates'])
+        if not (allow_budget_extension and budget_only):
+            raise ValueError('Resume changed training contract: config')
+    for key in ('source_checkpoint_sha256', 'base_config', 'relations', 'representation',
                 'optimizer', 'loss', 'selection', 'tolerance'):
         if old[key] != protocol[key]:
             raise ValueError('Resume changed training contract: '+key)
@@ -151,6 +170,9 @@ def metric_score(metrics):
 
 
 def run(args):
+    extending = args.comparison_mode == 'budget_extension'
+    if extending and not args.resume_checkpoint:
+        raise ValueError('Budget extension requires a last checkpoint, not fresh initialization')
     cfg = json.loads(args.config.read_text())
     if args.smoke:
         cfg.update(train_scenes=2, val_scenes=2, steps=8, ae_updates=4, evaluate_every=2)
@@ -215,10 +237,14 @@ def run(args):
         checkpoint = torch.load(args.resume_checkpoint, map_location='cpu', weights_only=False)
         prior_audit = json.loads((args.resume_checkpoint.parent/'data_audit.json').read_text())
         new_audit = json.loads((args.output/'data_audit.json').read_text())
-        resume_contract(checkpoint, protocol, prior_audit, new_audit)
+        resume_contract(checkpoint, protocol, prior_audit, new_audit, allow_budget_extension=extending)
+        if extending and checkpoint['protocol']['config']['ae_updates'] != cfg['ae_updates']:
+            # Start an extension at the completed budget, never rewind to its best checkpoint.
+            if checkpoint['update'] != checkpoint['protocol']['config']['ae_updates']:
+                raise ValueError('Budget extension must start from the completed last update')
         best_path = args.resume_checkpoint.parent/'codec_best.pt'
         previous_best = torch.load(best_path, map_location='cpu', weights_only=False)
-        resume_contract(previous_best, protocol, prior_audit, new_audit)
+        resume_contract(previous_best, protocol, prior_audit, new_audit, allow_budget_extension=extending)
         if previous_best['update'] > checkpoint['update']:
             raise ValueError('Best checkpoint is from after the resume point')
         codec.load_state_dict(checkpoint['model'])
@@ -238,6 +264,15 @@ def run(args):
             'scope': 'same model/optimizer/data; bounded work after last checkpoint may be repeated'}
         write_json(args.output/'protocol.json', protocol)
         common.log(args.output, {'stage': 'resumed', 'update': step, 'carried_best_update': previous_best['update']})
+        if extending:
+            protocol['budget_extension'] = {
+                'comparison_baseline': str(args.baseline),
+                'previous_budget': json.loads((args.baseline/'protocol.json').read_text())['config']['ae_updates'],
+                'new_budget': cfg['ae_updates'], 'resume_update': step,
+                'remaining_updates_at_launch': cfg['ae_updates']-step,
+                'optimizer_policy': 'restore Adam moments and constant learning rate; no scheduler reset',
+                'selection_policy': 'carry previous best; replace only on better identical validation score'}
+            write_json(args.output/'protocol.json', protocol)
         del checkpoint, previous_best
 
     def payload(metrics=None):
@@ -331,7 +366,7 @@ if __name__ == '__main__':
     parser.add_argument('--device', default='cuda')
     parser.add_argument('--max-seconds', type=int, default=3600)
     parser.add_argument('--smoke', action='store_true')
-    parser.add_argument('--comparison-mode', choices=['matched', 'scaling'], default='matched')
+    parser.add_argument('--comparison-mode', choices=['matched', 'scaling', 'budget_extension'], default='matched')
     parser.add_argument('--resume-checkpoint', type=Path)
     args = parser.parse_args()
     common.START = time.monotonic()
