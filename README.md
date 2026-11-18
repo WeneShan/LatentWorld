@@ -1,18 +1,34 @@
 # LatentWorld
 
-## 四个物品的联合位置预测
+## 四个物品的联合位置预测与搜索
 
-从 SGM 生成的房屋和部分观测出发，程序逐步更新图记忆。编码器把结构和观测证据压缩为每节点 48 维连续表示。条件离散 Flow 从这份记忆中一次生成四个物品在下一时刻的位置。搜索时，模型在八个位置中选定一组，目标是一次找齐四件物品。[研究想法](joint_location_prediction_idea.md) · [评估协议](docs/JOINT_NEP_BENCHMARK_V2.md)
+SGM 程序把每一步的局部观测写入图记忆。LatentWorld 把图结构和观测证据编码为每节点 48 维的连续表示，再用条件离散 Flow 联合生成四件物品在下一时刻的位置。搜索时，模型从八个候选位置中一次选定要检查的地点，四件物品都在选定地点内即为成功。[研究想法](joint_location_prediction_idea.md) · [评估协议](docs/JOINT_NEP_BENCHMARK_V2.md)
 
-2026-11-18 的正式版本使用 300 个训练场景、20 个验证场景和 20 个独立测试场景。允许检查 4 个位置时，Flow 实际找齐率为 **71.11%**，NEP 为 **47.78%**。测试记忆图的结构完全重建率为 **98.42%**，所有历史属性也同时达标的比例为 **12.75%**。[测试报告](results/2026-11-18_joint_location_flow_300/comparison_report.md)
+### 300 场景实验结果
+
+本轮使用 300 个训练场景、20 个验证场景和 20 个独立测试场景。下表为三个训练种子在同一批 60 个测试时刻上的平均结果。NEP-product 将 SGM NEP 的单物品位置概率相乘，得到四件物品的联合分布。
+
+| 测试指标 | SGM NEP-product | LatentWorld |
+|---|---:|---:|
+| 单物品位置准确率 | 52.92% | 53.89% |
+| 联合 Brier 分数，越低越好 | 0.8694 | 0.8042 |
+| 检查 2 个位置，实际找齐率 | 30.00% | 35.56% |
+| 检查 3 个位置，实际找齐率 | 37.22% | 55.56% |
+| 检查 4 个位置，实际找齐率 | 47.78% | **71.11%** |
+
+检查四个位置时，实际找齐率提高了 **23.33 个百分点**。按真实条件分布评估同一批搜索决策，期望找齐率提高 **12.33 个百分点**，按场景配对的 95% 置信区间为 **+8.08 至 +16.75**。单物品准确率和联合 Brier 差值的区间均覆盖零。[正式测试报告](results/2026-11-18_joint_location_flow_300/comparison_report.md) · [逐种子统计](results/2026-11-18_joint_location_flow_300/comparison_summary.json)
+
+在 1,200 张测试记忆图中，**1,181 张（98.42%）**完整恢复了节点与关系，**153 张（12.75%）**还同时恢复了容差范围内的全部历史属性。验证集的计数和时间指标仍有未达标项。本轮按配置在重建训练结束后启动 Flow，测试其位置生成能力。[记忆重建指标](results/2026-11-18_joint_location_flow_300/test_memory_preservation.json) · [验证质量门](results/2026-11-18_joint_location_flow_300/preservation.json)
+
+### 下载与复现
 
 | 入口 | 内容 |
 |---|---|
-| [正式实验与复现步骤](results/2026-11-18_joint_location_flow_300/README.md) | 数据划分、运行命令、三种子结果、权重与校验方法 |
-| [版本下载](https://github.com/WeneShan/LatentWorld/releases/tag/joint-location-300-v1) | 训练、验证和测试数据，以及训练起点、最终模型、normalizer 和缓存 |
-| [实验配置](configs/joint_nep_300.json) · [训练入口](scripts/run_joint_benchmark.py) | 数据生成、记忆重建、NEP 与 Flow 训练、冻结选择及最终评估 |
-| [模型源码](src/latentworld/) · [第三方实现](vendor/) · [测试](tests/) | 编码器、关系证据、离散 Flow 和官方 NEP 适配 |
-| [实验归档](results/README.md) · [进展记录](STATUS.md) | 历史版本、诊断与原始指标 |
+| [下载完整实验结果 ZIP](https://github.com/WeneShan/LatentWorld/releases/download/joint-location-300-v1/sgm-joint-300-results.zip) | 39 个文件，包含测试报告、三个种子的验证与测试结果、重建指标、训练曲线和作业日志 |
+| [数据和模型](https://github.com/WeneShan/LatentWorld/releases/tag/joint-location-300-v1) | 完整数据划分、重建器、NEP 与 Flow 权重、归一化参数和缓存 |
+| [复现步骤](results/2026-11-18_joint_location_flow_300/README.md) · [实验配置](configs/joint_nep_300.json) | 环境、文件校验、训练与最终评估命令 |
+| [训练入口](scripts/run_joint_benchmark.py) · [模型源码](src/latentworld/) · [测试](tests/) | 数据生成、记忆重建与联合预测的实现 |
+| [实验归档](results/README.md) · [进展记录](STATUS.md) | 历史实验、诊断与原始指标 |
 
 ## 历史实验 · 2026-11-15 关系证据重建
 
