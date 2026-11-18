@@ -1,5 +1,13 @@
 # LatentWorld
 
+## 当前版本 · 连续图记忆与离散 Flow
+
+LatentWorld 从 SGM 生成的房屋和局部观测中构建连续图记忆，联合预测四件物品下一时刻的位置。实验代码位于 [joint-location-flow 分支](https://github.com/WeneShan/LatentWorld/tree/joint-location-flow)。
+
+在 300 个训练场景和 20 个独立测试场景的实验中，从八个候选位置中选四个检查，LatentWorld 实际找齐四件物品的比例为 **71.11%**，SGM NEP-product 为 **47.78%**，均为三个训练种子的平均值。逐种子结果、记忆重建指标与训练日志可直接下载。[正式测试报告](https://github.com/WeneShan/LatentWorld/blob/joint-location-300-v1/results/2026-11-18_joint_location_flow_300/comparison_report.md) · [下载结果 ZIP](https://github.com/WeneShan/LatentWorld/releases/download/joint-location-300-v1/sgm-joint-300-results.zip) · [数据、模型与复现步骤](https://github.com/WeneShan/LatentWorld/blob/joint-location-300-v1/results/2026-11-18_joint_location_flow_300/README.md)
+
+## 早期实现 · ELF-B 共享潜在记忆
+
 SGM 动态部分观测环境上的统一潜在记忆首版。一个 ELF-B 主干共享 `WRITE`、状态/历史读取与语言生成；主方法内部不维护实体绑定的图记忆。
 
 实施约定见 [PLAN.md](PLAN.md)。本仓库的实验以完整运行报告为准，代码存在或作业提交成功不等于实验通过。
