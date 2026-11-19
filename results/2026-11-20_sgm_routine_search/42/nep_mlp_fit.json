@@ -1,0 +1,9 @@
+{
+  "selected": 1500,
+  "val_joint_brier": 0.8752414811410676,
+  "calibration": {
+    "kind": "softmax_logit",
+    "temperature": 1.5,
+    "nll": 0.6262739300727844
+  }
+}

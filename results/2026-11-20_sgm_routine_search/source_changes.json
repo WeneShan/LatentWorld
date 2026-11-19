@@ -1,0 +1,15 @@
+{
+  "scripts/train_routine_nep.py": "34387edbff57c0e64a0d7d49c364b682dadb591f4a5223a2abffd13cc07b7703",
+  "scripts/routine_hms.py": "b85c44f9749b161f7f6413d8053a09b551259038d59210395ee662700738d25d",
+  "scripts/routine_sgm_heuristics.py": "29e1b44385ea1b0d73ec84db6c34a3862188250d60aff84b211e75a0cf31c9b8",
+  "scripts/finish_routine_paper_baselines.py": "3e19da5e6ecc49068265a79a5a2b02635b1e53dbed9aff54d8bab77f9d4a01fa",
+  "src/latentworld/routine_metrics.py": "adba113b2eb5cbcd25c596376e1be03bbe111f45a98c53d716840521e4d47354",
+  "scripts/run_routine_paper_baselines.sh": "20e0139cfb00aea5f1a994093a681b00b01308b17c256180c54a9173efd59da0",
+  "vendor/sgm/priors/detailed_prior_graph.pickle": "5be488749aad1e07738899f836b3e502d26a119b311c732b3c044c1067cfa6ab",
+  "vendor/sgm/memsearch/agents.py": "fe16f17d271806a009222a4c61714b6379157ba64513c3e784b74eb7d667e65d",
+  "vendor/sgm/memsearch/graphs.py": "a43ae4ded1073a80069fb7f3f70f368b4f06eb8cf05ca9ddc090f9a0ffe906bd",
+  "vendor/sgm/memsearch/models.py": "7bda75505778d01e78fa5f984645893ce18b694854c37fe38fa4a40d79253fe6",
+  "vendor/sgm/configs/model/gcn.yaml": "5ee8da8994867dc52ee526e6440214d1d51d291fcc1996c6c53ca91258fa5475",
+  "vendor/sgm/configs/model/mlp.yaml": "9b3df32aecf400a140b51389648fa5ca2a47742d66c3ddc4ba6cd4a5cf0a370a",
+  "docs/JOINT_ROUTINE_SEARCH.md": "2ef02e84a865738da8b0581e8890c3ba20477e2cb654829973687bd35398efb5"
+}

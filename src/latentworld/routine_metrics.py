@@ -1,7 +1,39 @@
 """Paired fixed-budget search with four targets and disjoint public site pairs."""
-from itertools import combinations
+from itertools import combinations, product
 import numpy as np
 from .routine_data import answer, private_house, public_house
+
+
+def _budget_plans(budget):
+    # With disjoint public site pairs a successful plan must inspect at least
+    # one site per object. Each additional check covers its other alternative.
+    bits = (np.arange(16)[:, None] >> np.arange(4)) & 1
+    plans = []
+    for single in combinations(range(4), 8-budget):
+        for values in product((0, 1), repeat=len(single)):
+            plans.append((bits[:, single] == values).all(axis=1))
+    return np.asarray(plans, dtype=np.int64)
+
+
+_PLANS = {budget: _budget_plans(budget) for budget in range(5, 8)}
+
+
+def optimal_success(probabilities):
+    """Expected Bayes success before seeing the outcome, given an exact law."""
+    p = np.asarray(probabilities, dtype=float)
+    if p.shape != (16,) or (p < 0).any() or not np.isclose(p.sum(), 1):
+        raise ValueError('Expected a probability distribution over 16 placements')
+    return {'expected4': float(p.max()), **{'expected'+str(b): float((plans @ p).max())
+                                            for b, plans in _PLANS.items()}}
+
+
+def budget_success(counts, true_index):
+    results = {}
+    for budget, plans in _PLANS.items():
+        mass = plans @ counts
+        best = mass == mass.max()
+        results['found'+str(budget)] = float(plans[best, true_index].mean())
+    return results
 
 
 def shuffle_objects(x, rng):
@@ -28,7 +60,7 @@ def score(x, truth):
     right = np.where(truth == 1, ones, n-ones)
     pairs = [brier(np.bincount(x[:, a]*2+x[:, b], minlength=4), truth[a]*2+truth[b])
              for a, b in combinations(range(q), 2)]
-    return dict(found4=float(best[key]/best.sum()), joint_brier=brier(counts, key),
+    return dict(found4=float(best[key]/best.sum()), **budget_success(counts, key), joint_brier=brier(counts, key),
                 pair_brier=float(np.mean(pairs)), single_top1=float(np.mean((right > n/2) + 0.5*(right == n/2))))
 
 

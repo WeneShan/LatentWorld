@@ -1,4 +1,4 @@
-"""SGM's HEAT edge predictor on the very same public alternatives and inspections."""
+"""SGM edge predictors on the same public alternatives and inspections."""
 import argparse
 from functools import lru_cache
 import os
@@ -8,7 +8,11 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 from torch_geometric.data import Batch, Data
-from train_joint_nep import model_for, calibrate, probabilities
+from train_joint_nep import calibrate, probabilities
+from memsearch.models import make_model
+from omegaconf import OmegaConf
+from types import SimpleNamespace
+from latentworld.common import SGM
 from latentworld.common import read_json, write_json
 from latentworld.medium_data import save_pt
 from latentworld.routine_data import (answer, evaluations, households, public_batch, role_history,
@@ -45,22 +49,22 @@ def batch(refs, cfg):
 
 
 @torch.no_grad()
-def forecast(model, refs, cfg):
+def forecast(model, refs, cfg, prepare=batch):
     model.eval()
     output = []
     for i in range(0, len(refs), 12):
         chunk = refs[i:i+12]
-        output.append(model(*batch(chunk, cfg)).reshape(len(chunk), 4, 2).cpu())
+        output.append(model(*prepare(chunk, cfg)).reshape(len(chunk), 4, 2).cpu())
     return torch.cat(output)
 
 
-def score(raw, refs, cal, cfg, seed, samples):
+def score(raw, refs, cal, cfg, seed, samples, method='nep'):
     results = []
     prob = probabilities(raw, cal).numpy()
     for (f, t), marginal in zip(refs, prob):
         rng = np.random.default_rng([seed, int(f.parent.name), t, 191])
         draws = (rng.random((samples, 4)) < marginal[:, 1]).astype(np.int64)
-        results.append(record(f, t, seed, 'nep', draws))
+        results.append(record(f, t, seed, method, draws))
     return results
 
 
@@ -75,11 +79,24 @@ def run(a):
     folder = a.run/str(a.seed)
     folder.mkdir(exist_ok=True)
     refs = evaluations(households(a.dataset, a.split, cfg), cfg)
-    example = graph_tape(refs[0][0])[0]
-    edge_width = example['edge_attr'].shape[-1] + 4*cfg['history'] + 1
-    model = model_for(dict(x=example['x'], edge_attr=torch.empty(1, edge_width)))
-    dest, resume = folder/'nep.pt', folder/'nep_last.pt'
-    if a.phase == 'fit' and not (folder/'nep_fit.json').exists():
+    name = a.method
+    prepare = batch
+    if name == 'hms_static':
+        from routine_hms import StaticHMS, batch as prepare
+        model = StaticHMS(a.run/'HMS').cuda()
+    else:
+        example = graph_tape(refs[0][0])[0]
+        edge_width = example['edge_attr'].shape[-1] + 4*cfg['history'] + 1
+        if name == 'nep':
+            from train_joint_nep import model_for
+            model = model_for(dict(x=example['x'], edge_attr=torch.empty(1, edge_width)))
+        else:
+            architecture = {'nep_mlp': 'mlp', 'nep_gcn': 'gcn'}[name]
+            model_cfg = OmegaConf.load(SGM/'configs/model'/f'{architecture}.yaml').model
+            model = make_model(model_cfg, SimpleNamespace(get_feature_size=lambda: example['x'].shape[1]),
+                               SimpleNamespace(get_feature_size=lambda: edge_width))
+    dest, resume = folder/(name+'.pt'), folder/(name+'_last.pt')
+    if a.phase == 'fit' and not (folder/(name+'_fit.json')).exists():
         train = households(a.dataset, 'train', cfg)
         opt = torch.optim.Adam(model.parameters(), lr=cfg['nep_lr'])
         start, best = 0, float('inf')
@@ -93,7 +110,7 @@ def run(a):
         for step in range(start+1, cfg['updates']+1):
             model.train()
             chunk = training_refs(train, cfg, a.seed, step)
-            prob = model(*batch(chunk, cfg)).reshape(len(chunk), 4, 2)
+            prob = model(*prepare(chunk, cfg)).reshape(len(chunk), 4, 2)
             y, soft = targets(chunk, cfg['redraw'], 'cuda')
             logits = torch.logit(prob.clamp(1e-6, 1-1e-6))
             kl = F.kl_div(logits.log_softmax(-1), soft, reduction='none').sum(-1).mean()
@@ -104,25 +121,25 @@ def run(a):
                 raise ValueError('Invalid NEP gradient')
             opt.step()
             if step == 1 or step % 250 == 0:
-                print('nep', step, 'loss', float(loss.detach()), flush=True)
+                print(name, step, 'loss', float(loss.detach()), flush=True)
             if step % cfg['validate_every'] and step != cfg['updates']:
                 continue
-            raw = forecast(model, refs, cfg)
+            raw = forecast(model, refs, cfg, prepare)
             cal = calibrate(raw, [{'y': torch.tensor(answer(f, t))} for f, t in refs])
-            scores = score(raw, refs, cal, cfg, a.seed, cfg['selection_samples'])
+            scores = score(raw, refs, cal, cfg, a.seed, cfg['selection_samples'], name)
             metric = float(np.mean([r['joint_brier'] for r in scores]))
             if metric < best:
                 best = metric
                 save_pt(dest, dict(model=model.state_dict(), step=step, val_joint_brier=best, calibration=cal))
             save_pt(resume, dict(model=model.state_dict(), opt=opt.state_dict(), step=step, best=best,
                                  cpu=torch.get_rng_state(), gpu=torch.cuda.get_rng_state()))
-            print('nep validation', step, metric, flush=True)
+            print(name, 'validation', step, metric, flush=True)
     ck = torch.load(dest, map_location='cpu')
     model.load_state_dict(ck['model'])
-    records = score(forecast(model, refs, cfg), refs, ck['calibration'], cfg, a.seed, cfg['evaluation_samples'])
-    write_json(folder/('nep_'+a.split+'.json.gz'), records)
+    records = score(forecast(model, refs, cfg, prepare), refs, ck['calibration'], cfg, a.seed, cfg['evaluation_samples'], name)
+    write_json(folder/(name+'_'+a.split+'.json.gz'), records)
     if a.phase == 'fit':
-        write_json(folder/'nep_fit.json', dict(selected=ck['step'], val_joint_brier=ck['val_joint_brier'],
+        write_json(folder/(name+'_fit.json'), dict(selected=ck['step'], val_joint_brier=ck['val_joint_brier'],
                                                calibration=ck['calibration']))
 
 
@@ -132,6 +149,6 @@ if __name__ == '__main__':
     for name in ('config','dataset','run'):
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--split', choices=('val','test'), default='val')
-    p.add_argument('--method', choices=('nep',), default='nep')
+    p.add_argument('--method', choices=('nep','nep_mlp','nep_gcn','hms_static'), default='nep')
     p.add_argument('--seed', type=int, required=True)
     run(p.parse_args())

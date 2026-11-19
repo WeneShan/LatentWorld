@@ -1,0 +1,7 @@
+{
+  "configs/joint_routines.json": "6fae2fc70f337fbe4b6a819e2c1eb69a50ffcf359165598796fe2f8dce9842f4",
+  "scripts/collect_joint_medium.py": "e857783890e99570a463dc63acfb2451b54c0b746ce4d5ae9e25eec9ecfc7456",
+  "src/latentworld/household_routines.py": "7b8602df3a232ce1abbd47734a5d30e863676139f2068c0a3e72759ba59bebe4",
+  "scripts/collect_joint_benchmark.py": "f5d04a58bff5c8e6370a0c2d530d524e85d2321b84f62b533389795ad3fcb3e1",
+  "scripts/extract_sgm_agent_memory.py": "42ac23aef9b009b8494c1130c731f54a701708ec7839f0aac85d04ad5dd1a4e8"
+}

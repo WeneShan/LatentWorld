@@ -1,0 +1,7 @@
+{
+  "schema": "joint_medium_native_motion_v1",
+  "arms": ["native"],
+  "query_policy": "public_groups",
+  "native_transition": true,
+  "methods": ["flow", "nep"]
+}

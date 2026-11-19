@@ -1,0 +1,10 @@
+{
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "test_households": 96,
+  "decisions_per_method": 1728,
+  "matched_original_records": true
+}

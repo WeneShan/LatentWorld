@@ -1,0 +1,9 @@
+{
+  "selected": 3000,
+  "val_joint_brier": 0.9391246255446623,
+  "calibration": {
+    "kind": "normalized_sigmoid",
+    "temperature": 4.0,
+    "nll": 0.6939650774002075
+  }
+}

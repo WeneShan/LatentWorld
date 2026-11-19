@@ -1,0 +1,19 @@
+{
+  "schema": "joint_medium_controlled_v2",
+  "arms": ["controlled"],
+  "query_policy": "public_groups",
+  "sites": 16, "objects": 32, "rooms": 4, "per_room": 4, "initial_per_site": 2,
+  "capacity": 6, "steps": 60, "inspections": 4, "redraw": 0.2, "exception": 0.15,
+  "train": 600, "val": 80, "test": 200, "pilot_train": 24, "pilot_val": 8,
+  "offsets": {"pilot_train": 3100000, "pilot_val": 3200000, "train": 4100000, "val": 4200000, "test": 4300000},
+  "query_seed": 7351, "seeds": [41,42,43], "query_sizes": [4,8], "budgets": [4,6,8], "times": [10,30,60],
+  "co_caps": [512,384,128], "unknown_cap": 128,
+  "head_updates": 4000, "encoder_updates": 36000, "prediction_updates": 80000,
+  "pilot_head_updates": 100, "pilot_encoder_updates": 900, "pilot_prediction_updates": 1000,
+  "memory_batch": 4, "prediction_batch": 16, "lr": 0.0002, "nep_lr": 0.0001, "encoder_lr": 0.00002,
+  "memory_validate_every": 2000, "joint_validate_every": 4000, "patience": 8,
+  "selection_samples": 256, "evaluation_samples": 1024, "sampling_steps": 64,
+  "protocol": "runs/joint_location_v1_20261116_0030/protocol.json",
+  "codec": "runs/task_joint_3206127/memory_best.pt",
+  "normalizer": "runs/full_inspection_3204536/normalizer.pt"
+}

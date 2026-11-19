@@ -1,0 +1,106 @@
+{
+  "protocol": "9b3fda959007a4fdb40c9824a53052ab0ca918cbcb134df349cde2ada6575516",
+  "original_lock": "740ad31a20c368e3289e3b7c200d94e9c1288e8300a97e7cbb022ef56d38da04",
+  "hms_revision": "06d24fefdfd91980d08479471a4f5a02402f1631",
+  "sources": {
+    "scripts/train_routine_nep.py": "34387edbff57c0e64a0d7d49c364b682dadb591f4a5223a2abffd13cc07b7703",
+    "scripts/routine_hms.py": "b85c44f9749b161f7f6413d8053a09b551259038d59210395ee662700738d25d",
+    "scripts/routine_sgm_heuristics.py": "29e1b44385ea1b0d73ec84db6c34a3862188250d60aff84b211e75a0cf31c9b8",
+    "scripts/finish_routine_paper_baselines.py": "3e19da5e6ecc49068265a79a5a2b02635b1e53dbed9aff54d8bab77f9d4a01fa",
+    "src/latentworld/routine_metrics.py": "adba113b2eb5cbcd25c596376e1be03bbe111f45a98c53d716840521e4d47354",
+    "scripts/run_routine_paper_baselines.sh": "20e0139cfb00aea5f1a994093a681b00b01308b17c256180c54a9173efd59da0",
+    "vendor/sgm/priors/detailed_prior_graph.pickle": "5be488749aad1e07738899f836b3e502d26a119b311c732b3c044c1067cfa6ab"
+  },
+  "checkpoints": {
+    "41/nep_mlp": {
+      "selected": 1500,
+      "val_joint_brier": 0.865666700708061,
+      "calibration": {
+        "kind": "softmax_logit",
+        "temperature": 1.5,
+        "nll": 0.6262151598930359
+      },
+      "sha256": "a97633fd268cb6546259862757353a771a215217a27bed0daae2348d357b282f"
+    },
+    "41/nep_gcn": {
+      "selected": 1500,
+      "val_joint_brier": 0.8560338371459694,
+      "calibration": {
+        "kind": "softmax_logit",
+        "temperature": 1.5,
+        "nll": 0.6101637482643127
+      },
+      "sha256": "93c30c103f43f2dd6cf7ffcb1308211440ca959e46e2aacfe91fa31791f419ea"
+    },
+    "41/hms_static": {
+      "selected": 750,
+      "val_joint_brier": 0.934048202614379,
+      "calibration": {
+        "kind": "normalized_sigmoid",
+        "temperature": 1.0,
+        "nll": 0.6922872066497803
+      },
+      "sha256": "090234f2ac7f0d4e49d4faf1da795df0f1a488f5af755fd35c257f55e3a93348"
+    },
+    "42/nep_mlp": {
+      "selected": 1500,
+      "val_joint_brier": 0.8752414811410676,
+      "calibration": {
+        "kind": "softmax_logit",
+        "temperature": 1.5,
+        "nll": 0.6262739300727844
+      },
+      "sha256": "dc29ff0adc044b864022dd45c899c124c552eaaf6be489083cca3938c62f98c6"
+    },
+    "42/nep_gcn": {
+      "selected": 1500,
+      "val_joint_brier": 0.8493761914488017,
+      "calibration": {
+        "kind": "softmax_logit",
+        "temperature": 1.0,
+        "nll": 0.6010361909866333
+      },
+      "sha256": "d7b99a728d34d3651ff97559d4258a7339a93491d200056b8e5781906fd80912"
+    },
+    "42/hms_static": {
+      "selected": 3000,
+      "val_joint_brier": 0.9391246255446623,
+      "calibration": {
+        "kind": "normalized_sigmoid",
+        "temperature": 4.0,
+        "nll": 0.6939650774002075
+      },
+      "sha256": "7d2b56c0c2ae3ed842962b1a777c39856eec0703e4d70c16545729efcd743e21"
+    },
+    "43/nep_mlp": {
+      "selected": 1500,
+      "val_joint_brier": 0.8316259446486929,
+      "calibration": {
+        "kind": "softmax_logit",
+        "temperature": 1.0,
+        "nll": 0.596082329750061
+      },
+      "sha256": "9e7a8505bd4b9490e297917f89411ef36bf56e066ab60ef47a497fdae329ba6f"
+    },
+    "43/nep_gcn": {
+      "selected": 1500,
+      "val_joint_brier": 0.8564682904411764,
+      "calibration": {
+        "kind": "softmax_logit",
+        "temperature": 1.5,
+        "nll": 0.6092697978019714
+      },
+      "sha256": "d617092982d16cb92efa26202dc71ea8a00a317b928c48f28926e0a04c6d6335"
+    },
+    "43/hms_static": {
+      "selected": 750,
+      "val_joint_brier": 0.9335199227260349,
+      "calibration": {
+        "kind": "normalized_sigmoid",
+        "temperature": 4.0,
+        "nll": 0.6931556463241577
+      },
+      "sha256": "1275e79a3687f6ce2341b7b747d85f85835b74803f5025e231214b1d9c366e43"
+    }
+  }
+}

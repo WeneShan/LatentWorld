@@ -4,7 +4,7 @@ import torch
 
 from latentworld.household_routines import HouseholdRoutines, training_marginals
 from latentworld.routine_flow import RoutineForecaster, objective, sample
-from latentworld.routine_metrics import score, shuffle_objects
+from latentworld.routine_metrics import optimal_success, score, shuffle_objects
 from latentworld.routine_data import teacher
 
 
@@ -46,7 +46,12 @@ def test_matched_marginals_and_exact_search_decision():
     np.testing.assert_array_equal(x.sum(0), z.sum(0))
     assert score(x, x[0])['found4'] == .5
     independent = np.tile(np.asarray(list(np.ndindex(2, 2, 2, 2))), (64, 1))
-    assert score(independent, x[0])['found4'] == 1/16
+    budgets = [4, 5, 6, 7]
+    observed = score(independent, x[0])
+    assert [observed['found'+str(b)] for b in budgets] == [1/16, 1/8, 1/4, 1/2]
+    p = np.zeros(16)
+    p[[0,15]] = .5
+    assert list(optimal_success(p).values()) == [.5] * 4
 
 
 def test_model_has_no_teacher_input_and_is_invariant_to_public_alternative_names():

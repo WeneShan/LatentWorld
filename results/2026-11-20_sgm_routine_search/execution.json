@@ -1,0 +1,25 @@
+{
+  "parent_run": "joint_routines_20261119_183057",
+  "comparison_run": "sgm_paper_routines_20261120_0009",
+  "original_experiment_step": "3207461.20",
+  "slurm_steps": [
+    "3207461.21|FAILED|1:0|00:00:20|gpu3090n1",
+    "3207461.22|FAILED|2:0|00:11:10|gpu3090n1",
+    "3207461.23|COMPLETED|0:0|00:07:33|gpu3090n1"
+  ],
+  "allocated_gpu": "1 x RTX 3090",
+  "evaluation_step": "3207461.23",
+  "training_seeds": [
+    41,
+    42,
+    43
+  ],
+  "resumed_from_saved_fits": true,
+  "scenes": {
+    "train": 96,
+    "val": 24,
+    "test": 96
+  },
+  "official_hms_commit": "06d24fefdfd91980d08479471a4f5a02402f1631",
+  "parent_source_commit": "7be2b63935a9d1e756ea47c1bf3703bda845c685"
+}
