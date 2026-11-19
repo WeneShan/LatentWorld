@@ -51,6 +51,53 @@ def test_pair_decoder_is_equivariant_to_simultaneous_object_location_swap():
     assert torch.allclose(p[:,[0,2,1,3,4,5]],q,atol=1e-6)
 
 
+def test_complete_inspections_use_world_clock_and_keep_negative_only_pairs():
+    from latentworld.joint_evidence import object_key
+    locs = ['L0', 'L1', 'L2']
+    context = {'nodes': [{'id': loc, 'type': 'furniture'} for loc in locs], 'edges': []}
+    objects = [{'description': name, 'category': 'cup'} for name in ('A', 'B')]
+    a, b = map(object_key, objects)
+    def scan(t, site, items):
+        return dict(event_id=str(t), time=t, location=site, exhaustive=True,
+                    detection_probability=1., records=[dict(x, relation='under') for x in items])
+    first = [scan(1, 'L0', []), scan(2, 'L1', [objects[0]])]
+    second = [scan(3, 'L2', []), scan(4, 'L0', objects)]
+    m, rev = [WindowEvidence(context, objects, locs, full_inspection=True) for _ in range(2)]
+    for i, events in enumerate([first, second]):
+        m.window(events)
+        rev.window(events[::-1])
+        assert m.snapshot() == rev.snapshot() and m.co_snapshot() == rev.co_snapshot()
+        assert m.absence_only() == rev.absence_only()
+        assert not m.window(events[::-1])
+        if i == 0:
+            assert set(m.absence_only()) == {('L0', a, 1, 0), ('L0', b, 1, 0), ('L1', b, 1, 0)}
+            assert m.snapshot()['node_features']['L0'][1] == m.snapshot()['node_features']['L1'][1] == 0
+    e = m.snapshot()['edges']
+    assert e['L0', a, 'under'] == e['L0', b, 'under'] == [1, 1, 0, 1]
+    assert e['L1', a, 'under'] == [1, 0, 1, 1]
+    assert set(m.absence_only()) == {('L1', b, 1, 1), ('L2', a, 1, 0), ('L2', b, 1, 0)}
+    invalid = copy.deepcopy(first)
+    invalid[0]['records'] = objects
+    with pytest.raises(ValueError, match='Conflicting'):
+        m.window(invalid)
+
+
+def test_absence_factors_enter_encoder_without_graph_edges_and_batch_offsets():
+    from torch_geometric.data import Batch, Data
+    from latentworld.bayesian_evidence import RelationBayesianEncoder
+    encoder = RelationBayesianEncoder(8, 2)
+    empty = Data(num_nodes=3, edge_index=torch.empty(2, 0, dtype=torch.long),
+                 edge_labels=torch.empty(0, dtype=torch.long), history_valid=torch.empty(0, dtype=torch.bool),
+                 history=torch.empty(0, 4), absence_index=torch.tensor([[0], [2]]),
+                 absence_history=torch.tensor([[0., np.log(2), 0., 0.]], dtype=torch.float32))
+    batch = Batch.from_data_list([empty, empty])
+    assert batch.absence_index.tolist() == [[0, 3], [2, 5]]
+    mean, logp = encoder(torch.randn(6, 8), batch)
+    assert (logp[[0, 2, 3, 5]] > 0).all() and (logp[[1, 4]] == 0).all()
+    mean.sum().backward()
+    assert encoder.network[0].weight.grad.abs().sum() > 0
+
+
 def test_four_object_eight_location_sampler_and_permutation():
     torch.manual_seed(2);model=LocationModel(dim=60,width=16,layers=1,heads=2)
     b={'memory':torch.randn(2,14,60),'mask':torch.ones(2,14,dtype=torch.bool),

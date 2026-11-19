@@ -1,0 +1,18 @@
+{
+  "k": 512,
+  "val_joint_brier": {
+    "8": 1.2445443110210908,
+    "32": 1.089147311777816,
+    "128": 1.009089282847147,
+    "512": 0.9875197930703314
+  },
+  "codec_sha256": "820142af7b0340380a01017a147b21bb49fef7d5a7d57b1449e4cf46e1049ecf",
+  "existing_test_results_previously_published": true,
+  "selection_splits": [
+    "train",
+    "val"
+  ],
+  "train_contexts": 18000,
+  "validation_contexts": 1200,
+  "manifest_sha256": "d13ba4f95b7656d53e9e6479d1e90a4ef41a8350292e75d38a8890c6194b5f71"
+}

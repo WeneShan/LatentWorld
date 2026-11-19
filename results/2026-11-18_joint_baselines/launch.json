@@ -1,0 +1,17 @@
+{
+  "slurm_step": "3204536.2",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:03:10",
+  "node": "gpu3090n3",
+  "allocated_gpu": 1,
+  "visible_gpu": "1 x RTX 3090",
+  "command": "srun --overlap --jobid=3204536 --nodes=1 --ntasks=1 --cpus-per-task=1 --gres=gpu:1 --time=00:40:00 --job-name=lw-baselines .venv/bin/python -u scripts/compare_joint_baselines.py --dataset ../dataset/joint_nep_300_3204536 --run runs/joint_nep_300_3204536 --output runs/joint_baselines_3204536_20261118",
+  "stdout": "logs/joint_baselines/3204536_20261118.out",
+  "stderr": "logs/joint_baselines/3204536_20261118.err",
+  "source_sha256": {
+    "scripts/compare_joint_baselines.py": "300050ae7c5a7b6ffb2ee55af8a2e7aaceac5597eb9155d1f36301970fa6a13a",
+    "src/latentworld/joint_baselines.py": "2d56c51b52a095dd901563fe99cd7abe17e1259de97a377df98f217542f81a8f",
+    "src/latentworld/joint_benchmark.py": "d4c8227495135358c572aa6b07b8f888f5375a88a18cb9e04fd5de650f1b5d0e"
+  }
+}

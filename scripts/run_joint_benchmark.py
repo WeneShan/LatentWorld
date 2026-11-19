@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import random
+import shutil
 import subprocess
 import sys
 import time
@@ -17,19 +18,39 @@ import torch
 from latentworld.common import read_json,write_json,digest,SGM_PYTHON,worker_environment
 from latentworld.joint_pair_codec import WindowCodec,tensorize_window
 from latentworld.joint_discrete_flow import LocationModel,loss as flow_loss,sample as flow_sample
-from latentworld.joint_benchmark import configurations,report_distribution,product_joint,unbiased_sample_brier
+from latentworld.joint_benchmark import WindowEvidence,configurations,report_distribution,product_joint,unbiased_sample_brier
 from run_joint_location import batch,evaluate,save
 
 
-def load_rows(dataset,manifest,split,protocol):
+def load_rows(dataset,manifest,split,protocol, *, full_inspection=False, times=None):
     cache={};rows=[]
     for ent in manifest['splits'][split]:
         path=dataset/(ent['prefix']+'.memory.pt')
         if hashlib.sha256(path.read_bytes()).hexdigest()!=ent['memory_hash']:raise ValueError('Memory changed')
         labels=read_json(dataset/(ent['prefix']+'.labels.json.gz'))
         if digest(labels)!=ent['labels_hash']:raise ValueError('Labels changed')
-        for raw,label in zip(torch.load(path,weights_only=False),labels['steps']):
+        snapshots = torch.load(path,weights_only=False)
+        if len(snapshots) != len(labels['steps']):
+            raise ValueError('Incomplete memory trajectory')
+        if full_inspection:
+            public = read_json(dataset/(ent['prefix']+'.public.json.gz'))
+            if digest(public) != ent['public_hash'] or len(public['windows']) != len(snapshots):
+                raise ValueError('Public inspection tape mismatch')
+            memory = WindowEvidence(public['context'], public['objects'], public['candidates'], full_inspection=True)
+        for offset, (raw,label) in enumerate(zip(snapshots,labels['steps'])):
             assert raw['step']==label['time'] and label['target_time']==raw['step']+1
+            if full_inspection:
+                if raw['scene'] != public['seed'] or raw['step'] != offset + 1:
+                    raise ValueError('Inspection tape and snapshot are not aligned')
+                events = [public['steps'][i]['observation'] for i in public['windows'][offset]]
+                if not memory.window(events):
+                    raise ValueError('Duplicate world step')
+                if times is not None and raw["step"] not in times:
+                    continue
+                raw = dict(raw, evidence=memory.snapshot(), co_observation=memory.co_snapshot(),
+                           absence_only=memory.absence_only())
+            if times is not None and raw["step"] not in times:
+                continue
             row=tensorize_window(raw,protocol['relations'],protocol['base_config'],cache)
             # No hidden family/regime/oracle is used by encode or forward.
             # The training objective only needs target positions, not 4096 oracle probabilities per row.
@@ -38,9 +59,9 @@ def load_rows(dataset,manifest,split,protocol):
     return rows
 
 
-def condition_batch(rows,device,augment=False,include_targets=True):
+def condition_batch(rows,device,augment=False,include_targets=True,include_teacher=False):
     n=max(len(r['z']) for r in rows);memory=torch.zeros(len(rows),n,60,device=device)
-    mask=torch.zeros(len(rows),n,device=device,dtype=torch.bool);objects=[];candidates=[];ys=[]
+    mask=torch.zeros(len(rows),n,device=device,dtype=torch.bool);objects=[];candidates=[];ys=[];teachers=[]
     for i,r in enumerate(rows):
         z=r['z'].to(device);memory[i,:len(z),:48]=z;mask[i,:len(z)]=True
         # Public registry coordinates, identical to NEP's 12 input channels.
@@ -49,9 +70,11 @@ def condition_batch(rows,device,augment=False,include_targets=True):
         perm=torch.randperm(8).tolist() if augment else list(range(8));inv=np.argsort(perm)
         op=torch.randperm(4).tolist() if augment else list(range(4))
         candidates.append([r['candidate_indices'][j] for j in perm]);objects.append([r['object_indices'][j] for j in op])
+        if include_teacher:teachers.append(torch.as_tensor(r["teacher"])[op][:,perm])
         if include_targets:ys.append([int(inv[r['label']['target_locations'][j]]) for j in op])
     result={'memory':memory,'mask':mask,'objects':torch.tensor(objects,device=device),
        'candidates':torch.tensor(candidates,device=device)}
+    if include_teacher:result['teacher']=torch.stack(teachers).to(device=device,dtype=memory.dtype)
     if include_targets:result['y']=torch.tensor(ys,device=device)
     return result
 
@@ -188,6 +211,7 @@ def main(a):
         dst=a.output/'source_snapshot'/source.relative_to(ROOT);dst.parent.mkdir(parents=True,exist_ok=True);dst.write_bytes(source.read_bytes())
     write_json(a.output/'provenance.json',{'sources':{str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sources},
        'job':os.environ.get('SLURM_JOB_ID'),'step':os.environ.get('SLURM_STEP_ID'),'config_hash':digest(cfg),
+       'full_inspection_evidence':a.full_inspection_evidence,
        'test_selection':'Model and calibration selected on val only; test evaluated once after all fits',
        'comparison':'system-level; NEP uses explicit SGM memory, ours encodes richer public window evidence',
        'no_claim':'Not an isolated causal attribution of all gains to Flow or latent compression'})
@@ -207,8 +231,32 @@ def main(a):
           '--output',str(a.dataset)],env=worker_environment(),check=True)
     manifest=read_json(a.dataset/'manifest.json')
     if manifest['config']!=cfg or not read_json(a.dataset/'audit.json')['passed']:raise ValueError('Dataset/config mismatch')
-    status('nep_training',test_accessed=False,flow_started=False)
-    for seed in cfg['seeds']:nep(seed,'fit')
+    write_json(a.output/'dataset_identity.json', {'path': str(a.dataset), 'manifest_digest': digest(manifest)})
+    if a.reuse_nep_from:
+        previous = a.reuse_nep_from.resolve()
+        if (previous/'dataset_identity.json').is_file():
+            old_digest = read_json(previous/'dataset_identity.json')['manifest_digest']
+        else:
+            launch = read_json(previous/'launch.json')['launch_command']
+            old_dataset = Path(launch[launch.index('--dataset') + 1])
+            old_digest = digest(read_json(old_dataset/'manifest.json'))
+        if read_json(previous/'locked_config.json') != cfg or old_digest != digest(manifest):
+            raise ValueError('Cannot reuse NEP on a different benchmark')
+        status('reuse_nep',test_accessed=False,flow_started=False)
+        locked = read_json(previous/'selection_locked.json')['checkpoint_sha256']
+        for seed in cfg['seeds']:
+            name = f'nep_seed{seed}'
+            old = previous/name
+            if hashlib.sha256((old/'best.pt').read_bytes()).hexdigest() != locked[f'{name}/best.pt']:
+                raise ValueError(f'NEP checkpoint mismatch for seed {seed}')
+            (a.output/name).mkdir()
+            for file in ('best.pt', 'val_predictions.json.gz', 'fit_complete.json'):
+                shutil.copy2(old/file,a.output/name/file)
+        write_json(a.output/'nep_reuse.json', {'source':str(previous),'seeds':cfg['seeds'],
+                   'manifest_digest':old_digest, 'test_predictions_recomputed_after_selection':True})
+    else:
+        status('nep_training',test_accessed=False,flow_started=False)
+        for seed in cfg['seeds']:nep(seed,'fit')
     device=torch.device(a.device);torch.set_num_threads(1);torch.manual_seed(cfg['seed']);rng=random.Random(cfg['seed'])
     if device.type=='cuda' and not os.environ.get('SLURM_JOB_ID'):raise RuntimeError('Slurm allocation required')
     protocol=read_json(ROOT/cfg['codec_protocol']);codec=WindowCodec(protocol['base_config'],protocol['relations']).to(device)
@@ -229,7 +277,7 @@ def main(a):
         'source_update':initial.get('update'),'sha256':hashlib.sha256(checkpoint_path.read_bytes()).hexdigest(),
         'optimizer':'fresh AdamW','additional_updates':cfg['codec_updates']})
     del initial
-    rows={split:load_rows(a.dataset,manifest,split,protocol) for split in ('train','val')}
+    rows={split:load_rows(a.dataset,manifest,split,protocol,full_inspection=a.full_inspection_evidence) for split in ('train','val')}
     val_scenes=sorted({r['scene'] for r in rows['val']})[:cfg['codec_validation_scenes']]
     smallval=[r for r in rows['val'] if r['scene'] in val_scenes and r['step']%cfg['codec_validation_stride']==0]
     status('memory_codec_training',test_accessed=False,flow_started=False);codec.requires_grad_(True)
@@ -307,7 +355,7 @@ def main(a):
     checkpoint_files=[a.output/'codec_best.pt']+[a.output/f'dfm_seed{s}_best.pt' for s in cfg['seeds']]+[a.output/f'nep_seed{s}/best.pt' for s in cfg['seeds']]
     write_json(a.output/'selection_locked.json',{'checkpoint_sha256':{str(p.relative_to(a.output)):hashlib.sha256(p.read_bytes()).hexdigest() for p in checkpoint_files},'test_accessed':False})
     status('final_test',test_accessed=True,flow_started=True)
-    test=load_rows(a.dataset,manifest,'test',protocol)
+    test=load_rows(a.dataset,manifest,'test',protocol,full_inspection=a.full_inspection_evidence)
     write_json(a.output/'test_memory_preservation.json',evaluate(codec,test,device))
     for r in test:
         with torch.no_grad():r['z']=(codec.encode(batch([r],device))[0].cpu()-mean)/std
@@ -337,6 +385,9 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--config',type=Path,default=ROOT/'configs/joint_nep_benchmark_v2.json')
     p.add_argument('--dataset',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--device',default='cuda');p.add_argument('--smoke',action='store_true');p.add_argument('--max-seconds',type=int,default=43200)
+    p.add_argument('--full-inspection-evidence',action='store_true',
+                   help='Replay public windows with complete negative evidence and one clock tick per world step.')
+    p.add_argument('--reuse-nep-from',type=Path,help='Reuse locked NEP controls trained on the identical benchmark.')
     args=p.parse_args();args.output=args.output.resolve();args.dataset=args.dataset.resolve()
     try:main(args)
     except Exception as exc:

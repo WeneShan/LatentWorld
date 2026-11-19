@@ -40,14 +40,15 @@ class EvidenceMemory:
         self.edges, self.node_counts, self.node_times, self.events = {}, {}, {}, {}
         self.time = 0.0
 
-    def apply(self, event):
+    def apply(self, event, *, world_time=None):
         event_id = event['event_id']
         digest = fingerprint(event)
         if event_id in self.events:
             if self.events[event_id] != digest:
                 raise ValueError('Conflicting payloads for one event ID')
             return False
-        time = float(event['time'])
+        # Event IDs and fingerprints still refer to the original sensor record.
+        time = float(event['time'] if world_time is None else world_time)
         if not math.isfinite(time) or time < self.time:
             raise ValueError('Out-of-order/nonfinite observation time')
         location = event['location']

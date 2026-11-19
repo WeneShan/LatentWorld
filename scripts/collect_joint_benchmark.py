@@ -102,7 +102,7 @@ def nep_records(rows,node_feat,edge_feat):
         for item in row['graph']['edges']:
             a,b,r=item['source'],item['target'],item['relation']
             probability=item.get('prob')
-            if probability is None: probability=1./8 if nodes[b].type==NodeType.OBJECT else 1.
+            if probability is None: probability=1./len(row['candidates']) if nodes[b].type==NodeType.OBJECT else 1.
             edge=SGMEdge(nodes[a],nodes[b],EdgeType(r),prob=probability)
             for field in ('time_since_observed','times_observed','times_state_true','time_since_state_change','times_state_changed','last_observed_state'):
                 setattr(edge,field,item.get(field,0))
@@ -113,16 +113,16 @@ def nep_records(rows,node_feat,edge_feat):
             for loc in row['candidates']:
                 edge=edges.get((loc,obj))
                 if edge is None:
-                    edge=SGMEdge(nodes[loc],nodes[obj],EdgeType.UNDER,prob=1./8)
+                    edge=SGMEdge(nodes[loc],nodes[obj],EdgeType.UNDER,prob=1./len(row['candidates']))
                     edges[(loc,obj)]=edge
                 local.append(edge)
             candidate_edges.append(local)
         node_matrix=np.stack([node_feat.featurize_to_vec(n) for n in nodes.values()])
         # Public corresponding-location feature shared with Flow's registry.
         # Official NEP otherwise sees identical furniture labels inside a room.
-        identity=np.zeros((len(keys),12),dtype=np.float32)
+        identity=np.zeros((len(keys),len(row['objects'])+len(row['candidates'])),dtype=np.float32)
         for i,key in enumerate(row['candidates']): identity[keys.index(key),i]=1
-        for i,key in enumerate(row['objects']): identity[keys.index(key),8+i]=1
+        for i,key in enumerate(row['objects']): identity[keys.index(key),len(row['candidates'])+i]=1
         node_matrix=np.concatenate([node_matrix[:,:-5],identity,node_matrix[:,-5:]],1)
         index=np.asarray([[keys.index(e.node2.unique_id),keys.index(e.node1.unique_id)] for e in edges.values()]).T
         attrs=np.stack([edge_feat.featurize_to_vec(e) for e in edges.values()])
@@ -180,7 +180,7 @@ def main(a):
        'protocol':'O_1:t -> positions at t+1 before next inspection',
        'controlled_extension':True,'test_used_for_training':False,
        'source_hash':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
-    reused = existing_households(cfg, out)
+    reused = {} if a.confirmation_only else existing_households(cfg, out)
     seed_offset = cfg.get('collection_seed_offset', 0)
     if reused:
         if seed_offset:
@@ -188,7 +188,11 @@ def main(a):
         manifest['parent_manifest_hash'] = digest(read_json((ROOT/cfg['extend_dataset'])/'manifest.json'))
         print(f'Reused {len(reused)} original households; generating {cfg["train_scenes"]+cfg["val_scenes"]+cfg["test_scenes"]-len(reused)} new households', flush=True)
     checked_private_fields = False
-    for split,count,offset in [('train',cfg['train_scenes'],1100000),('val',cfg['val_scenes'],1200000),('test',cfg['test_scenes'],1300000)]:
+    splits = [('train',cfg['train_scenes'],1100000),('val',cfg['val_scenes'],1200000),('test',cfg['test_scenes'],1300000)]
+    if a.confirmation_only:
+        splits = [('test',cfg['test_scenes'],2300000)]
+        seed_offset = 0
+    for split,count,offset in splits:
         offset += seed_offset
         manifest['splits'][split]=[]
         for i in range(count):
@@ -198,7 +202,7 @@ def main(a):
                 continue
             pub,lab=generate(offset+i,cfg['steps'],FAMILIES[i%4],cfg)
             rows=augment_windows(pub,extract_scene(pub,symbols)); nep=nep_records(rows,nf,ef)
-            if split=='train' and not checked_private_fields:
+            if (split=='train' or a.confirmation_only) and not checked_private_fields:
                 mutated=copy.deepcopy(rows[:1])
                 for edge in mutated[0]['graph']['edges']:
                     edge['currently_true']=not edge.get('currently_true',False)
@@ -227,4 +231,5 @@ def main(a):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--config',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument("--confirmation-only", action="store_true")
     args=p.parse_args();args.config=(ORIGINAL_CWD/args.config).resolve();args.output=(ORIGINAL_CWD/args.output).resolve();main(args)

@@ -1,0 +1,9 @@
+{
+  "head_updates": 1000,
+  "encoder_updates": 9000,
+  "encoder_lr": 0.00002,
+  "memory_validate_every": 1000,
+  "joint_validate_every": 2000,
+  "selection_samples": 256,
+  "confirmation_scenes": 200
+}

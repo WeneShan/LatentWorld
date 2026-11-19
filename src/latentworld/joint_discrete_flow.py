@@ -4,6 +4,14 @@ from torch import nn
 import torch.nn.functional as F
 
 
+def public_condition(batch):
+    fields = ('memory','objects','candidates','mask')
+    condition = {k:batch[k] for k in fields}
+    if 'site_prior' in batch:
+        condition['site_prior'] = batch['site_prior']
+    return condition
+
+
 class LocationModel(nn.Module):
     def __init__(self,dim=48,width=128,layers=4,heads=4,joint=True):
         super().__init__(); self.joint=joint
@@ -33,7 +41,7 @@ def loss(model,batch):
     from flow_matching.path import MixtureDiscreteProbPath
     from flow_matching.path.scheduler import PolynomialConvexScheduler
     from flow_matching.loss import MixturePathGeneralizedKL
-    y=batch['y']; condition={k:batch[k] for k in ('memory','objects','candidates','mask')}
+    y=batch['y']; condition=public_condition(batch)
     if not model.joint:
         return F.cross_entropy(model(**condition).flatten(0,1),y.flatten())
     t=torch.rand(len(y),device=y.device)*(1-1e-4)
@@ -50,7 +58,7 @@ def sample(model,batch,steps=64):
     from flow_matching.path import MixtureDiscreteProbPath
     from flow_matching.path.scheduler import PolynomialConvexScheduler
     from flow_matching.solver import MixtureDiscreteEulerSolver
-    condition={k:batch[k] for k in ('memory','objects','candidates','mask')}
+    condition=public_condition(batch)
     k=batch['candidates'].shape[1]
     if not model.joint:
         return torch.distributions.Categorical(logits=model(**condition)).sample()

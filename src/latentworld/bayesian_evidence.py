@@ -43,12 +43,21 @@ class RelationBayesianEncoder(nn.Module):
 
     def forward(self, topology, data):
         keep = data.history_valid
-        if not bool(keep.any()):
+        source, target = data.edge_index[:, keep]
+        relation_features = self.relation(data.edge_labels[keep])
+        history = data.history[keep]
+        if hasattr(data, 'absence_index'):
+            # A complete inspection can exclude a location without establishing
+            # a physical relation type. Keep these factors out of graph topology.
+            absent_source, absent_target = data.absence_index
+            source = torch.cat((source, absent_source))
+            target = torch.cat((target, absent_target))
+            neutral = relation_features.new_zeros(len(absent_source), relation_features.shape[1])
+            relation_features = torch.cat((relation_features, neutral))
+            history = torch.cat((history, data.absence_history))
+        if not len(source):
             # Zero-evidence nodes retain the fixed prior; no fabricated evidence.
             return topology.new_zeros(len(topology), self.dim), topology.new_zeros(len(topology), self.dim)
-        source, target = data.edge_index[:, keep]
-        relation = data.edge_labels[keep]
-        history = data.history[keep]
         counts = torch.expm1(history[:, :2]).clamp_min(0.)
         age = torch.expm1(history[:, 2]).clamp_min(0.)
         phase = age[:, None] * self.time_frequencies
@@ -57,7 +66,7 @@ class RelationBayesianEncoder(nn.Module):
         temporal = torch.cat([history[:, 2:4], phase.sin(), phase.cos()], -1)
         temporal_by_kind = torch.stack([torch.zeros_like(temporal),
                                         torch.zeros_like(temporal), temporal], 1)
-        pair = torch.cat([topology[source], topology[target], self.relation(relation)], -1)
+        pair = torch.cat([topology[source], topology[target], relation_features], -1)
         e = len(source)
         pair = pair[:, None, None, :].expand(e, 2, 3, -1)
         role = self.receiver_role.weight[None, :, None, :].expand(e, 2, 3, -1)

@@ -59,24 +59,40 @@ class JointOracle:
 
 
 class WindowEvidence(EvidenceMemory):
-    def __init__(self, context, objects, locations):
+    def __init__(self, context, objects, locations, *, full_inspection=False):
         super().__init__(context)
         self.objects = [object_key(x) for x in objects]
         if len(set(self.objects)) != len(objects): raise ValueError('Ambiguous public object identity')
         for x,key in zip(objects,self.objects):
             self.nodes[key] = dict(x,key=key,type='object'); self.descriptions[x['description']] = key
         self.locations = list(locations); self.co = {}; self.windows = set()
+        self.full_inspection = full_inspection
+        self.site_visits = {}
 
     def window(self, events):
-        ids=tuple(e['event_id'] for e in events)
+        ids=tuple(sorted(e['event_id'] for e in events))
         if ids in self.windows:
             for e in events: self.apply(e)  # conflicts must still raise
             return False
         if len(set(e['location'] for e in events)) != len(events): raise ValueError('Repeated inspection')
         if any(e['event_id'] in self.events for e in events): raise ValueError('Partially duplicated window')
-        for e in events:
-            if not e['exhaustive'] or e['detection_probability'] != 1.: raise ValueError('Perfect local detection required')
-            self.apply(e)
+        if any(not e['exhaustive'] or e['detection_probability'] != 1. for e in events):
+            raise ValueError('Perfect local detection required')
+        if self.full_inspection:
+            world_step = len(self.windows) + 1
+            for e in sorted(events, key=lambda x: x['location']):
+                location = e['location']
+                visits, _ = self.site_visits.get(location, (0, None))
+                first_sightings = {(location, object_key(o), o['relation']) for o in e['records']} - self.edges.keys()
+                self.apply(e, world_time=world_step)
+                # Before this relation's first sighting every previous exhaustive
+                # inspection of the site is already a confirmed negative for it.
+                for key in first_sightings:
+                    self.edges[key]['contradict'] = visits
+                self.site_visits[location] = (visits + 1, world_step)
+        else:
+            for e in events:
+                self.apply(e)
         seen={e['location']:{object_key(o) for o in e['records']} for e in events}
         for a,b in itertools.combinations(self.objects,2):
             for left,right in itertools.product(seen,repeat=2):
@@ -86,6 +102,17 @@ class WindowEvidence(EvidenceMemory):
                 entry['last_time']=self.time
         self.windows.add(ids)
         return True
+
+    def absence_only(self):
+        """Checked object/site pairs without a positive edge. Omitted sites are unknown."""
+        observed_pairs = {(site, obj) for site, obj, _ in self.edges}
+        rows = []
+        for site in self.locations:
+            if site in self.site_visits:
+                visits, last = self.site_visits[site]
+                rows.extend((site, obj, visits, self.time - last) for obj in self.objects
+                            if (site, obj) not in observed_pairs)
+        return rows
 
     def co_snapshot(self):
         result=[]

@@ -85,9 +85,10 @@ class JointEvidenceCodec(BayesianEvidenceCodec):
         age=F.smooth_l1_loss(pred[known,4],y[known,4]) if known.any() else z.sum()*0
         return count+age+.25*F.binary_cross_entropy_with_logits(pred[:,5],y[:,5])
 
-    def joint_loss(self,data):
+    def joint_loss(self,data,z=None):
         from .lg_vae_sgm import targets
-        z,_=self.encode(data)
+        if z is None:
+            z,_=self.encode(data)
         loss=self.attribute_loss(z,data)+self.co_loss(z,data)
         if self.train_topology:
             scores,types,mask,_=self.decode(z,data.batch,data.q)

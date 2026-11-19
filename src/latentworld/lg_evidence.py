@@ -19,15 +19,15 @@ from .lg_vae_sgm import build_model, graph_data, NODE_TYPES, targets
 from .relation_evidence import update_registry
 
 
-def tensorize(row, relations, cfg, cache):
-    data, keys = graph_data(row, relations, spectral=False)
+def tensorize(row, relations, cfg, cache, *, public_evaluation=False):
+    data, keys = graph_data(row, relations, spectral=False, public_evaluation=public_evaluation)
     digest = hashlib.sha256()
     for tensor in (data.x, data.edge_index, data.edge_labels):
         digest.update(str((tuple(tensor.shape), str(tensor.dtype))).encode())
         digest.update(tensor.numpy().tobytes())
     key = digest.hexdigest()
     if key not in cache:
-        cache[key], _ = graph_data(row, relations, num_vecs=cfg['num_vecs'])
+        cache[key], _ = graph_data(row, relations, num_vecs=cfg['num_vecs'], public_evaluation=public_evaluation)
     data = cache[key].clone()
     evidence = row['evidence']
     feature = torch.tensor([evidence['node_features'][k] for k in keys], dtype=torch.float32)

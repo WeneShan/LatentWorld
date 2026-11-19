@@ -85,7 +85,8 @@ def main(a):
     def log(x):
         print(json.dumps(x),flush=True)
         with (a.output/'progress.jsonl').open('a') as f:f.write(json.dumps(x)+'\n')
-    val=load_split(a.dataset,manifest,'val');model=model_for(val[0])
+    split='test' if a.mode=='test' else 'val'
+    val=load_split(a.dataset,manifest,split);model=model_for(val[0])
     if a.mode=='fit':
         if (a.output/'best.pt').exists():raise FileExistsError(a.output/'best.pt')
         train=load_split(a.dataset,manifest,'train');rng=random.Random(a.seed)
@@ -110,9 +111,7 @@ def main(a):
           'model':'pinned official memsearch.models.HEAT + public reference features',
           'model_sha256':hashlib.sha256((ROOT/'vendor/sgm/memsearch/models.py').read_bytes()).hexdigest()})
     checkpoint=torch.load(a.output/'best.pt',map_location='cuda');model.load_state_dict(checkpoint['model'])
-    split='test' if a.mode=='test' else 'val'
-    rows=load_split(a.dataset,manifest,split) if split=='test' else val
-    rows=[r for r in rows if r['step'] in cfg['evaluation_times']]
+    rows=[r for r in val if r['step'] in cfg['evaluation_times']]
     raw=predict(model,rows);p=probabilities(raw,checkpoint['calibration'])
     write_json(a.output/(split+'_predictions.json.gz'),{'selected_update':checkpoint['update'],
       'calibration':checkpoint['calibration'],'records':[{'scene':r['scene'],'step':r['step'],
