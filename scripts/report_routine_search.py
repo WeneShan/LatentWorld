@@ -4,8 +4,8 @@ import numpy as np
 from latentworld.common import read_json, write_json
 
 
-def report(run, cfg, split):
-    methods = [*cfg['methods'], 'flow_shuffled']
+def report(run, cfg, split, reference='flow'):
+    methods = [*cfg['methods'], reference + '_shuffled']
     keys = ('found4', 'single_top1', 'joint_brier', 'pair_brier')
     groups = defaultdict(dict)
     for seed in cfg['seeds']:
@@ -28,7 +28,7 @@ def report(run, cfg, split):
     results = {}
     for family in ('linked', 'independent'):
         for reset in (True, False):
-            members = sorted(k for k, r in groups['flow'].items() if r['family'] == family and r['reset'] == reset)
+            members = sorted(k for k, r in groups[reference].items() if r['family'] == family and r['reset'] == reset)
             houses = sorted({k[0] for k in members})
             matrices = {}
             label = 'redraw' if reset else 'ordinary'
@@ -43,16 +43,30 @@ def report(run, cfg, split):
             rng = np.random.default_rng(941)
             index = rng.integers(len(houses), size=(5000, len(houses)))
             for m in methods:
-                if m == 'flow':
+                if m == reference:
                     continue
-                diff = 100 * (matrices['flow'][:, 0] - matrices[m][:, 0])
+                diff = 100 * (matrices[reference][:, 0] - matrices[m][:, 0])
                 cell['differences_pp'][m] = dict(mean=float(diff.mean()),
                                                 paired_ci95=np.quantile(diff[index].mean(1), [.025, .975]).tolist())
     primary = results['linked_redraw']['differences_pp']
     lines.extend(['', 'Paired differences in four-check success on linked redraws, in percentage points.', ''])
     for m, v in primary.items():
         lo, hi = v['paired_ci95']
-        lines.append(f'- Flow minus {m} is {v["mean"]:+.2f} pp (household bootstrap 95% interval {lo:+.2f} to {hi:+.2f}).')
+        label = 'Flow' if reference == 'flow' else reference
+        lines.append(f'- {label} minus {m} is {v["mean"]:+.2f} pp (household bootstrap 95% interval {lo:+.2f} to {hi:+.2f}).')
+    if all('configuration_counts' in row for m in methods for row in groups[m].values()):
+        from latentworld.routine_metrics import linked_mode_scores
+        lines.extend(['', 'Linked redraws only. Each of the two possible configurations has probability one half.',
+                      '', '| Predictor | Sample mass on both valid configurations | Selected plan is valid |',
+                      '|---|---:|---:|'])
+        for m in methods:
+            support = []
+            for row in groups[m].values():
+                if row['family'] == 'linked' and row['reset']:
+                    support.append(linked_mode_scores(row['configuration_counts'], row['true_configuration']))
+            mass, valid = np.mean(support, axis=0)
+            results['linked_redraw']['methods'][m].update(mode_mass=float(mass), valid_plan=float(valid))
+            lines.append(f'| {m} | {mass:.2%} | {valid:.2%} |')
     write_json(run/(split+'_summary.json'), dict(split=split, cells=results, seeds=cfg['seeds']))
     dest = run/(split+'_report.md')
     temp = dest.with_suffix('.md.tmp')

@@ -1,0 +1,32 @@
+{
+  "gated_pair_flow": {
+    "mode_mass": 0.8963894314236112,
+    "valid_plan": 0.9606481481481481,
+    "expected_found4": 0.48032407407407407,
+    "realized_found4": 0.5162037037037037
+  },
+  "gated_pair_ar": {
+    "mode_mass": 0.8940474898726852,
+    "valid_plan": 0.9675925925925926,
+    "expected_found4": 0.4837962962962963,
+    "realized_found4": 0.5486111111111112
+  },
+  "pair_flow": {
+    "mode_mass": 0.6685497142650463,
+    "valid_plan": 0.9560185185185185,
+    "expected_found4": 0.47800925925925924,
+    "realized_found4": 0.5231481481481481
+  },
+  "pair_ar": {
+    "mode_mass": 0.6607733832465278,
+    "valid_plan": 0.9583333333333334,
+    "expected_found4": 0.4791666666666667,
+    "realized_found4": 0.5208333333333334
+  },
+  "gated_pair_flow_shuffled": {
+    "mode_mass": 0.1902194552951389,
+    "valid_plan": 0.8125,
+    "expected_found4": 0.40625,
+    "realized_found4": 0.4513888888888889
+  }
+}

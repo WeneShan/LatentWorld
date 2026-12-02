@@ -23,8 +23,9 @@ def public_house(prefix):
                 queries=np.asarray(tape['queries'])[:, :4], reset=np.asarray(tape['reset']))
 
 
-def public_batch(refs, window):
+def public_batch(refs, window, *, with_periods=False):
     histories, supports, queries, resets = [], [], [], []
+    periods = []
     for prefix, t in refs:
         house = public_house(prefix)
         past = house['history'][max(0, t-window+1):t+1][::-1]
@@ -35,8 +36,18 @@ def public_batch(refs, window):
         supports.append(house['support'])
         queries.append(house['queries'][t])
         resets.append(house['reset'][t])
-    return dict(history=torch.from_numpy(np.stack(histories)), support=torch.from_numpy(np.stack(supports)),
-                query=torch.from_numpy(np.stack(queries)), reset=torch.tensor(resets, dtype=torch.float32))
+        if with_periods:
+            # Observations precede the public redraw at a step. Only boundaries strictly before
+            # the observation contribute to its period. Equality of period IDs is all that is used.
+            flags = house['reset'][max(0, t-window+1):t+1].astype(np.int64)
+            period = np.full(window, -1, dtype=np.int64)
+            period[:n] = (np.cumsum(flags) - flags)[::-1]
+            periods.append(period)
+    batch = dict(history=torch.from_numpy(np.stack(histories)), support=torch.from_numpy(np.stack(supports)),
+                 query=torch.from_numpy(np.stack(queries)), reset=torch.tensor(resets, dtype=torch.float32))
+    if with_periods:
+        batch['periods'] = torch.from_numpy(np.stack(periods))
+    return batch
 
 
 @lru_cache(maxsize=64)
@@ -86,3 +97,12 @@ def evaluations(files, cfg):
 def role_history(history):
     # Each alternative has the same feature semantics, regardless of its name.
     return torch.cat((history, history.flip([2])), -1)
+
+
+def pair_inspection_counts(history, query):
+    """For each unordered query pair, count windows that checked a legal site of both items."""
+    rows = torch.arange(len(query), device=query.device)[:, None]
+    events = history[rows, query].unflatten(-1, (-1, 2))
+    checked = events[..., 0].bool().any(dim=2)
+    left, right = torch.triu_indices(query.shape[1], query.shape[1], offset=1, device=query.device)
+    return (checked[:, left] & checked[:, right]).sum(-1)

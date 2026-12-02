@@ -45,7 +45,15 @@ def brier(counts, true_index):
     return float(1 + counts @ (counts - 1) / (n * (n - 1)) - 2 * counts[true_index] / n)
 
 
-def score(x, truth):
+def linked_mode_scores(counts, true_index):
+    """Mass and tie-averaged plan validity for the two complementary linked configurations."""
+    counts = np.asarray(counts)
+    modes = [true_index, 15 - true_index]
+    best = counts == counts.max()
+    return float(counts[modes].sum()/counts.sum()), float(best[modes].sum()/best.sum())
+
+
+def score(x, truth, include_counts=False):
     x, truth = np.asarray(x, dtype=np.int64), np.asarray(truth, dtype=np.int64)
     n, q = x.shape
     if q != 4 or truth.shape != (q,) or n < 2 or not np.isin(x, (0, 1)).all():
@@ -60,15 +68,18 @@ def score(x, truth):
     right = np.where(truth == 1, ones, n-ones)
     pairs = [brier(np.bincount(x[:, a]*2+x[:, b], minlength=4), truth[a]*2+truth[b])
              for a, b in combinations(range(q), 2)]
-    return dict(found4=float(best[key]/best.sum()), **budget_success(counts, key), joint_brier=brier(counts, key),
-                pair_brier=float(np.mean(pairs)), single_top1=float(np.mean((right > n/2) + 0.5*(right == n/2))))
+    result = dict(found4=float(best[key]/best.sum()), **budget_success(counts, key), joint_brier=brier(counts, key),
+                  pair_brier=float(np.mean(pairs)), single_top1=float(np.mean((right > n/2) + 0.5*(right == n/2))))
+    if include_counts:
+        result.update(configuration_counts=counts.tolist(), true_configuration=key)
+    return result
 
 
-def record(f, t, seed, method, samples):
+def record(f, t, seed, method, samples, include_counts=False):
     # Called after public-only forecasts have been drawn.
     history = public_house(f)
     if len(np.unique(history['support'][history['queries'][t]])) != 8:
         raise ValueError('Binary plans no longer map injectively to four-furniture searches')
     return dict(house=int(f.parent.name), step=t+1, seed=seed, method=method,
                 family=private_house(f)['family'], reset=bool(history['reset'][t]),
-                **score(samples, answer(f, t)))
+                **score(samples, answer(f, t), include_counts))

@@ -1,6 +1,6 @@
 """Encode public LG-VAE memories, then train or evaluate a table-free location forecaster."""
 import argparse
-from functools import lru_cache
+from functools import lru_cache, partial
 from pathlib import Path
 import os
 
@@ -10,10 +10,25 @@ from torch_geometric.data import Batch
 from latentworld.common import read_json, write_json
 from latentworld.joint_pair_codec import tensorize_window
 from latentworld.medium_data import load_pt, save_pt
-from latentworld.routine_data import households, evaluations, public_batch, training_refs, targets
+from latentworld.routine_data import households, evaluations, pair_inspection_counts, public_batch, training_refs, targets
 from latentworld.routine_flow import RoutineForecaster, objective, sample
+from latentworld.routine_pair_flow import PairRoutineForecaster, pair_objective, sample_pairs
+from latentworld.routine_gated_pair_flow import GatedPairRoutineForecaster
+from latentworld.routine_jump_flow import coupled_event_loss, event_loss, sample_coupled
 from latentworld.routine_metrics import record, shuffle_objects
 from train_joint_medium import setup, update
+
+
+METHODS = {
+    'flow': (RoutineForecaster, objective, sample, 'flow'),
+    'ar': (RoutineForecaster, objective, sample, 'ar'),
+    'pair_flow': (PairRoutineForecaster, pair_objective, sample_pairs, 'flow'),
+    'pair_ar': (PairRoutineForecaster, pair_objective, sample_pairs, 'ar'),
+    'gated_pair_flow': (GatedPairRoutineForecaster, pair_objective, sample_pairs, 'flow'),
+    'gated_pair_ar': (GatedPairRoutineForecaster, pair_objective, sample_pairs, 'ar'),
+    'pair_flow_events': (PairRoutineForecaster, partial(pair_objective, jump_loss=event_loss), sample_pairs, 'flow'),
+    'pair_flow_coupled': (PairRoutineForecaster, partial(pair_objective, jump_loss=coupled_event_loss), sample_coupled, 'flow'),
+}
 
 
 def cache_location(run, prefix):
@@ -49,33 +64,49 @@ def load_cache(run, f):
     return load_pt(cache_location(run, f))
 
 
-def condition(model, refs, cfg, run, device):
-    public = public_batch(refs, cfg['history'])
+def condition(model, refs, cfg, run, device, *, with_pair_counts=False):
+    public = public_batch(refs, cfg['history'], with_periods=getattr(model, 'uses_inspection_periods', False))
     nodes = [load_cache(run, f) for f, _ in refs]
     objects, furniture = (torch.stack([row[key][t] for row, (_, t) in zip(nodes, refs)]).to(device)
                           for key in ('objects', 'furniture'))
-    latent = model.encode(objects, furniture, public['history'].to(device), public['support'].to(device))
-    return model.condition(latent, public['query'].to(device), public['reset'].to(device))
+    history, query = public['history'].to(device), public['query'].to(device)
+    latent = model.encode(objects, furniture, history, public['support'].to(device))
+    extra = {'periods': public['periods'].to(device)} if 'periods' in public else {}
+    cond = model.condition(latent, query, public['reset'].to(device), **extra)
+    if with_pair_counts:
+        return cond, pair_inspection_counts(history, query)
+    return cond
 
 
 @torch.no_grad()
-def evaluate(model, refs, cfg, run, device, seed, method, count, controls):
+def evaluate(model, refs, cfg, run, device, seed, method, count, controls, include_counts=False, seed_offset=90001,
+             *, sampler_override=None):
     model.eval()
+    _, _, sampler, algorithm = METHODS[method]
+    if sampler_override is not None:
+        sampler = sampler_override
     records = []
     with torch.random.fork_rng(devices=[device]):
-        torch.manual_seed(seed + 90001)
+        torch.manual_seed(seed + seed_offset)
         for i in range(0, len(refs), 8):
             chunk = refs[i:i+8]
             cond = condition(model, chunk, cfg, run, device)
-            draws = sample(model, cond, count, method)
-            for (f, t), x in zip(chunk, draws):
-                records.append(record(f, t, seed, method, x))
-                if controls and method == 'flow':
+            separate_counts = None
+            if sampler is sample_coupled and include_counts:
+                draws, separate_counts = sampler(model, cond, count, algorithm, return_separate_counts=True)
+            else:
+                draws = sampler(model, cond, count, algorithm)
+            for j, ((f, t), x) in enumerate(zip(chunk, draws)):
+                row = record(f, t, seed, method, x, include_counts)
+                if separate_counts is not None:
+                    row.update(separate_draws=separate_counts[j], common_draws=count-separate_counts[j])
+                records.append(row)
+                if controls and algorithm == 'flow':
                     rng = np.random.default_rng([831, int(f.parent.name), t, seed])
                     shuffled = shuffle_objects(x, rng)
                     if not np.array_equal(x.sum(0), shuffled.sum(0)):
                         raise ValueError('The shuffle changed single-object marginals')
-                    records.append(record(f, t, seed, 'flow_shuffled', shuffled))
+                    records.append(record(f, t, seed, method+'_shuffled', shuffled, include_counts))
     return records
 
 
@@ -83,7 +114,8 @@ def fit_or_evaluate(a, cfg, device):
     folder = a.run/str(a.seed)
     folder.mkdir(exist_ok=True)
     dest = folder/(a.method+'.pt')
-    model = RoutineForecaster(cfg['width'], cfg['history']).to(device)
+    model_cls, loss_function, _, algorithm = METHODS[a.method]
+    model = model_cls(cfg['width'], cfg['history']).to(device)
     files = households(a.dataset, a.split, cfg)
     refs = evaluations(files, cfg)
     if a.phase == 'fit' and not (folder/(a.method+'_fit.json')).exists():
@@ -103,7 +135,7 @@ def fit_or_evaluate(a, cfg, device):
             batch = training_refs(train, cfg, a.seed, step)
             cond = condition(model, batch, cfg, a.run, device)
             y, soft = targets(batch, cfg['redraw'], device)
-            loss = objective(model, cond, y, soft, a.method, cfg['distill_weight'])
+            loss = loss_function(model, cond, y, soft, algorithm, cfg['distill_weight'])
             update(opt, loss)
             if step == 1 or step % 250 == 0:
                 print(a.method, step, 'loss', float(loss.detach()), flush=True)
@@ -119,7 +151,8 @@ def fit_or_evaluate(a, cfg, device):
             print(a.method, 'validation', step, metric, flush=True)
     ck = load_pt(dest)
     model.load_state_dict(ck['model'])
-    results = evaluate(model, refs, cfg, a.run, device, a.seed, a.method, cfg['evaluation_samples'], True)
+    results = evaluate(model, refs, cfg, a.run, device, a.seed, a.method, cfg['evaluation_samples'],
+                       True, a.save_counts)
     write_json(folder/(a.method+'_'+a.split+'.json.gz'), results)
     if a.phase == 'fit':
         write_json(folder/(a.method+'_fit.json'), dict(selected=ck['step'], val_joint_brier=ck['val_joint_brier']))
@@ -131,8 +164,9 @@ def arguments():
     for name in ('config','dataset','run'):
         p.add_argument('--'+name, type=Path, required=True)
     p.add_argument('--split', choices=('train','val','test'), default='val')
-    p.add_argument('--method', choices=('flow','ar'), default='flow')
+    p.add_argument('--method', choices=METHODS, default='flow')
     p.add_argument('--seed', type=int, default=41)
+    p.add_argument('--save-counts', action='store_true', help='Retain the 16 configuration counts after sampling')
     return p.parse_args()
 
 
