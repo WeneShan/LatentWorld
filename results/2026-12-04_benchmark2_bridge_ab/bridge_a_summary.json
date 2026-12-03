@@ -1,0 +1,1622 @@
+{
+  "overall": {
+    "v4_flow": {
+      "raw_greedy": {
+        "checks": 10.328414351851853,
+        "found_at_6": 0.19965277777777776,
+        "found_at_8": 0.4074074074074074,
+        "found_at_10": 0.5787037037037037,
+        "found_at_12": 0.7161458333333334,
+        "mixed_first_check_coupled_pct": 72.39583333333334
+      },
+      "reg_greedy": {
+        "checks": 10.324363425925926,
+        "found_at_6": 0.19965277777777776,
+        "found_at_8": 0.40682870370370366,
+        "found_at_10": 0.5784143518518517,
+        "found_at_12": 0.7199074074074074,
+        "mixed_first_check_coupled_pct": 72.39583333333334
+      },
+      "active": {
+        "checks": 10.366030092592593,
+        "found_at_6": 0.2002314814814815,
+        "found_at_8": 0.40277777777777785,
+        "found_at_10": 0.576388888888889,
+        "found_at_12": 0.7184606481481483,
+        "mixed_first_check_coupled_pct": 83.33333333333334
+      }
+    },
+    "v4_flow_shuffled": {
+      "raw_greedy": {
+        "checks": 11.952256944444445,
+        "found_at_6": 0.17158564814814817,
+        "found_at_8": 0.3055555555555555,
+        "found_at_10": 0.4288194444444444,
+        "found_at_12": 0.5361689814814815,
+        "mixed_first_check_coupled_pct": 72.39583333333334
+      },
+      "reg_greedy": {
+        "checks": 11.997106481481483,
+        "found_at_6": 0.17361111111111108,
+        "found_at_8": 0.3072916666666667,
+        "found_at_10": 0.4314236111111111,
+        "found_at_12": 0.5512152777777778,
+        "mixed_first_check_coupled_pct": 72.39583333333334
+      },
+      "active": {
+        "checks": 12.057581018518519,
+        "found_at_6": 0.1741898148148148,
+        "found_at_8": 0.30526620370370366,
+        "found_at_10": 0.421875,
+        "found_at_12": 0.5416666666666666,
+        "mixed_first_check_coupled_pct": 67.27430555555554
+      }
+    },
+    "v4_ar": {
+      "raw_greedy": {
+        "checks": 10.280092592592593,
+        "found_at_6": 0.20052083333333334,
+        "found_at_8": 0.4105902777777777,
+        "found_at_10": 0.5844907407407407,
+        "found_at_12": 0.7193287037037037,
+        "mixed_first_check_coupled_pct": 70.3125
+      },
+      "reg_greedy": {
+        "checks": 10.285879629629628,
+        "found_at_6": 0.20052083333333334,
+        "found_at_8": 0.4111689814814814,
+        "found_at_10": 0.5818865740740741,
+        "found_at_12": 0.7251157407407408,
+        "mixed_first_check_coupled_pct": 70.3125
+      },
+      "active": {
+        "checks": 10.29832175925926,
+        "found_at_6": 0.19820601851851852,
+        "found_at_8": 0.4088541666666666,
+        "found_at_10": 0.5772569444444444,
+        "found_at_12": 0.7158564814814815,
+        "mixed_first_check_coupled_pct": 84.63541666666666
+      }
+    },
+    "v4_ar_shuffled": {
+      "raw_greedy": {
+        "checks": 11.912326388888891,
+        "found_at_6": 0.16637731481481483,
+        "found_at_8": 0.30092592592592593,
+        "found_at_10": 0.42187499999999994,
+        "found_at_12": 0.5376157407407407,
+        "mixed_first_check_coupled_pct": 70.3125
+      },
+      "reg_greedy": {
+        "checks": 12.019386574074074,
+        "found_at_6": 0.1689814814814815,
+        "found_at_8": 0.3046875,
+        "found_at_10": 0.4224537037037037,
+        "found_at_12": 0.5552662037037036,
+        "mixed_first_check_coupled_pct": 70.3125
+      },
+      "active": {
+        "checks": 12.054108796296296,
+        "found_at_6": 0.16898148148148148,
+        "found_at_8": 0.3012152777777778,
+        "found_at_10": 0.4210069444444444,
+        "found_at_12": 0.5471643518518519,
+        "mixed_first_check_coupled_pct": 66.92708333333334
+      }
+    },
+    "chow_liu_forest": {
+      "raw_greedy": {
+        "checks": 10.871238425925926,
+        "found_at_6": 0.15075231481481483,
+        "found_at_8": 0.32465277777777773,
+        "found_at_10": 0.5199652777777778,
+        "found_at_12": 0.679398148148148,
+        "mixed_first_check_coupled_pct": 74.56597222222223
+      },
+      "reg_greedy": {
+        "checks": 10.868923611111112,
+        "found_at_6": 0.15075231481481483,
+        "found_at_8": 0.324074074074074,
+        "found_at_10": 0.5321180555555556,
+        "found_at_12": 0.6941550925925926,
+        "mixed_first_check_coupled_pct": 74.56597222222223
+      },
+      "active": {
+        "checks": 10.862557870370372,
+        "found_at_6": 0.1527777777777778,
+        "found_at_8": 0.328125,
+        "found_at_10": 0.5271990740740741,
+        "found_at_12": 0.6875,
+        "mixed_first_check_coupled_pct": 71.61458333333333
+      }
+    },
+    "bayesian": {
+      "raw_greedy": {
+        "checks": 12.105324074074074,
+        "found_at_6": 0.12355324074074074,
+        "found_at_8": 0.2601273148148148,
+        "found_at_10": 0.3914930555555556,
+        "found_at_12": 0.5118634259259259,
+        "mixed_first_check_coupled_pct": 67.1875
+      },
+      "reg_greedy": {
+        "checks": 12.03877314814815,
+        "found_at_6": 0.12355324074074076,
+        "found_at_8": 0.26099537037037035,
+        "found_at_10": 0.3883101851851852,
+        "found_at_12": 0.5231481481481483,
+        "mixed_first_check_coupled_pct": 67.1875
+      },
+      "active": {
+        "checks": 12.058159722222223,
+        "found_at_6": 0.1255787037037037,
+        "found_at_8": 0.2618634259259259,
+        "found_at_10": 0.38628472222222215,
+        "found_at_12": 0.5245949074074076,
+        "mixed_first_check_coupled_pct": 66.84027777777777
+      }
+    }
+  },
+  "cells": {
+    "linked_ordinary": {
+      "v4_flow": {
+        "raw_greedy": {
+          "checks": 7.381944444444445,
+          "found_at_6": 0.6510416666666666,
+          "found_at_8": 0.84375,
+          "found_at_10": 0.8975694444444444,
+          "found_at_12": 0.9184027777777778,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 7.529513888888889,
+          "found_at_6": 0.6510416666666666,
+          "found_at_8": 0.84375,
+          "found_at_10": 0.8940972222222222,
+          "found_at_12": 0.9131944444444444,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 7.567708333333333,
+          "found_at_6": 0.6354166666666666,
+          "found_at_8": 0.8315972222222222,
+          "found_at_10": 0.8993055555555556,
+          "found_at_12": 0.9131944444444444,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "v4_flow_shuffled": {
+        "raw_greedy": {
+          "checks": 8.26736111111111,
+          "found_at_6": 0.6197916666666666,
+          "found_at_8": 0.7309027777777778,
+          "found_at_10": 0.8003472222222222,
+          "found_at_12": 0.8368055555555556,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 8.40625,
+          "found_at_6": 0.6232638888888888,
+          "found_at_8": 0.7309027777777778,
+          "found_at_10": 0.796875,
+          "found_at_12": 0.8489583333333334,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 8.385416666666666,
+          "found_at_6": 0.6267361111111112,
+          "found_at_8": 0.7326388888888888,
+          "found_at_10": 0.7934027777777778,
+          "found_at_12": 0.8454861111111112,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "v4_ar": {
+        "raw_greedy": {
+          "checks": 7.302083333333333,
+          "found_at_6": 0.6475694444444444,
+          "found_at_8": 0.8506944444444444,
+          "found_at_10": 0.90625,
+          "found_at_12": 0.9270833333333334,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 7.413194444444445,
+          "found_at_6": 0.6475694444444444,
+          "found_at_8": 0.8524305555555556,
+          "found_at_10": 0.9027777777777778,
+          "found_at_12": 0.9270833333333334,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 7.460069444444445,
+          "found_at_6": 0.625,
+          "found_at_8": 0.8420138888888888,
+          "found_at_10": 0.8940972222222222,
+          "found_at_12": 0.921875,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "v4_ar_shuffled": {
+        "raw_greedy": {
+          "checks": 8.230902777777779,
+          "found_at_6": 0.5972222222222222,
+          "found_at_8": 0.734375,
+          "found_at_10": 0.7916666666666666,
+          "found_at_12": 0.8506944444444444,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 8.425347222222221,
+          "found_at_6": 0.5972222222222222,
+          "found_at_8": 0.7326388888888888,
+          "found_at_10": 0.7934027777777778,
+          "found_at_12": 0.8524305555555556,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 8.444444444444445,
+          "found_at_6": 0.6024305555555556,
+          "found_at_8": 0.7361111111111112,
+          "found_at_10": 0.796875,
+          "found_at_12": 0.8489583333333334,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "chow_liu_forest": {
+        "raw_greedy": {
+          "checks": 7.864583333333333,
+          "found_at_6": 0.5850694444444444,
+          "found_at_8": 0.7795138888888888,
+          "found_at_10": 0.8472222222222222,
+          "found_at_12": 0.8836805555555556,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 8.118055555555555,
+          "found_at_6": 0.5850694444444444,
+          "found_at_8": 0.78125,
+          "found_at_10": 0.84375,
+          "found_at_12": 0.8680555555555556,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 8.128472222222221,
+          "found_at_6": 0.5850694444444444,
+          "found_at_8": 0.7795138888888888,
+          "found_at_10": 0.8368055555555556,
+          "found_at_12": 0.8680555555555556,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "bayesian": {
+        "raw_greedy": {
+          "checks": 9.241319444444445,
+          "found_at_6": 0.3940972222222222,
+          "found_at_8": 0.5902777777777778,
+          "found_at_10": 0.7083333333333334,
+          "found_at_12": 0.7881944444444444,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 9.223958333333334,
+          "found_at_6": 0.3940972222222222,
+          "found_at_8": 0.5868055555555556,
+          "found_at_10": 0.7083333333333334,
+          "found_at_12": 0.796875,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 9.225694444444445,
+          "found_at_6": 0.3975694444444444,
+          "found_at_8": 0.5850694444444444,
+          "found_at_10": 0.7135416666666666,
+          "found_at_12": 0.7986111111111112,
+          "mixed_first_check_coupled_pct": null
+        }
+      }
+    },
+    "linked_redraw": {
+      "v4_flow": {
+        "raw_greedy": {
+          "checks": 9.145833333333334,
+          "found_at_6": 0.1753472222222222,
+          "found_at_8": 0.5329861111111112,
+          "found_at_10": 0.7447916666666666,
+          "found_at_12": 0.8368055555555556,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 9.225694444444445,
+          "found_at_6": 0.1753472222222222,
+          "found_at_8": 0.53125,
+          "found_at_10": 0.7395833333333334,
+          "found_at_12": 0.8385416666666666,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 9.37673611111111,
+          "found_at_6": 0.1857638888888889,
+          "found_at_8": 0.5277777777777778,
+          "found_at_10": 0.7326388888888888,
+          "found_at_12": 0.828125,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "v4_flow_shuffled": {
+        "raw_greedy": {
+          "checks": 14.788194444444445,
+          "found_at_6": 0.03993055555555555,
+          "found_at_8": 0.10590277777777778,
+          "found_at_10": 0.1857638888888889,
+          "found_at_12": 0.2760416666666667,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 15.34375,
+          "found_at_6": 0.043402777777777776,
+          "found_at_8": 0.1111111111111111,
+          "found_at_10": 0.18229166666666666,
+          "found_at_12": 0.2604166666666667,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 15.321180555555555,
+          "found_at_6": 0.04513888888888889,
+          "found_at_8": 0.11631944444444445,
+          "found_at_10": 0.18055555555555555,
+          "found_at_12": 0.2743055555555556,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "v4_ar": {
+        "raw_greedy": {
+          "checks": 9.027777777777779,
+          "found_at_6": 0.17708333333333334,
+          "found_at_8": 0.5381944444444444,
+          "found_at_10": 0.7586805555555556,
+          "found_at_12": 0.8645833333333334,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 9.081597222222221,
+          "found_at_6": 0.17708333333333334,
+          "found_at_8": 0.5399305555555556,
+          "found_at_10": 0.7552083333333334,
+          "found_at_12": 0.8576388888888888,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 9.26388888888889,
+          "found_at_6": 0.18055555555555555,
+          "found_at_8": 0.5277777777777778,
+          "found_at_10": 0.7395833333333334,
+          "found_at_12": 0.828125,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "v4_ar_shuffled": {
+        "raw_greedy": {
+          "checks": 14.609375,
+          "found_at_6": 0.036458333333333336,
+          "found_at_8": 0.09027777777777778,
+          "found_at_10": 0.1736111111111111,
+          "found_at_12": 0.2847222222222222,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 15.15625,
+          "found_at_6": 0.050347222222222224,
+          "found_at_8": 0.10069444444444445,
+          "found_at_10": 0.17881944444444445,
+          "found_at_12": 0.3003472222222222,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 15.309027777777779,
+          "found_at_6": 0.03993055555555555,
+          "found_at_8": 0.0920138888888889,
+          "found_at_10": 0.1597222222222222,
+          "found_at_12": 0.2777777777777778,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "chow_liu_forest": {
+        "raw_greedy": {
+          "checks": 9.914930555555555,
+          "found_at_6": 0.043402777777777776,
+          "found_at_8": 0.3194444444444444,
+          "found_at_10": 0.6527777777777778,
+          "found_at_12": 0.8611111111111112,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 9.90625,
+          "found_at_6": 0.043402777777777776,
+          "found_at_8": 0.3194444444444444,
+          "found_at_10": 0.65625,
+          "found_at_12": 0.8524305555555556,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 9.868055555555555,
+          "found_at_6": 0.04861111111111111,
+          "found_at_8": 0.34375,
+          "found_at_10": 0.6666666666666666,
+          "found_at_12": 0.8489583333333334,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "bayesian": {
+        "raw_greedy": {
+          "checks": 15.006944444444445,
+          "found_at_6": 0.0,
+          "found_at_8": 0.001736111111111111,
+          "found_at_10": 0.05555555555555555,
+          "found_at_12": 0.2013888888888889,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 14.930555555555555,
+          "found_at_6": 0.0,
+          "found_at_8": 0.008680555555555556,
+          "found_at_10": 0.050347222222222224,
+          "found_at_12": 0.19444444444444445,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 14.928819444444445,
+          "found_at_6": 0.0,
+          "found_at_8": 0.010416666666666666,
+          "found_at_10": 0.05555555555555555,
+          "found_at_12": 0.1996527777777778,
+          "mixed_first_check_coupled_pct": null
+        }
+      }
+    },
+    "mixed_ordinary": {
+      "v4_flow": {
+        "raw_greedy": {
+          "checks": 8.524305555555555,
+          "found_at_6": 0.2638888888888889,
+          "found_at_8": 0.6180555555555556,
+          "found_at_10": 0.8003472222222222,
+          "found_at_12": 0.8993055555555556,
+          "mixed_first_check_coupled_pct": 75.17361111111111
+        },
+        "reg_greedy": {
+          "checks": 8.50173611111111,
+          "found_at_6": 0.2638888888888889,
+          "found_at_8": 0.6180555555555556,
+          "found_at_10": 0.8038194444444444,
+          "found_at_12": 0.8958333333333334,
+          "mixed_first_check_coupled_pct": 75.17361111111111
+        },
+        "active": {
+          "checks": 8.48263888888889,
+          "found_at_6": 0.2604166666666667,
+          "found_at_8": 0.6128472222222222,
+          "found_at_10": 0.8003472222222222,
+          "found_at_12": 0.9201388888888888,
+          "mixed_first_check_coupled_pct": 78.29861111111111
+        }
+      },
+      "v4_flow_shuffled": {
+        "raw_greedy": {
+          "checks": 8.980902777777779,
+          "found_at_6": 0.2638888888888889,
+          "found_at_8": 0.5954861111111112,
+          "found_at_10": 0.7638888888888888,
+          "found_at_12": 0.8472222222222222,
+          "mixed_first_check_coupled_pct": 75.17361111111111
+        },
+        "reg_greedy": {
+          "checks": 8.840277777777779,
+          "found_at_6": 0.2673611111111111,
+          "found_at_8": 0.5954861111111112,
+          "found_at_10": 0.7638888888888888,
+          "found_at_12": 0.8663194444444444,
+          "mixed_first_check_coupled_pct": 75.17361111111111
+        },
+        "active": {
+          "checks": 8.840277777777779,
+          "found_at_6": 0.265625,
+          "found_at_8": 0.5989583333333334,
+          "found_at_10": 0.7725694444444444,
+          "found_at_12": 0.8663194444444444,
+          "mixed_first_check_coupled_pct": 64.75694444444444
+        }
+      },
+      "v4_ar": {
+        "raw_greedy": {
+          "checks": 8.491319444444445,
+          "found_at_6": 0.2690972222222222,
+          "found_at_8": 0.6215277777777778,
+          "found_at_10": 0.8159722222222222,
+          "found_at_12": 0.8975694444444444,
+          "mixed_first_check_coupled_pct": 76.73611111111111
+        },
+        "reg_greedy": {
+          "checks": 8.432291666666666,
+          "found_at_6": 0.2690972222222222,
+          "found_at_8": 0.6215277777777778,
+          "found_at_10": 0.8159722222222222,
+          "found_at_12": 0.9097222222222222,
+          "mixed_first_check_coupled_pct": 76.73611111111111
+        },
+        "active": {
+          "checks": 8.473958333333334,
+          "found_at_6": 0.265625,
+          "found_at_8": 0.6128472222222222,
+          "found_at_10": 0.8090277777777778,
+          "found_at_12": 0.90625,
+          "mixed_first_check_coupled_pct": 79.86111111111111
+        }
+      },
+      "v4_ar_shuffled": {
+        "raw_greedy": {
+          "checks": 9.03298611111111,
+          "found_at_6": 0.265625,
+          "found_at_8": 0.5833333333333334,
+          "found_at_10": 0.7465277777777778,
+          "found_at_12": 0.8368055555555556,
+          "mixed_first_check_coupled_pct": 76.73611111111111
+        },
+        "reg_greedy": {
+          "checks": 8.85763888888889,
+          "found_at_6": 0.2673611111111111,
+          "found_at_8": 0.5885416666666666,
+          "found_at_10": 0.7465277777777778,
+          "found_at_12": 0.875,
+          "mixed_first_check_coupled_pct": 76.73611111111111
+        },
+        "active": {
+          "checks": 8.869791666666666,
+          "found_at_6": 0.2690972222222222,
+          "found_at_8": 0.5763888888888888,
+          "found_at_10": 0.7569444444444444,
+          "found_at_12": 0.8715277777777778,
+          "mixed_first_check_coupled_pct": 65.45138888888889
+        }
+      },
+      "chow_liu_forest": {
+        "raw_greedy": {
+          "checks": 9.027777777777779,
+          "found_at_6": 0.22395833333333334,
+          "found_at_8": 0.5381944444444444,
+          "found_at_10": 0.7447916666666666,
+          "found_at_12": 0.8611111111111112,
+          "mixed_first_check_coupled_pct": 77.95138888888889
+        },
+        "reg_greedy": {
+          "checks": 8.984375,
+          "found_at_6": 0.22395833333333334,
+          "found_at_8": 0.5347222222222222,
+          "found_at_10": 0.7777777777777778,
+          "found_at_12": 0.8923611111111112,
+          "mixed_first_check_coupled_pct": 77.95138888888889
+        },
+        "active": {
+          "checks": 8.88888888888889,
+          "found_at_6": 0.2204861111111111,
+          "found_at_8": 0.5520833333333334,
+          "found_at_10": 0.7847222222222222,
+          "found_at_12": 0.8923611111111112,
+          "mixed_first_check_coupled_pct": 67.1875
+        }
+      },
+      "bayesian": {
+        "raw_greedy": {
+          "checks": 9.105902777777779,
+          "found_at_6": 0.24479166666666666,
+          "found_at_8": 0.5416666666666666,
+          "found_at_10": 0.7326388888888888,
+          "found_at_12": 0.8420138888888888,
+          "mixed_first_check_coupled_pct": 65.625
+        },
+        "reg_greedy": {
+          "checks": 9.083333333333334,
+          "found_at_6": 0.24305555555555555,
+          "found_at_8": 0.5416666666666666,
+          "found_at_10": 0.7256944444444444,
+          "found_at_12": 0.84375,
+          "mixed_first_check_coupled_pct": 65.625
+        },
+        "active": {
+          "checks": 9.098958333333334,
+          "found_at_6": 0.2465277777777778,
+          "found_at_8": 0.5434027777777778,
+          "found_at_10": 0.7256944444444444,
+          "found_at_12": 0.8472222222222222,
+          "mixed_first_check_coupled_pct": 66.14583333333334
+        }
+      }
+    },
+    "mixed_redraw": {
+      "v4_flow": {
+        "raw_greedy": {
+          "checks": 12.059027777777779,
+          "found_at_6": 0.013888888888888888,
+          "found_at_8": 0.1111111111111111,
+          "found_at_10": 0.3402777777777778,
+          "found_at_12": 0.6024305555555556,
+          "mixed_first_check_coupled_pct": 69.61805555555556
+        },
+        "reg_greedy": {
+          "checks": 12.098958333333334,
+          "found_at_6": 0.013888888888888888,
+          "found_at_8": 0.1111111111111111,
+          "found_at_10": 0.3368055555555556,
+          "found_at_12": 0.6006944444444444,
+          "mixed_first_check_coupled_pct": 69.61805555555556
+        },
+        "active": {
+          "checks": 12.190972222222221,
+          "found_at_6": 0.022569444444444444,
+          "found_at_8": 0.11458333333333333,
+          "found_at_10": 0.3177083333333333,
+          "found_at_12": 0.5815972222222222,
+          "mixed_first_check_coupled_pct": 88.36805555555556
+        }
+      },
+      "v4_flow_shuffled": {
+        "raw_greedy": {
+          "checks": 14.918402777777779,
+          "found_at_6": 0.001736111111111111,
+          "found_at_8": 0.029513888888888888,
+          "found_at_10": 0.09027777777777778,
+          "found_at_12": 0.2204861111111111,
+          "mixed_first_check_coupled_pct": 69.61805555555556
+        },
+        "reg_greedy": {
+          "checks": 14.946180555555555,
+          "found_at_6": 0.003472222222222222,
+          "found_at_8": 0.024305555555555556,
+          "found_at_10": 0.09722222222222222,
+          "found_at_12": 0.2378472222222222,
+          "mixed_first_check_coupled_pct": 69.61805555555556
+        },
+        "active": {
+          "checks": 15.192708333333334,
+          "found_at_6": 0.005208333333333333,
+          "found_at_8": 0.012152777777777778,
+          "found_at_10": 0.0625,
+          "found_at_12": 0.2065972222222222,
+          "mixed_first_check_coupled_pct": 69.79166666666666
+        }
+      },
+      "v4_ar": {
+        "raw_greedy": {
+          "checks": 11.98611111111111,
+          "found_at_6": 0.013888888888888888,
+          "found_at_8": 0.10590277777777778,
+          "found_at_10": 0.3229166666666667,
+          "found_at_12": 0.609375,
+          "mixed_first_check_coupled_pct": 63.888888888888886
+        },
+        "reg_greedy": {
+          "checks": 12.074652777777779,
+          "found_at_6": 0.013888888888888888,
+          "found_at_8": 0.10590277777777778,
+          "found_at_10": 0.3194444444444444,
+          "found_at_12": 0.6041666666666666,
+          "mixed_first_check_coupled_pct": 63.888888888888886
+        },
+        "active": {
+          "checks": 12.088541666666666,
+          "found_at_6": 0.022569444444444444,
+          "found_at_8": 0.11805555555555555,
+          "found_at_10": 0.3038194444444444,
+          "found_at_12": 0.5850694444444444,
+          "mixed_first_check_coupled_pct": 89.40972222222221
+        }
+      },
+      "v4_ar_shuffled": {
+        "raw_greedy": {
+          "checks": 14.925347222222221,
+          "found_at_6": 0.0,
+          "found_at_8": 0.013888888888888888,
+          "found_at_10": 0.07291666666666667,
+          "found_at_12": 0.21180555555555555,
+          "mixed_first_check_coupled_pct": 63.888888888888886
+        },
+        "reg_greedy": {
+          "checks": 15.09201388888889,
+          "found_at_6": 0.0,
+          "found_at_8": 0.013888888888888888,
+          "found_at_10": 0.0798611111111111,
+          "found_at_12": 0.22395833333333334,
+          "mixed_first_check_coupled_pct": 63.888888888888886
+        },
+        "active": {
+          "checks": 15.199652777777779,
+          "found_at_6": 0.003472222222222222,
+          "found_at_8": 0.020833333333333332,
+          "found_at_10": 0.07465277777777778,
+          "found_at_12": 0.2048611111111111,
+          "mixed_first_check_coupled_pct": 68.40277777777779
+        }
+      },
+      "chow_liu_forest": {
+        "raw_greedy": {
+          "checks": 12.734375,
+          "found_at_6": 0.003472222222222222,
+          "found_at_8": 0.06944444444444445,
+          "found_at_10": 0.2569444444444444,
+          "found_at_12": 0.5208333333333334,
+          "mixed_first_check_coupled_pct": 71.18055555555556
+        },
+        "reg_greedy": {
+          "checks": 12.753472222222221,
+          "found_at_6": 0.003472222222222222,
+          "found_at_8": 0.06770833333333333,
+          "found_at_10": 0.2708333333333333,
+          "found_at_12": 0.5399305555555556,
+          "mixed_first_check_coupled_pct": 71.18055555555556
+        },
+        "active": {
+          "checks": 12.817708333333334,
+          "found_at_6": 0.008680555555555556,
+          "found_at_8": 0.043402777777777776,
+          "found_at_10": 0.2378472222222222,
+          "found_at_12": 0.5173611111111112,
+          "mixed_first_check_coupled_pct": 76.04166666666666
+        }
+      },
+      "bayesian": {
+        "raw_greedy": {
+          "checks": 14.90451388888889,
+          "found_at_6": 0.0,
+          "found_at_8": 0.012152777777777778,
+          "found_at_10": 0.06597222222222222,
+          "found_at_12": 0.18055555555555555,
+          "mixed_first_check_coupled_pct": 68.75
+        },
+        "reg_greedy": {
+          "checks": 14.84201388888889,
+          "found_at_6": 0.001736111111111111,
+          "found_at_8": 0.012152777777777778,
+          "found_at_10": 0.057291666666666664,
+          "found_at_12": 0.203125,
+          "mixed_first_check_coupled_pct": 68.75
+        },
+        "active": {
+          "checks": 14.90451388888889,
+          "found_at_6": 0.0,
+          "found_at_8": 0.006944444444444444,
+          "found_at_10": 0.0642361111111111,
+          "found_at_12": 0.21006944444444445,
+          "mixed_first_check_coupled_pct": 67.53472222222221
+        }
+      }
+    },
+    "independent_ordinary": {
+      "v4_flow": {
+        "raw_greedy": {
+          "checks": 9.911458333333334,
+          "found_at_6": 0.09375,
+          "found_at_8": 0.3298611111111111,
+          "found_at_10": 0.6336805555555556,
+          "found_at_12": 0.8506944444444444,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 9.727430555555555,
+          "found_at_6": 0.09375,
+          "found_at_8": 0.328125,
+          "found_at_10": 0.6388888888888888,
+          "found_at_12": 0.8680555555555556,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 9.697916666666666,
+          "found_at_6": 0.09722222222222222,
+          "found_at_8": 0.3246527777777778,
+          "found_at_10": 0.6614583333333334,
+          "found_at_12": 0.8576388888888888,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "v4_flow_shuffled": {
+        "raw_greedy": {
+          "checks": 9.692708333333334,
+          "found_at_6": 0.10416666666666667,
+          "found_at_8": 0.3645833333333333,
+          "found_at_10": 0.6857638888888888,
+          "found_at_12": 0.8402777777777778,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 9.48263888888889,
+          "found_at_6": 0.10416666666666667,
+          "found_at_8": 0.3697916666666667,
+          "found_at_10": 0.6979166666666666,
+          "found_at_12": 0.890625,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 9.5,
+          "found_at_6": 0.10243055555555555,
+          "found_at_8": 0.3663194444444444,
+          "found_at_10": 0.6875,
+          "found_at_12": 0.8888888888888888,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "v4_ar": {
+        "raw_greedy": {
+          "checks": 9.944444444444445,
+          "found_at_6": 0.0954861111111111,
+          "found_at_8": 0.3385416666666667,
+          "found_at_10": 0.6388888888888888,
+          "found_at_12": 0.8229166666666666,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 9.743055555555555,
+          "found_at_6": 0.0954861111111111,
+          "found_at_8": 0.3385416666666667,
+          "found_at_10": 0.640625,
+          "found_at_12": 0.8576388888888888,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 9.675347222222221,
+          "found_at_6": 0.0954861111111111,
+          "found_at_8": 0.34375,
+          "found_at_10": 0.6527777777777778,
+          "found_at_12": 0.8697916666666666,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "v4_ar_shuffled": {
+        "raw_greedy": {
+          "checks": 9.602430555555555,
+          "found_at_6": 0.09895833333333333,
+          "found_at_8": 0.3767361111111111,
+          "found_at_10": 0.6892361111111112,
+          "found_at_12": 0.8576388888888888,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 9.484375,
+          "found_at_6": 0.09722222222222222,
+          "found_at_8": 0.3836805555555556,
+          "found_at_10": 0.6857638888888888,
+          "found_at_12": 0.8975694444444444,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 9.442708333333334,
+          "found_at_6": 0.09895833333333333,
+          "found_at_8": 0.3715277777777778,
+          "found_at_10": 0.6927083333333334,
+          "found_at_12": 0.8923611111111112,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "chow_liu_forest": {
+        "raw_greedy": {
+          "checks": 10.484375,
+          "found_at_6": 0.04861111111111111,
+          "found_at_8": 0.234375,
+          "found_at_10": 0.5677083333333334,
+          "found_at_12": 0.7725694444444444,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 10.131944444444445,
+          "found_at_6": 0.04861111111111111,
+          "found_at_8": 0.2361111111111111,
+          "found_at_10": 0.5989583333333334,
+          "found_at_12": 0.8524305555555556,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 10.109375,
+          "found_at_6": 0.05381944444444445,
+          "found_at_8": 0.24479166666666666,
+          "found_at_10": 0.5972222222222222,
+          "found_at_12": 0.8489583333333334,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "bayesian": {
+        "raw_greedy": {
+          "checks": 9.383680555555555,
+          "found_at_6": 0.10243055555555555,
+          "found_at_8": 0.4079861111111111,
+          "found_at_10": 0.734375,
+          "found_at_12": 0.8923611111111112,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 9.255208333333334,
+          "found_at_6": 0.10243055555555555,
+          "found_at_8": 0.4131944444444444,
+          "found_at_10": 0.7465277777777778,
+          "found_at_12": 0.90625,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 9.288194444444445,
+          "found_at_6": 0.109375,
+          "found_at_8": 0.4201388888888889,
+          "found_at_10": 0.7170138888888888,
+          "found_at_12": 0.8993055555555556,
+          "mixed_first_check_coupled_pct": null
+        }
+      }
+    },
+    "independent_redraw": {
+      "v4_flow": {
+        "raw_greedy": {
+          "checks": 14.947916666666666,
+          "found_at_6": 0.0,
+          "found_at_8": 0.008680555555555556,
+          "found_at_10": 0.05555555555555555,
+          "found_at_12": 0.1892361111111111,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 14.862847222222221,
+          "found_at_6": 0.0,
+          "found_at_8": 0.008680555555555556,
+          "found_at_10": 0.057291666666666664,
+          "found_at_12": 0.203125,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 14.880208333333334,
+          "found_at_6": 0.0,
+          "found_at_8": 0.005208333333333333,
+          "found_at_10": 0.046875,
+          "found_at_12": 0.21006944444444445,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "v4_flow_shuffled": {
+        "raw_greedy": {
+          "checks": 15.065972222222221,
+          "found_at_6": 0.0,
+          "found_at_8": 0.006944444444444444,
+          "found_at_10": 0.046875,
+          "found_at_12": 0.19618055555555555,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 14.963541666666666,
+          "found_at_6": 0.0,
+          "found_at_8": 0.012152777777777778,
+          "found_at_10": 0.050347222222222224,
+          "found_at_12": 0.203125,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 15.105902777777779,
+          "found_at_6": 0.0,
+          "found_at_8": 0.005208333333333333,
+          "found_at_10": 0.034722222222222224,
+          "found_at_12": 0.1684027777777778,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "v4_ar": {
+        "raw_greedy": {
+          "checks": 14.928819444444445,
+          "found_at_6": 0.0,
+          "found_at_8": 0.008680555555555556,
+          "found_at_10": 0.0642361111111111,
+          "found_at_12": 0.19444444444444445,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 14.97048611111111,
+          "found_at_6": 0.0,
+          "found_at_8": 0.008680555555555556,
+          "found_at_10": 0.057291666666666664,
+          "found_at_12": 0.19444444444444445,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 14.828125,
+          "found_at_6": 0.0,
+          "found_at_8": 0.008680555555555556,
+          "found_at_10": 0.0642361111111111,
+          "found_at_12": 0.1840277777777778,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "v4_ar_shuffled": {
+        "raw_greedy": {
+          "checks": 15.072916666666666,
+          "found_at_6": 0.0,
+          "found_at_8": 0.006944444444444444,
+          "found_at_10": 0.057291666666666664,
+          "found_at_12": 0.1840277777777778,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 15.100694444444445,
+          "found_at_6": 0.001736111111111111,
+          "found_at_8": 0.008680555555555556,
+          "found_at_10": 0.050347222222222224,
+          "found_at_12": 0.18229166666666666,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 15.059027777777779,
+          "found_at_6": 0.0,
+          "found_at_8": 0.010416666666666666,
+          "found_at_10": 0.04513888888888889,
+          "found_at_12": 0.1875,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "chow_liu_forest": {
+        "raw_greedy": {
+          "checks": 15.20138888888889,
+          "found_at_6": 0.0,
+          "found_at_8": 0.006944444444444444,
+          "found_at_10": 0.050347222222222224,
+          "found_at_12": 0.17708333333333334,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 15.319444444444445,
+          "found_at_6": 0.0,
+          "found_at_8": 0.005208333333333333,
+          "found_at_10": 0.04513888888888889,
+          "found_at_12": 0.1597222222222222,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 15.362847222222221,
+          "found_at_6": 0.0,
+          "found_at_8": 0.005208333333333333,
+          "found_at_10": 0.03993055555555555,
+          "found_at_12": 0.14930555555555555,
+          "mixed_first_check_coupled_pct": null
+        }
+      },
+      "bayesian": {
+        "raw_greedy": {
+          "checks": 14.989583333333334,
+          "found_at_6": 0.0,
+          "found_at_8": 0.006944444444444444,
+          "found_at_10": 0.052083333333333336,
+          "found_at_12": 0.16666666666666666,
+          "mixed_first_check_coupled_pct": null
+        },
+        "reg_greedy": {
+          "checks": 14.897569444444445,
+          "found_at_6": 0.0,
+          "found_at_8": 0.003472222222222222,
+          "found_at_10": 0.041666666666666664,
+          "found_at_12": 0.19444444444444445,
+          "mixed_first_check_coupled_pct": null
+        },
+        "active": {
+          "checks": 14.902777777777779,
+          "found_at_6": 0.0,
+          "found_at_8": 0.005208333333333333,
+          "found_at_10": 0.041666666666666664,
+          "found_at_12": 0.19270833333333334,
+          "mixed_first_check_coupled_pct": null
+        }
+      }
+    }
+  },
+  "validation": {
+    "kappa_0": 0.0,
+    "seed": 41,
+    "samples": 256,
+    "val_queries": 288,
+    "mean_checks": {
+      "0.0": 10.434027777777779,
+      "4.0": 10.475694444444445,
+      "8.0": 10.440972222222221,
+      "16.0": 10.5,
+      "32.0": 10.635416666666666,
+      "64.0": 10.88888888888889
+    }
+  },
+  "independent_ordinary_transfer": [
+    {
+      "model": "v4_flow",
+      "policy": "raw_greedy",
+      "houses": 64,
+      "delta": 0.21875,
+      "lower": 0.05628542514446297,
+      "upper": 0.381214574855537,
+      "excess_checks_eliminated": false
+    },
+    {
+      "model": "v4_flow",
+      "policy": "reg_greedy",
+      "houses": 64,
+      "delta": 0.24479166666666663,
+      "lower": 0.11150293111794535,
+      "upper": 0.3780804022153879,
+      "excess_checks_eliminated": false
+    },
+    {
+      "model": "v4_flow",
+      "policy": "active",
+      "houses": 64,
+      "delta": 0.19791666666666669,
+      "lower": 0.07535966689623429,
+      "upper": 0.32047366643709907,
+      "excess_checks_eliminated": false
+    },
+    {
+      "model": "v4_ar",
+      "policy": "raw_greedy",
+      "houses": 64,
+      "delta": 0.3420138888888889,
+      "lower": 0.19359919630491917,
+      "upper": 0.4904285814728586,
+      "excess_checks_eliminated": false
+    },
+    {
+      "model": "v4_ar",
+      "policy": "reg_greedy",
+      "houses": 64,
+      "delta": 0.2586805555555556,
+      "lower": 0.14828385293844326,
+      "upper": 0.3690772581726679,
+      "excess_checks_eliminated": false
+    },
+    {
+      "model": "v4_ar",
+      "policy": "active",
+      "houses": 64,
+      "delta": 0.23263888888888887,
+      "lower": 0.13327067503823986,
+      "upper": 0.3320071027395379,
+      "excess_checks_eliminated": false
+    }
+  ],
+  "paired_ci95": [
+    {
+      "left": "v4_flow",
+      "right": "v4_flow",
+      "policy": "active",
+      "right_policy": "raw_greedy",
+      "metric": "checks",
+      "houses": 192,
+      "delta": 0.037615740740740734,
+      "lower": -0.025850104505379036,
+      "upper": 0.10108158598686051
+    },
+    {
+      "left": "v4_flow",
+      "right": "v4_flow",
+      "policy": "active",
+      "right_policy": "raw_greedy",
+      "metric": "found_at_6",
+      "houses": 192,
+      "delta": 0.000578703703703704,
+      "lower": -0.006338276885268894,
+      "upper": 0.0074956842926763015
+    },
+    {
+      "left": "v4_flow",
+      "right": "v4_flow",
+      "policy": "active",
+      "right_policy": "raw_greedy",
+      "metric": "found_at_8",
+      "houses": 192,
+      "delta": -0.004629629629629629,
+      "lower": -0.011373541191252083,
+      "upper": 0.002114281931992824
+    },
+    {
+      "left": "v4_flow",
+      "right": "v4_flow",
+      "policy": "active",
+      "right_policy": "raw_greedy",
+      "metric": "found_at_10",
+      "houses": 192,
+      "delta": -0.0023148148148148147,
+      "lower": -0.01054824796426518,
+      "upper": 0.005918618334635551
+    },
+    {
+      "left": "v4_flow",
+      "right": "v4_flow",
+      "policy": "active",
+      "right_policy": "raw_greedy",
+      "metric": "found_at_12",
+      "houses": 192,
+      "delta": 0.0023148148148148143,
+      "lower": -0.008938347268694984,
+      "upper": 0.013567976898324613
+    },
+    {
+      "left": "v4_flow",
+      "right": "v4_flow_shuffled",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "checks",
+      "houses": 192,
+      "delta": -1.6915509259259258,
+      "lower": -1.9246982593489288,
+      "upper": -1.4584035925029228
+    },
+    {
+      "left": "v4_flow",
+      "right": "v4_flow_shuffled",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_6",
+      "houses": 192,
+      "delta": 0.026041666666666668,
+      "lower": 0.016428712367561278,
+      "upper": 0.03565462096577206
+    },
+    {
+      "left": "v4_flow",
+      "right": "v4_flow_shuffled",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_8",
+      "houses": 192,
+      "delta": 0.09751157407407407,
+      "lower": 0.07539047332806925,
+      "upper": 0.11963267482007889
+    },
+    {
+      "left": "v4_flow",
+      "right": "v4_flow_shuffled",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_10",
+      "houses": 192,
+      "delta": 0.15451388888888887,
+      "lower": 0.12914324743575198,
+      "upper": 0.17988453034202576
+    },
+    {
+      "left": "v4_flow",
+      "right": "v4_flow_shuffled",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_12",
+      "houses": 192,
+      "delta": 0.17679398148148148,
+      "lower": 0.15123411566531725,
+      "upper": 0.20235384729764572
+    },
+    {
+      "left": "v4_flow",
+      "right": "chow_liu_forest",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "checks",
+      "houses": 192,
+      "delta": -0.49652777777777785,
+      "lower": -0.6449336880626979,
+      "upper": -0.3481218674928578
+    },
+    {
+      "left": "v4_flow",
+      "right": "chow_liu_forest",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_6",
+      "houses": 192,
+      "delta": 0.0474537037037037,
+      "lower": 0.032475148388733936,
+      "upper": 0.06243225901867346
+    },
+    {
+      "left": "v4_flow",
+      "right": "chow_liu_forest",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_8",
+      "houses": 192,
+      "delta": 0.07465277777777778,
+      "lower": 0.05449057933425502,
+      "upper": 0.09481497622130053
+    },
+    {
+      "left": "v4_flow",
+      "right": "chow_liu_forest",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_10",
+      "houses": 192,
+      "delta": 0.04918981481481482,
+      "lower": 0.030874855403531586,
+      "upper": 0.06750477422609805
+    },
+    {
+      "left": "v4_flow",
+      "right": "chow_liu_forest",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_12",
+      "houses": 192,
+      "delta": 0.03096064814814815,
+      "lower": 0.011400303277320636,
+      "upper": 0.05052099301897567
+    },
+    {
+      "left": "v4_flow",
+      "right": "bayesian",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "checks",
+      "houses": 192,
+      "delta": -1.6921296296296298,
+      "lower": -1.9455277208282724,
+      "upper": -1.4387315384309871
+    },
+    {
+      "left": "v4_flow",
+      "right": "bayesian",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_6",
+      "houses": 192,
+      "delta": 0.07465277777777778,
+      "lower": 0.05463542314421379,
+      "upper": 0.09467013241134176
+    },
+    {
+      "left": "v4_flow",
+      "right": "bayesian",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_8",
+      "houses": 192,
+      "delta": 0.14091435185185186,
+      "lower": 0.11037957996850156,
+      "upper": 0.17144912373520216
+    },
+    {
+      "left": "v4_flow",
+      "right": "bayesian",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_10",
+      "houses": 192,
+      "delta": 0.19010416666666666,
+      "lower": 0.15910134880965382,
+      "upper": 0.2211069845236795
+    },
+    {
+      "left": "v4_flow",
+      "right": "bayesian",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_12",
+      "houses": 192,
+      "delta": 0.1938657407407407,
+      "lower": 0.16449550142462566,
+      "upper": 0.22323598005685574
+    },
+    {
+      "left": "v4_ar",
+      "right": "v4_ar",
+      "policy": "active",
+      "right_policy": "raw_greedy",
+      "metric": "checks",
+      "houses": 192,
+      "delta": 0.01822916666666667,
+      "lower": -0.046638330927335894,
+      "upper": 0.08309666426066924
+    },
+    {
+      "left": "v4_ar",
+      "right": "v4_ar",
+      "policy": "active",
+      "right_policy": "raw_greedy",
+      "metric": "found_at_6",
+      "houses": 192,
+      "delta": -0.002314814814814815,
+      "lower": -0.009721340479807009,
+      "upper": 0.005091710850177379
+    },
+    {
+      "left": "v4_ar",
+      "right": "v4_ar",
+      "policy": "active",
+      "right_policy": "raw_greedy",
+      "metric": "found_at_8",
+      "houses": 192,
+      "delta": -0.0017361111111111112,
+      "lower": -0.00878810754160968,
+      "upper": 0.005315885319387458
+    },
+    {
+      "left": "v4_ar",
+      "right": "v4_ar",
+      "policy": "active",
+      "right_policy": "raw_greedy",
+      "metric": "found_at_10",
+      "houses": 192,
+      "delta": -0.007233796296296296,
+      "lower": -0.01653794802280644,
+      "upper": 0.002070355430213849
+    },
+    {
+      "left": "v4_ar",
+      "right": "v4_ar",
+      "policy": "active",
+      "right_policy": "raw_greedy",
+      "metric": "found_at_12",
+      "houses": 192,
+      "delta": -0.003472222222222222,
+      "lower": -0.014006906907638941,
+      "upper": 0.007062462463194497
+    },
+    {
+      "left": "v4_ar",
+      "right": "v4_ar_shuffled",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "checks",
+      "houses": 192,
+      "delta": -1.755787037037037,
+      "lower": -2.0016722035336723,
+      "upper": -1.5099018705404015
+    },
+    {
+      "left": "v4_ar",
+      "right": "v4_ar_shuffled",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_6",
+      "houses": 192,
+      "delta": 0.029224537037037035,
+      "lower": 0.0190868029165766,
+      "upper": 0.03936227115749747
+    },
+    {
+      "left": "v4_ar",
+      "right": "v4_ar_shuffled",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_8",
+      "houses": 192,
+      "delta": 0.10763888888888888,
+      "lower": 0.08477211759121604,
+      "upper": 0.13050566018656173
+    },
+    {
+      "left": "v4_ar",
+      "right": "v4_ar_shuffled",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_10",
+      "houses": 192,
+      "delta": 0.15625,
+      "lower": 0.12992595136697704,
+      "upper": 0.18257404863302296
+    },
+    {
+      "left": "v4_ar",
+      "right": "v4_ar_shuffled",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_12",
+      "houses": 192,
+      "delta": 0.16869212962962962,
+      "lower": 0.143093553978097,
+      "upper": 0.19429070528116224
+    },
+    {
+      "left": "v4_ar",
+      "right": "chow_liu_forest",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "checks",
+      "houses": 192,
+      "delta": -0.564236111111111,
+      "lower": -0.7033397831752815,
+      "upper": -0.42513243904694065
+    },
+    {
+      "left": "v4_ar",
+      "right": "chow_liu_forest",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_6",
+      "houses": 192,
+      "delta": 0.045428240740740734,
+      "lower": 0.030969157267688244,
+      "upper": 0.059887324213793225
+    },
+    {
+      "left": "v4_ar",
+      "right": "chow_liu_forest",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_8",
+      "houses": 192,
+      "delta": 0.08072916666666666,
+      "lower": 0.06093706195054233,
+      "upper": 0.10052127138279099
+    },
+    {
+      "left": "v4_ar",
+      "right": "chow_liu_forest",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_10",
+      "houses": 192,
+      "delta": 0.05005787037037037,
+      "lower": 0.03252173546924886,
+      "upper": 0.06759400527149188
+    },
+    {
+      "left": "v4_ar",
+      "right": "chow_liu_forest",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_12",
+      "houses": 192,
+      "delta": 0.028356481481481483,
+      "lower": 0.01017885021048405,
+      "upper": 0.046534112752478915
+    },
+    {
+      "left": "v4_ar",
+      "right": "bayesian",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "checks",
+      "houses": 192,
+      "delta": -1.759837962962963,
+      "lower": -2.0156983321561714,
+      "upper": -1.5039775937697544
+    },
+    {
+      "left": "v4_ar",
+      "right": "bayesian",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_6",
+      "houses": 192,
+      "delta": 0.07262731481481481,
+      "lower": 0.05280834232181132,
+      "upper": 0.0924462873078183
+    },
+    {
+      "left": "v4_ar",
+      "right": "bayesian",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_8",
+      "houses": 192,
+      "delta": 0.14699074074074073,
+      "lower": 0.11659301804250621,
+      "upper": 0.17738846343897524
+    },
+    {
+      "left": "v4_ar",
+      "right": "bayesian",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_10",
+      "houses": 192,
+      "delta": 0.1909722222222222,
+      "lower": 0.15970759181596408,
+      "upper": 0.22223685262848034
+    },
+    {
+      "left": "v4_ar",
+      "right": "bayesian",
+      "policy": "active",
+      "right_policy": "active",
+      "metric": "found_at_12",
+      "houses": 192,
+      "delta": 0.19126157407407407,
+      "lower": 0.16181772218567134,
+      "upper": 0.2207054259624768
+    }
+  ]
+}

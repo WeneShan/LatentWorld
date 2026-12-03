@@ -104,22 +104,26 @@ def complex_public_inspections(tape):
     return history
 
 
+def _inspection_posterior(prior, window):
+    inspected = window[..., 0].astype(bool)
+    seen = window[..., 1].astype(bool)
+    seen_any = seen.any(axis=1, keepdims=True)
+    # If seen at one alternative, only that alternative is consistent; otherwise any uninspected alternative is possible.
+    possible = np.where(seen_any, seen, ~inspected)
+    posterior = prior * possible
+    mass = posterior.sum(axis=1, keepdims=True)
+    if (mass <= 0).any():
+        raise ValueError('Mutually inconsistent observations in the same window')
+    return posterior / mass
+
+
 def complex_training_marginals(history, resets, redraw):
     """Exact K-alternative single-object Bayesian filter using ONLY public inspections and redraw schedule."""
     _, n_obj, k, _ = history.shape
     prior = np.full((n_obj, k), 1.0 / k, dtype=np.float32)
     results = []
     for window, reset in zip(history, resets):
-        inspected = window[..., 0].astype(bool)
-        seen = window[..., 1].astype(bool)
-        seen_any = seen.any(axis=1, keepdims=True)
-        # If seen at one alternative, only that alternative is consistent; otherwise any uninspected alternative is possible.
-        possible = np.where(seen_any, seen, ~inspected)
-        posterior = prior * possible
-        mass = posterior.sum(axis=1, keepdims=True)
-        if (mass <= 0).any():
-            raise ValueError('Mutually inconsistent observations in the same window')
-        posterior = posterior / mass
+        posterior = _inspection_posterior(prior, window)
         if reset:
             prior = np.full_like(prior, 1.0 / k)
         else:

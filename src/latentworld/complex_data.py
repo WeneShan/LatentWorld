@@ -21,14 +21,16 @@ def households(dataset, split, cfg):
 
 
 @lru_cache(maxsize=256)
-def public_house(prefix):
+def public_house(prefix, *, include_reset=True):
     tape = read_json(prefix.with_suffix('.public.json.gz'))
-    return dict(
+    house = dict(
         support=np.asarray(tape['support'], dtype=np.int64),
         history=complex_public_inspections(tape),
         queries=np.asarray(tape['queries'], dtype=np.int64),
-        reset=np.asarray(tape['reset'], dtype=bool),
     )
+    if include_reset:
+        house['reset'] = np.asarray(tape['reset'], dtype=bool)
+    return house
 
 
 @lru_cache(maxsize=256)
@@ -56,8 +58,8 @@ def public_batch(refs, window):
     )
 
 
-def answer(prefix, t):
-    pub = public_house(prefix)
+def answer(prefix, t, *, public=None):
+    pub = public_house(prefix) if public is None else public
     ids = pub['queries'][t]
     loc = np.asarray(private_house(prefix)['target'][t])[ids]
     hit = pub['support'][ids] == loc[:, None]
