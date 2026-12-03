@@ -246,3 +246,105 @@ def pair_objective_v4(model, condition, y, soft, method, weight):
         + weight * F.kl_div(raw_u.log_softmax(-1), soft, reduction='none').sum(-1).mean()
     )
     return joint + 0.5 * direct_marg + 0.5 * table_marg
+
+
+class V4NoBPForecaster(V4BeliefPropLocalGateForecaster):
+    """V4 ablation: identical to V4 except masked-neighbor damped soft BP is disabled."""
+
+    def forward(self, condition, x, t):
+        unary, keys, reset, relations = condition[:4]
+        edge_gate = condition[4]
+        k = self.k
+        mask_pair = k * k
+        alts = unpack_pairs_k(x, k)
+        n, q = alts.shape
+        single = super(ComplexPairForecaster, self).forward((unary, keys, reset), alts, t, edge_gate=edge_gate)
+        index = alts.clamp_max(k - 1)[:, None, :, None, None].expand(n, q, q, k, 1)
+        external = relations.gather(-1, index).squeeze(-1)
+        members = torch.arange(q, device=x.device) // 2
+        visible = (alts != k)[:, None, :] & (members[:, None] != members[None, :])
+        single = single + (external * visible[..., None]).sum(2)
+        first = torch.arange(0, q, 2, device=x.device)
+        scores = single[:, ::2, :, None] + single[:, 1::2, None, :] + relations[:, first, first + 1]
+        states = torch.arange(mask_pair, device=x.device)
+        known = torch.zeros_like(scores.flatten(2)).masked_fill(x[..., None] != states, -1e9)
+        return torch.where((x == mask_pair)[..., None], scores.flatten(2), known)
+
+
+class V4PostGateForecaster(V4BeliefPropLocalGateForecaster):
+    """V4 ablation: gating applied ONLY AFTER 2-hop/triangle propagation (g0 bypassed before hop2)."""
+
+    def _relations_and_edge_gate_v4(self, keys, frame, inspected, rel_resets, reset):
+        n, q = keys.shape[:2]
+        k = self.k
+        device = keys.device
+        off_diag = ~torch.eye(q, dtype=torch.bool, device=device)[None]
+
+        overlap = torch.einsum('nit,njt->nij', inspected, inspected)
+        n_eff = _effective_lag0_overlap(inspected, rel_resets, self.redraw)
+        denom = overlap.clamp_min(1)[..., None, None, None]
+        has_ov = (overlap > 0).to(frame.dtype)
+        multi = (overlap > 1).to(frame.dtype)
+
+        sync = torch.einsum('niatd,njctd->nijacd', frame, frame) / denom
+        sync_sq = torch.einsum('niatd,njctd->nijacd', frame.square(), frame.square()) / denom
+        sync_var = (sync_sq - sync.square()).clamp_min(0.0)
+        sync_std = (torch.sqrt(sync_var + 1e-6) - 1e-3) * multi[..., None, None, None]
+
+        common = keys[:, :, None, :, None, :] * keys[:, None, :, None, :, :]
+        count = n_eff.log1p()[..., None, None, None].expand_as(common[..., :1])
+        raw_scores = _center_relations_k(
+            self.pair_score(torch.cat((common, sync, sync_std, count), dim=-1)).squeeze(-1)
+        )
+
+        unit = F.normalize(frame, dim=-1, eps=1e-6) * inspected[:, :, None, :, None]
+        c_t = torch.einsum('niatd,njctd->nijact', unit, unit)
+        denom_pair = overlap.clamp_min(1)[..., None, None]
+        c_mean = c_t.sum(-1) / denom_pair
+        c_sq = c_t.square().sum(-1) / denom_pair
+        c_abs = c_mean.abs().mean(dim=(-2, -1)) * has_ov
+        c_disp = (torch.sqrt((c_sq - c_mean.square()).clamp_min(0.0) + 1e-6) - 1e-3).mean(dim=(-2, -1)) * multi
+        raw_mag = raw_scores.abs().mean(dim=(-2, -1))
+
+        # NO pre-propagation gate: edge_belief uses ungated raw_scores directly.
+        scale = F.softplus(self.hop2_temp) + 0.25
+        edge_belief = torch.tanh(raw_scores / scale)
+        if q > 2:
+            hop2 = torch.einsum('nikam,nkjmc->nijac', edge_belief, edge_belief) / (q - 2)
+            hop2 = _center_relations_k(hop2)
+            tri_3 = torch.einsum('nimab,nmjbc,njica->nijm', edge_belief, edge_belief, edge_belief) / k
+            tri_mean = tri_3.sum(-1) / (q - 2)
+            eye_q = torch.eye(q, dtype=torch.bool, device=device)
+            invalid_m = eye_q[:, None, :] | eye_q[None, :, :]
+            tri_min = tri_3.masked_fill(invalid_m[None], 1e6).amin(-1)
+            tri_min = tri_min.masked_fill(eye_q[None], 0.0)
+        else:
+            hop2 = torch.zeros_like(raw_scores)
+            tri_mean = raw_scores.new_zeros(n, q, q)
+            tri_min = tri_mean
+
+        hop2_mag = hop2.abs().mean(dim=(-2, -1))
+        hop2_feats = torch.stack((n_eff.log1p(), raw_mag, hop2_mag, c_disp), dim=-1)
+        hop2_w = self.hop2_gate(hop2_feats).squeeze(-1)
+        propagated = _center_relations_k(raw_scores + hop2_w[..., None, None] * hop2)
+
+        # Post-propagation local gate only (dummy constant 0.5 in g0 slot to preserve MLP width).
+        g0_const = torch.full_like(raw_mag, 0.5)
+        ctx_reset = reset[:, None, None].expand(n, q, q)
+        edge_feats = torch.stack(
+            (raw_mag, hop2_mag, c_abs, c_disp, n_eff.log1p(), multi, g0_const, tri_mean, tri_min, ctx_reset),
+            dim=-1,
+        )
+        raw_gate = torch.sigmoid(self.edge_gate_net(edge_feats).squeeze(-1))
+        edge_gate = 0.5 * (raw_gate + raw_gate.transpose(1, 2)) * off_diag
+        return propagated, edge_gate
+
+
+class V4NoGateForecaster(V4PostGateForecaster):
+    """V4 ablation: all edge gating disabled (edge_gate = 1.0 on all off-diagonal pairs)."""
+
+    def _relations_and_edge_gate_v4(self, keys, frame, inspected, rel_resets, reset):
+        propagated, edge_gate = super()._relations_and_edge_gate_v4(keys, frame, inspected, rel_resets, reset)
+        off_diag = ~torch.eye(keys.shape[1], dtype=torch.bool, device=keys.device)[None]
+        return propagated, off_diag.to(edge_gate.dtype).expand_as(edge_gate)
+

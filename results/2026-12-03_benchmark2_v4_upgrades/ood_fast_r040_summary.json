@@ -1,0 +1,332 @@
+{
+  "edge_auroc_mix": {
+    "chow_liu_MI": [
+      0.5918689617894806,
+      0.56428443280504
+    ],
+    "v4_flow_gate": [
+      0.6996104969082219,
+      0.62381952077025
+    ],
+    "v4_ar_gate": [
+      0.7081422740376371,
+      0.6446052673825912
+    ],
+    "v3d_flow_gate": [
+      0.6851579189082505,
+      0.5865997007193461
+    ],
+    "gated_pair_flow_gate": [
+      0.48872995747242226,
+      0.3997060014721274
+    ]
+  },
+  "metrics": {
+    "bayesian": {
+      "linked_redraw": {
+        "found_all": 0.0,
+        "avg_checks": 15.29513888888889,
+        "hit_at_m": 0.0,
+        "joint_brier": 0.9998099404877063,
+        "joint_nll": 13.587096829999018
+      },
+      "linked_ordinary": {
+        "found_all": 0.23958333333333334,
+        "avg_checks": 11.5625,
+        "hit_at_m": 0.3142361111111111,
+        "joint_brier": 0.9478925429636588,
+        "joint_nll": 8.798993382650737
+      },
+      "mixed_redraw": {
+        "found_all": 0.0,
+        "avg_checks": 15.177083333333334,
+        "hit_at_m": 0.0014957264957264958,
+        "joint_brier": 0.9998232983501852,
+        "joint_nll": 13.62038237455126
+      },
+      "mixed_ordinary": {
+        "found_all": 0.059027777777777776,
+        "avg_checks": 12.128472222222221,
+        "hit_at_m": 0.12152777777777778,
+        "joint_brier": 0.9958217534255525,
+        "joint_nll": 10.387510967718093
+      },
+      "independent_redraw": {
+        "found_all": 0.0,
+        "avg_checks": 14.913194444444445,
+        "hit_at_m": 0.0,
+        "joint_brier": 0.9997911864465387,
+        "joint_nll": 13.421023961014653
+      },
+      "independent_ordinary": {
+        "found_all": 0.010416666666666666,
+        "avg_checks": 11.40625,
+        "hit_at_m": 0.046875,
+        "joint_brier": 1.0100974502140865,
+        "joint_nll": 9.74433302840325
+      },
+      "ALL": {
+        "found_all": 0.05150462962962963,
+        "avg_checks": 13.413773148148149,
+        "hit_at_m": 0.08068910256410255,
+        "joint_brier": 0.9922060286479545,
+        "joint_nll": 11.593223424056166
+      }
+    },
+    "chow_liu_forest": {
+      "linked_redraw": {
+        "found_all": 0.10358796296296297,
+        "avg_checks": 9.493055555555555,
+        "hit_at_m": 0.24731355475241346,
+        "joint_brier": 0.9682090231426328,
+        "joint_nll": 5.808300111098202
+      },
+      "linked_ordinary": {
+        "found_all": 0.4166666666666667,
+        "avg_checks": 9.92013888888889,
+        "hit_at_m": 0.5,
+        "joint_brier": 0.7552501106282923,
+        "joint_nll": 6.449176319704061
+      },
+      "mixed_redraw": {
+        "found_all": 0.001736111111111111,
+        "avg_checks": 12.82986111111111,
+        "hit_at_m": 0.006944444444444444,
+        "joint_brier": 1.001902285572034,
+        "joint_nll": 11.11772197756101
+      },
+      "mixed_ordinary": {
+        "found_all": 0.059027777777777776,
+        "avg_checks": 11.038194444444445,
+        "hit_at_m": 0.1684027777777778,
+        "joint_brier": 1.037485145261418,
+        "joint_nll": 9.202866460268876
+      },
+      "independent_redraw": {
+        "found_all": 0.0,
+        "avg_checks": 14.631944444444445,
+        "hit_at_m": 0.0,
+        "joint_brier": 1.0034738728960473,
+        "joint_nll": 13.931094222849872
+      },
+      "independent_ordinary": {
+        "found_all": 0.0,
+        "avg_checks": 12.027777777777779,
+        "hit_at_m": 0.013888888888888888,
+        "joint_brier": 1.0664602117868875,
+        "joint_nll": 11.855227949755706
+      },
+      "ALL": {
+        "found_all": 0.0968364197530864,
+        "avg_checks": 11.656828703703704,
+        "hit_at_m": 0.15609161097725407,
+        "joint_brier": 0.972130108214552,
+        "joint_nll": 9.727397840206288
+      }
+    },
+    "v4_flow": {
+      "linked_redraw": {
+        "found_all": 0.24074074074074073,
+        "avg_checks": 8.79513888888889,
+        "hit_at_m": 0.6076388888888888,
+        "joint_brier": 0.8947418070362565,
+        "joint_nll": 4.5434970457303585
+      },
+      "linked_ordinary": {
+        "found_all": 0.4496527777777778,
+        "avg_checks": 8.635416666666666,
+        "hit_at_m": 0.6006944444444444,
+        "joint_brier": 0.7142218636083618,
+        "joint_nll": 4.71775468827097
+      },
+      "mixed_redraw": {
+        "found_all": 0.006944444444444444,
+        "avg_checks": 11.78125,
+        "hit_at_m": 0.030710200746965448,
+        "joint_brier": 0.9981957207003672,
+        "joint_nll": 9.018638148462815
+      },
+      "mixed_ordinary": {
+        "found_all": 0.10416666666666667,
+        "avg_checks": 11.041666666666666,
+        "hit_at_m": 0.19733796296296294,
+        "joint_brier": 0.9968088762605049,
+        "joint_nll": 8.788318756656164
+      },
+      "independent_redraw": {
+        "found_all": 0.0,
+        "avg_checks": 14.836805555555555,
+        "hit_at_m": 0.0,
+        "joint_brier": 1.000335564089738,
+        "joint_nll": 13.335382355270985
+      },
+      "independent_ordinary": {
+        "found_all": 0.013888888888888888,
+        "avg_checks": 11.402777777777779,
+        "hit_at_m": 0.03819444444444445,
+        "joint_brier": 1.0223379523562235,
+        "joint_nll": 9.899793174030952
+      },
+      "ALL": {
+        "found_all": 0.13589891975308643,
+        "avg_checks": 11.082175925925926,
+        "hit_at_m": 0.2457626569146177,
+        "joint_brier": 0.9377736306752419,
+        "joint_nll": 8.383897361403708
+      }
+    },
+    "v4_ar": {
+      "linked_redraw": {
+        "found_all": 0.22916666666666666,
+        "avg_checks": 8.73263888888889,
+        "hit_at_m": 0.6236111111111111,
+        "joint_brier": 0.8950116888920285,
+        "joint_nll": 4.63905948449781
+      },
+      "linked_ordinary": {
+        "found_all": 0.4652777777777778,
+        "avg_checks": 8.659722222222221,
+        "hit_at_m": 0.6059027777777778,
+        "joint_brier": 0.7057187521743816,
+        "joint_nll": 4.663742946998997
+      },
+      "mixed_redraw": {
+        "found_all": 0.006944444444444444,
+        "avg_checks": 11.770833333333334,
+        "hit_at_m": 0.0248015873015873,
+        "joint_brier": 0.9979778251262625,
+        "joint_nll": 9.087149755278126
+      },
+      "mixed_ordinary": {
+        "found_all": 0.11284722222222222,
+        "avg_checks": 10.64236111111111,
+        "hit_at_m": 0.2228009259259259,
+        "joint_brier": 0.9911996346932871,
+        "joint_nll": 8.45425140199555
+      },
+      "independent_redraw": {
+        "found_all": 0.0011574074074074073,
+        "avg_checks": 14.722222222222221,
+        "hit_at_m": 0.004340277777777778,
+        "joint_brier": 1.0001791478290976,
+        "joint_nll": 13.262175613028209
+      },
+      "independent_ordinary": {
+        "found_all": 0.013888888888888888,
+        "avg_checks": 11.604166666666666,
+        "hit_at_m": 0.03819444444444445,
+        "joint_brier": 1.0147242889454016,
+        "joint_nll": 9.922239657260228
+      },
+      "ALL": {
+        "found_all": 0.13821373456790123,
+        "avg_checks": 11.02199074074074,
+        "hit_at_m": 0.25327518738977073,
+        "joint_brier": 0.9341352229434098,
+        "joint_nll": 8.338103143176488
+      }
+    },
+    "v3d_flow": {
+      "linked_redraw": {
+        "found_all": 0.2534722222222222,
+        "avg_checks": 8.743055555555555,
+        "hit_at_m": 0.6172288359788359,
+        "joint_brier": 0.8943953975554437,
+        "joint_nll": 4.686275222432035
+      },
+      "linked_ordinary": {
+        "found_all": 0.4427083333333333,
+        "avg_checks": 8.32638888888889,
+        "hit_at_m": 0.6302083333333334,
+        "joint_brier": 0.7241535105974055,
+        "joint_nll": 4.378578743048327
+      },
+      "mixed_redraw": {
+        "found_all": 0.008680555555555556,
+        "avg_checks": 11.756944444444445,
+        "hit_at_m": 0.034722222222222224,
+        "joint_brier": 0.9987282519414578,
+        "joint_nll": 9.253825037903002
+      },
+      "mixed_ordinary": {
+        "found_all": 0.1111111111111111,
+        "avg_checks": 10.885416666666666,
+        "hit_at_m": 0.2048611111111111,
+        "joint_brier": 0.9921395840545917,
+        "joint_nll": 8.806237817035917
+      },
+      "independent_redraw": {
+        "found_all": 0.0,
+        "avg_checks": 14.934027777777779,
+        "hit_at_m": 0.0,
+        "joint_brier": 1.0006676942475832,
+        "joint_nll": 13.859071846702182
+      },
+      "independent_ordinary": {
+        "found_all": 0.010416666666666666,
+        "avg_checks": 11.65625,
+        "hit_at_m": 0.041666666666666664,
+        "joint_brier": 1.0178335153980158,
+        "joint_nll": 10.180477720788584
+      },
+      "ALL": {
+        "found_all": 0.13773148148148148,
+        "avg_checks": 11.050347222222221,
+        "hit_at_m": 0.2547811948853616,
+        "joint_brier": 0.9379863256324162,
+        "joint_nll": 8.527411064651675
+      }
+    },
+    "gated_pair_flow": {
+      "linked_redraw": {
+        "found_all": 0.24421296296296294,
+        "avg_checks": 9.239583333333334,
+        "hit_at_m": 0.43518518518518523,
+        "joint_brier": 0.9474237582265871,
+        "joint_nll": 5.861850596036402
+      },
+      "linked_ordinary": {
+        "found_all": 0.4270833333333333,
+        "avg_checks": 8.864583333333334,
+        "hit_at_m": 0.5520833333333334,
+        "joint_brier": 0.7728414410188919,
+        "joint_nll": 5.244722574190454
+      },
+      "mixed_redraw": {
+        "found_all": 0.010416666666666666,
+        "avg_checks": 12.430555555555555,
+        "hit_at_m": 0.04079861111111111,
+        "joint_brier": 0.9990453669337866,
+        "joint_nll": 10.278336148548554
+      },
+      "mixed_ordinary": {
+        "found_all": 0.08333333333333333,
+        "avg_checks": 10.934027777777779,
+        "hit_at_m": 0.17708333333333334,
+        "joint_brier": 0.9966730702204334,
+        "joint_nll": 8.96839752563763
+      },
+      "independent_redraw": {
+        "found_all": 0.0,
+        "avg_checks": 14.913194444444445,
+        "hit_at_m": 0.0,
+        "joint_brier": 1.0012359702005778,
+        "joint_nll": 13.669524790707502
+      },
+      "independent_ordinary": {
+        "found_all": 0.006944444444444444,
+        "avg_checks": 12.072916666666666,
+        "hit_at_m": 0.013888888888888888,
+        "joint_brier": 1.0223379192101627,
+        "joint_nll": 11.109046578374002
+      },
+      "ALL": {
+        "found_all": 0.12866512345679013,
+        "avg_checks": 11.409143518518519,
+        "hit_at_m": 0.20317322530864199,
+        "joint_brier": 0.9565929209684066,
+        "joint_nll": 9.188646368915759
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "best": {
+    "use_partial": false,
+    "alpha": 0.15,
+    "mi_thresh": 0.05,
+    "beta": 1.5,
+    "val_joint_brier": 0.9086261957039761
+  },
+  "n_trials": 72
+}

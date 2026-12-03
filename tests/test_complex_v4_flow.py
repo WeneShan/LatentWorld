@@ -3,6 +3,9 @@ import torch
 from latentworld.complex_flow import pair_objects_k
 from latentworld.complex_v4_flow import (
     V4BeliefPropLocalGateForecaster,
+    V4NoBPForecaster,
+    V4NoGateForecaster,
+    V4PostGateForecaster,
     _effective_lag0_overlap,
     pair_objective_v4,
 )
@@ -88,3 +91,20 @@ def test_v4_causality_equivariance_uniform_noop_and_gradients():
             model.episodic.obs_gru.weight_ih,
         ):
             assert p.grad is not None and torch.isfinite(p.grad).all() and p.grad.norm() > 0
+
+
+def test_v4_ablation_subclasses_causality_and_gradients():
+    objects, sites, ev, rst, valid, sup, query, cur_rst = _make_v3_batch()
+    y = torch.randint(4, (2, 6))
+    soft = torch.full((2, 6, 4), 0.25)
+    for cls in (V4NoBPForecaster, V4PostGateForecaster, V4NoGateForecaster):
+        torch.manual_seed(111)
+        m = cls(16, 12, k=4, node_dim=6, relation_window=12, redraw=0.2)
+        c = m.condition(m.encode_v3(objects, sites, ev, rst, valid, sup), query, cur_rst)
+        if cls is V4NoGateForecaster:
+            off = ~torch.eye(6, dtype=torch.bool)[None]
+            torch.testing.assert_close(c[4], off.float().expand_as(c[4]))
+        loss = pair_objective_v4(m, c, y, soft, 'flow', 0.5)
+        loss.backward()
+        assert torch.isfinite(loss)
+

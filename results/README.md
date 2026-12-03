@@ -4,6 +4,7 @@
 
 | 日期 | 实验 | 内容 |
 |---|---|---|
+| 2026-12-03 | [Benchmark 2 V4 强化验证（Chow-Liu / NEP-GCN / OOD 压力测试 / 机制消融）](2026-12-03_benchmark2_v4_upgrades/README.md) | 升级 1（Online Chow-Liu Forest、V4 打乱边际对照、SGM 官方 NEP-GCN、mixed 户内隐藏边 AUROC/AUPRC 与 192 户 95% CI）与升级 2（3 组零重训 OOD 压力测试 + Flow/AR 对称 6 组 V4 机制隔离消融） |
 | 2026-12-03 | [Benchmark 2 V4 保留测试集最终主表与消融（192 家庭 · 9 项标准指标）](2026-12-03_benchmark2_v4_test/test_v4_full_report.md) | 锁定 V4（Pre-Prop 局部初门控 + `n_eff` + 阻尼软消息传递 + 50/50 Unary）与 V3a/V3b/V3d 消融在 192 个未见家庭的 9 项全指标主表、配对统计检验与无监督边门控演化 |
 | 2026-12-02 | [Benchmark 2 V3/V4 验证集完整迭代报告（48 家庭 · 3-Seed）](2026-12-02_benchmark2_v3_val/val_v4_comparison.md) | Reset-Aware 因果编码（V3a）、60 步 `lag=0` 关系记忆（V3b）、`lag=1,2` 消融（V3c）、去全局 `ctx_*` 局部门控（V3d）与 V4 完整验证选型与诊断 |
 | 2026-12-02 | [Benchmark 1 & 2 九项综合指标测试汇总](2026-12-02_extended_metrics/benchmark2_test_extended.md) | 覆盖 Found-All、Progress、Avg Checks、MRR、NDCG、Hit@m、Joint Brier、Joint NLL、ECE 的双基准测试集全指标 |
