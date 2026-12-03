@@ -349,3 +349,86 @@ class DualTimescaleLagGatedForecaster(DualTimescaleGatedPairForecaster):
         )
         gated_relations = propagated * edge_gate[..., None, None]
         return unary, keys, reset, gated_relations, edge_gate
+
+
+class LocalGateDualTimescaleForecaster(DualTimescaleGatedPairForecaster):
+    """V3d (Step 3.5): V3b with the 4 global house-level ctx_* features removed from edge_gate_net (9 local features)."""
+
+    def __init__(self, width, history, k=4, node_dim=48, *, relation_window=60):
+        super().__init__(width, history, k=k, node_dim=node_dim, relation_window=relation_window)
+        self.edge_gate_net = nn.Sequential(
+            nn.Linear(9, 32),
+            nn.SiLU(),
+            nn.Linear(32, 1),
+        )
+        nn.init.zeros_(self.edge_gate_net[-1].bias)
+
+    def _relations_and_edge_gate(self, keys, frame, inspected, reset):
+        n, q = keys.shape[:2]
+        k = self.k
+        device = keys.device
+        overlap = torch.einsum('nit,njt->nij', inspected, inspected)
+        denom = overlap.clamp_min(1)[..., None, None, None]
+        multi = (overlap > 1).to(frame.dtype)
+
+        sync = torch.einsum('niatd,njctd->nijacd', frame, frame) / denom
+        sync_sq = torch.einsum('niatd,njctd->nijacd', frame.square(), frame.square()) / denom
+        sync_var = (sync_sq - sync.square()).clamp_min(0.0)
+        sync_std = (torch.sqrt(sync_var + 1e-6) - 1e-3) * multi[..., None, None, None]
+
+        common = keys[:, :, None, :, None, :] * keys[:, None, :, None, :, :]
+        count = overlap.log1p()[..., None, None, None].expand_as(common[..., :1])
+        raw_scores = _center_relations_k(
+            self.pair_score(torch.cat((common, sync, sync_std, count), dim=-1)).squeeze(-1)
+        )
+
+        unit = F.normalize(frame, dim=-1, eps=1e-6) * inspected[:, :, None, :, None]
+        c_t = torch.einsum('niatd,njctd->nijact', unit, unit)
+        denom_pair = overlap.clamp_min(1)[..., None, None]
+        c_mean = c_t.sum(-1) / denom_pair
+        c_sq = c_t.square().sum(-1) / denom_pair
+        c_abs = c_mean.abs().mean(dim=(-2, -1)) * (overlap > 0).to(c_mean.dtype)
+        c_disp = (torch.sqrt((c_sq - c_mean.square()).clamp_min(0.0) + 1e-6) - 1e-3).mean(dim=(-2, -1)) * multi
+
+        scale = F.softplus(self.hop2_temp) + 0.25
+        edge_belief = torch.tanh(raw_scores / scale)
+        if q > 2:
+            hop2 = torch.einsum('nikam,nkjmc->nijac', edge_belief, edge_belief) / (k * (q - 2))
+            hop2 = _center_relations_k(hop2)
+            tri_3 = torch.einsum('nimab,nmjbc,njica->nijm', edge_belief, edge_belief, edge_belief) / k
+            tri_mean = tri_3.sum(-1) / (q - 2)
+            eye_q = torch.eye(q, dtype=torch.bool, device=device)
+            invalid_m = eye_q[:, None, :] | eye_q[None, :, :]
+            tri_min = tri_3.masked_fill(invalid_m[None], 1e6).amin(-1)
+            tri_min = tri_min.masked_fill(eye_q[None], 0.0)
+        else:
+            hop2 = torch.zeros_like(raw_scores)
+            tri_mean = raw_scores.new_zeros(n, q, q)
+            tri_min = tri_mean
+
+        raw_mag = raw_scores.abs().mean(dim=(-2, -1))
+        hop2_mag = hop2.abs().mean(dim=(-2, -1))
+        hop2_feats = torch.stack((overlap.log1p(), raw_mag, hop2_mag, c_disp), dim=-1)
+        hop2_w = self.hop2_gate(hop2_feats).squeeze(-1)
+        propagated = _center_relations_k(raw_scores + hop2_w[..., None, None] * hop2)
+
+        # Strictly edge-local features (+ public reset flag); no global house-level ctx_* spillover.
+        ctx_reset = reset[:, None, None].expand(n, q, q)
+        edge_feats = torch.stack(
+            (
+                raw_mag,
+                hop2_mag,
+                c_abs,
+                c_disp,
+                overlap.log1p(),
+                multi,
+                tri_mean,
+                tri_min,
+                ctx_reset,
+            ),
+            dim=-1,
+        )
+        raw_gate = torch.sigmoid(self.edge_gate_net(edge_feats).squeeze(-1))
+        off_diag = ~torch.eye(q, dtype=torch.bool, device=device)[None]
+        edge_gate = 0.5 * (raw_gate + raw_gate.transpose(1, 2)) * off_diag
+        return propagated, edge_gate

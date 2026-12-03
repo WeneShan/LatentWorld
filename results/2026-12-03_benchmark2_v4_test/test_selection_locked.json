@@ -1,0 +1,114 @@
+{
+  "v4_flow": {
+    "41": {
+      "selected": 4000,
+      "val_joint_brier": 0.8820369944852942
+    },
+    "42": {
+      "selected": 3000,
+      "val_joint_brier": 0.884990510961329
+    },
+    "43": {
+      "selected": 4000,
+      "val_joint_brier": 0.8828086703431373
+    }
+  },
+  "v4_ar": {
+    "41": {
+      "selected": 4000,
+      "val_joint_brier": 0.8822691142429194
+    },
+    "42": {
+      "selected": 3000,
+      "val_joint_brier": 0.8853712426811001
+    },
+    "43": {
+      "selected": 4000,
+      "val_joint_brier": 0.8801419526143791
+    }
+  },
+  "v3d_flow": {
+    "41": {
+      "selected": 4000,
+      "val_joint_brier": 0.8800904650054466
+    },
+    "42": {
+      "selected": 4000,
+      "val_joint_brier": 0.8790827333537581
+    },
+    "43": {
+      "selected": 3000,
+      "val_joint_brier": 0.8845342498978758
+    }
+  },
+  "v3d_ar": {
+    "41": {
+      "selected": 4000,
+      "val_joint_brier": 0.8882891220724402
+    },
+    "42": {
+      "selected": 3000,
+      "val_joint_brier": 0.8877708418436819
+    },
+    "43": {
+      "selected": 4000,
+      "val_joint_brier": 0.8840397986451526
+    }
+  },
+  "v3b_flow": {
+    "41": {
+      "selected": 4000,
+      "val_joint_brier": 0.8834366276892702
+    },
+    "42": {
+      "selected": 4000,
+      "val_joint_brier": 0.8807177840754358
+    },
+    "43": {
+      "selected": 3000,
+      "val_joint_brier": 0.8839595886097495
+    }
+  },
+  "v3b_ar": {
+    "41": {
+      "selected": 3000,
+      "val_joint_brier": 0.8891357953771788
+    },
+    "42": {
+      "selected": 3000,
+      "val_joint_brier": 0.886164194410403
+    },
+    "43": {
+      "selected": 4000,
+      "val_joint_brier": 0.8834277982026144
+    }
+  },
+  "v3a_flow": {
+    "41": {
+      "selected": 4000,
+      "val_joint_brier": 0.8972548806849129
+    },
+    "42": {
+      "selected": 4000,
+      "val_joint_brier": 0.891686772365196
+    },
+    "43": {
+      "selected": 4000,
+      "val_joint_brier": 0.8942821095452069
+    }
+  },
+  "v3a_ar": {
+    "41": {
+      "selected": 4000,
+      "val_joint_brier": 0.8987736587690631
+    },
+    "42": {
+      "selected": 3000,
+      "val_joint_brier": 0.8983995225694444
+    },
+    "43": {
+      "selected": 2000,
+      "val_joint_brier": 0.8996616072644336
+    }
+  }
+}

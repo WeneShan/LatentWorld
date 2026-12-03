@@ -8,7 +8,11 @@ from latentworld.complex_flow import (
     sample_pairs_k,
     unpack_pairs_k,
 )
-from latentworld.complex_v3_flow import DualTimescaleGatedPairForecaster, DualTimescaleLagGatedForecaster
+from latentworld.complex_v3_flow import (
+    DualTimescaleGatedPairForecaster,
+    DualTimescaleLagGatedForecaster,
+    LocalGateDualTimescaleForecaster,
+)
 
 
 def _make_v3_batch(n=2, q=6, k=4, steps=12, node_dim=6):
@@ -149,4 +153,49 @@ def test_v3c_lag_causality_equivariance_and_gradients():
         loss.backward()
         assert torch.isfinite(loss)
         for p in (model.lag_pair_score[-1].weight, model.edge_gate_net[0].weight, model.episodic.obs_gru.weight_ih):
+            assert p.grad is not None and torch.isfinite(p.grad).all() and p.grad.norm() > 0
+
+
+def test_v3d_local_gate_causality_equivariance_and_gradients():
+    torch.manual_seed(83)
+    model = LocalGateDualTimescaleForecaster(16, 12, k=4, node_dim=6, relation_window=12)
+    objects, sites, ev, rst, valid, sup, query, cur_rst = _make_v3_batch()
+    lat = model.encode_v3(objects, sites, ev, rst, valid, sup)
+    cond = model.condition(lat, query, cur_rst)
+
+    assert model.edge_gate_net[0].in_features == 9
+
+    # Strict causality.
+    ev_fut = ev.clone()
+    rst_fut = rst.clone()
+    ev_fut[0, :, :, 7:, :] = 1.0 - ev_fut[0, :, :, 7:, :]
+    rst_fut[0, 7:] = 1.0
+    ev_fut[1, :, :, 10:, :] = 1.0 - ev_fut[1, :, :, 10:, :]
+    rst_fut[1, 10:] = 1.0
+    cond_fut = model.condition(model.encode_v3(objects, sites, ev_fut, rst_fut, valid, sup), query, cur_rst)
+    for a, b in zip(cond, cond_fut):
+        torch.testing.assert_close(a, b, atol=0.0, rtol=0.0)
+
+    # S_Q and S_K equivariance + gate invariance.
+    order = torch.tensor([[3, 5, 1, 0, 4, 2], [4, 0, 2, 5, 1, 3]])
+    for a, b in zip(model.condition(lat, order, cur_rst), pair_objects_k(cond, order)):
+        torch.testing.assert_close(a, b, atol=1e-5, rtol=1e-5)
+
+    perm_k = torch.tensor([1, 3, 2, 0])
+    ev_ren, sup_ren = ev.clone(), sup.clone()
+    ev_ren[:, ::2] = ev[:, ::2][:, :, perm_k]
+    sup_ren[:, ::2] = sup[:, ::2][:, :, perm_k]
+    cond_ren = model.condition(model.encode_v3(objects, sites, ev_ren, rst, valid, sup_ren), query, cur_rst)
+    torch.testing.assert_close(cond_ren[4], cond[4], atol=1e-5, rtol=1e-5)
+
+    # Gradients flow into local edge_gate_net for both Flow and AR.
+    y = torch.randint(4, (2, 6))
+    soft = torch.full((2, 6, 4), 0.25)
+    for alg in ('flow', 'ar'):
+        c = model.condition(model.encode_v3(objects, sites, ev, rst, valid, sup), query, cur_rst)
+        model.zero_grad()
+        loss = pair_objective_k(model, c, y, soft, alg, 0.5)
+        loss.backward()
+        assert torch.isfinite(loss)
+        for p in (model.edge_gate_net[0].weight, model.pair_score[-1].weight, model.episodic.obs_gru.weight_ih):
             assert p.grad is not None and torch.isfinite(p.grad).all() and p.grad.norm() > 0

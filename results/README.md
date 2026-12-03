@@ -4,7 +4,8 @@
 
 | 日期 | 实验 | 内容 |
 |---|---|---|
-| 2026-12-02 | [Benchmark 2 V3 验证集迭代进展（V3a/V3b & Step 3 诊断）](2026-12-02_benchmark2_v3_val/val_comparison.md) | Reset-Aware 因果编码、60 步全前缀关系记忆、3-seed 验证集结果、边门控与 `unary-only` 归因诊断（`v3c` 正在跑） |
+| 2026-12-03 | [Benchmark 2 V4 保留测试集最终主表与消融（192 家庭 · 9 项标准指标）](2026-12-03_benchmark2_v4_test/test_v4_full_report.md) | 锁定 V4（Pre-Prop 局部初门控 + `n_eff` + 阻尼软消息传递 + 50/50 Unary）与 V3a/V3b/V3d 消融在 192 个未见家庭的 9 项全指标主表、配对统计检验与无监督边门控演化 |
+| 2026-12-02 | [Benchmark 2 V3/V4 验证集完整迭代报告（48 家庭 · 3-Seed）](2026-12-02_benchmark2_v3_val/val_v4_comparison.md) | Reset-Aware 因果编码（V3a）、60 步 `lag=0` 关系记忆（V3b）、`lag=1,2` 消融（V3c）、去全局 `ctx_*` 局部门控（V3d）与 V4 完整验证选型与诊断 |
 | 2026-12-02 | [Benchmark 1 & 2 九项综合指标测试汇总](2026-12-02_extended_metrics/benchmark2_test_extended.md) | 覆盖 Found-All、Progress、Avg Checks、MRR、NDCG、Hit@m、Joint Brier、Joint NLL、ECE 的双基准测试集全指标 |
 | 2026-12-01 | [Benchmark 2 复杂家庭基准（V2 Per-Edge Gated Pair）](2026-12-01_benchmark2_complex_v2/test_report.md) | 432 个家庭（4 房间/24 家具/48 物品，Q=6, K=4，三类家庭），192 测试家庭结果与 Step 1 零重训诊断 |
 | 2026-12-01 | [Benchmark 1 门控关系记忆（Gated Pair Flow / AR）](2026-12-01_benchmark1_gated_pair/test_report.md) | 96 测试家庭（Q=4, K=2）对比全部 SGM 基线、搜索预算曲线、无监督门控与有效模态质量 |
