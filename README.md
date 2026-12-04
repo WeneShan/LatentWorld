@@ -1,119 +1,125 @@
-# LatentWorld
+# LatentWorld: Selective Routine Flow for Multi-Object Household Forecasting & Search
 
-## 最新实验 · 四件物品的联合搜索
+> **制作海报 / 毕业论文 / 顶会手稿直达入口**：请直接阅读 **[`docs/POSTER_AND_PAPER_GUIDE.md`](docs/POSTER_AND_PAPER_GUIDE.md)** —— 内含统一方法命名词典（避免把我们共享模块的 AR 变体误认为外部基线）、完整故事主线、海报排版蓝图、全部可复制主表及本地离线出图的 JSON 数据路径索引。
 
-机器人观察家庭中的四处家具后，预测下一步四件目标物品的位置，并预先选好要搜索的家具。每件目标物品有两个公开候选位置，四组候选互不重叠。96 个测试家庭中，48 个家庭里的四件物品联动，另外 48 个家庭里的物品独立移动。[任务和生成规则](docs/JOINT_ROUTINE_SEARCH.md)
+**LatentWorld** 研究部分可观测家庭环境中的多物体联合位置预测与预算交互搜索问题。现有场景图记忆方法（如 [SGM, ICML 2023](https://proceedings.mlr.press/v202/kurenkov23a.html)）按单物体边际分布独立预测每个物品的位置；而在真实家庭中，部分物品会随人类生活规律（routine）成组联动迁移（如笔记本电脑、充电器与鼠标），另一部分物品则彼此独立移动。
 
-| 四次检查找齐率 | Flow | 自回归模型 | SGM NEP-GCN | SGM NEP-HEAT | 最近一次观测 |
-|---|---:|---:|---:|---:|---:|
-| 联动家庭，重新抽取位置 | 38.66% | 43.98% | 16.67% | 14.12% | 29.17% |
-| 联动家庭，日常移动 | 70.25% | 67.82% | 55.09% | 53.24% | 50.00% |
-| 独立家庭，重新抽取位置 | 6.25% | 6.83% | 5.29% | 4.51% | 10.19% |
-| 独立家庭，日常移动 | 35.42% | 37.73% | 37.04% | 41.90% | 28.01% |
+如果直接用原始离散流（Vanilla Flow）或原始自回归模型（Vanilla AR）建模联合分布，模型会在混合家庭（部分耦合 + 部分独立）中学出虚假伪相关，甚至落后于单物体贝叶斯滤波。为此，本项目提出 **Selective Routine Flow (`SRF`)**：在冻结 [LG-VAE](https://github.com/asiraudin/LG-Flow) 场景图潜空间与双时间尺度情景记忆之上，**在零边标签监督下从稀疏巡检历史中学习哪些物体共享潜在生活日程**，再通过条件掩码离散流生成多模态联合配置，并在交互搜索中利用跨物体反馈快速找齐目标物品。
 
-在预先指定的主指标“联动家庭重新抽取位置”上，保留每件物品的位置分布、打乱四件物品的组合后，Flow 找齐率从 **38.66% 降到 26.39%**。差值为 **12.27 个百分点**，按家庭配对的 95% 区间为 **8.10 至 16.67**。自回归模型在同一指标上领先 Flow 5.32 个百分点，差值区间覆盖零。[完整对比与区间](results/2026-11-20_sgm_routine_search/test_report.md) · [4 至 7 次检查的结果](results/2026-11-20_sgm_routine_search/test_budgets.md)
+---
 
-实验归档提供三个种子的逐条预测、模型选择记录和复算命令。Release 提供 96/24/96 个训练、验证和测试家庭的数据，以及用于复核的权重。[实验归档](results/2026-11-20_sgm_routine_search/README.md) · [下载数据、权重与结果](https://github.com/WeneShan/LatentWorld/releases/tag/sgm-routine-search-v1)
-
-## 四个物品的联合位置预测与搜索
-
-SGM 程序把每一步的局部观测写入图记忆。LatentWorld 把图结构和观测证据编码为每节点 48 维的连续表示，再用条件离散 Flow 联合生成四件物品在下一时刻的位置。搜索时，模型从八个候选位置中一次选定要检查的地点，四件物品都在选定地点内即为成功。[研究想法](joint_location_prediction_idea.md) · [评估协议](docs/JOINT_NEP_BENCHMARK_V2.md)
-
-### 300 场景实验结果
-
-本轮使用 300 个训练场景、20 个验证场景和 20 个独立测试场景。下表为三个训练种子在同一批 60 个测试时刻上的平均结果。NEP-product 将 SGM NEP 的单物品位置概率相乘，得到四件物品的联合分布。
-
-| 测试指标 | SGM NEP-product | LatentWorld |
-|---|---:|---:|
-| 单物品位置准确率 | 52.92% | 53.89% |
-| 联合 Brier 分数，越低越好 | 0.8694 | 0.8042 |
-| 检查 2 个位置，实际找齐率 | 30.00% | 35.56% |
-| 检查 3 个位置，实际找齐率 | 37.22% | 55.56% |
-| 检查 4 个位置，实际找齐率 | 47.78% | **71.11%** |
-
-检查四个位置时，实际找齐率提高了 **23.33 个百分点**。按真实条件分布评估同一批搜索决策，期望找齐率提高 **12.33 个百分点**，按场景配对的 95% 置信区间为 **+8.08 至 +16.75**。单物品准确率和联合 Brier 差值的区间均覆盖零。[正式测试报告](results/2026-11-18_joint_location_flow_300/comparison_report.md) · [逐种子统计](results/2026-11-18_joint_location_flow_300/comparison_summary.json)
-
-在 1,200 张测试记忆图中，**1,181 张（98.42%）**完整恢复了节点与关系，**153 张（12.75%）**还同时恢复了容差范围内的全部历史属性。验证集的计数和时间指标仍有未达标项。本轮按配置在重建训练结束后启动 Flow，测试其位置生成能力。[记忆重建指标](results/2026-11-18_joint_location_flow_300/test_memory_preservation.json) · [验证质量门](results/2026-11-18_joint_location_flow_300/preservation.json)
-
-### 下载与复现
-
-| 入口 | 内容 |
-|---|---|
-| [下载完整实验结果 ZIP](https://github.com/WeneShan/LatentWorld/releases/download/joint-location-300-v1/sgm-joint-300-results.zip) | 39 个文件，包含测试报告、三个种子的验证与测试结果、重建指标、训练曲线和作业日志 |
-| [数据和模型](https://github.com/WeneShan/LatentWorld/releases/tag/joint-location-300-v1) | 完整数据划分、重建器、NEP 与 Flow 权重、归一化参数和缓存 |
-| [复现步骤](results/2026-11-18_joint_location_flow_300/README.md) · [实验配置](configs/joint_nep_300.json) | 环境、文件校验、训练与最终评估命令 |
-| [训练入口](scripts/run_joint_benchmark.py) · [模型源码](src/latentworld/) · [测试](tests/) | 数据生成、记忆重建与联合预测的实现 |
-| [实验归档](results/README.md) · [进展记录](STATUS.md) | 历史实验、诊断与原始指标 |
-
-## 历史实验 · 2026-11-15 关系证据重建
-
-[报告与原始指标：关系证据重建及 200 场景扩展](results/2026-11-15_bayesian_evidence_reconstruction/README.md)
-
-| 方法 | 训练场景 / 更新 | 属性联合容差准确率 | 整张记忆正确率 |
-|---|---:|---:|---:|
-| 原证据编码器 | 20 / 4k | 21.11% | 2.00% |
-| Bayesian evidence | 20 / 4k | 61.66% | 10.50% |
-| Bayesian evidence 扩大规模 | 200 / 40k | **91.83%** | **29.50%** |
-
-三组使用相同的 5 个验证场景、200 个快照。属性指标在每条有效关系上要求支持／反对计数误差 ≤0.5、年龄误差 ≤1 步、最近状态正确；整张记忆还要求全部节点和边结构正确。扩大规模同时增加数据和预算，不能分离两者的贡献。checkpoint 由 val 选择，未访问 test。
-
-## 历史结构重建结果
-
-[完整结果与原始证据：2026-11-13 图重建实验汇总](results/2026-11-13_graph_reconstruction/README.md)
-
-| 实验 | 验证整图完全重建率 |
-|---|---:|
-| 100 场景，40k 更新，所选 checkpoint | 33.45% |
-| 500 场景，40k 更新，所选 checkpoint | 52.05% |
-| 1,000 场景，40k 更新，所选 checkpoint | 48.30% |
-| 1,000 场景延长至 80k，最后一步 | 44.35% |
-| 从相同 48.30% 起点联合训练 encoder + decoder，最后 20k | 38.25% |
-| 从相同起点固定 decoder、只训练 encoder，最后 20k | 44.25% |
-
-以上为同一 evaluation seed 1501、2,000 张验证图。延长训练和两轮 latent 蒸馏的 `best.pt` 均保留了更早的 48.30% 模型，不能把它算作新训练的收益。其他 decoder 诊断、80/80 oracle latent fitting 的适用边界、三组评估种子与完整曲线见报告。
-
-## 关系证据重建的数据与表示
+## 核心架构与方法主线
 
 ```text
-SGM Dynamic House Simulator
-  → 实际部分观测
-  → 原 SGM Agent 程序化更新记忆图
-  → 图结构 + 从实际观测构建的关系证据
-  → 冻结 LG-VAE + Bayesian evidence encoder → N×48 latent
-  → decoder → 节点类型 / 有向边 / 关系标签 / 证据属性
+部分巡检历史 (inspected, seen) + 动态场景图记忆 (SGM)
+  ├── 冻结 LG-VAE 图编码器 ──────────────────► 物品/家具 48 维场景潜表示
+  ├── 双时间尺度 / 无重置因果 GRU 情景记忆 ──► 单物体候选位置近期信念 (Unary)
+  └── 转移加权共现统计 (n_eff) + 前置局部稀疏边门控 + 二跳传递补全
+        ──► 选择性生活规律关系势 |g·R|（保留真实耦合组，抑制独立物伪相关）
+              └──► 条件掩码离散流 (Selective Routine Flow) ──► 联合位置分布样本
+                    └──► 在线联合信念条件化 / 一步期望检查主动探测 ──► 预算内找齐全部目标
 ```
 
-Decoder 额外使用节点数、行注册表及磁拉普拉斯参数 `q`，不读取原图或原始计数。证据字段为本项目定义的支持次数、反对次数、距最近有效检查的时间和最近支持状态；它们不等于完整 SGM 原生历史统计，也不是校准的世界概率。当前评估记忆图保真度与保存后重载解码，尚未证明无损压缩、固定总容量或可靠在线更新。
+围绕这一主线，仓库完成了从公开重置基准（**V4 / `SRF`**）到完全拔除“公开重置标志与已知切换率”拐杖的极简盲变点模型（**`SRF-Blind` / `CleanSelectiveForecaster`**）的完整验证链：
 
-## 复现入口
+1. **选择性跨物体日程学习（抗混合场景伪相关）**：在混合家庭（4 耦合 + 2 独立）中，原始 Flow/AR 因乱连假边而产生负迁移；`SRF` 通过前置局部边门控抑制假边，在零边标签监督下将混合家庭内隐藏耦合边识别提升至 **`0.7717 AUROC / 0.7397 AUPRC`**（盲设定有效关系势 $|g\cdot R|$）。
+2. **同边际控制下的真实交互搜索收益**：在完全相同的 1,024 抽单物体边际分布下（逐列置换打乱对照 `SRF-Shuffled`），保留跨物体配对使平均检查次数减少 **`1.69` 次**（95% CI `[-1.92, -1.46]`），**10 次检查内找齐率 `FA@10` 提升 `+15.45` 个百分点**（`[+12.91, +17.99]`）。
+3. **无重置提示下的隐式多物体变点推断（一查联动）**：当不告知模型是否发生日程切换、也不提供真实切换率 `r=0.20` 时，`SRF-Blind` 不仅自主学出理论无偏边缘切换率（收敛至 `0.283–0.288`，理论真值 `0.280`），而且在未通知重置步首次检查老位置扑空后，**单次扑空即触发其余耦合物体大幅信念迁移（TV 偏移 `0.424`）**，将 10 次内找齐率从单物体贝叶斯的 `0.68%` 和 Chow-Liu 的 `6.58%` 拉升至 **`44.09%`**。
+4. **跨生成器的共享设计验证**：将同一套选择性规律模块独立用于随机顺序自回归训练（`SRF w/ AR Variant`），同样相对 `Vanilla AR` 实现同量级跃升（`+6.31` 个百分点首猜命中率），确证核心收益源于选择性规律结构建模而非单一采样器巧合。
 
-- [关系证据数据、指标与实现记录](docs/RELATION_EVIDENCE_VALIDATION.md)
-- [最新重建与断点续训复现](docs/REPRODUCING_EVIDENCE_RECONSTRUCTION.md)
-- [环境、数据采集、训练和结果复现](docs/REPRODUCING_GRAPH_RECONSTRUCTION.md)
-- [官方 LG-VAE 适配与指标定义](docs/OFFICIAL_LG_VAE_SGM.md)
-- [固定 decoder 的 latent 蒸馏](docs/LG_VAE_ENCODER_ONLY_REFINEMENT.md)
-- [历史 Reader / Teacher 流程](docs/LEGACY_README_20260930.md)
-- [当前状态](STATUS.md)
+---
 
-| 路径 | 用途 |
+## 主要实验结果汇总（Benchmark 2 · 432 家庭 · $Q=6, K=4$ · 4,096 联合状态）
+
+Benchmark 2 包含 192 训练 / 48 验证 / 192 未见测试家庭（4 房间、24 处家具、48 件物品；测试集含 64 `linked` 全联动、64 `mixed` [4 耦合 + 2 独立]、64 `independent` 全独立家庭），每组实验均在固定 3 个训练种子 `[41, 42, 43]` 上评估，按家庭聚类计算 192 户配对 95% 置信区间。
+
+### 1. 标准主表（公开 Reset 协议 · 192 未见测试家庭）
+
+完整报告：[test_v4_full_report.md](results/2026-12-03_benchmark2_v4_test/test_v4_full_report.md) · [upgrade1_chow_liu_and_edge_audit.md](results/2026-12-03_benchmark2_v4_upgrades/upgrade1_chow_liu_and_edge_audit.md) · [upgrade1_nepgcn_b2_test.md](results/2026-12-03_benchmark2_v4_upgrades/upgrade1_nepgcn_b2_test.md) · [bridge_a_active_search_report.md](results/2026-12-04_benchmark2_bridge_ab/bridge_a_active_search_report.md)
+
+| 方法（公开代码名） | 类别 | 6-Cell Brier ↓ | Ord-3 Brier ↓ | 首猜全中率 (`FA@6`) ↑ | Hit@4 ↑ | 10次内找齐 (`FA@10`) ↑ | 平均检查次数 ↓ | `mixed_ord` 首猜 ↑ |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `SGM NEP-GCN` (`nep_gcn`) | 外部图记忆基线 | 0.9751 | 0.9504 | 9.45% | 17.96% | — | 12.28 | 17.71% |
+| `Single-Object Bayesian` (`bayesian`) | 单物体精确滤波基线 | 0.9687 | 0.9377 | 12.34% | 19.83% | 39.15% | 12.11 | 24.31% |
+| `Vanilla AR` (`ar`) | 原始无门控 AR 基线 | 0.9493 | 0.9036 | 14.19% | 22.57% | — | 11.28 | 20.31% |
+| `Vanilla Flow` (`flow`) | 原始无门控 Flow 基线 | 0.9515 | 0.9082 | 14.41% | 23.11% | — | 11.17 | 20.14% |
+| `Online Chow-Liu Forest` (`chow_liu_forest`) | 验证调优经典树图基线 | 0.9218 | 0.8511 | 15.56% | 25.10% | 52.00% | 10.87 | 21.09% |
+| `SRF-Shuffled` (`v4_flow_shuffled`) | 同张量打乱边际对照 | 0.9163 | 0.8328 | 17.16% | 24.23% | 42.88% | 11.95 | 26.39% |
+| **`Selective Routine Flow` (`v4_flow`, Ours)** | **本文主方法 (Primary)** | **0.8914** | **0.8050** | **20.41%** | **35.15%** | **57.87%** | **10.33** | **26.30%** |
+| *`SRF w/ AR Variant` (`v4_ar`, Variant)* | *共享模块生成方式对照* | *0.8904* | *0.8067* | *20.50%* | *35.45%* | *58.45%* | *10.28* | *26.30%* |
+
+- **192 户配对 95% 置信区间**：
+  - `SRF (Ours) - Online Chow-Liu Forest`：6-Cell Brier **`-0.0304 ± 0.0087`**，首猜找齐 **`+4.85% ± 1.49%`**，平均检查 **`-0.50 ± 0.15`**，`FA@8` **`+7.47% ± 2.01%`**。
+  - `SRF (Ours) - SRF-Shuffled`（严格同一批 1,024 采样张量逐列置换）：平均检查 **`-1.69 [-1.92, -1.46]`**，`FA@8` **`+9.75% [+7.54%, +11.96%]`**，`FA@10` **`+15.45% [+12.91%, +17.99%]`**，`FA@12` **`+17.68% [+15.12%, +20.24%]`**。在 `mixed_ordinary` 日常步上，`FA@10` 从 `76.39%` 升至 **`80.03%`**，`FA@12`（主动前瞻）从 `86.63%` 升至 **`92.01%`**。
+
+---
+
+### 2. 无重置提示与隐式变点推断（Blind-Changepoint 协议 · 移除 `reset` 与 `r=0.20`）
+
+在更贴近真实家庭部署的盲设定中（[bridge_b_blind_changepoint_report.md](results/2026-12-04_benchmark2_bridge_ab/bridge_b_blind_changepoint_report.md)），所有模型均**不接收任何历史或当前 `reset` 标志、不使用软教师蒸馏、不硬编码 `r=0.20`**，且神经网络基线共享完全相同的 60 步因果 GRU 编码器：
+
+| 方法（公开代码名） | 类别 | 6-Cell Brier ↓ | Ord-3 Brier ↓ | 平均检查次数 ↓ | `FA@8` ↑ | `mixed` 隐藏边 AUROC ↑ | 未通知重置首检扑空后：`FA@10` (`linked_redraw`) ↑ |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `Blind Bayesian` (`blind_bayesian`) | 单物体盲滤波基线 | 0.9741 | 0.9194 | 12.02 | 28.99% | — | 0.68%（16.59 次检查） |
+| `Blind Chow-Liu` (`blind_chow_liu`) | 经典树图盲基线 | 0.9496 | 0.8725 | 11.62 | 31.57% | 0.5830 (`MI`) | 6.58%（15.63 次检查） |
+| `Vanilla Blind-AR` (`vanilla_blind_ar`) | 同编码器原始 AR 基线 | 0.9550 | 0.8797 | 11.44 | 33.04% | 0.5954 (`\|K*K\|`) | 16.97%（14.62 次检查） |
+| `Vanilla Blind-Flow` (`vanilla_blind_flow`) | 同编码器原始 Flow 基线 | 0.9755 | 0.8696 | 10.97 | 35.56% | 0.6230 (`\|K*K\|`) | 40.50%（12.30 次检查） |
+| `SRF-Blind Shuffled` (`clean_flow_shuffled`) | 同张量打乱边际对照 | 0.9590 | 0.9135 | 11.84 | 32.35% | — | 2.05%（16.64 次检查） |
+| **`SRF-Blind` (`clean_flow`, Ours)** | **极简盲模型主实现** | **0.9369** | 0.8453 | **10.79** | 38.40% | **0.7717 (`\|g*R\|`)** | **44.09%（12.15 次检查）** |
+| *`SRF-Blind w/ AR` (`clean_ar`, Variant)* | *共享模块生成方式对照* | *0.9361* | *0.8287* | *10.82* | *38.89%* | *0.7705 (`\|g*R\|`)* | *45.23%（12.09 次检查）* |
+
+---
+
+### 3. 冻结权重 OOD 压力测试与机制隔离消融
+
+- **三项零重训 OOD 压测**（[upgrade2a_ood_stress_tests.md](results/2026-12-03_benchmark2_v4_upgrades/upgrade2a_ood_stress_tests.md)，共 288 户新测试场景，训练仅见 `r=0.20` 与完美耦合，推理仍按 `r=0.20` 不告知环境变化）：
+  - **慢速切换 (`r_true=0.05`)**：`SRF` 取得 6-Cell Brier **`0.7723`** / FA **`35.62%`**（优于 `Chow-Liu 0.8048 / 28.98%` 与 `Bayesian 0.9202 / 32.07%`）；
+  - **快速切换 (`r_true=0.40`)**：`SRF` 取得 **`0.9378 / 13.59%`**（`AR` 变体 `0.9341 / 13.82%`），大幅领先 `Chow-Liu 0.9721 / 9.68%` 与 `Bayesian 0.9922 / 5.15%`；
+  - **随机脱钩噪声 (`p_follow=0.80`)**：`Chow-Liu` 因有限样本互信息过拟合假边而跌破 `Bayesian`（`8.30%` vs `10.56%`），`SRF` 依然保持全场第一（**`12.24%`**，Brier **`0.9532`**）。
+- **对称机制消融**（[upgrade2b_v4_mechanism_ablations.md](results/2026-12-03_benchmark2_v4_upgrades/upgrade2b_v4_mechanism_ablations.md)）：移除学习门控（`no_gate`）造成最大退化（Flow Hit@4 `35.15% → 32.54%`, Brier `+0.0083`）；门控后置（`post_gate`）使 `mixed` 户内门值 AUROC 下降 `-0.030`（Flow）/ `-0.051`（AR）；解码期软消息主要改善强耦合 `linked_ordinary` Brier（`0.5582 → 0.5283`）。
+
+---
+
+### 4. Benchmark 1 基础验证（96 测试家庭 · $Q=4, K=2$ · 对比全部 12 个 SGM 基线）
+
+完整报告：[2026-12-01_benchmark1_gated_pair/test_report.md](results/2026-12-01_benchmark1_gated_pair/test_report.md) · [benchmark1_test_extended.md](results/2026-12-02_extended_metrics/benchmark1_test_extended.md)
+
+在包含全部 SGM ICML'23 官方基线（`NEP-HEAT`、`NEP-GCN`、`NEP-MLP`、`HMS`、`Myopic`、`Frequentist`、`Bayesian`、`Priors`）的 4 物品基准上，门控关系流模型在 `linked_redraw` 主指标达到 **`51.62%`**（`Vanilla Flow 38.66%`、`NEP-GCN 16.67%`、`NEP-HEAT 14.12%`），同时在 `independent_ordinary` 上保持 `36.23%`（与 `NEP-GCN 37.04%` 持平，消除无门控成对模型的独立场景退化）。
+
+---
+
+## 仓库目录结构与复现入口
+
+| 目录 / 文件 | 说明 |
 |---|---|
-| `scripts/expand_sgm_graph_training.py` | SGM 轨迹扩展及图快照提取 |
-| `src/latentworld/lg_vae_sgm.py` | 图适配、重建目标与指标 |
-| `scripts/train_official_lg_vae.py` | 官方模型训练、验证、预算延长 |
-| `src/latentworld/lg_vae_diagnostic.py` | Decoder 与 oracle latent 诊断 |
-| `src/latentworld/lg_vae_refinement.py` | 训练图 latent 修正与蒸馏损失 |
-| `scripts/train_lg_vae_refinement.py` | 联合训练 / 固定 decoder 训练 |
-| `scripts/collect_relation_evidence.py` | 实际观测采集、SGM 回放与保持验证集不变的扩展 |
-| `src/latentworld/relation_evidence.py` | 正负证据去重、缺席判据、时间与属性标签 |
-| `src/latentworld/bayesian_evidence.py` | 每节点证据均值与精度聚合 |
-| `scripts/train_bayesian_evidence.py` | 重建训练、有效更新计数、断点恢复与独立解码验证 |
-| `scripts/archive_evidence_results.py` | 小型指标归档与大文件 SHA-256 清单 |
-| `vendor/lg_flow/PROVENANCE.json` | LG-Flow 版本与所用源码哈希 |
-| `results/2026-11-13_graph_reconstruction/` | 报告、机器可读指标、曲线、历史源码快照 |
-| `results/2026-11-15_bayesian_evidence_reconstruction/` | 证据重建、200 场景扩展、中断及续训记录 |
+| **[`docs/POSTER_AND_PAPER_GUIDE.md`](docs/POSTER_AND_PAPER_GUIDE.md)** | **海报、毕业论文与顶会写作总指南（命名对照表、排版蓝图、主表与本地绘图 JSON 索引）** |
+| **[`results/README.md`](results/README.md)** | **全部实验版本归档总目录（含机器可读 `.json` 与 `.md` 报告）** |
+| `src/latentworld/complex_routines.py` | Benchmark 2 多候选（$K=4$）、异质家庭（`linked` / `mixed` / `independent`）日程生成器与精确后验参考 |
+| `src/latentworld/complex_flow.py` | 通用 $(Q, K)$ 掩码离散流、随机顺序 AR 及成对势基础模块 |
+| `src/latentworld/complex_v3_flow.py` | 双时间尺度因果情景记忆与 60 步持久关系记忆（V3a / V3b / V3d） |
+| `src/latentworld/complex_v4_flow.py` | `SRF`（V4）完整模型与机制隔离消融变体（`no_bp` / `post_gate` / `no_gate`） |
+| `src/latentworld/complex_graphical.py` | 在线平滑 Chow-Liu 森林基线（精确树置信传播）与二分类边检测 AUROC/AUPRC |
+| `src/latentworld/active_search.py` | 严格同张量边际置换、Cramér's-V 收缩后验更新与一步期望检查主动前瞻搜索 |
+| `src/latentworld/blind_routine_flow.py` | `SRF-Blind`（`CleanSelectiveForecaster` 极简无重置模型）与同编码器 `BlindVanillaForecaster` 基线 |
+| `scripts/run_complex_v4_test.py` | Benchmark 2 保留测试集（192 家庭）主评估脚本 |
+| `scripts/run_upgrade1_baselines.py` / `run_b2_nepgcn.py` | 升级 1（Chow-Liu、打乱边际、隐藏边审计、官方 `NEP-GCN`）运行脚本 |
+| `scripts/run_upgrade2a_ood.py` / `run_upgrade2b_ablations.py` | 升级 2（3 组冻结权重 OOD 压测 + 6 组对称机制消融）运行脚本 |
+| `scripts/run_bridge_a_active_search.py` / `run_bridge_b_blind_reset.py` | 事项 A（主动搜索与预算找齐率）与事项 B（盲变点推断与 2×2 基线对照）运行脚本 |
+| `tests/` | 单元测试套件（`test_active_search.py`、`test_blind_routine_flow.py`、`test_complex_v4_flow.py`、`test_complex_graphical.py` 等） |
+| [`STATUS.md`](STATUS.md) · [`docs/`](docs/) | 项目里程碑状态记录、早期 LG-VAE 图记忆重建文档与历史归档（`docs/legacy/`） |
 
-2026-11-15 及更早实验的大型文件按各自报告归档。本次 300 场景实验的数据和权重可从页面顶部的版本下载入口获取。
+### 快速运行单元测试
 
-## 第三方实现
+```bash
+PYTHONPATH="$PWD/scripts:$PWD/src:$PWD/.deps/lg_vae:$PWD/.deps/discrete_flow:$PWD/tests" \
+  .venv/bin/pytest tests/test_active_search.py tests/test_blind_routine_flow.py \
+  tests/test_complex_graphical.py tests/test_complex_v4_flow.py tests/test_complex_v3_flow.py \
+  tests/test_complex_routines_v2.py tests/test_extended_metrics.py tests/test_routine_gated_pair_flow.py -q
+```
 
-LG-VAE 使用 [LG-Flow](https://github.com/asiraudin/LG-Flow) 的官方模型与图变换，固定 upstream commit `89cb0e06eaf23ecede639a4f21bfc1001142ded9`，保留 MIT 许可证及[兼容补丁记录](docs/LG_FLOW_COMPATIBILITY.patch)。SGM、ELF、ChatGLM 等历史依赖的许可证保留在各自 `vendor/` 目录。
+---
+
+## 早期阶段归档与第三方致谢
+
+- **前期图记忆编码基础（2026-11-13 至 2026-11-20）**：冻结 LG-VAE 图结构与关系证据重建（1,200 张测试记忆图结构恢复率 `98.42%`）及早期 300 场景实验归档保留于 [`results/2026-11-18_joint_location_flow_300/`](results/2026-11-18_joint_location_flow_300/README.md)、[`results/2026-11-15_bayesian_evidence_reconstruction/`](results/2026-11-15_bayesian_evidence_reconstruction/README.md) 与 [`docs/RELATION_EVIDENCE_VALIDATION.md`](docs/RELATION_EVIDENCE_VALIDATION.md)。
+- **第三方开源组件**：LG-VAE 基于官方 [LG-Flow](https://github.com/asiraudin/LG-Flow)（commit `89cb0e06eaf23ecede639a4f21bfc1001142ded9`，MIT License，兼容补丁见 [`docs/LG_FLOW_COMPATIBILITY.patch`](docs/LG_FLOW_COMPATIBILITY.patch)）；场景仿真与图记忆基线基于 [Scene Graph Memory (SGM, ICML 2023)](https://proceedings.mlr.press/v202/kurenkov23a.html)。
