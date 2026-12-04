@@ -22,9 +22,11 @@
   - 架构精简为：无重置 cuDNN `nn.GRU` 情景编码器 + 单标量可学习切换率 $\hat{r}=\sigma(\theta_r)$ + 6 维极简局部门控（配轻量稀疏正则 $0.02 \|G\|_1$）+ 干净硬配对势（移除解码期阻尼软消息）。
 - **核心结果**：
   1. **自主学出理论真实边缘切换率**：3 个随机种子从初值 `0.25` 一致收敛至 **`hazard = 0.283 ~ 0.288`**，精准吻合盲设定下的理论无偏边缘重采样率 $\frac{54}{60}\times 0.20 + \frac{6}{60}\times 1.00 = \mathbf{0.280}$。
-  2. **无提示预测与搜索全面击败验证调优的 `Blind-Chow-Liu` 与 `Blind-Bayesian`**：
-     - `clean_ar` 6-Cell Brier **`0.9361`**、Ord-3 Brier **`0.8287`**（显著优于 `blind_chow_liu` `0.9496 / 0.8725`，Ord-3 配对差 **`-0.0439 [-0.0572, -0.0305]`**；显著优于 `blind_bayesian` `0.9741 / 0.9194`）；
-     - 192 户交互搜索：`clean_flow` 平均检查 **`10.79` 次**，比 `blind_chow_liu`（`11.62`）少查 **`0.83 ± 0.16` 次**，比 `blind_bayesian`（`12.02`）少查 **`1.23 ± 0.23` 次**，`FA@10` 提升 **`+7.3% ~ +10.4%`**；`clean_ar (active)` 在 `independent_ordinary` 上相对打乱版的额外检查压缩至仅 `+0.19` 次。
+  2. **无提示预测与搜索全面击败同编码器 `Vanilla Blind-Flow / AR`、验证调优 `Blind-Chow-Liu` 与 `Blind-Bayesian`**：
+     - **对比真正同编码器的无门控基线（2×2 对照）**：
+       - Flow 线：`vanilla_blind_flow`（6-Cell Brier `0.9755`, Ord-3 `0.8696`, FA@6 `16.49%`, FA@8 `35.56%`, Checks `10.97`, Mixed `|K*K|` AUROC `0.6230`）→ **`clean_flow (Ours-Flow)`**（6-Cell Brier **`0.9369`** [`-0.0386`], Ord-3 **`0.8453`**, FA@6 **`19.85%`**, FA@8 **`38.40%`**, Checks **`10.79`**, Mixed `|g*R|` AUROC **`0.7717`**）。
+       - AR 线：`vanilla_blind_ar`（6-Cell Brier `0.9550`, Ord-3 `0.8797`, FA@6 `15.89%`, FA@8 `33.04%`, Checks `11.44`, Mixed `|K*K|` AUROC `0.5954`）→ **`clean_ar (Ours-AR)`**（6-Cell Brier **`0.9361`** [`-0.0190`], Ord-3 **`0.8287`**, FA@6 **`20.17%`**, FA@8 **`38.89%`**, Checks **`10.82`** [`-0.62` 次], Mixed `|g*R|` AUROC **`0.7705`**）。
+     - **对比经典概率图与单物体滤波**：显著优于 `blind_chow_liu`（`0.9496 / 0.8725`, Checks `11.62`）与 `blind_bayesian`（`0.9741 / 0.9194`, Checks `12.02`）；`clean_ar (active)` 在 `independent_ordinary` 上相对打乱版的额外检查压缩至仅 `+0.19` 次。
   3. **64 户 `mixed` 内部隐藏边恢复创全项目新高**：`clean_flow (|g*R|)` 达 **`0.7717 AUROC / 0.7397 AUPRC`**，`clean_ar (|g*R|)` 达 **`0.7705 AUROC / 0.7430 AUPRC`**（大幅超越 `blind_chow_liu` 的 `0.5830 / 0.5415`，甚至超越带公开 `reset` 拐杖的完整 V4 `0.7292 / 0.6546`）。
   4. **隐式多物体变点推断（Implicit Changepoint Inference）**：在未通知发生重置的 `linked_redraw` 步，约 76% 回合机器人首检老位置扑空（`first_hit == False`）：
      - 单次扑空后，`blind_bayesian` 与同边际 `shuffled` 对其余物体的信念几乎不动（TV 偏移 `0.034 ~ 0.043`），后续需 `16.49 ~ 16.59` 次检查，**`FA@8 = 0.0% ~ 0.2%`，`FA@10 = 0.7% ~ 1.6%`**；`blind_chow_liu` 也需 `15.63` 次（`FA@8 = 1.8%`, `FA@10 = 6.6%`）；

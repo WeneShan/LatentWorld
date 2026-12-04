@@ -147,14 +147,15 @@ def search_summary(rows, policies):
     return dict(overall=overall, cells=dict(summary))
 
 
-def search_tables(lines, summary, *, per_cell):
+def search_tables(lines, summary, *, per_cell, labels=None):
+    fmt = (lambda m: m) if labels is None else (lambda m: labels.get(m, m))
     keys = (*SEARCH_METRICS, 'mixed_first_check_coupled_pct')
     groups = {'Overall six-cell macro average': summary['overall']}
     if per_cell:
         groups.update(summary['cells'])
     for title, group in groups.items():
         table(lines, title, ['Predictor', 'Policy', *CHECK_LABELS, 'Mixed 1st-check coupled hub %'],
-              ([m, p, *(entry[k] for k in keys)] for m, policies in group.items() for p, entry in policies.items()))
+              ([fmt(m), p, *(entry[k] for k in keys)] for m, policies in group.items() for p, entry in policies.items()))
 
 
 def paired_ci(rows, left, right, metric, policy_left=None, policy_right=None):
@@ -215,11 +216,14 @@ def ci_table(lines, cis):
            for r in cis))
 
 
-def save_report(run, summary_name, report_name, summary, lines):
-    if not (run / summary_name).exists():
-        write_json(run / summary_name, summary)
+def save_report(run, summary_name, report_name, summary, lines, *, overwrite=False):
+    summary_path = run / summary_name
+    if overwrite or not summary_path.exists():
+        tmp_json = summary_path.with_suffix('.json.tmp')
+        write_json(tmp_json, summary)
+        tmp_json.replace(summary_path)
     report = run / report_name
-    if not report.exists():
+    if overwrite or not report.exists():
         tmp = report.with_suffix('.md.tmp')
         tmp.write_text('\n'.join(lines) + '\n')
         tmp.replace(report)

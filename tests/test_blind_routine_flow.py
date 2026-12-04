@@ -121,6 +121,34 @@ def test_clean_condition_objective_and_sampling(alg):
     assert samples.shape == (2, 7, 6) and samples.min() >= 0 and samples.max() < 4
 
 
+@pytest.mark.parametrize('alg', ('flow', 'ar'))
+def test_blind_vanilla_forecaster_and_sampling(alg):
+    from latentworld import blind_routine_flow as blind
+    from latentworld.complex_flow import sample_k
+
+    torch.manual_seed(17)
+    model = blind.BlindVanillaForecaster(width=16, history=12, k=4, node_dim=8)
+    objs = torch.randn(2, 8, 8)
+    furn = torch.randn(2, 16, 8)
+    ev = torch.randint(0, 2, (2, 8, 4, 12, 2)).float()
+    ev[..., 1] *= ev[..., 0]
+    valid = torch.tensor([[1] * 7 + [0] * 5, [1] * 12], dtype=torch.bool)
+    sup = torch.randint(0, 16, (2, 8, 4))
+    query = torch.tensor([[0, 1, 2, 3, 4, 5], [2, 3, 4, 5, 6, 7]])
+    lat = model.encode(objs, furn, ev, valid, sup)
+    cond = model.condition(lat, query)
+    assert len(cond) == 3 and not cond[2].any()
+    y = torch.randint(4, (2, 6))
+    loss = blind.blind_vanilla_objective(model, cond, y, alg)
+    loss.backward()
+    assert torch.isfinite(loss)
+    assert model.episodic.obs_gru.weight_ih_l0.grad.abs().sum() > 0
+    s1 = sample_k(model, cond, 9, alg, generator=torch.Generator().manual_seed(123))
+    s2 = sample_k(model, cond, 9, alg, generator=torch.Generator().manual_seed(123))
+    assert s1.shape == (2, 9, 6) and s1.min() >= 0 and s1.max() < 4
+    np.testing.assert_array_equal(s1, s2)
+
+
 def test_reports_use_household_pairs_and_first_miss_subsets(tmp_path):
     import run_bridge_a_active_search as bridge_a
     import run_bridge_b_blind_reset as bridge_b

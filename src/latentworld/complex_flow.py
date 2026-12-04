@@ -111,13 +111,13 @@ def draw_tokens_k(model, condition, method, tokens, mask, *, generator=None):
 
 
 @torch.no_grad()
-def sample_k(model, condition, samples, method):
+def sample_k(model, condition, samples, method, *, generator=None):
     n, q = condition[0].shape[:2]
     chunks = []
     for start in range(0, samples, 128):
         size = min(128, samples - start)
         cond = tuple(v.repeat_interleave(size, dim=0) for v in condition)
-        x = draw_tokens_k(model, cond, method, q, model.k)
+        x = draw_tokens_k(model, cond, method, q, model.k, generator=generator)
         chunks.append(x.reshape(n, size, q).cpu())
     return torch.cat(chunks, dim=1).numpy()
 

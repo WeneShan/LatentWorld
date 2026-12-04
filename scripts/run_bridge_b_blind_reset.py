@@ -14,11 +14,12 @@ from bridge_experiment import (
     paired_ci, sample_counts, save_report, score, search_summary, search_tables, stream, table,
 )
 from latentworld.blind_routine_flow import (
-    BlindBayesianFilter, BlindChowLiuForest, CleanSelectiveForecaster,
-    clean_pair_objective, public_batch_blind, public_house, sample_blind_bayesian,
+    BlindBayesianFilter, BlindChowLiuForest, BlindVanillaForecaster, CleanSelectiveForecaster,
+    blind_vanilla_objective, clean_pair_objective, public_batch_blind, public_house, sample_blind_bayesian,
 )
 from latentworld.common import read_json, write_json
 from latentworld.complex_data import answer as query_answer, evaluations, households
+from latentworld.complex_flow import sample_k
 from latentworld.complex_graphical import (
     _kruskal_forest, binary_auroc_auprc, exact_forest_posterior_and_sample,
 )
@@ -26,10 +27,21 @@ from latentworld.extended_metrics import brier_from_counts
 from latentworld.medium_data import load_pt, save_pt
 
 MODELS = ('clean_flow', 'clean_ar')
-BASELINES = ('blind_chow_liu', 'blind_bayesian')
+VANILLA_BASELINES = ('vanilla_blind_flow', 'vanilla_blind_ar')
+BASELINES = ('blind_chow_liu', 'blind_bayesian', *VANILLA_BASELINES)
 POLICIES = ('raw_greedy', 'active')
 FORECAST_METRICS = ('joint_brier', 'hit_at_4', 'joint_nll')
 SEARCH_METRICS = ('checks', 'found_at_8', 'found_at_10')
+DISPLAY_LABELS = {
+    'clean_flow': 'clean_flow (Ours-Flow)',
+    'clean_ar': 'clean_ar (Ours-AR)',
+    'clean_flow_shuffled': 'clean_flow_shuffled (Ablation: Shuffled)',
+    'clean_ar_shuffled': 'clean_ar_shuffled (Ablation: Shuffled)',
+    'vanilla_blind_flow': 'vanilla_blind_flow (Baseline: Vanilla Flow)',
+    'vanilla_blind_ar': 'vanilla_blind_ar (Baseline: Vanilla AR)',
+    'blind_chow_liu': 'blind_chow_liu (Baseline: Chow-Liu)',
+    'blind_bayesian': 'blind_bayesian (Baseline: Single-Obj Bayes)',
+}
 
 
 def answer(prefix, t):
@@ -96,16 +108,36 @@ def condition_blind(model, refs, cfg, cache_root, device):
     return model.condition(latent, pub['query'].to(device))
 
 
-def validation_brier(model, refs, cfg, cache, device, seed, alg):
+@torch.no_grad()
+def vanilla_samples(model, refs, cfg, cache, device, seed, alg, count):
+    model.eval()
+    for i in range(0, len(refs), 8):
+        chunk = refs[i:i + 8]
+        cond = condition_blind(model, chunk, cfg, cache, device)
+        sample_seed = int(stream(seed, chunk[0], 910).integers(2**63 - 1))
+        generator = torch.Generator(device=device).manual_seed(sample_seed)
+        draws = sample_k(model, cond, count, alg, generator=generator)
+        keys = cond[1]
+        d = keys.shape[-1]
+        key_sim = torch.einsum('niad,njcd->nijac', keys, keys).abs().mean(dim=(-1, -2)) / (d ** 0.5)
+        yield from zip(chunk, draws, key_sim.cpu().numpy())
+
+
+def validation_brier(model, refs, cfg, cache, device, seed, alg, *, vanilla=False):
     values = []
-    for ref, draws, _, _ in neural_samples(model, condition_blind, refs, cfg, cache, device, seed, alg,
-                                       cfg['selection_samples']):
-        values.append(brier_from_counts(*sample_counts(draws, answer(*ref), model.k)))
+    if vanilla:
+        for ref, draws, _ in vanilla_samples(model, refs, cfg, cache, device, seed, alg, cfg['selection_samples']):
+            values.append(brier_from_counts(*sample_counts(draws, answer(*ref), model.k)))
+    else:
+        for ref, draws, _, _ in neural_samples(model, condition_blind, refs, cfg, cache, device, seed, alg,
+                                               cfg['selection_samples']):
+            values.append(brier_from_counts(*sample_counts(draws, answer(*ref), model.k)))
     return float(np.mean(values))
 
 
-def make_model(cfg, device):
-    return CleanSelectiveForecaster(cfg['width'], cfg['steps'], k=cfg['candidates_per_object']).to(device)
+def make_model(cfg, device, method='clean_flow'):
+    cls = BlindVanillaForecaster if method in VANILLA_BASELINES else CleanSelectiveForecaster
+    return cls(cfg['width'], cfg['steps'], k=cfg['candidates_per_object']).to(device)
 
 
 def blind_training_refs(files, cfg, seed, step):
@@ -127,7 +159,8 @@ def fit(args, cfg, device, seed, method):
     from train_joint_medium import update
 
     torch.manual_seed(seed)
-    model = make_model(cfg, device)
+    is_vanilla = method in VANILLA_BASELINES
+    model = make_model(cfg, device, method)
 
     # Immutable checkpoints hold both model and recovery state. The two names point to snapshots.
     last = folder / f'{method}_last.pt'
@@ -157,15 +190,21 @@ def fit(args, cfg, device, seed, method):
         refs = blind_training_refs(train, cfg, seed, step)
         condition = condition_blind(model, refs, cfg, cache, device)
         truth = torch.from_numpy(np.stack([answer(*r) for r in refs])).to(device)
-        loss = clean_pair_objective(model, condition, truth, alg)
+        loss = (blind_vanilla_objective(model, condition, truth, alg) if is_vanilla
+                else clean_pair_objective(model, condition, truth, alg))
         update(opt, loss)
         if step == 1 or step % 500 == 0:
-            haz = float(model.logit_hazard.detach().sigmoid())
-            print(f'{method} seed={seed} step={step} loss={float(loss.detach()):.4f} hazard={haz:.4f}', flush=True)
+            if hasattr(model, 'logit_hazard'):
+                haz = float(model.logit_hazard.detach().sigmoid())
+                print(f'{method} seed={seed} step={step} loss={float(loss.detach()):.4f} hazard={haz:.4f}', flush=True)
+            else:
+                print(f'{method} seed={seed} step={step} loss={float(loss.detach()):.4f}', flush=True)
         if step % cfg['validate_every']:
             continue
-        metric = validation_brier(model, val, cfg, cache, device, seed, alg)
-        history.append(dict(step=step, val_joint_brier=metric, hazard=float(model.logit_hazard.detach().sigmoid())))
+        metric = validation_brier(model, val, cfg, cache, device, seed, alg) if not is_vanilla else validation_brier(
+            model, val, cfg, cache, device, seed, alg, vanilla=True)
+        haz_val = float(model.logit_hazard.detach().sigmoid()) if hasattr(model, 'logit_hazard') else None
+        history.append(dict(step=step, val_joint_brier=metric, hazard=haz_val))
         snapshot = snapshots / f'step_{step:06}.pt'
         save_pt(snapshot, dict(**history[-1], model=model.state_dict(), optimizer=opt.state_dict(),
                                validation=history, cpu=torch.get_rng_state(), gpu=torch.cuda.get_rng_state(device)))
@@ -194,30 +233,46 @@ def _point_checkpoint(alias, snapshot):
 
 def evaluate(args, cfg, device, seed, lock):
     dest = args.run / str(seed) / 'blind_eval_test.json.gz'
-    if dest.exists():
-        return read_json(dest)
     refs = evaluations(households(args.dataset, 'test', cfg), cfg)
     k, count = cfg['candidates_per_object'], cfg['evaluation_samples']
-    rows = []
-    for method in MODELS:
-        model = make_model(cfg, device)
-        model.load_state_dict(load_pt(args.run / str(seed) / f'{method}.pt')['model'])
-        samples = neural_samples(model, condition_blind, refs, cfg, args.v2_run / 'cache', device, seed,
-                                 method.split('_')[-1], count)
-        rows.extend(neural_rows(method, samples, seed, k, POLICIES, lock['kappa_0'], forecasting=True))
-    clf = BlindChowLiuForest(**lock['blind_chow_liu'])
-    for ref in refs:
-        f, t = ref
-        pub = public_house(f)
-        hist, query = pub['history'][:t + 1], pub['queries'][t]
-        draws, state = clf.sample(hist, query, t, samples=count, rng=stream(seed, ref, 61001))
-        rows.append(score(ref, seed, 'blind_chow_liu', draws, k, POLICIES, lock['kappa_0'],
-                          forecasting=True, edges={'MI': state['mi']}))
-        draws = sample_blind_bayesian(hist, query, t, lock['blind_bayesian']['redraw_eff'], count,
-                                      stream(seed, ref, 104))
-        rows.append(score(ref, seed, 'blind_bayesian', draws, k, POLICIES, lock['kappa_0'], forecasting=True))
-    write_json(dest, rows)
-    return rows
+    if dest.exists():
+        base_rows = read_json(dest)
+    else:
+        base_rows = []
+        for method in MODELS:
+            model = make_model(cfg, device, method)
+            model.load_state_dict(load_pt(args.run / str(seed) / f'{method}.pt')['model'])
+            samples = neural_samples(model, condition_blind, refs, cfg, args.v2_run / 'cache', device, seed,
+                                     method.split('_')[-1], count)
+            base_rows.extend(neural_rows(method, samples, seed, k, POLICIES, lock['kappa_0'], forecasting=True))
+        clf = BlindChowLiuForest(**lock['blind_chow_liu'])
+        for ref in refs:
+            f, t = ref
+            pub = public_house(f)
+            hist, query = pub['history'][:t + 1], pub['queries'][t]
+            draws, state = clf.sample(hist, query, t, samples=count, rng=stream(seed, ref, 61001))
+            base_rows.append(score(ref, seed, 'blind_chow_liu', draws, k, POLICIES, lock['kappa_0'],
+                                   forecasting=True, edges={'MI': state['mi']}))
+            draws = sample_blind_bayesian(hist, query, t, lock['blind_bayesian']['redraw_eff'], count,
+                                          stream(seed, ref, 104))
+            base_rows.append(score(ref, seed, 'blind_bayesian', draws, k, POLICIES, lock['kappa_0'], forecasting=True))
+        write_json(dest, base_rows)
+
+    van_dest = args.run / str(seed) / 'vanilla_blind_eval_test.json.gz'
+    if van_dest.exists():
+        van_rows = read_json(van_dest)
+    else:
+        van_rows = []
+        for method in VANILLA_BASELINES:
+            model = make_model(cfg, device, method)
+            model.load_state_dict(load_pt(args.run / str(seed) / f'{method}.pt')['model'])
+            samples = vanilla_samples(model, refs, cfg, args.v2_run / 'cache', device, seed,
+                                      method.split('_')[-1], count)
+            for ref, draws, key_sim in samples:
+                van_rows.append(score(ref, seed, method, draws, k, POLICIES, lock['kappa_0'],
+                                      forecasting=True, edges={'|K*K|': key_sim}))
+        write_json(van_dest, van_rows)
+    return base_rows + van_rows
 
 
 def edge_metrics(rows):
@@ -251,13 +306,14 @@ def report(run, rows, lock):
         overall['ordinary_brier'] = float(np.mean([v['joint_brier'] for c, v in cell_values.items()
                                                    if c.endswith('_ordinary')]))
         forecasting[method] = dict(overall=overall, cells=cell_values)
+    fmt = lambda m: DISPLAY_LABELS.get(m, m)
     table(lines, 'Forecasting', ['Predictor', '6-cell Brier ↓', 'Ord-3 Brier ↓', 'Hit@4 ↑', 'Joint NLL ↓'],
-          ([m, *(v['overall'][key] for key in ('joint_brier', 'ordinary_brier', 'hit_at_4', 'joint_nll'))]
+          ([fmt(m), *(v['overall'][key] for key in ('joint_brier', 'ordinary_brier', 'hit_at_4', 'joint_nll'))]
            for m, v in forecasting.items()))
     edges = edge_metrics(rows)
     table(lines, 'Hidden edges in mixed houses (seed-averaged scores)',
           ['Predictor', 'AUROC ↑', 'AUPRC ↑'], ([m.replace('|', r'\|'), v['AUROC'], v['AUPRC']] for m, v in edges.items()))
-    search_tables(lines, summary, per_cell=True)
+    search_tables(lines, summary, per_cell=True, labels=DISPLAY_LABELS)
 
     transfer = independent_ordinary_transfer(lines, rows, MODELS, POLICIES)
     diag = []
@@ -273,7 +329,7 @@ def report(run, rows, lock):
                   'The shift is the mean total variation distance for the other objects.'])
     table(lines, 'First-check misses at unannounced redraws',
           ['Cell', 'Predictor', 'Policy', 'Episodes', 'Misses', 'Other-object shift', 'Avg checks', 'FA@8', 'FA@10'],
-          (list(r.values()) for r in diag))
+          ([r['cell'], fmt(r['method']), *(r[k] for k in ('policy', 'episodes', 'misses', *diag_metrics))] for r in diag))
     cis = comparisons(rows, MODELS, BASELINES, POLICIES, SEARCH_METRICS, FORECAST_METRICS)
     ordinary = [r for r in rows if r['cell'].endswith('_ordinary')]
     for m in MODELS:
@@ -283,7 +339,7 @@ def report(run, rows, lock):
     ci_table(lines, cis)
     summary.update(validation=lock, forecasting=forecasting, mixed_edges=edges, first_miss=diag,
                    independent_ordinary_transfer=transfer, paired_ci95=cis)
-    save_report(run, 'bridge_b_summary.json', 'bridge_b_blind_changepoint_report.md', summary, lines)
+    save_report(run, 'bridge_b_summary.json', 'bridge_b_blind_changepoint_report.md', summary, lines, overwrite=True)
 
 
 def main():
@@ -293,7 +349,7 @@ def main():
     with experiment(output, 'bridge_b') as (cfg, device):
         lock = lock_baselines(args, cfg, output.run)
         for seed in SEEDS:
-            for method in MODELS:
+            for method in (*MODELS, *VANILLA_BASELINES):
                 fit(output, cfg, device, seed, method)
         rows = []
         for seed in SEEDS:

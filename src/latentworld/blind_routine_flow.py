@@ -6,8 +6,8 @@ from torch.nn import functional as F
 
 from .complex_data import public_house as _public_house
 from .complex_flow import (
-    ComplexEdgeGatedPairForecaster, _center_relations_k, joint_loss_k,
-    pack_pairs_k, pair_objects_k, sample_order_k,
+    ComplexEdgeGatedPairForecaster, ComplexRoutineForecaster, _center_relations_k,
+    joint_loss_k, pack_pairs_k, pair_objects_k, sample_order_k,
 )
 from .complex_graphical import OnlineChowLiuForest
 from .complex_metrics import sample_independent_marginals
@@ -182,3 +182,39 @@ def clean_pair_objective(model, condition, y, method, *, gate_l1=0.02):
             + 0.5 * F.cross_entropy(condition[0].flatten(0, 1), y.flatten())
             + 0.5 * F.cross_entropy(table_unary.flatten(0, 1), alts.flatten())
             + gate_l1 * gate[:, off].mean())
+
+
+class BlindVanillaForecaster(ComplexRoutineForecaster):
+    """True ungated Vanilla Flow / Vanilla AR baseline with matched 60-step blind encoder."""
+
+    def __init__(self, width, history, k=4, node_dim=48):
+        super().__init__(width, history, k=k, node_dim=node_dim)
+        del self.events
+        self.episodic = BlindEpisodicEncoder(width)
+        self.unary = nn.Sequential(nn.Linear(width, width), nn.SiLU(), nn.Linear(width, 1))
+
+    def encode(self, objects, furniture, seq_events, seq_valid, support):
+        rows = torch.arange(len(objects), device=objects.device)[:, None, None]
+        locations = furniture[rows, support]
+        inventory = self.graph(torch.cat((objects.unsqueeze(2).expand_as(locations), locations), -1))
+        return inventory, seq_events, seq_valid
+
+    def condition(self, latent, query):
+        inventory, events, valid = latent
+        rows = torch.arange(len(query), device=query.device)[:, None]
+        events = events[rows, query] * valid[:, None, None, :, None]
+        h = self.fusion(inventory[rows, query] + self.episodic(events, valid))
+        unary = self.unary(h).squeeze(-1)
+        keys = self.match(h - h.mean(2, keepdim=True))
+        return unary, keys, unary.new_zeros(len(unary))
+
+    def forward(self, condition, x, t):
+        unary, keys, _ = condition
+        zeros = unary.new_zeros(len(unary))
+        return super().forward((unary, keys, zeros), x, t)
+
+
+def blind_vanilla_objective(model, condition, y, method):
+    mask = model.k
+    unary_logits = model(condition, torch.full_like(y, mask), condition[0].new_zeros(len(y)))
+    return joint_loss_k(model, condition, y, method, mask) + F.cross_entropy(unary_logits.flatten(0, 1), y.flatten())
