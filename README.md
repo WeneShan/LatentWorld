@@ -26,6 +26,7 @@
 2. **同边际控制下的真实交互搜索收益**：在完全相同的 1,024 抽单物体边际分布下（逐列置换打乱对照 `SRF-Shuffled`），保留跨物体配对使平均检查次数减少 **`1.69` 次**（95% CI `[-1.92, -1.46]`），**10 次检查内找齐率 `FA@10` 提升 `+15.45` 个百分点**（`[+12.91, +17.99]`）。
 3. **无重置提示下的隐式多物体变点推断（一查联动）**：当不告知模型是否发生日程切换、也不提供真实切换率 `r=0.20` 时，`SRF-Blind` 不仅自主学出理论无偏边缘切换率（收敛至 `0.283–0.288`，理论真值 `0.280`），而且在未通知重置步首次检查老位置扑空后，**单次扑空即触发其余耦合物体大幅信念迁移（TV 偏移 `0.424`）**，将 10 次内找齐率从单物体贝叶斯的 `0.68%` 和 Chow-Liu 的 `6.58%` 拉升至 **`44.09%`**。
 4. **跨生成器的共享设计验证**：将同一套选择性规律模块独立用于随机顺序自回归训练（`SRF w/ AR Variant`），同样相对 `Vanilla AR` 实现同量级跃升（`+6.31` 个百分点首猜命中率），确证核心收益源于选择性规律结构建模而非单一采样器巧合。
+5. **外部真实日常基准 `HOMER+`（CoRL 2023）闭环物理距离搜索验证（Upgrade 3）**：在完全独立于自建生成器的第三方纵向家庭活动数据集 `HOMER+`（`HouseholdA/B/C`，30 个官方留出测试日、1,620 次配对评估，支持共享容器一次查出多物与平面图米级移动成本）上，`SRF` 在充电桩待命盲时间调度场景取得 **`Joint Brier = 0.4880` / `Joint NLL = 1.4013`**（显著优于同张量 `SRF-Shuffled` `NLL -0.1372`、`Vanilla Flow` `NLL -0.0984`、`Chow-Liu` `Brier -0.0677` 与 `HMM` `Brier -0.0999`），无监督隐藏耦合边识别达 **`0.6896 AUROC`**（`AR` 变体 `0.7215`），并在活跃日程上相比纵向 `HMM` 显著缩短 **`1.09–1.17 m`** 行走距离。
 
 ---
 
@@ -80,7 +81,28 @@ Benchmark 2 包含 192 训练 / 48 验证 / 192 未见测试家庭（4 房间、
 
 ---
 
-### 4. Benchmark 1 基础验证（96 测试家庭 · $Q=4, K=2$ · 对比全部 12 个 SGM 基线）
+### 4. 外部真实日常基准闭环移动搜索（`HOMER+`, CoRL 2023 · 30 个留出测试日 · 共享容器米级距离预算）
+
+完整报告：[2026-12-04_upgrade3_homer_closed_loop/README.md](results/2026-12-04_upgrade3_homer_closed_loop/README.md) · [upgrade3_homer_docked_report.md](results/2026-12-04_upgrade3_homer_closed_loop/upgrade3_homer_docked_report.md) · [upgrade3_case_study_episode.md](results/2026-12-04_upgrade3_homer_closed_loop/upgrade3_case_study_episode.md)
+
+为彻底打破与自建合成基准的同源性，我们在外部纵向日常活动数据集 **`HOMER+`**（`HouseholdA/B/C`，每户 55 天训练 / 10 天验证 / 10 天官方留出 `routines_test`，异质候选数 $K_i \in \{2,3,4\}$，访问单个共享容器同时揭示在场与缺席的全部相关物品）上评测了充电桩待命 3 小时 + 盲时间按需调度场景（`540` 个无标签泄漏留出回合 × `3` 种子 = `1,620` 次配对评估）：
+
+| 方法（公开代码名） | 类别 | Joint Brier ↓ | Joint NLL ↓ | Hit@4 ↑ | `mixed` 隐藏边 `\|g*R\|` AUROC ↑ | 全集行走距离 (`lookahead`, m) ↓ | 活跃位移日程行走距离 (`lookahead`, m) ↓ | `FA@20m` (`lookahead`) ↑ |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `Longitudinal HMM-Bayesian` (`longitudinal_hmm`) | 55 天纵向马尔可夫滤波基线 | 0.5880 | 1.8513 | 83.80% | — | 23.75 | 21.70 | 35.06% |
+| `Longitudinal Chow-Liu Forest` (`longitudinal_chow_liu`) | 55 天纵向互信息树图基线 | 0.5557 | 1.3921 | 90.37% | — | 23.49 | 20.63 | 36.91% |
+| `Vanilla AR` (`vanilla_ar`) | 同骨干原始无门控 AR 基线 | 0.4969 | 1.4518 | 89.17% | — | 23.43 | 20.70 | 37.78% |
+| `Vanilla Flow` (`vanilla_flow`) | 同骨干原始无门控 Flow 基线 | 0.5018 | 1.4997 | 89.56% | — | 23.35 | 20.56 | 38.83% |
+| `SRF-Shuffled` (`srf_flow_shuffled`) | 同张量打乱边际对照 | 0.4921 | 1.5385 | 86.98% | — | 23.44 | 20.82 | 38.21% |
+| **`Selective Routine Flow` (`srf_flow`, Ours)** | **本文主方法 (Primary)** | **0.4880** | **1.4013** | **89.51%** | **0.6896** | **23.42** | **20.61** | **38.33%** |
+| *`SRF w/ AR Variant` (`srf_ar`, Variant)* | *共享模块生成方式对照* | *0.4779* | *1.3728* | *90.49%* | *0.7215* | *23.36* | *20.49* | *38.83%* |
+| *`Omniscient Shortest Tour` (`oracle_tour`)* | *上帝视角物理最短路径下界* | *—* | *—* | *—* | *—* | *22.51* | *19.19* | *41.30%* |
+
+- **30 个独立留出测试日聚类配对 95% CI**：`SRF` 相比同张量 `SRF-Shuffled` 显著降低 `Joint NLL` **`-0.1372 [-0.2022, -0.0722]`** 与 `Joint Brier` **`-0.0040 [-0.0077, -0.0004]`**（`Hit@4` 提升 **`+2.53 pp`**）；相比 `Vanilla Flow` 显著降低 `Joint NLL` **`-0.0984 [-0.1835, -0.0133]`**；相比 `Longitudinal Chow-Liu` 显著降低 `Joint Brier` **`-0.0677 [-0.0874, -0.0479]`**；相比 `Longitudinal HMM` 显著缩短行走距离（全集 `lookahead` **`-0.33 m [-0.49, -0.17]`**，`FA@20m` **`+3.27% [+1.98%, +4.56%]`**；活跃位移切片 `rate_greedy` **`-1.17 m [-2.17, -0.17]`**）。
+
+---
+
+### 5. Benchmark 1 基础验证（96 测试家庭 · $Q=4, K=2$ · 对比全部 12 个 SGM 基线）
 
 完整报告：[2026-12-01_benchmark1_gated_pair/test_report.md](results/2026-12-01_benchmark1_gated_pair/test_report.md) · [benchmark1_test_extended.md](results/2026-12-02_extended_metrics/benchmark1_test_extended.md)
 
@@ -101,10 +123,12 @@ Benchmark 2 包含 192 训练 / 48 验证 / 192 未见测试家庭（4 房间、
 | `src/latentworld/complex_graphical.py` | 在线平滑 Chow-Liu 森林基线（精确树置信传播）与二分类边检测 AUROC/AUPRC |
 | `src/latentworld/active_search.py` | 严格同张量边际置换、Cramér's-V 收缩后验更新与一步期望检查主动前瞻搜索 |
 | `src/latentworld/blind_routine_flow.py` | `SRF-Blind`（`CleanSelectiveForecaster` 极简无重置模型）与同编码器 `BlindVanillaForecaster` 基线 |
+| `src/latentworld/homer_closed_loop.py` | 外部 `HOMER+`（CoRL 2023）异质候选支持掩码 `SRF`、纵向 `HMM / Chow-Liu` 基线与共享容器平面图闭环搜索 |
 | `scripts/run_complex_v4_test.py` | Benchmark 2 保留测试集（192 家庭）主评估脚本 |
 | `scripts/run_upgrade1_baselines.py` / `run_b2_nepgcn.py` | 升级 1（Chow-Liu、打乱边际、隐藏边审计、官方 `NEP-GCN`）运行脚本 |
 | `scripts/run_upgrade2a_ood.py` / `run_upgrade2b_ablations.py` | 升级 2（3 组冻结权重 OOD 压测 + 6 组对称机制消融）运行脚本 |
 | `scripts/run_bridge_a_active_search.py` / `run_bridge_b_blind_reset.py` | 事项 A（主动搜索与预算找齐率）与事项 B（盲变点推断与 2×2 基线对照）运行脚本 |
+| `scripts/run_upgrade3_homer.py` | 升级 3（外部 `HOMER+` 平面图闭环主动搜索与定性轨迹提取）运行脚本 |
 | `tests/` | 单元测试套件（`test_active_search.py`、`test_blind_routine_flow.py`、`test_complex_v4_flow.py`、`test_complex_graphical.py` 等） |
 | [`STATUS.md`](STATUS.md) · [`docs/`](docs/) | 项目里程碑状态记录、早期 LG-VAE 图记忆重建文档与历史归档（`docs/legacy/`） |
 
@@ -112,7 +136,7 @@ Benchmark 2 包含 192 训练 / 48 验证 / 192 未见测试家庭（4 房间、
 
 ```bash
 PYTHONPATH="$PWD/scripts:$PWD/src:$PWD/.deps/lg_vae:$PWD/.deps/discrete_flow:$PWD/tests" \
-  .venv/bin/pytest tests/test_active_search.py tests/test_blind_routine_flow.py \
+  .venv/bin/pytest tests/test_homer_closed_loop.py tests/test_active_search.py tests/test_blind_routine_flow.py \
   tests/test_complex_graphical.py tests/test_complex_v4_flow.py tests/test_complex_v3_flow.py \
   tests/test_complex_routines_v2.py tests/test_extended_metrics.py tests/test_routine_gated_pair_flow.py -q
 ```

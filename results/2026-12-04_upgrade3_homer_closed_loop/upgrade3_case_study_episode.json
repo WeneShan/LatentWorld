@@ -1,0 +1,414 @@
+{
+  "selection_note": "Illustrative held-out active-routine episode (CPU deterministic trace from frozen seed-41 srf_flow checkpoint) showing cross-object belief update and physical travel saving over exact-marginal SRF-Shuffled.",
+  "household": "HouseholdA",
+  "day": 4,
+  "episode_id": 73,
+  "step": 96,
+  "time_of_day": "22:00",
+  "family": "coupled",
+  "policy": "rate_greedy",
+  "seed": 41,
+  "queried_objects": [
+    "food_chicken#1089",
+    "fryingpan#1117",
+    "chessboard#1034",
+    "plate#1167",
+    "dry_pasta#1070",
+    "fork#1116"
+  ],
+  "true_locations": {
+    "food_chicken#1089": "fridge@dining_room#1006",
+    "fryingpan#1117": "cupboard@dining_room#117",
+    "chessboard#1034": "bookshelf@dining_room#124",
+    "plate#1167": "cupboard@dining_room#117",
+    "dry_pasta#1070": "cupboard@dining_room#117",
+    "fork#1116": "sink@dining_room#120"
+  },
+  "initial_marginals": {
+    "food_chicken#1089": {
+      "fridge@dining_room#1006": 0.9912,
+      "kitchen_counter@dining_room#119": 0.0088
+    },
+    "fryingpan#1117": {
+      "cupboard@dining_room#117": 0.5967,
+      "sink@dining_room#120": 0.2871,
+      "stove@dining_room#1002": 0.0693,
+      "table@dining_room#114": 0.0469
+    },
+    "chessboard#1034": {
+      "bookshelf@home_office#275": 0.6709,
+      "bookshelf@dining_room#124": 0.2578,
+      "table@dining_room#114": 0.0713
+    },
+    "plate#1167": {
+      "cupboard@dining_room#117": 0.6436,
+      "sink@dining_room#120": 0.2373,
+      "kitchen_counter@dining_room#119": 0.0654,
+      "table@dining_room#114": 0.0537
+    },
+    "dry_pasta#1070": {
+      "cupboard@dining_room#117": 0.9814,
+      "kitchen_counter@dining_room#119": 0.0186
+    },
+    "fork#1116": {
+      "cupboard@dining_room#117": 0.5205,
+      "sink@dining_room#120": 0.4561,
+      "table@dining_room#114": 0.0234
+    }
+  },
+  "srf_flow": {
+    "travel_meters": 13.75,
+    "total_effort": 17.75,
+    "visits": 4.0,
+    "post_visit1_untouched_l1_shift": 0.016493893285025287,
+    "found_at_15m": 1.0,
+    "found_at_20m": 1.0,
+    "found_at_25m": 1.0,
+    "found_at_30m": 1.0,
+    "found_at_35m": 1.0,
+    "trace": [
+      {
+        "visit": 1,
+        "from_receptacle": "hallway_hub",
+        "to_receptacle": "cupboard@dining_room#117",
+        "step_meters": 5.25,
+        "cum_meters": 5.25,
+        "expected_hits_at_u": 2.7408,
+        "found_objects": [
+          "fryingpan#1117",
+          "plate#1167",
+          "dry_pasta#1070"
+        ],
+        "ruled_out_objects": [
+          "fork#1116"
+        ],
+        "surviving_particles": 123,
+        "posterior_after": {
+          "food_chicken#1089": {
+            "fridge@dining_room#1006": 0.9912,
+            "kitchen_counter@dining_room#119": 0.0088
+          },
+          "fryingpan#1117": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "chessboard#1034": {
+            "bookshelf@home_office#275": 0.6944,
+            "bookshelf@dining_room#124": 0.2666,
+            "table@dining_room#114": 0.039
+          },
+          "plate#1167": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "dry_pasta#1070": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "fork#1116": {
+            "cupboard@dining_room#117": 0.0,
+            "sink@dining_room#120": 0.9024,
+            "table@dining_room#114": 0.0976
+          }
+        }
+      },
+      {
+        "visit": 2,
+        "from_receptacle": "cupboard@dining_room#117",
+        "to_receptacle": "sink@dining_room#120",
+        "step_meters": 1.5,
+        "cum_meters": 6.75,
+        "expected_hits_at_u": 0.9024,
+        "found_objects": [
+          "fork#1116"
+        ],
+        "ruled_out_objects": [],
+        "surviving_particles": 110,
+        "posterior_after": {
+          "food_chicken#1089": {
+            "fridge@dining_room#1006": 0.9908,
+            "kitchen_counter@dining_room#119": 0.0092
+          },
+          "fryingpan#1117": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "chessboard#1034": {
+            "bookshelf@home_office#275": 0.6798,
+            "bookshelf@dining_room#124": 0.2775,
+            "table@dining_room#114": 0.0428
+          },
+          "plate#1167": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "dry_pasta#1070": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "fork#1116": {
+            "FOUND_AT": "sink@dining_room#120"
+          }
+        }
+      },
+      {
+        "visit": 3,
+        "from_receptacle": "sink@dining_room#120",
+        "to_receptacle": "fridge@dining_room#1006",
+        "step_meters": 3.5,
+        "cum_meters": 10.25,
+        "expected_hits_at_u": 0.9908,
+        "found_objects": [
+          "food_chicken#1089"
+        ],
+        "ruled_out_objects": [],
+        "surviving_particles": 109,
+        "posterior_after": {
+          "food_chicken#1089": {
+            "FOUND_AT": "fridge@dining_room#1006"
+          },
+          "fryingpan#1117": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "chessboard#1034": {
+            "bookshelf@home_office#275": 0.6774,
+            "bookshelf@dining_room#124": 0.2795,
+            "table@dining_room#114": 0.0431
+          },
+          "plate#1167": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "dry_pasta#1070": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "fork#1116": {
+            "FOUND_AT": "sink@dining_room#120"
+          }
+        }
+      },
+      {
+        "visit": 4,
+        "from_receptacle": "fridge@dining_room#1006",
+        "to_receptacle": "bookshelf@dining_room#124",
+        "step_meters": 3.5,
+        "cum_meters": 13.75,
+        "expected_hits_at_u": 0.2795,
+        "found_objects": [
+          "chessboard#1034"
+        ],
+        "ruled_out_objects": [],
+        "surviving_particles": 31,
+        "posterior_after": {
+          "food_chicken#1089": {
+            "FOUND_AT": "fridge@dining_room#1006"
+          },
+          "fryingpan#1117": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "chessboard#1034": {
+            "FOUND_AT": "bookshelf@dining_room#124"
+          },
+          "plate#1167": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "dry_pasta#1070": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "fork#1116": {
+            "FOUND_AT": "sink@dining_room#120"
+          }
+        }
+      }
+    ]
+  },
+  "srf_flow_shuffled": {
+    "travel_meters": 31.25,
+    "total_effort": 36.25,
+    "visits": 5.0,
+    "post_visit1_untouched_l1_shift": 0.00969873831975112,
+    "found_at_15m": 0.0,
+    "found_at_20m": 0.0,
+    "found_at_25m": 0.0,
+    "found_at_30m": 0.0,
+    "found_at_35m": 1.0,
+    "trace": [
+      {
+        "visit": 1,
+        "from_receptacle": "hallway_hub",
+        "to_receptacle": "cupboard@dining_room#117",
+        "step_meters": 5.25,
+        "cum_meters": 5.25,
+        "expected_hits_at_u": 2.7408,
+        "found_objects": [
+          "fryingpan#1117",
+          "plate#1167",
+          "dry_pasta#1070"
+        ],
+        "ruled_out_objects": [
+          "fork#1116"
+        ],
+        "surviving_particles": 183,
+        "posterior_after": {
+          "food_chicken#1089": {
+            "fridge@dining_room#1006": 0.9897,
+            "kitchen_counter@dining_room#119": 0.0103
+          },
+          "fryingpan#1117": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "chessboard#1034": {
+            "bookshelf@home_office#275": 0.689,
+            "bookshelf@dining_room#124": 0.2427,
+            "table@dining_room#114": 0.0683
+          },
+          "plate#1167": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "dry_pasta#1070": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "fork#1116": {
+            "cupboard@dining_room#117": 0.0,
+            "sink@dining_room#120": 0.9529,
+            "table@dining_room#114": 0.0471
+          }
+        }
+      },
+      {
+        "visit": 2,
+        "from_receptacle": "cupboard@dining_room#117",
+        "to_receptacle": "sink@dining_room#120",
+        "step_meters": 1.5,
+        "cum_meters": 6.75,
+        "expected_hits_at_u": 0.9529,
+        "found_objects": [
+          "fork#1116"
+        ],
+        "ruled_out_objects": [],
+        "surviving_particles": 176,
+        "posterior_after": {
+          "food_chicken#1089": {
+            "fridge@dining_room#1006": 0.9895,
+            "kitchen_counter@dining_room#119": 0.0105
+          },
+          "fryingpan#1117": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "chessboard#1034": {
+            "bookshelf@home_office#275": 0.6854,
+            "bookshelf@dining_room#124": 0.2448,
+            "table@dining_room#114": 0.0698
+          },
+          "plate#1167": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "dry_pasta#1070": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "fork#1116": {
+            "FOUND_AT": "sink@dining_room#120"
+          }
+        }
+      },
+      {
+        "visit": 3,
+        "from_receptacle": "sink@dining_room#120",
+        "to_receptacle": "fridge@dining_room#1006",
+        "step_meters": 3.5,
+        "cum_meters": 10.25,
+        "expected_hits_at_u": 0.9895,
+        "found_objects": [
+          "food_chicken#1089"
+        ],
+        "ruled_out_objects": [],
+        "surviving_particles": 174,
+        "posterior_after": {
+          "food_chicken#1089": {
+            "FOUND_AT": "fridge@dining_room#1006"
+          },
+          "fryingpan#1117": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "chessboard#1034": {
+            "bookshelf@home_office#275": 0.6836,
+            "bookshelf@dining_room#124": 0.2462,
+            "table@dining_room#114": 0.0702
+          },
+          "plate#1167": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "dry_pasta#1070": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "fork#1116": {
+            "FOUND_AT": "sink@dining_room#120"
+          }
+        }
+      },
+      {
+        "visit": 4,
+        "from_receptacle": "fridge@dining_room#1006",
+        "to_receptacle": "bookshelf@home_office#275",
+        "step_meters": 10.5,
+        "cum_meters": 20.75,
+        "expected_hits_at_u": 0.6836,
+        "found_objects": [],
+        "ruled_out_objects": [
+          "chessboard#1034"
+        ],
+        "surviving_particles": 53,
+        "posterior_after": {
+          "food_chicken#1089": {
+            "FOUND_AT": "fridge@dining_room#1006"
+          },
+          "fryingpan#1117": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "chessboard#1034": {
+            "bookshelf@home_office#275": 0.0,
+            "bookshelf@dining_room#124": 0.7805,
+            "table@dining_room#114": 0.2195
+          },
+          "plate#1167": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "dry_pasta#1070": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "fork#1116": {
+            "FOUND_AT": "sink@dining_room#120"
+          }
+        }
+      },
+      {
+        "visit": 5,
+        "from_receptacle": "bookshelf@home_office#275",
+        "to_receptacle": "bookshelf@dining_room#124",
+        "step_meters": 10.5,
+        "cum_meters": 31.25,
+        "expected_hits_at_u": 0.7805,
+        "found_objects": [
+          "chessboard#1034"
+        ],
+        "ruled_out_objects": [],
+        "surviving_particles": 41,
+        "posterior_after": {
+          "food_chicken#1089": {
+            "FOUND_AT": "fridge@dining_room#1006"
+          },
+          "fryingpan#1117": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "chessboard#1034": {
+            "FOUND_AT": "bookshelf@dining_room#124"
+          },
+          "plate#1167": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "dry_pasta#1070": {
+            "FOUND_AT": "cupboard@dining_room#117"
+          },
+          "fork#1116": {
+            "FOUND_AT": "sink@dining_room#120"
+          }
+        }
+      }
+    ]
+  },
+  "meters_saved": 17.5,
+  "visits_saved": 1
+}

@@ -1,0 +1,3375 @@
+{
+  "dataset": "HOMER+ (Patel, Prakash & Chernova, CoRL 2023)",
+  "distance_definition": "Modeled VirtualHome room-and-CLOSE-adjacency shortest-path travel distance (meters), shared identically across all predictors and oracle tour.",
+  "households": {
+    "HouseholdA": {
+      "dynamic_objects": 46,
+      "static_receptacles": 23,
+      "coupled_objects": 36,
+      "independent_objects": 7
+    },
+    "HouseholdB": {
+      "dynamic_objects": 46,
+      "static_receptacles": 27,
+      "coupled_objects": 32,
+      "independent_objects": 10
+    },
+    "HouseholdC": {
+      "dynamic_objects": 37,
+      "static_receptacles": 24,
+      "coupled_objects": 26,
+      "independent_objects": 6
+    }
+  },
+  "protocol": {
+    "train_days_per_household": 55,
+    "val_days_per_household": 10,
+    "test_days_per_household": 10,
+    "held_out_test_days_total": 30,
+    "test_episodes_per_seed": 540,
+    "seeds": [
+      41,
+      42,
+      43
+    ],
+    "total_paired_episode_evals_per_method": 1620,
+    "displaced_ge2_episode_evals_per_method": 426,
+    "out_of_support_episode_rate": 0.0,
+    "episode_selection": "Zero held-out truth conditioning: day/step/query frozen from train55 NMI pools and train55 daytime activity schedule.",
+    "query_size_q": 6,
+    "k_max": 4,
+    "patrol_receptacles_per_step": 2,
+    "patrol_window_steps": 48,
+    "dock_gap_steps": 18,
+    "clock_blind": true,
+    "updates": 2400,
+    "gate_l1": 0.004,
+    "gate_warmup": 600,
+    "eval_samples": 1024,
+    "val_tuned": {
+      "fingerprint": {
+        "version": "upgrade3_v3",
+        "updates": 2400,
+        "validate_every": 600,
+        "batch_size": 32,
+        "width": 96,
+        "window": 48,
+        "lr": 0.001,
+        "gate_l1": 0.004,
+        "gate_warmup": 600,
+        "dock_gap": 18,
+        "clock_blind": true,
+        "patrol_per_step": 2,
+        "eval_samples": 1024,
+        "sel_samples": 256
+      },
+      "tod_blend": 0.02,
+      "val_hmm_brier": 0.5180950435729849,
+      "chow_liu": {
+        "mi_thresh": 0.06,
+        "beta": 0.85
+      },
+      "val_chow_liu_brier": 0.49047680646332603,
+      "kappa_0": 8.0,
+      "kappa_tuning_source": "validation_chow_liu_rate_greedy",
+      "val_chow_liu_meters": 23.973148148148148
+    }
+  },
+  "learned_hazards": {
+    "HouseholdA": {
+      "srf_flow": [
+        0.229358971118927,
+        0.22754718363285065,
+        0.24406346678733826
+      ],
+      "srf_ar": [
+        0.198078915476799,
+        0.20383164286613464,
+        0.21202358603477478
+      ]
+    },
+    "HouseholdB": {
+      "srf_flow": [
+        0.23996619880199432,
+        0.21299870312213898,
+        0.2133544683456421
+      ],
+      "srf_ar": [
+        0.23296579718589783,
+        0.27697980403900146,
+        0.24218912422657013
+      ]
+    },
+    "HouseholdC": {
+      "srf_flow": [
+        0.1998278945684433,
+        0.20446667075157166,
+        0.24314185976982117
+      ],
+      "srf_ar": [
+        0.2561027407646179,
+        0.2006077617406845,
+        0.22490692138671875
+      ]
+    }
+  },
+  "overall_search": {
+    "srf_flow": {
+      "rate_greedy": {
+        "travel_meters": 23.564814814814813,
+        "visits": 4.335802469135802,
+        "total_effort": 27.900617283950616,
+        "found_at_15m": 0.18024691358024691,
+        "found_at_20m": 0.3771604938271605,
+        "found_at_25m": 0.5666666666666667,
+        "found_at_30m": 0.7722222222222223,
+        "found_at_35m": 0.9123456790123456,
+        "post_visit1_untouched_l1_shift": 0.005113275607048423
+      },
+      "lookahead": {
+        "travel_meters": 23.42253086419753,
+        "visits": 4.362345679012345,
+        "total_effort": 27.784876543209876,
+        "found_at_15m": 0.18271604938271604,
+        "found_at_20m": 0.38333333333333336,
+        "found_at_25m": 0.5734567901234567,
+        "found_at_30m": 0.7790123456790123,
+        "found_at_35m": 0.9123456790123456,
+        "post_visit1_untouched_l1_shift": 0.00435437973600205
+      }
+    },
+    "srf_flow_shuffled": {
+      "rate_greedy": {
+        "travel_meters": 23.524845679012344,
+        "visits": 4.328395061728395,
+        "total_effort": 27.85324074074074,
+        "found_at_15m": 0.18024691358024691,
+        "found_at_20m": 0.37839506172839504,
+        "found_at_25m": 0.5697530864197531,
+        "found_at_30m": 0.7753086419753087,
+        "found_at_35m": 0.9148148148148149,
+        "post_visit1_untouched_l1_shift": 0.0009305866192923024
+      },
+      "lookahead": {
+        "travel_meters": 23.44243827160494,
+        "visits": 4.3654320987654325,
+        "total_effort": 27.80787037037037,
+        "found_at_15m": 0.17777777777777778,
+        "found_at_20m": 0.38209876543209875,
+        "found_at_25m": 0.575925925925926,
+        "found_at_30m": 0.7796296296296297,
+        "found_at_35m": 0.9148148148148149,
+        "post_visit1_untouched_l1_shift": 0.0007614270461311394
+      }
+    },
+    "srf_ar": {
+      "rate_greedy": {
+        "travel_meters": 23.54074074074074,
+        "visits": 4.325925925925926,
+        "total_effort": 27.866666666666667,
+        "found_at_15m": 0.1814814814814815,
+        "found_at_20m": 0.37777777777777777,
+        "found_at_25m": 0.5685185185185185,
+        "found_at_30m": 0.7753086419753087,
+        "found_at_35m": 0.9141975308641975,
+        "post_visit1_untouched_l1_shift": 0.005754122157283062
+      },
+      "lookahead": {
+        "travel_meters": 23.35509259259259,
+        "visits": 4.348148148148148,
+        "total_effort": 27.70324074074074,
+        "found_at_15m": 0.18395061728395062,
+        "found_at_20m": 0.3882716049382716,
+        "found_at_25m": 0.5728395061728395,
+        "found_at_30m": 0.7802469135802469,
+        "found_at_35m": 0.9141975308641975,
+        "post_visit1_untouched_l1_shift": 0.005586705389411425
+      }
+    },
+    "srf_ar_shuffled": {
+      "rate_greedy": {
+        "travel_meters": 23.527623456790124,
+        "visits": 4.3197530864197535,
+        "total_effort": 27.847376543209876,
+        "found_at_15m": 0.1808641975308642,
+        "found_at_20m": 0.37777777777777777,
+        "found_at_25m": 0.5709876543209876,
+        "found_at_30m": 0.7765432098765432,
+        "found_at_35m": 0.9141975308641975,
+        "post_visit1_untouched_l1_shift": 0.0009929984269597776
+      },
+      "lookahead": {
+        "travel_meters": 23.355555555555554,
+        "visits": 4.348765432098766,
+        "total_effort": 27.70432098765432,
+        "found_at_15m": 0.1808641975308642,
+        "found_at_20m": 0.38333333333333336,
+        "found_at_25m": 0.5765432098765432,
+        "found_at_30m": 0.7820987654320988,
+        "found_at_35m": 0.917283950617284,
+        "post_visit1_untouched_l1_shift": 0.0009232148478877956
+      }
+    },
+    "longitudinal_chow_liu": {
+      "rate_greedy": {
+        "travel_meters": 23.635185185185186,
+        "visits": 4.330246913580247,
+        "total_effort": 27.965432098765433,
+        "found_at_15m": 0.18333333333333332,
+        "found_at_20m": 0.3648148148148148,
+        "found_at_25m": 0.5623456790123457,
+        "found_at_30m": 0.7617283950617284,
+        "found_at_35m": 0.904320987654321,
+        "post_visit1_untouched_l1_shift": 0.01810955259788583
+      },
+      "lookahead": {
+        "travel_meters": 23.493827160493826,
+        "visits": 4.378395061728395,
+        "total_effort": 27.872222222222224,
+        "found_at_15m": 0.18333333333333332,
+        "found_at_20m": 0.3691358024691358,
+        "found_at_25m": 0.5648148148148148,
+        "found_at_30m": 0.7722222222222223,
+        "found_at_35m": 0.9098765432098765,
+        "post_visit1_untouched_l1_shift": 0.017752008388539693
+      }
+    },
+    "vanilla_flow": {
+      "rate_greedy": {
+        "travel_meters": 23.50756172839506,
+        "visits": 4.324074074074074,
+        "total_effort": 27.831635802469137,
+        "found_at_15m": 0.1808641975308642,
+        "found_at_20m": 0.3814814814814815,
+        "found_at_25m": 0.5654320987654321,
+        "found_at_30m": 0.7716049382716049,
+        "found_at_35m": 0.912962962962963,
+        "post_visit1_untouched_l1_shift": 0.009831818168851151
+      },
+      "lookahead": {
+        "travel_meters": 23.351697530864197,
+        "visits": 4.340123456790123,
+        "total_effort": 27.69182098765432,
+        "found_at_15m": 0.18395061728395062,
+        "found_at_20m": 0.3882716049382716,
+        "found_at_25m": 0.5691358024691358,
+        "found_at_30m": 0.7753086419753087,
+        "found_at_35m": 0.9148148148148149,
+        "post_visit1_untouched_l1_shift": 0.009470293327781118
+      }
+    },
+    "vanilla_ar": {
+      "rate_greedy": {
+        "travel_meters": 23.60030864197531,
+        "visits": 4.337037037037037,
+        "total_effort": 27.937345679012346,
+        "found_at_15m": 0.17901234567901234,
+        "found_at_20m": 0.37160493827160496,
+        "found_at_25m": 0.5648148148148148,
+        "found_at_30m": 0.7703703703703704,
+        "found_at_35m": 0.9098765432098765,
+        "post_visit1_untouched_l1_shift": 0.005146644587019779
+      },
+      "lookahead": {
+        "travel_meters": 23.42793209876543,
+        "visits": 4.364197530864198,
+        "total_effort": 27.79212962962963,
+        "found_at_15m": 0.17901234567901234,
+        "found_at_20m": 0.37777777777777777,
+        "found_at_25m": 0.5728395061728395,
+        "found_at_30m": 0.782716049382716,
+        "found_at_35m": 0.9098765432098765,
+        "post_visit1_untouched_l1_shift": 0.004687695058045446
+      }
+    },
+    "longitudinal_hmm": {
+      "rate_greedy": {
+        "travel_meters": 23.76651234567901,
+        "visits": 4.36358024691358,
+        "total_effort": 28.130092592592593,
+        "found_at_15m": 0.17777777777777778,
+        "found_at_20m": 0.3512345679012346,
+        "found_at_25m": 0.5611111111111111,
+        "found_at_30m": 0.7691358024691358,
+        "found_at_35m": 0.9049382716049382,
+        "post_visit1_untouched_l1_shift": 0.0020853343526254804
+      },
+      "lookahead": {
+        "travel_meters": 23.75354938271605,
+        "visits": 4.419135802469135,
+        "total_effort": 28.172685185185184,
+        "found_at_15m": 0.16296296296296298,
+        "found_at_20m": 0.3506172839506173,
+        "found_at_25m": 0.5623456790123457,
+        "found_at_30m": 0.7709876543209877,
+        "found_at_35m": 0.9092592592592592,
+        "post_visit1_untouched_l1_shift": 0.0018144257031695564
+      }
+    },
+    "oracle_tour": {
+      "rate_greedy": {
+        "travel_meters": 22.508333333333333,
+        "visits": 4.098148148148148,
+        "total_effort": 26.60648148148148,
+        "found_at_15m": 0.20185185185185187,
+        "found_at_20m": 0.412962962962963,
+        "found_at_25m": 0.6037037037037037,
+        "found_at_30m": 0.8166666666666667,
+        "found_at_35m": 0.9333333333333333,
+        "post_visit1_untouched_l1_shift": 0.0
+      },
+      "lookahead": {
+        "travel_meters": 22.508333333333333,
+        "visits": 4.098148148148148,
+        "total_effort": 26.60648148148148,
+        "found_at_15m": 0.20185185185185187,
+        "found_at_20m": 0.412962962962963,
+        "found_at_25m": 0.6037037037037037,
+        "found_at_30m": 0.8166666666666667,
+        "found_at_35m": 0.9333333333333333,
+        "post_visit1_untouched_l1_shift": 0.0
+      }
+    }
+  },
+  "displaced_ge2_search": {
+    "srf_flow": {
+      "rate_greedy": {
+        "travel_meters": 20.656690140845072,
+        "visits": 4.626760563380282,
+        "total_effort": 25.283450704225352,
+        "found_at_15m": 0.2863849765258216,
+        "found_at_20m": 0.5258215962441315,
+        "found_at_25m": 0.7112676056338029,
+        "found_at_30m": 0.8544600938967136,
+        "found_at_35m": 0.9624413145539906,
+        "post_visit1_untouched_l1_shift": 0.010068988809393319
+      },
+      "lookahead": {
+        "travel_meters": 20.610915492957748,
+        "visits": 4.671361502347418,
+        "total_effort": 25.282276995305164,
+        "found_at_15m": 0.2981220657276995,
+        "found_at_20m": 0.5187793427230047,
+        "found_at_25m": 0.7206572769953051,
+        "found_at_30m": 0.8544600938967136,
+        "found_at_35m": 0.9577464788732394,
+        "post_visit1_untouched_l1_shift": 0.008872100369925391
+      }
+    },
+    "srf_flow_shuffled": {
+      "rate_greedy": {
+        "travel_meters": 20.65786384976526,
+        "visits": 4.615023474178404,
+        "total_effort": 25.27288732394366,
+        "found_at_15m": 0.284037558685446,
+        "found_at_20m": 0.528169014084507,
+        "found_at_25m": 0.7089201877934272,
+        "found_at_30m": 0.8568075117370892,
+        "found_at_35m": 0.9624413145539906,
+        "post_visit1_untouched_l1_shift": 0.0015409389764131538
+      },
+      "lookahead": {
+        "travel_meters": 20.816901408450704,
+        "visits": 4.708920187793427,
+        "total_effort": 25.525821596244132,
+        "found_at_15m": 0.27699530516431925,
+        "found_at_20m": 0.5093896713615024,
+        "found_at_25m": 0.7253521126760564,
+        "found_at_30m": 0.8568075117370892,
+        "found_at_35m": 0.9530516431924883,
+        "post_visit1_untouched_l1_shift": 0.0013131919695984619
+      }
+    },
+    "srf_ar": {
+      "rate_greedy": {
+        "travel_meters": 20.554577464788732,
+        "visits": 4.596244131455399,
+        "total_effort": 25.150821596244132,
+        "found_at_15m": 0.2934272300469484,
+        "found_at_20m": 0.5258215962441315,
+        "found_at_25m": 0.715962441314554,
+        "found_at_30m": 0.8544600938967136,
+        "found_at_35m": 0.9694835680751174,
+        "post_visit1_untouched_l1_shift": 0.011993059800692176
+      },
+      "lookahead": {
+        "travel_meters": 20.485915492957748,
+        "visits": 4.657276995305164,
+        "total_effort": 25.143192488262912,
+        "found_at_15m": 0.3004694835680751,
+        "found_at_20m": 0.5328638497652582,
+        "found_at_25m": 0.7323943661971831,
+        "found_at_30m": 0.8591549295774648,
+        "found_at_35m": 0.9530516431924883,
+        "post_visit1_untouched_l1_shift": 0.011935029868035157
+      }
+    },
+    "srf_ar_shuffled": {
+      "rate_greedy": {
+        "travel_meters": 20.607394366197184,
+        "visits": 4.591549295774648,
+        "total_effort": 25.198943661971832,
+        "found_at_15m": 0.29107981220657275,
+        "found_at_20m": 0.5258215962441315,
+        "found_at_25m": 0.7183098591549296,
+        "found_at_30m": 0.8544600938967136,
+        "found_at_35m": 0.9647887323943662,
+        "post_visit1_untouched_l1_shift": 0.0015507057536514638
+      },
+      "lookahead": {
+        "travel_meters": 20.687206572769952,
+        "visits": 4.68075117370892,
+        "total_effort": 25.367957746478872,
+        "found_at_15m": 0.2863849765258216,
+        "found_at_20m": 0.5164319248826291,
+        "found_at_25m": 0.7253521126760564,
+        "found_at_30m": 0.8544600938967136,
+        "found_at_35m": 0.9553990610328639,
+        "post_visit1_untouched_l1_shift": 0.0014976439581118849
+      }
+    },
+    "longitudinal_chow_liu": {
+      "rate_greedy": {
+        "travel_meters": 20.752934272300468,
+        "visits": 4.615023474178404,
+        "total_effort": 25.367957746478872,
+        "found_at_15m": 0.30985915492957744,
+        "found_at_20m": 0.5117370892018779,
+        "found_at_25m": 0.7089201877934272,
+        "found_at_30m": 0.8286384976525821,
+        "found_at_35m": 0.9577464788732394,
+        "post_visit1_untouched_l1_shift": 0.040109400506847956
+      },
+      "lookahead": {
+        "travel_meters": 20.625,
+        "visits": 4.68075117370892,
+        "total_effort": 25.30575117370892,
+        "found_at_15m": 0.3075117370892019,
+        "found_at_20m": 0.5093896713615024,
+        "found_at_25m": 0.7112676056338029,
+        "found_at_30m": 0.8497652582159625,
+        "found_at_35m": 0.9553990610328639,
+        "post_visit1_untouched_l1_shift": 0.03659727562831128
+      }
+    },
+    "vanilla_flow": {
+      "rate_greedy": {
+        "travel_meters": 20.511737089201876,
+        "visits": 4.607981220657277,
+        "total_effort": 25.119718309859156,
+        "found_at_15m": 0.29577464788732394,
+        "found_at_20m": 0.5352112676056338,
+        "found_at_25m": 0.7183098591549296,
+        "found_at_30m": 0.852112676056338,
+        "found_at_35m": 0.9624413145539906,
+        "post_visit1_untouched_l1_shift": 0.02174055783045173
+      },
+      "lookahead": {
+        "travel_meters": 20.556338028169016,
+        "visits": 4.661971830985915,
+        "total_effort": 25.218309859154928,
+        "found_at_15m": 0.3051643192488263,
+        "found_at_20m": 0.5305164319248826,
+        "found_at_25m": 0.7183098591549296,
+        "found_at_30m": 0.8497652582159625,
+        "found_at_35m": 0.9483568075117371,
+        "post_visit1_untouched_l1_shift": 0.020573873247851503
+      }
+    },
+    "vanilla_ar": {
+      "rate_greedy": {
+        "travel_meters": 20.744718309859156,
+        "visits": 4.619718309859155,
+        "total_effort": 25.364436619718308,
+        "found_at_15m": 0.2934272300469484,
+        "found_at_20m": 0.5140845070422535,
+        "found_at_25m": 0.7089201877934272,
+        "found_at_30m": 0.8427230046948356,
+        "found_at_35m": 0.9647887323943662,
+        "post_visit1_untouched_l1_shift": 0.009677942056795643
+      },
+      "lookahead": {
+        "travel_meters": 20.704225352112676,
+        "visits": 4.676056338028169,
+        "total_effort": 25.380281690140844,
+        "found_at_15m": 0.2887323943661972,
+        "found_at_20m": 0.5117370892018779,
+        "found_at_25m": 0.7136150234741784,
+        "found_at_30m": 0.8591549295774648,
+        "found_at_35m": 0.9530516431924883,
+        "post_visit1_untouched_l1_shift": 0.009189665993878453
+      }
+    },
+    "longitudinal_hmm": {
+      "rate_greedy": {
+        "travel_meters": 21.31924882629108,
+        "visits": 4.690140845070423,
+        "total_effort": 26.009389671361504,
+        "found_at_15m": 0.28169014084507044,
+        "found_at_20m": 0.4765258215962441,
+        "found_at_25m": 0.6924882629107981,
+        "found_at_30m": 0.852112676056338,
+        "found_at_35m": 0.9460093896713615,
+        "post_visit1_untouched_l1_shift": 0.0035317553774268464
+      },
+      "lookahead": {
+        "travel_meters": 21.70011737089202,
+        "visits": 4.845070422535211,
+        "total_effort": 26.545187793427232,
+        "found_at_15m": 0.2323943661971831,
+        "found_at_20m": 0.43896713615023475,
+        "found_at_25m": 0.6924882629107981,
+        "found_at_30m": 0.8474178403755869,
+        "found_at_35m": 0.9507042253521126,
+        "post_visit1_untouched_l1_shift": 0.0029838225392006127
+      }
+    },
+    "oracle_tour": {
+      "rate_greedy": {
+        "travel_meters": 19.193661971830984,
+        "visits": 4.253521126760563,
+        "total_effort": 23.447183098591548,
+        "found_at_15m": 0.3591549295774648,
+        "found_at_20m": 0.5915492957746479,
+        "found_at_25m": 0.7605633802816901,
+        "found_at_30m": 0.9084507042253521,
+        "found_at_35m": 0.9788732394366197,
+        "post_visit1_untouched_l1_shift": 0.0
+      },
+      "lookahead": {
+        "travel_meters": 19.193661971830984,
+        "visits": 4.253521126760563,
+        "total_effort": 23.447183098591548,
+        "found_at_15m": 0.3591549295774648,
+        "found_at_20m": 0.5915492957746479,
+        "found_at_25m": 0.7605633802816901,
+        "found_at_30m": 0.9084507042253521,
+        "found_at_35m": 0.9788732394366197,
+        "post_visit1_untouched_l1_shift": 0.0
+      }
+    }
+  },
+  "by_family_search": {
+    "mixed": {
+      "srf_flow": {
+        "rate_greedy": {
+          "travel_meters": 28.663425925925925,
+          "visits": 4.696296296296296,
+          "total_effort": 33.359722222222224,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.13148148148148148,
+          "found_at_25m": 0.34629629629629627,
+          "found_at_30m": 0.6166666666666667,
+          "found_at_35m": 0.8388888888888889,
+          "post_visit1_untouched_l1_shift": 0.0014636320323913295
+        },
+        "lookahead": {
+          "travel_meters": 28.63564814814815,
+          "visits": 4.712962962962963,
+          "total_effort": 33.34861111111111,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.12962962962962962,
+          "found_at_25m": 0.34629629629629627,
+          "found_at_30m": 0.6222222222222222,
+          "found_at_35m": 0.8314814814814815,
+          "post_visit1_untouched_l1_shift": 0.0015936949703611793
+        }
+      },
+      "srf_flow_shuffled": {
+        "rate_greedy": {
+          "travel_meters": 28.641203703703702,
+          "visits": 4.688888888888889,
+          "total_effort": 33.33009259259259,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.13148148148148148,
+          "found_at_25m": 0.34629629629629627,
+          "found_at_30m": 0.6185185185185185,
+          "found_at_35m": 0.8425925925925926,
+          "post_visit1_untouched_l1_shift": 0.00046546388466438775
+        },
+        "lookahead": {
+          "travel_meters": 28.648611111111112,
+          "visits": 4.707407407407407,
+          "total_effort": 33.35601851851852,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.12962962962962962,
+          "found_at_25m": 0.34629629629629627,
+          "found_at_30m": 0.6203703703703703,
+          "found_at_35m": 0.8351851851851851,
+          "post_visit1_untouched_l1_shift": 0.000475185879631928
+        }
+      },
+      "srf_ar": {
+        "rate_greedy": {
+          "travel_meters": 28.622685185185187,
+          "visits": 4.677777777777778,
+          "total_effort": 33.30046296296296,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.13148148148148148,
+          "found_at_25m": 0.34444444444444444,
+          "found_at_30m": 0.6185185185185185,
+          "found_at_35m": 0.8407407407407408,
+          "post_visit1_untouched_l1_shift": 0.002018455417371501
+        },
+        "lookahead": {
+          "travel_meters": 28.60972222222222,
+          "visits": 4.703703703703703,
+          "total_effort": 33.31342592592593,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.13148148148148148,
+          "found_at_25m": 0.3425925925925926,
+          "found_at_30m": 0.6222222222222222,
+          "found_at_35m": 0.8296296296296296,
+          "post_visit1_untouched_l1_shift": 0.001812076069061495
+        }
+      },
+      "srf_ar_shuffled": {
+        "rate_greedy": {
+          "travel_meters": 28.622685185185187,
+          "visits": 4.675925925925926,
+          "total_effort": 33.298611111111114,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.13148148148148148,
+          "found_at_25m": 0.34444444444444444,
+          "found_at_30m": 0.6185185185185185,
+          "found_at_35m": 0.8407407407407408,
+          "post_visit1_untouched_l1_shift": 0.0006480696545972746
+        },
+        "lookahead": {
+          "travel_meters": 28.568981481481483,
+          "visits": 4.696296296296296,
+          "total_effort": 33.265277777777776,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.13148148148148148,
+          "found_at_25m": 0.34444444444444444,
+          "found_at_30m": 0.6203703703703703,
+          "found_at_35m": 0.8351851851851851,
+          "post_visit1_untouched_l1_shift": 0.0006488457360467129
+        }
+      },
+      "longitudinal_chow_liu": {
+        "rate_greedy": {
+          "travel_meters": 28.600925925925925,
+          "visits": 4.675925925925926,
+          "total_effort": 33.27685185185185,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.12962962962962962,
+          "found_at_25m": 0.3425925925925926,
+          "found_at_30m": 0.6166666666666667,
+          "found_at_35m": 0.837037037037037,
+          "post_visit1_untouched_l1_shift": 0.0037192521686179644
+        },
+        "lookahead": {
+          "travel_meters": 28.533796296296295,
+          "visits": 4.7,
+          "total_effort": 33.2337962962963,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.12777777777777777,
+          "found_at_25m": 0.34444444444444444,
+          "found_at_30m": 0.6222222222222222,
+          "found_at_35m": 0.825925925925926,
+          "post_visit1_untouched_l1_shift": 0.004078117946395873
+        }
+      },
+      "vanilla_flow": {
+        "rate_greedy": {
+          "travel_meters": 28.607407407407408,
+          "visits": 4.681481481481481,
+          "total_effort": 33.28888888888889,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.13148148148148148,
+          "found_at_25m": 0.34444444444444444,
+          "found_at_30m": 0.6148148148148148,
+          "found_at_35m": 0.837037037037037,
+          "post_visit1_untouched_l1_shift": 0.002337198890466754
+        },
+        "lookahead": {
+          "travel_meters": 28.566666666666666,
+          "visits": 4.696296296296296,
+          "total_effort": 33.262962962962966,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.12962962962962962,
+          "found_at_25m": 0.34444444444444444,
+          "found_at_30m": 0.6185185185185185,
+          "found_at_35m": 0.8314814814814815,
+          "post_visit1_untouched_l1_shift": 0.0025817315422928576
+        }
+      },
+      "vanilla_ar": {
+        "rate_greedy": {
+          "travel_meters": 28.566666666666666,
+          "visits": 4.67037037037037,
+          "total_effort": 33.237037037037034,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.13148148148148148,
+          "found_at_25m": 0.34629629629629627,
+          "found_at_30m": 0.6185185185185185,
+          "found_at_35m": 0.8425925925925926,
+          "post_visit1_untouched_l1_shift": 0.001398199202803896
+        },
+        "lookahead": {
+          "travel_meters": 28.558796296296297,
+          "visits": 4.694444444444445,
+          "total_effort": 33.25324074074074,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.13148148148148148,
+          "found_at_25m": 0.34629629629629627,
+          "found_at_30m": 0.6222222222222222,
+          "found_at_35m": 0.8351851851851851,
+          "post_visit1_untouched_l1_shift": 0.001455261017376769
+        }
+      },
+      "longitudinal_hmm": {
+        "rate_greedy": {
+          "travel_meters": 28.61111111111111,
+          "visits": 4.688888888888889,
+          "total_effort": 33.3,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.13333333333333333,
+          "found_at_25m": 0.34444444444444444,
+          "found_at_30m": 0.6166666666666667,
+          "found_at_35m": 0.8333333333333334,
+          "post_visit1_untouched_l1_shift": 0.0008648796949801291
+        },
+        "lookahead": {
+          "travel_meters": 28.54675925925926,
+          "visits": 4.705555555555556,
+          "total_effort": 33.25231481481482,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.12777777777777777,
+          "found_at_25m": 0.34444444444444444,
+          "found_at_30m": 0.6222222222222222,
+          "found_at_35m": 0.8314814814814815,
+          "post_visit1_untouched_l1_shift": 0.0008923806143787325
+        }
+      },
+      "oracle_tour": {
+        "rate_greedy": {
+          "travel_meters": 27.788888888888888,
+          "visits": 4.466666666666667,
+          "total_effort": 32.25555555555555,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.14444444444444443,
+          "found_at_25m": 0.3611111111111111,
+          "found_at_30m": 0.6833333333333333,
+          "found_at_35m": 0.8666666666666667,
+          "post_visit1_untouched_l1_shift": 0.0
+        },
+        "lookahead": {
+          "travel_meters": 27.788888888888888,
+          "visits": 4.466666666666667,
+          "total_effort": 32.25555555555555,
+          "found_at_15m": 0.0,
+          "found_at_20m": 0.14444444444444443,
+          "found_at_25m": 0.3611111111111111,
+          "found_at_30m": 0.6833333333333333,
+          "found_at_35m": 0.8666666666666667,
+          "post_visit1_untouched_l1_shift": 0.0
+        }
+      }
+    },
+    "coupled": {
+      "srf_flow": {
+        "rate_greedy": {
+          "travel_meters": 16.436574074074073,
+          "visits": 3.8222222222222224,
+          "total_effort": 20.258796296296296,
+          "found_at_15m": 0.45740740740740743,
+          "found_at_20m": 0.7611111111111111,
+          "found_at_25m": 0.8851851851851852,
+          "found_at_30m": 0.9592592592592593,
+          "found_at_35m": 0.9851851851851852,
+          "post_visit1_untouched_l1_shift": 0.010909002919943142
+        },
+        "lookahead": {
+          "travel_meters": 16.255092592592593,
+          "visits": 3.8518518518518516,
+          "total_effort": 20.106944444444444,
+          "found_at_15m": 0.4648148148148148,
+          "found_at_20m": 0.7592592592592593,
+          "found_at_25m": 0.8962962962962963,
+          "found_at_30m": 0.9722222222222222,
+          "found_at_35m": 0.9888888888888889,
+          "post_visit1_untouched_l1_shift": 0.00919947857168175
+        }
+      },
+      "srf_flow_shuffled": {
+        "rate_greedy": {
+          "travel_meters": 16.34861111111111,
+          "visits": 3.8092592592592593,
+          "total_effort": 20.15787037037037,
+          "found_at_15m": 0.45740740740740743,
+          "found_at_20m": 0.7648148148148148,
+          "found_at_25m": 0.8962962962962963,
+          "found_at_30m": 0.9629629629629629,
+          "found_at_35m": 0.9888888888888889,
+          "post_visit1_untouched_l1_shift": 0.0016767538493452601
+        },
+        "lookahead": {
+          "travel_meters": 16.310185185185187,
+          "visits": 3.862962962962963,
+          "total_effort": 20.173148148148147,
+          "found_at_15m": 0.45,
+          "found_at_20m": 0.7592592592592593,
+          "found_at_25m": 0.9037037037037037,
+          "found_at_30m": 0.9740740740740741,
+          "found_at_35m": 0.9888888888888889,
+          "post_visit1_untouched_l1_shift": 0.0012506454096121915
+        }
+      },
+      "srf_ar": {
+        "rate_greedy": {
+          "travel_meters": 16.42037037037037,
+          "visits": 3.816666666666667,
+          "total_effort": 20.237037037037037,
+          "found_at_15m": 0.46111111111111114,
+          "found_at_20m": 0.762962962962963,
+          "found_at_25m": 0.8925925925925926,
+          "found_at_30m": 0.9592592592592593,
+          "found_at_35m": 0.9851851851851852,
+          "post_visit1_untouched_l1_shift": 0.012269823807945175
+        },
+        "lookahead": {
+          "travel_meters": 16.197685185185186,
+          "visits": 3.8425925925925926,
+          "total_effort": 20.040277777777778,
+          "found_at_15m": 0.4685185185185185,
+          "found_at_20m": 0.7722222222222223,
+          "found_at_25m": 0.8962962962962963,
+          "found_at_30m": 0.9685185185185186,
+          "found_at_35m": 0.9833333333333333,
+          "post_visit1_untouched_l1_shift": 0.01185427161459215
+        }
+      },
+      "srf_ar_shuffled": {
+        "rate_greedy": {
+          "travel_meters": 16.39351851851852,
+          "visits": 3.803703703703704,
+          "total_effort": 20.197222222222223,
+          "found_at_15m": 0.45925925925925926,
+          "found_at_20m": 0.762962962962963,
+          "found_at_25m": 0.8981481481481481,
+          "found_at_30m": 0.9574074074074074,
+          "found_at_35m": 0.9851851851851852,
+          "post_visit1_untouched_l1_shift": 0.0015935379980159309
+        },
+        "lookahead": {
+          "travel_meters": 16.25925925925926,
+          "visits": 3.848148148148148,
+          "total_effort": 20.107407407407408,
+          "found_at_15m": 0.45925925925925926,
+          "found_at_20m": 0.7611111111111111,
+          "found_at_25m": 0.9037037037037037,
+          "found_at_30m": 0.9703703703703703,
+          "found_at_35m": 0.9888888888888889,
+          "post_visit1_untouched_l1_shift": 0.0013998521390113806
+        }
+      },
+      "longitudinal_chow_liu": {
+        "rate_greedy": {
+          "travel_meters": 16.73611111111111,
+          "visits": 3.8407407407407406,
+          "total_effort": 20.576851851851853,
+          "found_at_15m": 0.4666666666666667,
+          "found_at_20m": 0.725925925925926,
+          "found_at_25m": 0.8740740740740741,
+          "found_at_30m": 0.9259259259259259,
+          "found_at_35m": 0.9740740740740741,
+          "post_visit1_untouched_l1_shift": 0.043469201941704845
+        },
+        "lookahead": {
+          "travel_meters": 16.59027777777778,
+          "visits": 3.9092592592592594,
+          "total_effort": 20.499537037037037,
+          "found_at_15m": 0.4722222222222222,
+          "found_at_20m": 0.7185185185185186,
+          "found_at_25m": 0.8777777777777778,
+          "found_at_30m": 0.95,
+          "found_at_35m": 0.987037037037037,
+          "post_visit1_untouched_l1_shift": 0.04033195934131659
+        }
+      },
+      "vanilla_flow": {
+        "rate_greedy": {
+          "travel_meters": 16.313425925925927,
+          "visits": 3.7944444444444443,
+          "total_effort": 20.10787037037037,
+          "found_at_15m": 0.45925925925925926,
+          "found_at_20m": 0.774074074074074,
+          "found_at_25m": 0.8907407407407407,
+          "found_at_30m": 0.9574074074074074,
+          "found_at_35m": 0.987037037037037,
+          "post_visit1_untouched_l1_shift": 0.022684666205151232
+        },
+        "lookahead": {
+          "travel_meters": 16.196296296296296,
+          "visits": 3.824074074074074,
+          "total_effort": 20.02037037037037,
+          "found_at_15m": 0.4685185185185185,
+          "found_at_20m": 0.774074074074074,
+          "found_at_25m": 0.8925925925925926,
+          "found_at_30m": 0.9611111111111111,
+          "found_at_35m": 0.987037037037037,
+          "post_visit1_untouched_l1_shift": 0.021432633232251398
+        }
+      },
+      "vanilla_ar": {
+        "rate_greedy": {
+          "travel_meters": 16.577314814814816,
+          "visits": 3.8314814814814815,
+          "total_effort": 20.408796296296295,
+          "found_at_15m": 0.45555555555555555,
+          "found_at_20m": 0.7462962962962963,
+          "found_at_25m": 0.8777777777777778,
+          "found_at_30m": 0.95,
+          "found_at_35m": 0.987037037037037,
+          "post_visit1_untouched_l1_shift": 0.011325808635320763
+        },
+        "lookahead": {
+          "travel_meters": 16.35787037037037,
+          "visits": 3.8666666666666667,
+          "total_effort": 20.224537037037038,
+          "found_at_15m": 0.45555555555555555,
+          "found_at_20m": 0.7425925925925926,
+          "found_at_25m": 0.8925925925925926,
+          "found_at_30m": 0.9777777777777777,
+          "found_at_35m": 0.9888888888888889,
+          "post_visit1_untouched_l1_shift": 0.010109311600657714
+        }
+      },
+      "longitudinal_hmm": {
+        "rate_greedy": {
+          "travel_meters": 17.09490740740741,
+          "visits": 3.925925925925926,
+          "total_effort": 21.020833333333332,
+          "found_at_15m": 0.45,
+          "found_at_20m": 0.6814814814814815,
+          "found_at_25m": 0.8648148148148148,
+          "found_at_30m": 0.9388888888888889,
+          "found_at_35m": 0.9833333333333333,
+          "post_visit1_untouched_l1_shift": 0.003914705428544026
+        },
+        "lookahead": {
+          "travel_meters": 17.325,
+          "visits": 4.022222222222222,
+          "total_effort": 21.34722222222222,
+          "found_at_15m": 0.4074074074074074,
+          "found_at_20m": 0.6759259259259259,
+          "found_at_25m": 0.8722222222222222,
+          "found_at_30m": 0.9425925925925925,
+          "found_at_35m": 0.9833333333333333,
+          "post_visit1_untouched_l1_shift": 0.003278838123808983
+        }
+      },
+      "oracle_tour": {
+        "rate_greedy": {
+          "travel_meters": 15.172222222222222,
+          "visits": 3.561111111111111,
+          "total_effort": 18.733333333333334,
+          "found_at_15m": 0.5166666666666667,
+          "found_at_20m": 0.8277777777777777,
+          "found_at_25m": 0.9388888888888889,
+          "found_at_30m": 0.9777777777777777,
+          "found_at_35m": 0.9888888888888889,
+          "post_visit1_untouched_l1_shift": 0.0
+        },
+        "lookahead": {
+          "travel_meters": 15.172222222222222,
+          "visits": 3.561111111111111,
+          "total_effort": 18.733333333333334,
+          "found_at_15m": 0.5166666666666667,
+          "found_at_20m": 0.8277777777777777,
+          "found_at_25m": 0.9388888888888889,
+          "found_at_30m": 0.9777777777777777,
+          "found_at_35m": 0.9888888888888889,
+          "post_visit1_untouched_l1_shift": 0.0
+        }
+      }
+    },
+    "general": {
+      "srf_flow": {
+        "rate_greedy": {
+          "travel_meters": 25.594444444444445,
+          "visits": 4.488888888888889,
+          "total_effort": 30.083333333333332,
+          "found_at_15m": 0.08333333333333333,
+          "found_at_20m": 0.2388888888888889,
+          "found_at_25m": 0.4685185185185185,
+          "found_at_30m": 0.7407407407407407,
+          "found_at_35m": 0.912962962962963,
+          "post_visit1_untouched_l1_shift": 0.0029671918688107994
+        },
+        "lookahead": {
+          "travel_meters": 25.376851851851853,
+          "visits": 4.522222222222222,
+          "total_effort": 29.899074074074075,
+          "found_at_15m": 0.08333333333333333,
+          "found_at_20m": 0.2611111111111111,
+          "found_at_25m": 0.4777777777777778,
+          "found_at_30m": 0.7425925925925926,
+          "found_at_35m": 0.9166666666666666,
+          "post_visit1_untouched_l1_shift": 0.002269965665963222
+        }
+      },
+      "srf_flow_shuffled": {
+        "rate_greedy": {
+          "travel_meters": 25.584722222222222,
+          "visits": 4.487037037037037,
+          "total_effort": 30.07175925925926,
+          "found_at_15m": 0.08333333333333333,
+          "found_at_20m": 0.2388888888888889,
+          "found_at_25m": 0.4666666666666667,
+          "found_at_30m": 0.7444444444444445,
+          "found_at_35m": 0.912962962962963,
+          "post_visit1_untouched_l1_shift": 0.0006495421238672591
+        },
+        "lookahead": {
+          "travel_meters": 25.368518518518517,
+          "visits": 4.525925925925926,
+          "total_effort": 29.894444444444446,
+          "found_at_15m": 0.08333333333333333,
+          "found_at_20m": 0.2574074074074074,
+          "found_at_25m": 0.4777777777777778,
+          "found_at_30m": 0.7444444444444445,
+          "found_at_35m": 0.9203703703703704,
+          "post_visit1_untouched_l1_shift": 0.000558449849149299
+        }
+      },
+      "srf_ar": {
+        "rate_greedy": {
+          "travel_meters": 25.579166666666666,
+          "visits": 4.483333333333333,
+          "total_effort": 30.0625,
+          "found_at_15m": 0.08333333333333333,
+          "found_at_20m": 0.2388888888888889,
+          "found_at_25m": 0.4685185185185185,
+          "found_at_30m": 0.7481481481481481,
+          "found_at_35m": 0.9166666666666666,
+          "post_visit1_untouched_l1_shift": 0.002974087246532509
+        },
+        "lookahead": {
+          "travel_meters": 25.25787037037037,
+          "visits": 4.4981481481481485,
+          "total_effort": 29.75601851851852,
+          "found_at_15m": 0.08333333333333333,
+          "found_at_20m": 0.2611111111111111,
+          "found_at_25m": 0.47962962962962963,
+          "found_at_30m": 0.75,
+          "found_at_35m": 0.9296296296296296,
+          "post_visit1_untouched_l1_shift": 0.003093768484580629
+        }
+      },
+      "srf_ar_shuffled": {
+        "rate_greedy": {
+          "travel_meters": 25.566666666666666,
+          "visits": 4.479629629629629,
+          "total_effort": 30.046296296296298,
+          "found_at_15m": 0.08333333333333333,
+          "found_at_20m": 0.2388888888888889,
+          "found_at_25m": 0.4703703703703704,
+          "found_at_30m": 0.7537037037037037,
+          "found_at_35m": 0.9166666666666666,
+          "post_visit1_untouched_l1_shift": 0.0007373876282661276
+        },
+        "lookahead": {
+          "travel_meters": 25.238425925925927,
+          "visits": 4.5018518518518515,
+          "total_effort": 29.740277777777777,
+          "found_at_15m": 0.08333333333333333,
+          "found_at_20m": 0.2574074074074074,
+          "found_at_25m": 0.48148148148148145,
+          "found_at_30m": 0.7555555555555555,
+          "found_at_35m": 0.9277777777777778,
+          "post_visit1_untouched_l1_shift": 0.0007209466686052931
+        }
+      },
+      "longitudinal_chow_liu": {
+        "rate_greedy": {
+          "travel_meters": 25.56851851851852,
+          "visits": 4.474074074074074,
+          "total_effort": 30.04259259259259,
+          "found_at_15m": 0.08333333333333333,
+          "found_at_20m": 0.2388888888888889,
+          "found_at_25m": 0.4703703703703704,
+          "found_at_30m": 0.7425925925925926,
+          "found_at_35m": 0.9018518518518519,
+          "post_visit1_untouched_l1_shift": 0.007140203683334679
+        },
+        "lookahead": {
+          "travel_meters": 25.357407407407408,
+          "visits": 4.525925925925926,
+          "total_effort": 29.883333333333333,
+          "found_at_15m": 0.07777777777777778,
+          "found_at_20m": 0.2611111111111111,
+          "found_at_25m": 0.4722222222222222,
+          "found_at_30m": 0.7444444444444445,
+          "found_at_35m": 0.9166666666666666,
+          "post_visit1_untouched_l1_shift": 0.008845947877906622
+        }
+      },
+      "vanilla_flow": {
+        "rate_greedy": {
+          "travel_meters": 25.60185185185185,
+          "visits": 4.496296296296296,
+          "total_effort": 30.098148148148148,
+          "found_at_15m": 0.08333333333333333,
+          "found_at_20m": 0.2388888888888889,
+          "found_at_25m": 0.46111111111111114,
+          "found_at_30m": 0.7425925925925926,
+          "found_at_35m": 0.9148148148148149,
+          "post_visit1_untouched_l1_shift": 0.004473589410935467
+        },
+        "lookahead": {
+          "travel_meters": 25.29212962962963,
+          "visits": 4.5,
+          "total_effort": 29.79212962962963,
+          "found_at_15m": 0.08333333333333333,
+          "found_at_20m": 0.2611111111111111,
+          "found_at_25m": 0.4703703703703704,
+          "found_at_30m": 0.7462962962962963,
+          "found_at_35m": 0.9259259259259259,
+          "post_visit1_untouched_l1_shift": 0.0043965152087990945
+        }
+      },
+      "vanilla_ar": {
+        "rate_greedy": {
+          "travel_meters": 25.656944444444445,
+          "visits": 4.5092592592592595,
+          "total_effort": 30.166203703703705,
+          "found_at_15m": 0.08148148148148149,
+          "found_at_20m": 0.23703703703703705,
+          "found_at_25m": 0.4703703703703704,
+          "found_at_30m": 0.7425925925925926,
+          "found_at_35m": 0.9,
+          "post_visit1_untouched_l1_shift": 0.0027159259229346776
+        },
+        "lookahead": {
+          "travel_meters": 25.36712962962963,
+          "visits": 4.531481481481482,
+          "total_effort": 29.898611111111112,
+          "found_at_15m": 0.08148148148148149,
+          "found_at_20m": 0.25925925925925924,
+          "found_at_25m": 0.47962962962962963,
+          "found_at_30m": 0.7481481481481481,
+          "found_at_35m": 0.9055555555555556,
+          "post_visit1_untouched_l1_shift": 0.0024985125561018547
+        }
+      },
+      "longitudinal_hmm": {
+        "rate_greedy": {
+          "travel_meters": 25.59351851851852,
+          "visits": 4.475925925925926,
+          "total_effort": 30.069444444444443,
+          "found_at_15m": 0.08333333333333333,
+          "found_at_20m": 0.2388888888888889,
+          "found_at_25m": 0.4740740740740741,
+          "found_at_30m": 0.7518518518518519,
+          "found_at_35m": 0.8981481481481481,
+          "post_visit1_untouched_l1_shift": 0.001476417934352285
+        },
+        "lookahead": {
+          "travel_meters": 25.38888888888889,
+          "visits": 4.529629629629629,
+          "total_effort": 29.918518518518518,
+          "found_at_15m": 0.08148148148148149,
+          "found_at_20m": 0.24814814814814815,
+          "found_at_25m": 0.4703703703703704,
+          "found_at_30m": 0.7481481481481481,
+          "found_at_35m": 0.912962962962963,
+          "post_visit1_untouched_l1_shift": 0.0012720583713209527
+        }
+      },
+      "oracle_tour": {
+        "rate_greedy": {
+          "travel_meters": 24.56388888888889,
+          "visits": 4.266666666666667,
+          "total_effort": 28.830555555555556,
+          "found_at_15m": 0.08888888888888889,
+          "found_at_20m": 0.26666666666666666,
+          "found_at_25m": 0.5111111111111111,
+          "found_at_30m": 0.7888888888888889,
+          "found_at_35m": 0.9444444444444444,
+          "post_visit1_untouched_l1_shift": 0.0
+        },
+        "lookahead": {
+          "travel_meters": 24.56388888888889,
+          "visits": 4.266666666666667,
+          "total_effort": 28.830555555555556,
+          "found_at_15m": 0.08888888888888889,
+          "found_at_20m": 0.26666666666666666,
+          "found_at_25m": 0.5111111111111111,
+          "found_at_30m": 0.7888888888888889,
+          "found_at_35m": 0.9444444444444444,
+          "post_visit1_untouched_l1_shift": 0.0
+        }
+      }
+    }
+  },
+  "by_household_search": {
+    "HouseholdA": {
+      "srf_flow": {
+        "rate_greedy": {
+          "travel_meters": 22.867592592592594,
+          "visits": 4.196296296296296,
+          "total_effort": 27.06388888888889,
+          "found_at_15m": 0.21666666666666667,
+          "found_at_20m": 0.4111111111111111,
+          "found_at_25m": 0.5666666666666667,
+          "found_at_30m": 0.7870370370370371,
+          "found_at_35m": 0.9222222222222223,
+          "post_visit1_untouched_l1_shift": 0.007719060830524456
+        },
+        "lookahead": {
+          "travel_meters": 22.730555555555554,
+          "visits": 4.235185185185185,
+          "total_effort": 26.965740740740742,
+          "found_at_15m": 0.21481481481481482,
+          "found_at_20m": 0.412962962962963,
+          "found_at_25m": 0.5740740740740741,
+          "found_at_30m": 0.8037037037037037,
+          "found_at_35m": 0.9185185185185185,
+          "post_visit1_untouched_l1_shift": 0.007121544639690774
+        }
+      },
+      "srf_flow_shuffled": {
+        "rate_greedy": {
+          "travel_meters": 22.83888888888889,
+          "visits": 4.187037037037037,
+          "total_effort": 27.025925925925925,
+          "found_at_15m": 0.21666666666666667,
+          "found_at_20m": 0.412962962962963,
+          "found_at_25m": 0.5722222222222222,
+          "found_at_30m": 0.7925925925925926,
+          "found_at_35m": 0.9222222222222223,
+          "post_visit1_untouched_l1_shift": 0.0010269941106434725
+        },
+        "lookahead": {
+          "travel_meters": 22.655555555555555,
+          "visits": 4.222222222222222,
+          "total_effort": 26.877777777777776,
+          "found_at_15m": 0.2111111111111111,
+          "found_at_20m": 0.4166666666666667,
+          "found_at_25m": 0.5833333333333334,
+          "found_at_30m": 0.8055555555555556,
+          "found_at_35m": 0.9259259259259259,
+          "post_visit1_untouched_l1_shift": 0.0007408900251665212
+        }
+      },
+      "srf_ar": {
+        "rate_greedy": {
+          "travel_meters": 22.824537037037036,
+          "visits": 4.198148148148148,
+          "total_effort": 27.022685185185185,
+          "found_at_15m": 0.22407407407407406,
+          "found_at_20m": 0.4185185185185185,
+          "found_at_25m": 0.5685185185185185,
+          "found_at_30m": 0.7907407407407407,
+          "found_at_35m": 0.9185185185185185,
+          "post_visit1_untouched_l1_shift": 0.006519258631134731
+        },
+        "lookahead": {
+          "travel_meters": 22.6,
+          "visits": 4.222222222222222,
+          "total_effort": 26.822222222222223,
+          "found_at_15m": 0.21666666666666667,
+          "found_at_20m": 0.42407407407407405,
+          "found_at_25m": 0.5777777777777777,
+          "found_at_30m": 0.8074074074074075,
+          "found_at_35m": 0.9222222222222223,
+          "post_visit1_untouched_l1_shift": 0.006185666758903832
+        }
+      },
+      "srf_ar_shuffled": {
+        "rate_greedy": {
+          "travel_meters": 22.824537037037036,
+          "visits": 4.190740740740741,
+          "total_effort": 27.01527777777778,
+          "found_at_15m": 0.2222222222222222,
+          "found_at_20m": 0.4148148148148148,
+          "found_at_25m": 0.5722222222222222,
+          "found_at_30m": 0.7925925925925926,
+          "found_at_35m": 0.9222222222222223,
+          "post_visit1_untouched_l1_shift": 0.001003556483143896
+        },
+        "lookahead": {
+          "travel_meters": 22.612037037037037,
+          "visits": 4.212962962962963,
+          "total_effort": 26.825,
+          "found_at_15m": 0.21666666666666667,
+          "found_at_20m": 0.4185185185185185,
+          "found_at_25m": 0.587037037037037,
+          "found_at_30m": 0.8074074074074075,
+          "found_at_35m": 0.9222222222222223,
+          "post_visit1_untouched_l1_shift": 0.0008952662157537391
+        }
+      },
+      "longitudinal_chow_liu": {
+        "rate_greedy": {
+          "travel_meters": 22.76064814814815,
+          "visits": 4.159259259259259,
+          "total_effort": 26.919907407407408,
+          "found_at_15m": 0.2222222222222222,
+          "found_at_20m": 0.4222222222222222,
+          "found_at_25m": 0.5685185185185185,
+          "found_at_30m": 0.7907407407407407,
+          "found_at_35m": 0.9222222222222223,
+          "post_visit1_untouched_l1_shift": 0.02294160117668182
+        },
+        "lookahead": {
+          "travel_meters": 22.65462962962963,
+          "visits": 4.201851851851852,
+          "total_effort": 26.85648148148148,
+          "found_at_15m": 0.21851851851851853,
+          "found_at_20m": 0.4203703703703704,
+          "found_at_25m": 0.5648148148148148,
+          "found_at_30m": 0.8037037037037037,
+          "found_at_35m": 0.9222222222222223,
+          "post_visit1_untouched_l1_shift": 0.023509677372204142
+        }
+      },
+      "vanilla_flow": {
+        "rate_greedy": {
+          "travel_meters": 22.809722222222224,
+          "visits": 4.181481481481481,
+          "total_effort": 26.991203703703704,
+          "found_at_15m": 0.22037037037037038,
+          "found_at_20m": 0.4222222222222222,
+          "found_at_25m": 0.5574074074074075,
+          "found_at_30m": 0.7833333333333333,
+          "found_at_35m": 0.9222222222222223,
+          "post_visit1_untouched_l1_shift": 0.015126504911551965
+        },
+        "lookahead": {
+          "travel_meters": 22.798148148148147,
+          "visits": 4.222222222222222,
+          "total_effort": 27.02037037037037,
+          "found_at_15m": 0.21481481481481482,
+          "found_at_20m": 0.4203703703703704,
+          "found_at_25m": 0.5574074074074075,
+          "found_at_30m": 0.7870370370370371,
+          "found_at_35m": 0.9222222222222223,
+          "post_visit1_untouched_l1_shift": 0.014906003084320666
+        }
+      },
+      "vanilla_ar": {
+        "rate_greedy": {
+          "travel_meters": 22.98009259259259,
+          "visits": 4.190740740740741,
+          "total_effort": 27.170833333333334,
+          "found_at_15m": 0.21481481481481482,
+          "found_at_20m": 0.40555555555555556,
+          "found_at_25m": 0.5592592592592592,
+          "found_at_30m": 0.7796296296296297,
+          "found_at_35m": 0.9203703703703704,
+          "post_visit1_untouched_l1_shift": 0.0068759282574612285
+        },
+        "lookahead": {
+          "travel_meters": 22.799537037037037,
+          "visits": 4.222222222222222,
+          "total_effort": 27.02175925925926,
+          "found_at_15m": 0.2,
+          "found_at_20m": 0.3962962962962963,
+          "found_at_25m": 0.5703703703703704,
+          "found_at_30m": 0.8074074074074075,
+          "found_at_35m": 0.924074074074074,
+          "post_visit1_untouched_l1_shift": 0.006345632335679607
+        }
+      },
+      "longitudinal_hmm": {
+        "rate_greedy": {
+          "travel_meters": 23.206944444444446,
+          "visits": 4.181481481481481,
+          "total_effort": 27.388425925925926,
+          "found_at_15m": 0.20185185185185187,
+          "found_at_20m": 0.3907407407407407,
+          "found_at_25m": 0.5537037037037037,
+          "found_at_30m": 0.7888888888888889,
+          "found_at_35m": 0.9222222222222223,
+          "post_visit1_untouched_l1_shift": 0.0021509655367052947
+        },
+        "lookahead": {
+          "travel_meters": 22.992592592592594,
+          "visits": 4.233333333333333,
+          "total_effort": 27.225925925925925,
+          "found_at_15m": 0.18888888888888888,
+          "found_at_20m": 0.3814814814814815,
+          "found_at_25m": 0.562962962962963,
+          "found_at_30m": 0.8018518518518518,
+          "found_at_35m": 0.9185185185185185,
+          "post_visit1_untouched_l1_shift": 0.0017765459404723509
+        }
+      },
+      "oracle_tour": {
+        "rate_greedy": {
+          "travel_meters": 21.633333333333333,
+          "visits": 3.95,
+          "total_effort": 25.583333333333332,
+          "found_at_15m": 0.2388888888888889,
+          "found_at_20m": 0.4388888888888889,
+          "found_at_25m": 0.6222222222222222,
+          "found_at_30m": 0.8444444444444444,
+          "found_at_35m": 0.9444444444444444,
+          "post_visit1_untouched_l1_shift": 0.0
+        },
+        "lookahead": {
+          "travel_meters": 21.633333333333333,
+          "visits": 3.95,
+          "total_effort": 25.583333333333332,
+          "found_at_15m": 0.2388888888888889,
+          "found_at_20m": 0.4388888888888889,
+          "found_at_25m": 0.6222222222222222,
+          "found_at_30m": 0.8444444444444444,
+          "found_at_35m": 0.9444444444444444,
+          "post_visit1_untouched_l1_shift": 0.0
+        }
+      }
+    },
+    "HouseholdB": {
+      "srf_flow": {
+        "rate_greedy": {
+          "travel_meters": 24.375462962962963,
+          "visits": 4.457407407407407,
+          "total_effort": 28.83287037037037,
+          "found_at_15m": 0.15555555555555556,
+          "found_at_20m": 0.34074074074074073,
+          "found_at_25m": 0.5592592592592592,
+          "found_at_30m": 0.7462962962962963,
+          "found_at_35m": 0.8740740740740741,
+          "post_visit1_untouched_l1_shift": 0.00515417921731818
+        },
+        "lookahead": {
+          "travel_meters": 24.166203703703705,
+          "visits": 4.479629629629629,
+          "total_effort": 28.645833333333332,
+          "found_at_15m": 0.1685185185185185,
+          "found_at_20m": 0.34444444444444444,
+          "found_at_25m": 0.562962962962963,
+          "found_at_30m": 0.7444444444444445,
+          "found_at_35m": 0.8722222222222222,
+          "post_visit1_untouched_l1_shift": 0.004295473160065557
+        }
+      },
+      "srf_flow_shuffled": {
+        "rate_greedy": {
+          "travel_meters": 24.31712962962963,
+          "visits": 4.444444444444445,
+          "total_effort": 28.761574074074073,
+          "found_at_15m": 0.15555555555555556,
+          "found_at_20m": 0.34074074074074073,
+          "found_at_25m": 0.5611111111111111,
+          "found_at_30m": 0.7481481481481481,
+          "found_at_35m": 0.8796296296296297,
+          "post_visit1_untouched_l1_shift": 0.0010352526461559436
+        },
+        "lookahead": {
+          "travel_meters": 24.18425925925926,
+          "visits": 4.488888888888889,
+          "total_effort": 28.673148148148147,
+          "found_at_15m": 0.16296296296296298,
+          "found_at_20m": 0.34074074074074073,
+          "found_at_25m": 0.5611111111111111,
+          "found_at_30m": 0.7444444444444445,
+          "found_at_35m": 0.8759259259259259,
+          "post_visit1_untouched_l1_shift": 0.0009862524263616083
+        }
+      },
+      "srf_ar": {
+        "rate_greedy": {
+          "travel_meters": 24.2875,
+          "visits": 4.42962962962963,
+          "total_effort": 28.71712962962963,
+          "found_at_15m": 0.15555555555555556,
+          "found_at_20m": 0.3351851851851852,
+          "found_at_25m": 0.5666666666666667,
+          "found_at_30m": 0.7462962962962963,
+          "found_at_35m": 0.8851851851851852,
+          "post_visit1_untouched_l1_shift": 0.006725868633006359
+        },
+        "lookahead": {
+          "travel_meters": 24.056944444444444,
+          "visits": 4.457407407407407,
+          "total_effort": 28.514351851851853,
+          "found_at_15m": 0.1685185185185185,
+          "found_at_20m": 0.34444444444444444,
+          "found_at_25m": 0.562962962962963,
+          "found_at_30m": 0.7481481481481481,
+          "found_at_35m": 0.8796296296296297,
+          "post_visit1_untouched_l1_shift": 0.006485704167418163
+        }
+      },
+      "srf_ar_shuffled": {
+        "rate_greedy": {
+          "travel_meters": 24.278240740740742,
+          "visits": 4.424074074074074,
+          "total_effort": 28.702314814814816,
+          "found_at_15m": 0.15555555555555556,
+          "found_at_20m": 0.3388888888888889,
+          "found_at_25m": 0.5703703703703704,
+          "found_at_30m": 0.7481481481481481,
+          "found_at_35m": 0.8814814814814815,
+          "post_visit1_untouched_l1_shift": 0.0009415826243586739
+        },
+        "lookahead": {
+          "travel_meters": 24.122222222222224,
+          "visits": 4.468518518518518,
+          "total_effort": 28.590740740740742,
+          "found_at_15m": 0.16111111111111112,
+          "found_at_20m": 0.3351851851851852,
+          "found_at_25m": 0.5611111111111111,
+          "found_at_30m": 0.7481481481481481,
+          "found_at_35m": 0.8833333333333333,
+          "post_visit1_untouched_l1_shift": 0.0008662831458579408
+        }
+      },
+      "longitudinal_chow_liu": {
+        "rate_greedy": {
+          "travel_meters": 24.32962962962963,
+          "visits": 4.4148148148148145,
+          "total_effort": 28.744444444444444,
+          "found_at_15m": 0.16111111111111112,
+          "found_at_20m": 0.32407407407407407,
+          "found_at_25m": 0.5555555555555556,
+          "found_at_30m": 0.7296296296296296,
+          "found_at_35m": 0.8740740740740741,
+          "post_visit1_untouched_l1_shift": 0.019540920543615593
+        },
+        "lookahead": {
+          "travel_meters": 24.124537037037037,
+          "visits": 4.464814814814815,
+          "total_effort": 28.589351851851852,
+          "found_at_15m": 0.17222222222222222,
+          "found_at_20m": 0.32037037037037036,
+          "found_at_25m": 0.5611111111111111,
+          "found_at_30m": 0.7462962962962963,
+          "found_at_35m": 0.8833333333333333,
+          "post_visit1_untouched_l1_shift": 0.017075587159942004
+        }
+      },
+      "vanilla_flow": {
+        "rate_greedy": {
+          "travel_meters": 24.238888888888887,
+          "visits": 4.431481481481481,
+          "total_effort": 28.67037037037037,
+          "found_at_15m": 0.1574074074074074,
+          "found_at_20m": 0.34444444444444444,
+          "found_at_25m": 0.5648148148148148,
+          "found_at_30m": 0.7444444444444445,
+          "found_at_35m": 0.8814814814814815,
+          "post_visit1_untouched_l1_shift": 0.012103543458919123
+        },
+        "lookahead": {
+          "travel_meters": 23.950925925925926,
+          "visits": 4.442592592592592,
+          "total_effort": 28.39351851851852,
+          "found_at_15m": 0.17037037037037037,
+          "found_at_20m": 0.34814814814814815,
+          "found_at_25m": 0.5685185185185185,
+          "found_at_30m": 0.7462962962962963,
+          "found_at_35m": 0.8851851851851852,
+          "post_visit1_untouched_l1_shift": 0.011186399592612405
+        }
+      },
+      "vanilla_ar": {
+        "rate_greedy": {
+          "travel_meters": 24.351388888888888,
+          "visits": 4.45925925925926,
+          "total_effort": 28.810648148148147,
+          "found_at_15m": 0.1574074074074074,
+          "found_at_20m": 0.3333333333333333,
+          "found_at_25m": 0.5611111111111111,
+          "found_at_30m": 0.7407407407407407,
+          "found_at_35m": 0.8685185185185185,
+          "post_visit1_untouched_l1_shift": 0.006840811471837171
+        },
+        "lookahead": {
+          "travel_meters": 24.087962962962962,
+          "visits": 4.487037037037037,
+          "total_effort": 28.575,
+          "found_at_15m": 0.17222222222222222,
+          "found_at_20m": 0.3388888888888889,
+          "found_at_25m": 0.5648148148148148,
+          "found_at_30m": 0.7481481481481481,
+          "found_at_35m": 0.8685185185185185,
+          "post_visit1_untouched_l1_shift": 0.00614921608952081
+        }
+      },
+      "longitudinal_hmm": {
+        "rate_greedy": {
+          "travel_meters": 24.2875,
+          "visits": 4.437037037037037,
+          "total_effort": 28.724537037037038,
+          "found_at_15m": 0.1648148148148148,
+          "found_at_20m": 0.3314814814814815,
+          "found_at_25m": 0.5574074074074075,
+          "found_at_30m": 0.7444444444444445,
+          "found_at_35m": 0.8759259259259259,
+          "post_visit1_untouched_l1_shift": 0.002082464439647239
+        },
+        "lookahead": {
+          "travel_meters": 24.415277777777778,
+          "visits": 4.522222222222222,
+          "total_effort": 28.9375,
+          "found_at_15m": 0.15,
+          "found_at_20m": 0.32037037037037036,
+          "found_at_25m": 0.5518518518518518,
+          "found_at_30m": 0.7388888888888889,
+          "found_at_35m": 0.8796296296296297,
+          "post_visit1_untouched_l1_shift": 0.0017467755576667905
+        }
+      },
+      "oracle_tour": {
+        "rate_greedy": {
+          "travel_meters": 23.169444444444444,
+          "visits": 4.177777777777778,
+          "total_effort": 27.34722222222222,
+          "found_at_15m": 0.18333333333333332,
+          "found_at_20m": 0.38333333333333336,
+          "found_at_25m": 0.5833333333333334,
+          "found_at_30m": 0.7777777777777778,
+          "found_at_35m": 0.9055555555555556,
+          "post_visit1_untouched_l1_shift": 0.0
+        },
+        "lookahead": {
+          "travel_meters": 23.169444444444444,
+          "visits": 4.177777777777778,
+          "total_effort": 27.34722222222222,
+          "found_at_15m": 0.18333333333333332,
+          "found_at_20m": 0.38333333333333336,
+          "found_at_25m": 0.5833333333333334,
+          "found_at_30m": 0.7777777777777778,
+          "found_at_35m": 0.9055555555555556,
+          "post_visit1_untouched_l1_shift": 0.0
+        }
+      }
+    },
+    "HouseholdC": {
+      "srf_flow": {
+        "rate_greedy": {
+          "travel_meters": 23.45138888888889,
+          "visits": 4.353703703703704,
+          "total_effort": 27.805092592592594,
+          "found_at_15m": 0.1685185185185185,
+          "found_at_20m": 0.37962962962962965,
+          "found_at_25m": 0.5740740740740741,
+          "found_at_30m": 0.7833333333333333,
+          "found_at_35m": 0.9407407407407408,
+          "post_visit1_untouched_l1_shift": 0.0024665867733026326
+        },
+        "lookahead": {
+          "travel_meters": 23.370833333333334,
+          "visits": 4.372222222222222,
+          "total_effort": 27.743055555555557,
+          "found_at_15m": 0.1648148148148148,
+          "found_at_20m": 0.3925925925925926,
+          "found_at_25m": 0.5833333333333334,
+          "found_at_30m": 0.7888888888888889,
+          "found_at_35m": 0.9462962962962963,
+          "post_visit1_untouched_l1_shift": 0.0016461214082498198
+        }
+      },
+      "srf_flow_shuffled": {
+        "rate_greedy": {
+          "travel_meters": 23.418518518518518,
+          "visits": 4.353703703703704,
+          "total_effort": 27.772222222222222,
+          "found_at_15m": 0.1685185185185185,
+          "found_at_20m": 0.3814814814814815,
+          "found_at_25m": 0.575925925925926,
+          "found_at_30m": 0.7851851851851852,
+          "found_at_35m": 0.9425925925925925,
+          "post_visit1_untouched_l1_shift": 0.000729513101077491
+        },
+        "lookahead": {
+          "travel_meters": 23.4875,
+          "visits": 4.385185185185185,
+          "total_effort": 27.872685185185187,
+          "found_at_15m": 0.15925925925925927,
+          "found_at_20m": 0.3888888888888889,
+          "found_at_25m": 0.5833333333333334,
+          "found_at_30m": 0.7888888888888889,
+          "found_at_35m": 0.9425925925925925,
+          "post_visit1_untouched_l1_shift": 0.0005571386868652891
+        }
+      },
+      "srf_ar": {
+        "rate_greedy": {
+          "travel_meters": 23.510185185185186,
+          "visits": 4.35,
+          "total_effort": 27.860185185185184,
+          "found_at_15m": 0.1648148148148148,
+          "found_at_20m": 0.37962962962962965,
+          "found_at_25m": 0.5703703703703704,
+          "found_at_30m": 0.7888888888888889,
+          "found_at_35m": 0.9388888888888889,
+          "post_visit1_untouched_l1_shift": 0.004017239207708094
+        },
+        "lookahead": {
+          "travel_meters": 23.408333333333335,
+          "visits": 4.364814814814815,
+          "total_effort": 27.77314814814815,
+          "found_at_15m": 0.16666666666666666,
+          "found_at_20m": 0.3962962962962963,
+          "found_at_25m": 0.5777777777777777,
+          "found_at_30m": 0.7851851851851852,
+          "found_at_35m": 0.9407407407407408,
+          "post_visit1_untouched_l1_shift": 0.0040887452419122805
+        }
+      },
+      "srf_ar_shuffled": {
+        "rate_greedy": {
+          "travel_meters": 23.48009259259259,
+          "visits": 4.344444444444444,
+          "total_effort": 27.824537037037036,
+          "found_at_15m": 0.1648148148148148,
+          "found_at_20m": 0.37962962962962965,
+          "found_at_25m": 0.5703703703703704,
+          "found_at_30m": 0.7888888888888889,
+          "found_at_35m": 0.9388888888888889,
+          "post_visit1_untouched_l1_shift": 0.0010338561733767631
+        },
+        "lookahead": {
+          "travel_meters": 23.33240740740741,
+          "visits": 4.364814814814815,
+          "total_effort": 27.697222222222223,
+          "found_at_15m": 0.1648148148148148,
+          "found_at_20m": 0.3962962962962963,
+          "found_at_25m": 0.5814814814814815,
+          "found_at_30m": 0.7907407407407407,
+          "found_at_35m": 0.9462962962962963,
+          "post_visit1_untouched_l1_shift": 0.0010080951820517067
+        }
+      },
+      "longitudinal_chow_liu": {
+        "rate_greedy": {
+          "travel_meters": 23.815277777777776,
+          "visits": 4.416666666666667,
+          "total_effort": 28.231944444444444,
+          "found_at_15m": 0.16666666666666666,
+          "found_at_20m": 0.34814814814814815,
+          "found_at_25m": 0.562962962962963,
+          "found_at_30m": 0.7648148148148148,
+          "found_at_35m": 0.9166666666666666,
+          "post_visit1_untouched_l1_shift": 0.011846136073360079
+        },
+        "lookahead": {
+          "travel_meters": 23.702314814814816,
+          "visits": 4.468518518518518,
+          "total_effort": 28.170833333333334,
+          "found_at_15m": 0.15925925925925927,
+          "found_at_20m": 0.36666666666666664,
+          "found_at_25m": 0.5685185185185185,
+          "found_at_30m": 0.7666666666666667,
+          "found_at_35m": 0.924074074074074,
+          "post_visit1_untouched_l1_shift": 0.012670760633472933
+        }
+      },
+      "vanilla_flow": {
+        "rate_greedy": {
+          "travel_meters": 23.474074074074075,
+          "visits": 4.359259259259259,
+          "total_effort": 27.833333333333332,
+          "found_at_15m": 0.1648148148148148,
+          "found_at_20m": 0.37777777777777777,
+          "found_at_25m": 0.5740740740740741,
+          "found_at_30m": 0.7870370370370371,
+          "found_at_35m": 0.9351851851851852,
+          "post_visit1_untouched_l1_shift": 0.002265406136082367
+        },
+        "lookahead": {
+          "travel_meters": 23.306018518518517,
+          "visits": 4.355555555555555,
+          "total_effort": 27.661574074074075,
+          "found_at_15m": 0.16666666666666666,
+          "found_at_20m": 0.3962962962962963,
+          "found_at_25m": 0.5814814814814815,
+          "found_at_30m": 0.7925925925925926,
+          "found_at_35m": 0.937037037037037,
+          "post_visit1_untouched_l1_shift": 0.002318477306410281
+        }
+      },
+      "vanilla_ar": {
+        "rate_greedy": {
+          "travel_meters": 23.469444444444445,
+          "visits": 4.361111111111111,
+          "total_effort": 27.830555555555556,
+          "found_at_15m": 0.1648148148148148,
+          "found_at_20m": 0.37592592592592594,
+          "found_at_25m": 0.5740740740740741,
+          "found_at_30m": 0.7907407407407407,
+          "found_at_35m": 0.9407407407407408,
+          "post_visit1_untouched_l1_shift": 0.0017231940317609354
+        },
+        "lookahead": {
+          "travel_meters": 23.396296296296295,
+          "visits": 4.383333333333334,
+          "total_effort": 27.77962962962963,
+          "found_at_15m": 0.1648148148148148,
+          "found_at_20m": 0.39814814814814814,
+          "found_at_25m": 0.5833333333333334,
+          "found_at_30m": 0.7925925925925926,
+          "found_at_35m": 0.937037037037037,
+          "post_visit1_untouched_l1_shift": 0.0015682367489359213
+        }
+      },
+      "longitudinal_hmm": {
+        "rate_greedy": {
+          "travel_meters": 23.805092592592594,
+          "visits": 4.472222222222222,
+          "total_effort": 28.277314814814815,
+          "found_at_15m": 0.16666666666666666,
+          "found_at_20m": 0.3314814814814815,
+          "found_at_25m": 0.5722222222222222,
+          "found_at_30m": 0.774074074074074,
+          "found_at_35m": 0.9166666666666666,
+          "post_visit1_untouched_l1_shift": 0.0020225730815239063
+        },
+        "lookahead": {
+          "travel_meters": 23.852777777777778,
+          "visits": 4.5018518518518515,
+          "total_effort": 28.35462962962963,
+          "found_at_15m": 0.15,
+          "found_at_20m": 0.35,
+          "found_at_25m": 0.5722222222222222,
+          "found_at_30m": 0.7722222222222223,
+          "found_at_35m": 0.9296296296296296,
+          "post_visit1_untouched_l1_shift": 0.0019199556113695274
+        }
+      },
+      "oracle_tour": {
+        "rate_greedy": {
+          "travel_meters": 22.72222222222222,
+          "visits": 4.166666666666667,
+          "total_effort": 26.88888888888889,
+          "found_at_15m": 0.18333333333333332,
+          "found_at_20m": 0.4166666666666667,
+          "found_at_25m": 0.6055555555555555,
+          "found_at_30m": 0.8277777777777777,
+          "found_at_35m": 0.95,
+          "post_visit1_untouched_l1_shift": 0.0
+        },
+        "lookahead": {
+          "travel_meters": 22.72222222222222,
+          "visits": 4.166666666666667,
+          "total_effort": 26.88888888888889,
+          "found_at_15m": 0.18333333333333332,
+          "found_at_20m": 0.4166666666666667,
+          "found_at_25m": 0.6055555555555555,
+          "found_at_30m": 0.8277777777777777,
+          "found_at_35m": 0.95,
+          "post_visit1_untouched_l1_shift": 0.0
+        }
+      }
+    }
+  },
+  "forecasting": {
+    "srf_flow": {
+      "joint_brier": 0.48804092485488093,
+      "joint_nll": 1.4012660694890227,
+      "found_all": 0.645679012345679,
+      "single_top1": 0.9148662551440329,
+      "hit_at_4": 0.8950617283950617,
+      "mixed_gate_auroc": 0.5846621530385014,
+      "mixed_gate_auprc": 0.13728805143323208,
+      "mixed_effective_auroc": 0.6895751917314094,
+      "mixed_effective_auprc": 0.2527206728461467
+    },
+    "srf_flow_shuffled": {
+      "joint_brier": 0.4920778545988559,
+      "joint_nll": 1.538464000061732,
+      "found_all": 0.6487654320987655,
+      "single_top1": 0.9148662551440329,
+      "hit_at_4": 0.8697530864197531,
+      "mixed_gate_auroc": null,
+      "mixed_gate_auprc": null,
+      "mixed_effective_auroc": null,
+      "mixed_effective_auprc": null
+    },
+    "srf_ar": {
+      "joint_brier": 0.4778937636520522,
+      "joint_nll": 1.3727518399114873,
+      "found_all": 0.657716049382716,
+      "single_top1": 0.9176440329218108,
+      "hit_at_4": 0.9049382716049382,
+      "mixed_gate_auroc": 0.5641066692632408,
+      "mixed_gate_auprc": 0.18741702422308845,
+      "mixed_effective_auroc": 0.7214674888319224,
+      "mixed_effective_auprc": 0.33535468409501074
+    },
+    "srf_ar_shuffled": {
+      "joint_brier": 0.48291329584487347,
+      "joint_nll": 1.4979000468563264,
+      "found_all": 0.6574074074074074,
+      "single_top1": 0.9176440329218108,
+      "hit_at_4": 0.8811728395061729,
+      "mixed_gate_auroc": null,
+      "mixed_gate_auprc": null,
+      "mixed_effective_auroc": null,
+      "mixed_effective_auprc": null
+    },
+    "longitudinal_chow_liu": {
+      "joint_brier": 0.5557176300697386,
+      "joint_nll": 1.3920934187184253,
+      "found_all": 0.6259259259259259,
+      "single_top1": 0.9020576131687243,
+      "hit_at_4": 0.9037037037037037,
+      "mixed_gate_auroc": null,
+      "mixed_gate_auprc": null,
+      "mixed_effective_auroc": null,
+      "mixed_effective_auprc": null
+    },
+    "vanilla_flow": {
+      "joint_brier": 0.5017975029189747,
+      "joint_nll": 1.499687727755969,
+      "found_all": 0.6570987654320988,
+      "single_top1": 0.9164609053497943,
+      "hit_at_4": 0.8956378600823046,
+      "mixed_gate_auroc": null,
+      "mixed_gate_auprc": null,
+      "mixed_effective_auroc": null,
+      "mixed_effective_auprc": null
+    },
+    "vanilla_ar": {
+      "joint_brier": 0.4968999906566411,
+      "joint_nll": 1.4517819781994994,
+      "found_all": 0.6376543209876543,
+      "single_top1": 0.9110082304526749,
+      "hit_at_4": 0.8916716049382716,
+      "mixed_gate_auroc": null,
+      "mixed_gate_auprc": null,
+      "mixed_effective_auroc": null,
+      "mixed_effective_auprc": null
+    },
+    "longitudinal_hmm": {
+      "joint_brier": 0.5879593554930277,
+      "joint_nll": 1.8513380250058775,
+      "found_all": 0.5962962962962963,
+      "single_top1": 0.8994855967078188,
+      "hit_at_4": 0.8379629629629629,
+      "mixed_gate_auroc": null,
+      "mixed_gate_auprc": null,
+      "mixed_effective_auroc": null,
+      "mixed_effective_auprc": null
+    }
+  },
+  "paired_day_cis": [
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.03996913580246912,
+      "lower": -0.005211744591560492,
+      "upper": 0.08515001619649873
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "rate_greedy",
+      "metric": "visits",
+      "clusters": 30,
+      "delta": 0.007407407407407407,
+      "lower": -0.0014134525171724975,
+      "upper": 0.01622826733198731
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "rate_greedy",
+      "metric": "found_at_20m",
+      "clusters": 30,
+      "delta": -0.0012345679012345679,
+      "lower": -0.005267539414352738,
+      "upper": 0.0027984036118836025
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": -0.0030864197530864196,
+      "lower": -0.007180244232010691,
+      "upper": 0.0010074047258378516
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": -0.0030864197530864196,
+      "lower": -0.006274763683093685,
+      "upper": 0.00010192417692084536
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "lookahead",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": -0.019907407407407412,
+      "lower": -0.0856156109442243,
+      "upper": 0.045800796129409474
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "lookahead",
+      "metric": "visits",
+      "clusters": 30,
+      "delta": -0.0030864197530864196,
+      "lower": -0.016805013227568423,
+      "upper": 0.010632173721395582
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "lookahead",
+      "metric": "found_at_20m",
+      "clusters": 30,
+      "delta": 0.0012345679012345679,
+      "lower": -0.0038796917712850803,
+      "upper": 0.006348827573754216
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "lookahead",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": -0.0024691358024691358,
+      "lower": -0.0064195121188218105,
+      "upper": 0.0014812405138835386
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "lookahead",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": -0.0006172839506172839,
+      "lower": -0.004461921815198545,
+      "upper": 0.003227353913963977
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": null,
+      "metric": "joint_brier",
+      "clusters": 30,
+      "delta": -0.004036929743974993,
+      "lower": -0.007671656333575399,
+      "upper": -0.0004022031543745859
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": null,
+      "metric": "joint_nll",
+      "clusters": 30,
+      "delta": -0.13719793057270926,
+      "lower": -0.20223067611365864,
+      "upper": -0.07216518503175991
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": -0.07037037037037039,
+      "lower": -0.2793050838541178,
+      "upper": 0.138564343113377
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "rate_greedy",
+      "metric": "visits",
+      "clusters": 30,
+      "delta": 0.005555555555555555,
+      "lower": -0.027436591155378685,
+      "upper": 0.0385477022664898
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "rate_greedy",
+      "metric": "found_at_20m",
+      "clusters": 30,
+      "delta": 0.012345679012345678,
+      "lower": -0.0009146496394139541,
+      "upper": 0.025606007664105312
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.004320987654320987,
+      "lower": -0.006372400686984849,
+      "upper": 0.015014375995626824
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.010493827160493826,
+      "lower": -0.0015070449967699937,
+      "upper": 0.022494699317757647
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "lookahead",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": -0.07129629629629627,
+      "lower": -0.22896753385031554,
+      "upper": 0.08637494125772299
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "lookahead",
+      "metric": "visits",
+      "clusters": 30,
+      "delta": -0.016049382716049384,
+      "lower": -0.0518031240164499,
+      "upper": 0.01970435858435113
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "lookahead",
+      "metric": "found_at_20m",
+      "clusters": 30,
+      "delta": 0.014197530864197531,
+      "lower": -0.00128251853282502,
+      "upper": 0.029677580261220082
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "lookahead",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.008641975308641974,
+      "lower": -0.0019039466444197156,
+      "upper": 0.019187897261703665
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "lookahead",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.006790123456790123,
+      "lower": -0.0012245633225832584,
+      "upper": 0.014804810236163505
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": null,
+      "metric": "joint_brier",
+      "clusters": 30,
+      "delta": -0.06767670521485766,
+      "lower": -0.08743078174999618,
+      "upper": -0.04792262867971915
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": null,
+      "metric": "joint_nll",
+      "clusters": 30,
+      "delta": 0.009172650770597387,
+      "lower": -0.07746964675319759,
+      "upper": 0.09581494829439235
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.05725308641975309,
+      "lower": -0.07255721189254706,
+      "upper": 0.18706338473205325
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "rate_greedy",
+      "metric": "visits",
+      "clusters": 30,
+      "delta": 0.011728395061728396,
+      "lower": -0.004561110472275313,
+      "upper": 0.028017900595732104
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "rate_greedy",
+      "metric": "found_at_20m",
+      "clusters": 30,
+      "delta": -0.004320987654320987,
+      "lower": -0.011737442170054693,
+      "upper": 0.0030954668614127188
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.0012345679012345679,
+      "lower": -0.0066661847314707845,
+      "upper": 0.00913532053393992
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.0006172839506172839,
+      "lower": -0.006050070744221312,
+      "upper": 0.00728463864545588
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "lookahead",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.0708333333333333,
+      "lower": -0.0640943414168639,
+      "upper": 0.2057610080835305
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "lookahead",
+      "metric": "visits",
+      "clusters": 30,
+      "delta": 0.022222222222222216,
+      "lower": 0.0034927414412290712,
+      "upper": 0.040951703003215364
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "lookahead",
+      "metric": "found_at_20m",
+      "clusters": 30,
+      "delta": -0.0049382716049382715,
+      "lower": -0.012627547334100792,
+      "upper": 0.0027510041242242477
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "lookahead",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.004320987654320987,
+      "lower": -0.0030954668614127214,
+      "upper": 0.011737442170054697
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "lookahead",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.0037037037037037034,
+      "lower": -0.0031865651812689965,
+      "upper": 0.010593972588676403
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": null,
+      "metric": "joint_brier",
+      "clusters": 30,
+      "delta": -0.013756578064093746,
+      "lower": -0.031225478507511516,
+      "upper": 0.003712322379324024
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": null,
+      "metric": "joint_nll",
+      "clusters": 30,
+      "delta": -0.0984216582669464,
+      "lower": -0.18354990049419503,
+      "upper": -0.013293416039697775
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": -0.035493827160493825,
+      "lower": -0.17072139852318607,
+      "upper": 0.09973374420219844
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "rate_greedy",
+      "metric": "visits",
+      "clusters": 30,
+      "delta": -0.0012345679012345679,
+      "lower": -0.019834512837628684,
+      "upper": 0.017365377035159547
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "rate_greedy",
+      "metric": "found_at_20m",
+      "clusters": 30,
+      "delta": 0.005555555555555555,
+      "lower": -0.0021800308005421876,
+      "upper": 0.013291141911653297
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.0018518518518518517,
+      "lower": -0.005926238045897343,
+      "upper": 0.009629941749601046
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.0018518518518518517,
+      "lower": -0.005490138383039684,
+      "upper": 0.009193842086743387
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "lookahead",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": -0.005401234567901236,
+      "lower": -0.11056769344532473,
+      "upper": 0.09976522430952227
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "lookahead",
+      "metric": "visits",
+      "clusters": 30,
+      "delta": -0.0018518518518518517,
+      "lower": -0.02404186387339506,
+      "upper": 0.02033816016969136
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "lookahead",
+      "metric": "found_at_20m",
+      "clusters": 30,
+      "delta": 0.005555555555555555,
+      "lower": -0.0033674978353707714,
+      "upper": 0.014478608946481881
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "lookahead",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.0006172839506172839,
+      "lower": -0.006292893293918413,
+      "upper": 0.0075274611951529815
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "lookahead",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": -0.0037037037037037034,
+      "lower": -0.00983436537556954,
+      "upper": 0.002426957968162133
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": null,
+      "metric": "joint_brier",
+      "clusters": 30,
+      "delta": -0.008859065801760133,
+      "lower": -0.01823942879254322,
+      "upper": 0.0005212971890229557
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": null,
+      "metric": "joint_nll",
+      "clusters": 30,
+      "delta": -0.050515908710476856,
+      "lower": -0.10960298859213785,
+      "upper": 0.008571171171184132
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": -0.20169753086419753,
+      "lower": -0.4005339112312487,
+      "upper": -0.0028611504971463864
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "rate_greedy",
+      "metric": "visits",
+      "clusters": 30,
+      "delta": -0.027777777777777776,
+      "lower": -0.06264528813149473,
+      "upper": 0.00708973257593918
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "rate_greedy",
+      "metric": "found_at_20m",
+      "clusters": 30,
+      "delta": 0.025925925925925925,
+      "lower": 0.010348566842477445,
+      "upper": 0.041503285009374405
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.005555555555555555,
+      "lower": -0.005805555555555555,
+      "upper": 0.016916666666666663
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.0030864197530864196,
+      "lower": -0.007970758387643976,
+      "upper": 0.014143597893816815
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "lookahead",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": -0.3310185185185185,
+      "lower": -0.49438814423597066,
+      "upper": -0.1676488928010663
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "lookahead",
+      "metric": "visits",
+      "clusters": 30,
+      "delta": -0.056790123456790124,
+      "lower": -0.09391016293527356,
+      "upper": -0.01967008397830669
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "lookahead",
+      "metric": "found_at_20m",
+      "clusters": 30,
+      "delta": 0.03271604938271605,
+      "lower": 0.019789354174590396,
+      "upper": 0.04564274459084171
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "lookahead",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.011111111111111112,
+      "lower": -0.0006000940550145526,
+      "upper": 0.022822316277236777
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "lookahead",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.00802469135802469,
+      "lower": -0.002033182697735043,
+      "upper": 0.018082565413784425
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": null,
+      "metric": "joint_brier",
+      "clusters": 30,
+      "delta": -0.09991843063814669,
+      "lower": -0.12748523040710125,
+      "upper": -0.07235163086919214
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": null,
+      "metric": "joint_nll",
+      "clusters": 30,
+      "delta": -0.450071955516855,
+      "lower": -0.5730671809437811,
+      "upper": -0.327076730089929
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_ar",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.02407407407407407,
+      "lower": -0.09091562091034554,
+      "upper": 0.13906376905849369
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_ar",
+      "policy": "rate_greedy",
+      "metric": "visits",
+      "clusters": 30,
+      "delta": 0.009876543209876545,
+      "lower": -0.002536215220606732,
+      "upper": 0.02228930164035982
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_ar",
+      "policy": "rate_greedy",
+      "metric": "found_at_20m",
+      "clusters": 30,
+      "delta": -0.0006172839506172839,
+      "lower": -0.007032631774599517,
+      "upper": 0.005798063873364948
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_ar",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": -0.0018518518518518517,
+      "lower": -0.008730148062470966,
+      "upper": 0.005026444358767263
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_ar",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": -0.0030864197530864196,
+      "lower": -0.008558816171538794,
+      "upper": 0.0023859766653659556
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_ar",
+      "policy": "lookahead",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.06743827160493827,
+      "lower": -0.017363646571851563,
+      "upper": 0.1522401897817281
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_ar",
+      "policy": "lookahead",
+      "metric": "visits",
+      "clusters": 30,
+      "delta": 0.014197530864197531,
+      "lower": 5.2964478305529694e-05,
+      "upper": 0.028342097250089533
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_ar",
+      "policy": "lookahead",
+      "metric": "found_at_20m",
+      "clusters": 30,
+      "delta": -0.0049382716049382715,
+      "lower": -0.011468226169751437,
+      "upper": 0.0015916829598748936
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_ar",
+      "policy": "lookahead",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.0006172839506172839,
+      "lower": -0.004671285232651737,
+      "upper": 0.005905853133886306
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_ar",
+      "policy": "lookahead",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": -0.0012345679012345679,
+      "lower": -0.007238437051232666,
+      "upper": 0.004769301248763531
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_ar",
+      "policy": null,
+      "metric": "joint_brier",
+      "clusters": 30,
+      "delta": 0.01014716120282877,
+      "lower": 0.0008551501008073441,
+      "upper": 0.019439172304850195
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_flow",
+      "right": "srf_ar",
+      "policy": null,
+      "metric": "joint_nll",
+      "clusters": 30,
+      "delta": 0.028514229577535254,
+      "lower": -0.013107960808776537,
+      "upper": 0.07013641996384705
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_ar",
+      "right": "srf_ar_shuffled",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.013117283950617283,
+      "lower": -0.044319713511432435,
+      "upper": 0.070554281412667
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_ar",
+      "right": "srf_ar_shuffled",
+      "policy": "rate_greedy",
+      "metric": "visits",
+      "clusters": 30,
+      "delta": 0.006172839506172839,
+      "lower": -0.0024080379143001807,
+      "upper": 0.014753716926645859
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_ar",
+      "right": "srf_ar_shuffled",
+      "policy": "rate_greedy",
+      "metric": "found_at_20m",
+      "clusters": 30,
+      "delta": 0.0,
+      "lower": -0.002567851601675106,
+      "upper": 0.002567851601675106
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_ar",
+      "right": "srf_ar_shuffled",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": -0.0024691358024691358,
+      "lower": -0.0064195121188218105,
+      "upper": 0.0014812405138835386
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_ar",
+      "right": "srf_ar_shuffled",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": -0.0012345679012345679,
+      "lower": -0.004835668885865513,
+      "upper": 0.002366533083396377
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_ar",
+      "right": "srf_ar_shuffled",
+      "policy": "lookahead",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": -0.0004629629629629604,
+      "lower": -0.07610481434815054,
+      "upper": 0.07517888842222463
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_ar",
+      "right": "srf_ar_shuffled",
+      "policy": "lookahead",
+      "metric": "visits",
+      "clusters": 30,
+      "delta": -0.0006172839506172839,
+      "lower": -0.01339003353302293,
+      "upper": 0.012155465631788362
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_ar",
+      "right": "srf_ar_shuffled",
+      "policy": "lookahead",
+      "metric": "found_at_20m",
+      "clusters": 30,
+      "delta": 0.0049382716049382715,
+      "lower": -0.0010655975450598269,
+      "upper": 0.01094214075493637
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_ar",
+      "right": "srf_ar_shuffled",
+      "policy": "lookahead",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": -0.0037037037037037034,
+      "lower": -0.00864306488086356,
+      "upper": 0.0012356574734561526
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_ar",
+      "right": "srf_ar_shuffled",
+      "policy": "lookahead",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": -0.0018518518518518517,
+      "lower": -0.005638888888888889,
+      "upper": 0.0019351851851851854
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_ar",
+      "right": "srf_ar_shuffled",
+      "policy": null,
+      "metric": "joint_brier",
+      "clusters": 30,
+      "delta": -0.005019532192821285,
+      "lower": -0.009865729814271234,
+      "upper": -0.00017333457137133548
+    },
+    {
+      "scope": "all_episodes",
+      "left": "srf_ar",
+      "right": "srf_ar_shuffled",
+      "policy": null,
+      "metric": "joint_nll",
+      "clusters": 30,
+      "delta": -0.12514820694483889,
+      "lower": -0.20237911803924674,
+      "upper": -0.047917295850431044
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.022222222222222223,
+      "lower": -0.022064843685948392,
+      "upper": 0.06650928813039284
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.0,
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": -0.0018518518518518517,
+      "lower": -0.005638888888888889,
+      "upper": 0.0019351851851851854
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "lookahead",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": -0.012962962962962957,
+      "lower": -0.14000545839618925,
+      "upper": 0.11407953247026334
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "lookahead",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.0,
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "lookahead",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.0018518518518518517,
+      "lower": -0.006732226791422504,
+      "upper": 0.010435930495126207
+    },
+    {
+      "scope": "displaced_ge2",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.01867283950617284,
+      "lower": -0.1564362854830707,
+      "upper": 0.1937819644954164
+    },
+    {
+      "scope": "displaced_ge2",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": -0.004320987654320987,
+      "lower": -0.02891299914544835,
+      "upper": 0.020271023836806373
+    },
+    {
+      "scope": "displaced_ge2",
+      "left": "srf_flow",
+      "right": "srf_flow_shuffled",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": -0.0016666666666666668,
+      "lower": -0.012549556818292876,
+      "upper": 0.009216223484959542
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.06250000000000001,
+      "lower": -0.23433921288318305,
+      "upper": 0.35933921288318305
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.0037037037037037034,
+      "lower": -0.0015588260836273582,
+      "upper": 0.008966233491034765
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.0,
+      "lower": -0.012180389631907167,
+      "upper": 0.012180389631907167
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "lookahead",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.10185185185185186,
+      "lower": -0.07627636942052446,
+      "upper": 0.2799800731242282
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "lookahead",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.0018518518518518517,
+      "lower": -0.0019351851851851854,
+      "upper": 0.005638888888888889
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "lookahead",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.0,
+      "lower": -0.00943488923893879,
+      "upper": 0.00943488923893879
+    },
+    {
+      "scope": "displaced_ge2",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.0031668871252204783,
+      "lower": -0.4796278078322405,
+      "upper": 0.4859615820826814
+    },
+    {
+      "scope": "displaced_ge2",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": -0.011785714285714288,
+      "lower": -0.054031082756208826,
+      "upper": 0.03045965418478025
+    },
+    {
+      "scope": "displaced_ge2",
+      "left": "srf_flow",
+      "right": "longitudinal_chow_liu",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.024246031746031748,
+      "lower": -0.00977698142029752,
+      "upper": 0.05826904491236101
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.05601851851851853,
+      "lower": -0.07538357996665679,
+      "upper": 0.18742061700369383
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.0018518518518518517,
+      "lower": -0.0019351851851851854,
+      "upper": 0.005638888888888889
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.0018518518518518517,
+      "lower": -0.004782455032586383,
+      "upper": 0.008486158736290087
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "lookahead",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.06898148148148149,
+      "lower": -0.06518596184831373,
+      "upper": 0.20314892481127672
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "lookahead",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.0018518518518518517,
+      "lower": -0.0019351851851851854,
+      "upper": 0.005638888888888889
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "lookahead",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.0037037037037037034,
+      "lower": -0.0015588260836273582,
+      "upper": 0.008966233491034765
+    },
+    {
+      "scope": "displaced_ge2",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.14537367724867722,
+      "lower": -0.16517759094723927,
+      "upper": 0.4559249454445937
+    },
+    {
+      "scope": "displaced_ge2",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": -0.015828924162257493,
+      "lower": -0.04215898231567249,
+      "upper": 0.010501133991157506
+    },
+    {
+      "scope": "displaced_ge2",
+      "left": "srf_flow",
+      "right": "vanilla_flow",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": -0.0007539682539682536,
+      "lower": -0.015156560959779082,
+      "upper": 0.013648624451842575
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.09675925925925925,
+      "lower": -0.08451221199835128,
+      "upper": 0.2780307305168698
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.0,
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": -0.0018518518518518517,
+      "lower": -0.008486158736290087,
+      "upper": 0.004782455032586383
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "lookahead",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.07685185185185185,
+      "lower": -0.1012628343820018,
+      "upper": 0.2549665380857055
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "lookahead",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.0,
+      "lower": 0.0,
+      "upper": 0.0
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "lookahead",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.0,
+      "lower": -0.007703554805025317,
+      "upper": 0.007703554805025317
+    },
+    {
+      "scope": "displaced_ge2",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": -0.13487544091710754,
+      "lower": -0.41671782438277316,
+      "upper": 0.1469669425485581
+    },
+    {
+      "scope": "displaced_ge2",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.006437389770723103,
+      "lower": -0.012322302909397823,
+      "upper": 0.02519708245084403
+    },
+    {
+      "scope": "displaced_ge2",
+      "left": "srf_flow",
+      "right": "vanilla_ar",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.006278659611992945,
+      "lower": -0.01123757293182585,
+      "upper": 0.02379489215581174
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.05231481481481481,
+      "lower": -0.23738162243729322,
+      "upper": 0.34201125206692284
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.0018518518518518517,
+      "lower": -0.0019351851851851854,
+      "upper": 0.005638888888888889
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.0,
+      "lower": -0.012180389631907167,
+      "upper": 0.012180389631907167
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "lookahead",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": 0.08888888888888888,
+      "lower": -0.06930150353003789,
+      "upper": 0.24707928130781565
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "lookahead",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.0018518518518518517,
+      "lower": -0.0019351851851851854,
+      "upper": 0.005638888888888889
+    },
+    {
+      "scope": "mixed_only",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "lookahead",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.0,
+      "lower": -0.00943488923893879,
+      "upper": 0.00943488923893879
+    },
+    {
+      "scope": "displaced_ge2",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "rate_greedy",
+      "metric": "travel_meters",
+      "clusters": 30,
+      "delta": -1.1717592592592594,
+      "lower": -2.1702220416927496,
+      "upper": -0.17329647682576943
+    },
+    {
+      "scope": "displaced_ge2",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "rate_greedy",
+      "metric": "found_at_25m",
+      "clusters": 30,
+      "delta": 0.03265873015873015,
+      "lower": -0.037261863402496084,
+      "upper": 0.10257932371995639
+    },
+    {
+      "scope": "displaced_ge2",
+      "left": "srf_flow",
+      "right": "longitudinal_hmm",
+      "policy": "rate_greedy",
+      "metric": "found_at_30m",
+      "clusters": 30,
+      "delta": 0.000634920634920635,
+      "lower": -0.016664138326282187,
+      "upper": 0.017933979596123455
+    }
+  ]
+}

@@ -13,13 +13,13 @@
 | 内部代码键名 (`method`) | 推荐海报 / 论文正式展示名 | 真实角色分类 | 在海报 / 论文中放置的位置 |
 |---|---|---|---|
 | **`v4_flow`** | **`Selective Routine Flow (SRF, Ours)`** | **本文主方法（公开 Reset 协议）** | **主表领衔主行、主架构图** |
-| **`clean_flow`** | **`SRF-Blind (Ours)`** | **本文极简主方法（隐藏 Reset / 未知切换率）** | **盲变点推断主表领衔主行** |
-| `v4_ar` / `clean_ar` | `SRF w/ AR Variant`（共享模块 AR 变体） | **本文共享架构对照变体** | **消融表（2×2 生成方式通用性对照）或主表紧邻副行** |
-| `v4_flow_shuffled` / `clean_flow_shuffled` | `SRF-Shuffled`（同张量边际乘积对照） | **核心受控消融（单物体边际 100% 相同，仅消除跨物体相关性）** | **海报核心对比柱状图 / 搜索预算曲线图** |
-| **`flow`** / **`vanilla_blind_flow`** | **`Vanilla Flow`**（原始无门控 Flow 基线） | **联合生成基线（开题起点）** | **主表 Baselines 区 + 2×2 消融表** |
-| **`ar`** / **`vanilla_blind_ar`** | **`Vanilla AR`**（原始无门控 AR 基线） | **联合生成基线** | **主表 Baselines 区 + 2×2 消融表** |
-| **`chow_liu_forest`** / **`blind_chow_liu`** | **`Online Chow-Liu Forest`** | **最强经典概率图模型基线（验证集调优）** | **主表 Baselines 区 + 隐藏边检测对比** |
-| **`bayesian`** / **`blind_bayesian`** | **`Single-Object Bayesian`** | **单物体精确贝叶斯滤波基线** | **主表 Baselines 区 + 变点恢复对比** |
+| **`clean_flow`** / **`srf_flow`** | **`SRF-Blind / SRF (Ours)`** | **本文无重置极简主方法 & 外部 `HOMER+` 闭环主方法** | **盲变点推断主表与 `HOMER+` 外部验证表领衔主行** |
+| `v4_ar` / `clean_ar` / `srf_ar` | `SRF w/ AR Variant`（共享模块 AR 变体） | **本文共享架构对照变体** | **消融表（2×2 生成方式通用性对照）或主表紧邻副行** |
+| `v4_flow_shuffled` / `clean_flow_shuffled` / `srf_flow_shuffled` | `SRF-Shuffled`（同张量边际乘积对照） | **核心受控消融（单物体边际 100% 相同，仅消除跨物体相关性）** | **海报核心对比柱状图 / 搜索预算曲线图** |
+| **`flow`** / **`vanilla_blind_flow`** / **`vanilla_flow`** | **`Vanilla Flow`**（原始无门控 Flow 基线） | **联合生成基线（开题起点）** | **主表 Baselines 区 + 2×2 消融表** |
+| **`ar`** / **`vanilla_blind_ar`** / **`vanilla_ar`** | **`Vanilla AR`**（原始无门控 AR 基线） | **联合生成基线** | **主表 Baselines 区 + 2×2 消融表** |
+| **`chow_liu_forest`** / **`blind_chow_liu`** / **`longitudinal_chow_liu`** | **`Online / Longitudinal Chow-Liu Forest`** | **最强经典概率图模型基线（验证集调优）** | **主表 Baselines 区 + 隐藏边检测对比** |
+| **`bayesian`** / **`blind_bayesian`** / **`longitudinal_hmm`** | **`Single-Object Bayesian / HMM`** | **单物体精确贝叶斯 / 马尔可夫滤波基线** | **主表 Baselines 区 + 变点恢复对比** |
 | **`nep_gcn`** | **`SGM (NEP-GCN)`**（ICML 2023 官方模型） | **领域起点场景图记忆基线** | **主表 Baselines 区** |
 | `routine_oracle` | `Privileged Routine Oracle`（非公开上界） | 上帝视角已知真实耦合与映射参考上界 | 若列出须用虚线/灰色分隔并标明 *Privileged Upper Bound* |
 
@@ -35,6 +35,7 @@
    - **学得准且抗干扰**：在 192 个未见测试家庭上全面超越 `SGM NEP-GCN`、`Single-Object Bayesian`、`Vanilla Flow/AR` 与调优后的 `Online Chow-Liu Forest`；混合家庭内部隐藏耦合边恢复达 **`0.7717 AUROC / 0.7397 AUPRC`**；三项零重训 OOD 分布偏移压测全部排名第一。
    - **同边际下显著加速预算搜索**：严格同一批 1,024 抽预测张量下，保留跨物体配对相比逐列打乱（`SRF-Shuffled`）平均少查 **`1.69` 次**，**10 次检查内找齐率 `FA@10` 提升 `+15.45` 个百分点**（`57.87%` vs `42.88%`；`mixed_ordinary` `FA@12` 从 `86.6%` 升至 `92.0%`）。
    - **无重置提示下实现“一查扑空、全组变点切换”**：彻底移除 `reset` 提示与已知 `r=0.20` 后，极简模型 `SRF-Blind` 自主学出真实边缘切换率（`0.283–0.288` vs 理论 `0.280`）；在未通知发生重置时，首次检查老位置扑空的瞬间即可触发其余耦合物体大幅信念更新（TV 偏移 `0.424`），使 `FA@10` 从单物体贝叶斯的 **`0.68%`** 与 Chow-Liu 的 **`6.58%`** 跃升至 **`44.09%`**。
+   - **第三方真实人类日程基准 `HOMER+`（CoRL 2023）跨基准闭环验证**：在完全独立于自建生成器的外部 VirtualHome 纵向日常数据集上（3 户 × 10 官方留出测试日、共享容器同时揭示多物、米级平面图移动成本），`SRF` 显著击败 `SRF-Shuffled`（`Joint NLL -0.1372`，`Hit@4 +2.53 pp`）、`Vanilla Flow`（`NLL -0.0984`）、`Longitudinal Chow-Liu`（`Brier -0.0677`）与 `Longitudinal HMM`（`Brier -0.0999`，活跃日程行走距离缩短 `-1.09 ~ -1.17 m`，`FA@20m` 提升 `+3.27 pp`），并在零边标签下以 `0.690–0.722 AUROC` 恢复跨日真实耦合边。
 
 ---
 
@@ -73,6 +74,8 @@
 | **图 5：随时间步演化的隐藏边识别 (`t=10 -> 30 -> 60`)** | [`results/2026-12-03_benchmark2_v4_upgrades/upgrade1_edge_audit.json`](../results/2026-12-03_benchmark2_v4_upgrades/upgrade1_edge_audit.json) | 含 `chow_liu_MI`、V2、V3b、V3d、V4 在 `all` 与 `mixed` 户内及按步数拆分的 AUROC/AUPRC 和配对 CI |
 | **图 6：三项冻结权重 OOD 压测 (`r=0.05, r=0.40, p=0.80`)** | [`results/2026-12-03_benchmark2_v4_upgrades/ood_slow_r005_summary.json`](../results/2026-12-03_benchmark2_v4_upgrades/ood_slow_r005_summary.json)<br>[`ood_fast_r040_summary.json`](../results/2026-12-03_benchmark2_v4_upgrades/ood_fast_r040_summary.json)<br>[`ood_noisy_couple_080_summary.json`](../results/2026-12-03_benchmark2_v4_upgrades/ood_noisy_couple_080_summary.json) | 每份 JSON 含 `v4_flow, v4_ar, v3d_flow, gated_pair_flow, chow_liu_forest, bayesian` 在失配环境下的完整分格与总体指标及边检测分数 |
 | **图 7：机制隔离消融（含 192 户配对 95% 误差棒）** | [`results/2026-12-03_benchmark2_v4_upgrades/upgrade2b_ablations_summary.json`](../results/2026-12-03_benchmark2_v4_upgrades/upgrade2b_ablations_summary.json) | 含 `v4`、`post_gate`、`no_bp`、`no_gate`（Flow 与 AR 双线）均值及全部配对 95% CI |
+| **图 8：外部 `HOMER+` 闭环共享容器移动距离预算曲线与配对 CI** | [`results/2026-12-04_upgrade3_homer_closed_loop/upgrade3_homer_docked_summary.json`](../results/2026-12-04_upgrade3_homer_closed_loop/upgrade3_homer_docked_summary.json)<br>[`upgrade3_homer_scheduled_patrol_summary.json`](../results/2026-12-04_upgrade3_homer_closed_loop/upgrade3_homer_scheduled_patrol_summary.json) | 含 `overall_search, displaced_ge2_search, by_family_search, by_household_search`（`FA@15m..35m`, `travel_meters`, `visits`）、`forecasting`（含 `\|g*R\|` 边识别）与 `paired_day_cis`（30 测试日 95% CI） |
+| **图 9：外部 `HOMER+` 留出测试日逐步闭环导航定性轨迹图** | [`results/2026-12-04_upgrade3_homer_closed_loop/upgrade3_case_study_episode.json`](../results/2026-12-04_upgrade3_homer_closed_loop/upgrade3_case_study_episode.json) | 含单回合初始边际、每步从哪走到哪（米数）、当场发现/排除物品及未触碰物品的后验分布跳变（`SRF` vs `SRF-Shuffled`） |
 | **附录表：Benchmark 1 对比全部 12 个 SGM 官方基线** | [`results/2026-12-01_benchmark1_gated_pair/test_summary.json`](../results/2026-12-01_benchmark1_gated_pair/test_summary.json)<br>[`results/2026-12-02_extended_metrics/benchmark1_test_extended.json`](../results/2026-12-02_extended_metrics/benchmark1_test_extended.json) | 96 户测试集（$Q=4, K=2$）对比 `NEP-HEAT/GCN/MLP, HMS, Myopic, Frequentist, Bayesian, Priors` 等及 4–7 次预算曲线 |
 
 ---
@@ -87,5 +90,6 @@
    - 正确表述：**本文以 `Selective Routine Flow` 作为主实现（在无门控盲基线上搜索优于原始 AR，且自然匹配无序目标集合），并通过随机顺序 AR 变体验证了选择性规律建模的跨解码器通用性**。
 3. **准确表述边识别与搜索成本边界**：
    - 盲设定下 `0.7717 AUROC / 0.7397 AUPRC` 来自**门控后的有效关系势幅度 $|g\cdot R|$**（原始门值 $g_{ij}$ 为 `0.5707`，公开协议下 V4 $g_{ij}$ 为 `0.6888` / `0.6967`），图注请写 *Effective gated pairwise potential magnitude $|g\cdot R|$*。
-   - 一步期望检查前瞻（`active`）将 `mixed_redraw` 首检探测耦合物体的比例从 `69.6%` 提高到 **`88.4%–89.4%`**，但在当前“每次检查等成本（cost=1）”设定下总检查次数与贪心策略持平；物理跨房间行走距离的节省留待后续闭环移动成本实验（Upgrade 3）验证。
+   - 一步期望检查前瞻（`active`）将 `mixed_redraw` 首检探测耦合物体的比例从 `69.6%` 提高到 **`88.4%–89.4%`**，但在等成本（cost=1）设定下总检查次数与贪心策略持平；在外部 `HOMER+` 平面图距离设定下（Upgrade 3），一步空间前瞻（`lookahead`）在全部模型上均稳定短于 `rate_greedy`（如 `SRF` 全集 `23.56 m → 23.42 m`），且平面图距离须规范表述为 *modeled VirtualHome room-and-adjacency floorplan travel distance*。
+   - 在 `HOMER+` 上同时坦诚呈现日常高收纳率与共享枢纽容器的客观边界：全集无筛选日间平均下，`SRF` 相比纵向 `HMM` 显著节省距离（`lookahead -0.33 m [-0.49, -0.17]`，活跃切片 `-1.09 ~ -1.17 m`），而与同边际 `SRF-Shuffled` 的纯耦合距离差主要体现在活跃跨房间日程（`lookahead` 活跃切片 `20.61 m` vs `20.82 m`，典型回合节省 `3.5–10.5 m`）；当高频巡检使单物体 Top-1 饱和至 `96.7%` 时，`SRF` 门控自动收敛关闭、保持零负迁移。
    - 在真独立家庭（`independent_ordinary`）上，联合模型相对自身打乱边际仍有约 `+0.19 ~ +0.32` 次检查的微小代价（因门控接近零但非严格恒等于零），坦诚报告这一客观边界会大幅提升论文可信度。

@@ -21,3 +21,4 @@ __pycache__/
 
 # Slurm runtime logs; reports belong under results/.
 /logs/
+/outputs/
