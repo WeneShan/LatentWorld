@@ -1,0 +1,4775 @@
+{
+  "simulator": "VirtualHome v1.0.0 (SynVid.exe)",
+  "scene_id": 1,
+  "scene_name": "TestScene2 + CustomScene2 static furniture",
+  "expand_ok": false,
+  "expand_message": {
+    "unplaced": [
+      "stove"
+    ]
+  },
+  "num_nodes": 210,
+  "num_nodes_with_bbox": 209,
+  "rooms": [
+    {
+      "id": 1,
+      "class_name": "bathroom",
+      "category": "Rooms",
+      "room": "bathroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -2.53400326,
+          1.24232924,
+          8.51808
+        ],
+        "size": [
+          5.00001144,
+          2.51735854,
+          5.4638443
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "class_name": "diningroom",
+      "category": "Rooms",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.25,
+          1.24751139,
+          2.495554
+        ],
+        "size": [
+          8.42911148,
+          2.505023,
+          7.54431438
+        ]
+      }
+    },
+    {
+      "id": 162,
+      "class_name": "bedroom",
+      "category": "Rooms",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          1.24806762,
+          1.24999344,
+          2.49999642
+        ],
+        "size": [
+          7.61774445,
+          2.50002646,
+          7.500011
+        ]
+      }
+    },
+    {
+      "id": 241,
+      "class_name": "homeoffice",
+      "category": "Rooms",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -13.7480679,
+          1.25000167,
+          4.95259953
+        ],
+        "size": [
+          7.61774445,
+          2.500043,
+          7.550806
+        ]
+      }
+    }
+  ],
+  "key_furniture_and_appliances_count": 51,
+  "nodes_by_id": {
+    "1": {
+      "id": 1,
+      "class_name": "bathroom",
+      "category": "Rooms",
+      "room": "bathroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -2.53400326,
+          1.24232924,
+          8.51808
+        ],
+        "size": [
+          5.00001144,
+          2.51735854,
+          5.4638443
+        ]
+      }
+    },
+    "2": {
+      "id": 2,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "bathroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.78399968,
+          1.2500093,
+          7.49998569
+        ],
+        "size": [
+          2.50000072,
+          2.50002766,
+          2.5000453
+        ]
+      }
+    },
+    "3": {
+      "id": 3,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "bathroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.783998,
+          1.25,
+          10.0
+        ],
+        "size": [
+          2.50000381,
+          2.500009,
+          2.50000429
+        ]
+      }
+    },
+    "4": {
+      "id": 4,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "bathroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.28399992,
+          1.25,
+          9.999997
+        ],
+        "size": [
+          2.500005,
+          2.500009,
+          2.50000453
+        ]
+      }
+    },
+    "5": {
+      "id": 5,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "bathroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.28400207,
+          1.25,
+          7.5
+        ],
+        "size": [
+          2.50000381,
+          2.500009,
+          2.50000429
+        ]
+      }
+    },
+    "6": {
+      "id": 6,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "bathroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.784009,
+          2.50000024,
+          10.0
+        ],
+        "size": [
+          2.50000024,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "7": {
+      "id": 7,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "bathroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.784009,
+          2.50000024,
+          7.5
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "8": {
+      "id": 8,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "bathroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.28400934,
+          2.50000024,
+          7.5
+        ],
+        "size": [
+          2.50000024,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "9": {
+      "id": 9,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "bathroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.284009,
+          2.50000024,
+          10.0
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "10": {
+      "id": 10,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "bathroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.784,
+          0.0,
+          10.0
+        ],
+        "size": [
+          2.50000024,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "11": {
+      "id": 11,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "bathroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.784,
+          0.0,
+          10.0
+        ],
+        "size": [
+          2.50000024,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "12": {
+      "id": 12,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "bathroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.784,
+          0.0,
+          7.5
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "13": {
+      "id": 13,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "bathroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.28400028,
+          0.0,
+          7.5
+        ],
+        "size": [
+          2.50000024,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "14": {
+      "id": 14,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "bathroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.28399992,
+          0.0,
+          10.0
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "15": {
+      "id": 15,
+      "class_name": "toilet",
+      "category": "Furniture",
+      "room": "bathroom",
+      "properties": [
+        "SITTABLE",
+        "CAN_OPEN",
+        "CONTAINERS"
+      ],
+      "states": [
+        "OFF",
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          -2.29900026,
+          0.214000016,
+          6.804
+        ],
+        "size": [
+          0.654499948,
+          0.460700065,
+          0.6783
+        ]
+      }
+    },
+    "16": {
+      "id": 16,
+      "class_name": "shower",
+      "category": "Furniture",
+      "room": "bathroom",
+      "properties": [
+        "HAS_SWITCH"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -2.39998865,
+          1.25,
+          7.07251072
+        ],
+        "size": [
+          1.56272185,
+          2.50001717,
+          1.56474018
+        ]
+      }
+    },
+    "17": {
+      "id": 17,
+      "class_name": "bathroomcabinet",
+      "category": "Furniture",
+      "room": "bathroom",
+      "properties": [
+        "SURFACES",
+        "CAN_OPEN",
+        "CONTAINERS"
+      ],
+      "states": [
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          -2.5340066,
+          1.856972,
+          10.936079
+        ],
+        "size": [
+          2.85160756,
+          0.757355332,
+          0.135947749
+        ]
+      }
+    },
+    "18": {
+      "id": 18,
+      "class_name": "bathroomcounter",
+      "category": "Furniture",
+      "room": "bathroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          -2.534,
+          0.77,
+          10.877
+        ],
+        "size": [
+          2.86199975,
+          0.39,
+          0.6520002
+        ]
+      }
+    },
+    "19": {
+      "id": 19,
+      "class_name": "sink",
+      "category": "Furniture",
+      "room": "bathroom",
+      "properties": [
+        "RECIPIENT",
+        "CONTAINERS"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -2.52200031,
+          0.907,
+          10.886
+        ],
+        "size": [
+          0.6471376,
+          2.220446e-18,
+          0.377199918
+        ]
+      }
+    },
+    "20": {
+      "id": 20,
+      "class_name": "faucet",
+      "category": "Furniture",
+      "room": "bathroom",
+      "properties": [
+        "HAS_SWITCH"
+      ],
+      "states": [
+        "OFF"
+      ],
+      "bounding_box": {
+        "center": [
+          -2.50399971,
+          1.01,
+          11.132
+        ],
+        "size": [
+          0.0999999046,
+          0.0999999642,
+          0.100000381
+        ]
+      }
+    },
+    "21": {
+      "id": 21,
+      "class_name": "shower",
+      "category": "Furniture",
+      "room": "bathroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -0.859988749,
+          1.25068724,
+          7.07251024
+        ],
+        "size": [
+          1.56272185,
+          2.50064278,
+          1.56474018
+        ]
+      }
+    },
+    "22": {
+      "id": 22,
+      "class_name": "curtain",
+      "category": "Furniture",
+      "room": "bathroom",
+      "properties": [
+        "CAN_OPEN",
+        "COVER_OBJECT",
+        "MOVABLE"
+      ],
+      "states": [
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          -1.366071,
+          1.24817312,
+          7.79999971
+        ],
+        "size": [
+          0.3018598,
+          2.29940414,
+          0.0515094735
+        ]
+      }
+    },
+    "32": {
+      "id": 32,
+      "class_name": "mat",
+      "category": "Decor",
+      "room": "bathroom",
+      "properties": [
+        "SURFACES",
+        "GRABBABLE",
+        "SITTABLE",
+        "LIEABLE",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -2.534,
+          0.01799316,
+          9.31699848
+        ],
+        "size": [
+          2.50844574,
+          0.0159931481,
+          1.92530632
+        ]
+      }
+    },
+    "33": {
+      "id": 33,
+      "class_name": "drawing",
+      "category": "Decor",
+      "room": "bathroom",
+      "properties": [
+        "GRABBABLE",
+        "CUTTABLE",
+        "LOOKABLE",
+        "HAS_PAPER",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -0.09620627,
+          1.46600008,
+          9.485001
+        ],
+        "size": [
+          0.0264131874,
+          0.7958102,
+          0.6049919
+        ]
+      }
+    },
+    "34": {
+      "id": 34,
+      "class_name": "walllamp",
+      "category": "Lamps",
+      "room": "bathroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -4.42000437,
+          1.443,
+          11.1143188
+        ],
+        "size": [
+          0.219838738,
+          0.8624453,
+          0.171362981
+        ]
+      }
+    },
+    "35": {
+      "id": 35,
+      "class_name": "ceilinglamp",
+      "category": "Lamps",
+      "room": "bathroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -2.53400922,
+          2.42566824,
+          8.75
+        ],
+        "size": [
+          0.902002752,
+          0.148666143,
+          0.902002752
+        ]
+      }
+    },
+    "36": {
+      "id": 36,
+      "class_name": "walllamp",
+      "category": "Lamps",
+      "room": "bathroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -0.5990046,
+          1.443,
+          11.1143179
+        ],
+        "size": [
+          0.219838738,
+          0.8624453,
+          0.171362981
+        ]
+      }
+    },
+    "37": {
+      "id": 37,
+      "class_name": "doorjamb",
+      "category": "Doors",
+      "room": "bathroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.75899649,
+          1.029126,
+          6.250357
+        ],
+        "size": [
+          0.928397357,
+          2.058256,
+          0.122323133
+        ]
+      }
+    },
+    "38": {
+      "id": 38,
+      "class_name": "door",
+      "category": "Doors",
+      "room": "bathroom",
+      "properties": [
+        "CAN_OPEN"
+      ],
+      "states": [
+        "OPEN"
+      ],
+      "bounding_box": {
+        "center": [
+          -3.75899649,
+          0.5,
+          6.250357
+        ],
+        "size": [
+          0.9283972,
+          1.0,
+          0.9283972
+        ]
+      }
+    },
+    "39": {
+      "id": 39,
+      "class_name": "light",
+      "category": "Electronics",
+      "room": "bathroom",
+      "properties": [
+        "HAS_SWITCH",
+        "HAS_PLUG"
+      ],
+      "states": [
+        "OFF"
+      ],
+      "bounding_box": {
+        "center": [
+          -4.349,
+          1.255,
+          6.302552
+        ],
+        "size": [
+          0.068677865,
+          0.0936371461,
+          0.00510568
+        ]
+      }
+    },
+    "41": {
+      "id": 41,
+      "class_name": "diningroom",
+      "category": "Rooms",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.25,
+          1.24751139,
+          2.495554
+        ],
+        "size": [
+          8.42911148,
+          2.505023,
+          7.54431438
+        ]
+      }
+    },
+    "42": {
+      "id": 42,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.75,
+          0.0,
+          5.0
+        ],
+        "size": [
+          2.50000024,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "43": {
+      "id": 43,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.75,
+          0.0,
+          5.0
+        ],
+        "size": [
+          2.50000024,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "44": {
+      "id": 44,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.74999952,
+          0.0,
+          2.50000048
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.50000024
+        ]
+      }
+    },
+    "45": {
+      "id": 45,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.74999952,
+          0.0,
+          5.364418e-07
+        ],
+        "size": [
+          2.50000024,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "46": {
+      "id": 46,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.249999,
+          0.0,
+          5.96046448e-08
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "47": {
+      "id": 47,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.249999,
+          0.0,
+          2.5
+        ],
+        "size": [
+          2.50000048,
+          9.049975e-06,
+          2.50000024
+        ]
+      }
+    },
+    "48": {
+      "id": 48,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.25,
+          0.0,
+          4.99999952
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "49": {
+      "id": 49,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -8.75,
+          0.0,
+          4.99999952
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "50": {
+      "id": 50,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -8.749999,
+          0.0,
+          2.49999952
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.50000024
+        ]
+      }
+    },
+    "51": {
+      "id": 51,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -8.749999,
+          0.0,
+          5.96046448e-08
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "52": {
+      "id": 52,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.749991,
+          2.50000024,
+          5.0
+        ],
+        "size": [
+          2.50000024,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "53": {
+      "id": 53,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.74999046,
+          2.50000024,
+          2.50000048
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.50000024
+        ]
+      }
+    },
+    "54": {
+      "id": 54,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.74999046,
+          2.50000024,
+          5.364418e-07
+        ],
+        "size": [
+          2.50000024,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "55": {
+      "id": 55,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.24998951,
+          2.50000024,
+          5.96046448e-08
+        ],
+        "size": [
+          2.50000048,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "56": {
+      "id": 56,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.24999046,
+          2.50000024,
+          2.5
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.50000024
+        ]
+      }
+    },
+    "57": {
+      "id": 57,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.24999046,
+          2.50000024,
+          4.99999952
+        ],
+        "size": [
+          2.50000048,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "58": {
+      "id": 58,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -8.74999,
+          2.50000024,
+          4.99999952
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "59": {
+      "id": 59,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -8.74998951,
+          2.50000024,
+          2.49999952
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.50000024
+        ]
+      }
+    },
+    "60": {
+      "id": 60,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -8.74998951,
+          2.50000024,
+          5.96046448e-08
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "61": {
+      "id": 61,
+      "class_name": "door",
+      "category": "Doors",
+      "room": "diningroom",
+      "properties": [
+        "CAN_OPEN"
+      ],
+      "states": [
+        "OPEN"
+      ],
+      "bounding_box": {
+        "center": [
+          -2.499643,
+          0.5,
+          2.49999619
+        ],
+        "size": [
+          0.9283972,
+          1.0,
+          0.9283972
+        ]
+      }
+    },
+    "62": {
+      "id": 62,
+      "class_name": "door",
+      "category": "Doors",
+      "room": "diningroom",
+      "properties": [
+        "CAN_OPEN"
+      ],
+      "states": [
+        "OPEN"
+      ],
+      "bounding_box": {
+        "center": [
+          -10.0003567,
+          0.5,
+          4.97800446
+        ],
+        "size": [
+          0.9283972,
+          1.0,
+          0.9283972
+        ]
+      }
+    },
+    "63": {
+      "id": 63,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.250005,
+          1.24999988,
+          6.22299957
+        ],
+        "size": [
+          2.5000093,
+          2.50000882,
+          0.0600010045
+        ]
+      }
+    },
+    "64": {
+      "id": 64,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.24999428,
+          1.24999988,
+          -1.217
+        ],
+        "size": [
+          2.5000093,
+          2.50000882,
+          0.0600010045
+        ]
+      }
+    },
+    "65": {
+      "id": 65,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -9.969999,
+          1.24999988,
+          2.50299478
+        ],
+        "size": [
+          0.0600023419,
+          2.50000882,
+          2.5000093
+        ]
+      }
+    },
+    "66": {
+      "id": 66,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -2.529998,
+          1.24999571,
+          2.503005
+        ],
+        "size": [
+          0.0600041673,
+          2.50000954,
+          2.500009
+        ]
+      }
+    },
+    "67": {
+      "id": 67,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.750001,
+          1.25,
+          0.00300014019
+        ],
+        "size": [
+          2.50000381,
+          2.500009,
+          2.50000429
+        ]
+      }
+    },
+    "68": {
+      "id": 68,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -8.749998,
+          1.25,
+          0.00300115347
+        ],
+        "size": [
+          2.50000429,
+          2.500009,
+          2.50000381
+        ]
+      }
+    },
+    "69": {
+      "id": 69,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -8.750014,
+          1.2500093,
+          5.002999
+        ],
+        "size": [
+          2.50004554,
+          2.50002766,
+          2.500001
+        ]
+      }
+    },
+    "70": {
+      "id": 70,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -3.750001,
+          1.2500093,
+          5.003014
+        ],
+        "size": [
+          2.50000143,
+          2.50002766,
+          2.500046
+        ]
+      }
+    },
+    "72": {
+      "id": 72,
+      "class_name": "powersocket",
+      "category": "Electronics",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -2.55903172,
+          0.139,
+          3.05400014
+        ],
+        "size": [
+          0.0160641018,
+          0.154280722,
+          0.0908234343
+        ]
+      }
+    },
+    "73": {
+      "id": 73,
+      "class_name": "light",
+      "category": "Electronics",
+      "room": "diningroom",
+      "properties": [
+        "HAS_SWITCH",
+        "HAS_PLUG"
+      ],
+      "states": [
+        "ON"
+      ],
+      "bounding_box": {
+        "center": [
+          -2.55255175,
+          1.128,
+          1.93800068
+        ],
+        "size": [
+          0.00510568824,
+          0.0936371461,
+          0.06867787
+        ]
+      }
+    },
+    "76": {
+      "id": 76,
+      "class_name": "knifeblock",
+      "category": "Props",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -5.28732443,
+          1.40496814,
+          -1.19340408
+        ],
+        "size": [
+          0.556595862,
+          0.0448102057,
+          0.0131905591
+        ]
+      }
+    },
+    "78": {
+      "id": 78,
+      "class_name": "pot",
+      "category": "Props",
+      "room": "diningroom",
+      "properties": [
+        "GRABBABLE",
+        "RECIPIENT",
+        "CAN_OPEN",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.13174772,
+          1.14532423,
+          -0.453555137
+        ],
+        "size": [
+          0.441971123,
+          0.09484844,
+          0.414359033
+        ]
+      }
+    },
+    "99": {
+      "id": 99,
+      "class_name": "trashcan",
+      "category": "Props",
+      "room": "diningroom",
+      "properties": [
+        "CAN_OPEN",
+        "CONTAINERS",
+        "MOVABLE"
+      ],
+      "states": [
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          -9.823833,
+          0.269999981,
+          0.357080281
+        ],
+        "size": [
+          0.267670363,
+          0.539999962,
+          0.4741589
+        ]
+      }
+    },
+    "102": {
+      "id": 102,
+      "class_name": "mat",
+      "category": "Decor",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES",
+        "GRABBABLE",
+        "SITTABLE",
+        "LIEABLE",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.249999,
+          0.016602857,
+          2.75400114
+        ],
+        "size": [
+          3.641255,
+          0.023215631,
+          2.79477024
+        ]
+      }
+    },
+    "110": {
+      "id": 110,
+      "class_name": "drawing",
+      "category": "Decor",
+      "room": "diningroom",
+      "properties": [
+        "GRABBABLE",
+        "CUTTABLE",
+        "LOOKABLE",
+        "HAS_PAPER",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -2.62701321,
+          1.55105054,
+          4.6459446
+        ],
+        "size": [
+          0.141326427,
+          0.430526733,
+          0.341032982
+        ]
+      }
+    },
+    "111": {
+      "id": 111,
+      "class_name": "drawing",
+      "category": "Decor",
+      "room": "diningroom",
+      "properties": [
+        "GRABBABLE",
+        "CUTTABLE",
+        "LOOKABLE",
+        "HAS_PAPER",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.33005047,
+          1.43955183,
+          6.16951227
+        ],
+        "size": [
+          1.28791618,
+          1.10530043,
+          0.04825592
+        ]
+      }
+    },
+    "113": {
+      "id": 113,
+      "class_name": "bench",
+      "category": "Furniture",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES",
+        "SITTABLE",
+        "LIEABLE",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.249999,
+          0.328,
+          1.89799976
+        ],
+        "size": [
+          1.5776,
+          0.508300066,
+          0.350199819
+        ]
+      }
+    },
+    "114": {
+      "id": 114,
+      "class_name": "table",
+      "category": "Furniture",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.249999,
+          0.504,
+          2.752
+        ],
+        "size": [
+          2.0,
+          0.950000048,
+          1.09199977
+        ]
+      }
+    },
+    "115": {
+      "id": 115,
+      "class_name": "bench",
+      "category": "Furniture",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES",
+        "SITTABLE",
+        "LIEABLE",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.24999952,
+          0.328,
+          3.562
+        ],
+        "size": [
+          1.5776,
+          0.508300066,
+          0.350199819
+        ]
+      }
+    },
+    "116": {
+      "id": 116,
+      "class_name": "tvstand",
+      "category": "Furniture",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.252,
+          0.246,
+          5.759
+        ],
+        "size": [
+          2.15999985,
+          0.492,
+          0.759999752
+        ]
+      }
+    },
+    "117": {
+      "id": 117,
+      "class_name": "cupboard",
+      "category": "Furniture",
+      "room": "diningroom",
+      "properties": [
+        "CAN_OPEN",
+        "CONTAINERS"
+      ],
+      "states": [
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          -4.407992,
+          2.05000257,
+          -1.00238931
+        ],
+        "size": [
+          3.00000262,
+          0.70001173,
+          0.3816766
+        ]
+      }
+    },
+    "118": {
+      "id": 118,
+      "class_name": "cupboard",
+      "category": "Furniture",
+      "room": "diningroom",
+      "properties": [
+        "CAN_OPEN",
+        "CONTAINERS"
+      ],
+      "states": [
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          -8.439991,
+          2.05000257,
+          -1.00238979
+        ],
+        "size": [
+          3.00000262,
+          0.70001173,
+          0.3816766
+        ]
+      }
+    },
+    "119": {
+      "id": 119,
+      "class_name": "kitchencounter",
+      "category": "Furniture",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -4.407999,
+          0.52,
+          -0.804999352
+        ],
+        "size": [
+          3.014,
+          1.05,
+          0.7699995
+        ]
+      }
+    },
+    "120": {
+      "id": 120,
+      "class_name": "sink",
+      "category": "Furniture",
+      "room": "diningroom",
+      "properties": [
+        "RECIPIENT",
+        "CONTAINERS"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -4.407999,
+          0.838,
+          -0.7409973
+        ],
+        "size": [
+          0.672391832,
+          2.220446e-18,
+          0.3771796
+        ]
+      }
+    },
+    "121": {
+      "id": 121,
+      "class_name": "faucet",
+      "category": "Furniture",
+      "room": "diningroom",
+      "properties": [
+        "HAS_SWITCH"
+      ],
+      "states": [
+        "OFF"
+      ],
+      "bounding_box": {
+        "center": [
+          -4.437999,
+          1.1,
+          -1.08400011
+        ],
+        "size": [
+          0.100000381,
+          0.0999999046,
+          0.0999999046
+        ]
+      }
+    },
+    "122": {
+      "id": 122,
+      "class_name": "kitchencounter",
+      "category": "Furniture",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -8.439999,
+          0.52,
+          -0.8069997
+        ],
+        "size": [
+          3.014,
+          1.05,
+          0.7699995
+        ]
+      }
+    },
+    "123": {
+      "id": 123,
+      "class_name": "kitchencounter",
+      "category": "Furniture",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -2.72499919,
+          0.535,
+          -0.800999165
+        ],
+        "size": [
+          0.3160001,
+          1.07,
+          0.7699999
+        ]
+      }
+    },
+    "124": {
+      "id": 124,
+      "class_name": "bookshelf",
+      "category": "Furniture",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES",
+        "CAN_OPEN",
+        "CONTAINERS"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -2.66799974,
+          0.671095848,
+          4.64100027
+        ],
+        "size": [
+          0.193240628,
+          1.33819175,
+          1.27659607
+        ]
+      }
+    },
+    "125": {
+      "id": 125,
+      "class_name": "stovefan",
+      "category": "Appliances",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.4219923,
+          2.0959053,
+          -0.8871434
+        ],
+        "size": [
+          0.9244467,
+          0.450402617,
+          0.621286452
+        ]
+      }
+    },
+    "126": {
+      "id": 126,
+      "class_name": "freezer",
+      "category": "Appliances",
+      "room": "diningroom",
+      "properties": [
+        "CAN_OPEN",
+        "HAS_SWITCH",
+        "CONTAINERS",
+        "HAS_PLUG"
+      ],
+      "states": [
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          -2.96199965,
+          1.06300008,
+          1.32200241
+        ],
+        "size": [
+          0.7119998,
+          2.12600017,
+          0.8900002
+        ]
+      }
+    },
+    "127": {
+      "id": 127,
+      "class_name": "oven",
+      "category": "Appliances",
+      "room": "diningroom",
+      "properties": [
+        "CAN_OPEN",
+        "HAS_SWITCH",
+        "CONTAINERS",
+        "HAS_PLUG"
+      ],
+      "states": [
+        "OFF",
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          -6.421999,
+          0.534999967,
+          -0.763997555
+        ],
+        "size": [
+          1.002,
+          1.08,
+          0.8319998
+        ]
+      }
+    },
+    "128": {
+      "id": 128,
+      "class_name": "tray",
+      "category": "Appliances",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES",
+        "GRABBABLE",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.422001,
+          0.550777853,
+          -0.7269988
+        ],
+        "size": [
+          0.933822632,
+          0.02155888,
+          0.6174073
+        ]
+      }
+    },
+    "129": {
+      "id": 129,
+      "class_name": "dishwasher",
+      "category": "Appliances",
+      "room": "diningroom",
+      "properties": [
+        "CAN_OPEN",
+        "HAS_SWITCH",
+        "CONTAINERS"
+      ],
+      "states": [
+        "CLOSED",
+        "OFF"
+      ],
+      "bounding_box": {
+        "center": [
+          -8.437716,
+          0.5096205,
+          -0.881603241
+        ],
+        "size": [
+          0.9680001,
+          1.0200001,
+          0.789999843
+        ]
+      }
+    },
+    "130": {
+      "id": 130,
+      "class_name": "coffemaker",
+      "category": "Appliances",
+      "room": "diningroom",
+      "properties": [
+        "RECIPIENT",
+        "CAN_OPEN",
+        "HAS_SWITCH",
+        "CONTAINERS",
+        "HAS_PLUG",
+        "MOVABLE"
+      ],
+      "states": [
+        "OFF",
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          -9.35107,
+          1.24974978,
+          -0.6077107
+        ],
+        "size": [
+          0.349393517,
+          0.3595001,
+          0.262010068
+        ]
+      }
+    },
+    "132": {
+      "id": 132,
+      "class_name": "toaster",
+      "category": "Appliances",
+      "room": "diningroom",
+      "properties": [
+        "HAS_SWITCH",
+        "CONTAINERS",
+        "HAS_PLUG",
+        "MOVABLE"
+      ],
+      "states": [
+        "OFF"
+      ],
+      "bounding_box": {
+        "center": [
+          -7.72980976,
+          1.174411,
+          -0.6954446
+        ],
+        "size": [
+          0.2870215,
+          0.20953165,
+          0.361749649
+        ]
+      }
+    },
+    "135": {
+      "id": 135,
+      "class_name": "microwave",
+      "category": "Appliances",
+      "room": "diningroom",
+      "properties": [
+        "CAN_OPEN",
+        "HAS_SWITCH",
+        "CONTAINERS",
+        "HAS_PLUG"
+      ],
+      "states": [
+        "CLOSED",
+        "OFF"
+      ],
+      "bounding_box": {
+        "center": [
+          -8.476736,
+          1.28701353,
+          -0.7181792
+        ],
+        "size": [
+          0.6532835,
+          0.3868195,
+          0.392511964
+        ]
+      }
+    },
+    "137": {
+      "id": 137,
+      "class_name": "ceilinglamp",
+      "category": "Lamps",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -4.2999897,
+          2.42566824,
+          2.50000024
+        ],
+        "size": [
+          0.902002752,
+          0.148666143,
+          0.902002752
+        ]
+      }
+    },
+    "138": {
+      "id": 138,
+      "class_name": "ceilinglamp",
+      "category": "Lamps",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -7.99998951,
+          2.42566824,
+          2.49999976
+        ],
+        "size": [
+          0.902002752,
+          0.148666143,
+          0.902002752
+        ]
+      }
+    },
+    "139": {
+      "id": 139,
+      "class_name": "walllamp",
+      "category": "Lamps",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -8.462045,
+          1.53400254,
+          -1.11249506
+        ],
+        "size": [
+          0.478171468,
+          0.121886775,
+          0.09500997
+        ]
+      }
+    },
+    "140": {
+      "id": 140,
+      "class_name": "walllamp",
+      "category": "Lamps",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -4.413045,
+          1.53400254,
+          -1.11249459
+        ],
+        "size": [
+          0.478171468,
+          0.121886775,
+          0.09500997
+        ]
+      }
+    },
+    "141": {
+      "id": 141,
+      "class_name": "walllamp",
+      "category": "Lamps",
+      "room": "diningroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -6.436045,
+          1.53400254,
+          -1.11249459
+        ],
+        "size": [
+          0.478171468,
+          0.121886775,
+          0.09500997
+        ]
+      }
+    },
+    "162": {
+      "id": 162,
+      "class_name": "bedroom",
+      "category": "Rooms",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          1.24806762,
+          1.24999344,
+          2.49999642
+        ],
+        "size": [
+          7.61774445,
+          2.50002646,
+          7.500011
+        ]
+      }
+    },
+    "163": {
+      "id": 163,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.25,
+          0.0,
+          0.0
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "164": {
+      "id": 164,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.25,
+          0.0,
+          0.0
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "165": {
+      "id": 165,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          1.25,
+          0.0,
+          0.0
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "166": {
+      "id": 166,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          3.75,
+          0.0,
+          0.0
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "167": {
+      "id": 167,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          3.75,
+          0.0,
+          2.5
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "168": {
+      "id": 168,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          1.25,
+          0.0,
+          2.5
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "169": {
+      "id": 169,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.25,
+          0.0,
+          2.5
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "170": {
+      "id": 170,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.25,
+          0.0,
+          5.0
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "171": {
+      "id": 171,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          1.25,
+          0.0,
+          5.0
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "172": {
+      "id": 172,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          3.75,
+          0.0,
+          5.0
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "173": {
+      "id": 173,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          1.25000477,
+          1.24999988,
+          -1.21999979
+        ],
+        "size": [
+          2.50000978,
+          2.50000882,
+          0.06000161
+        ]
+      }
+    },
+    "174": {
+      "id": 174,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          1.24999523,
+          1.24999988,
+          6.22
+        ],
+        "size": [
+          2.50000978,
+          2.50000882,
+          0.0600010157
+        ]
+      }
+    },
+    "175": {
+      "id": 175,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.25,
+          1.25,
+          1.847744e-06
+        ],
+        "size": [
+          2.50000429,
+          2.500009,
+          2.50000381
+        ]
+      }
+    },
+    "176": {
+      "id": 176,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.24999833,
+          1.25,
+          5.0
+        ],
+        "size": [
+          2.50000429,
+          2.500009,
+          2.50000477
+        ]
+      }
+    },
+    "177": {
+      "id": 177,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          3.75,
+          1.25,
+          4.999998
+        ],
+        "size": [
+          2.50000429,
+          2.500009,
+          2.50000381
+        ]
+      }
+    },
+    "178": {
+      "id": 178,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          3.749998,
+          1.25,
+          1.1920929e-07
+        ],
+        "size": [
+          2.50000429,
+          2.500009,
+          2.50000477
+        ]
+      }
+    },
+    "179": {
+      "id": 179,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -2.47000146,
+          1.24999571,
+          2.49999547
+        ],
+        "size": [
+          0.06000357,
+          2.50000954,
+          2.500009
+        ]
+      }
+    },
+    "180": {
+      "id": 180,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          4.9700017,
+          1.24999344,
+          2.50000882
+        ],
+        "size": [
+          0.059997078,
+          2.50002646,
+          2.50001764
+        ]
+      }
+    },
+    "181": {
+      "id": 181,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.25,
+          2.50000024,
+          -9.059906e-06
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "182": {
+      "id": 182,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.25,
+          2.50000024,
+          2.499991
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "183": {
+      "id": 183,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.25,
+          2.50000024,
+          4.999991
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "184": {
+      "id": 184,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          1.25,
+          2.50000024,
+          4.999991
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "185": {
+      "id": 185,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          1.25,
+          2.50000024,
+          2.499991
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "186": {
+      "id": 186,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          1.25,
+          2.50000024,
+          -9.059906e-06
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "187": {
+      "id": 187,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          3.75,
+          2.50000024,
+          -9.059906e-06
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "188": {
+      "id": 188,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          3.75,
+          2.50000024,
+          2.499991
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "189": {
+      "id": 189,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          3.75,
+          2.50000024,
+          4.999991
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "190": {
+      "id": 190,
+      "class_name": "doorjamb",
+      "category": "Doors",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -2.499643,
+          1.029126,
+          2.49999619
+        ],
+        "size": [
+          0.122323029,
+          2.058256,
+          0.9283974
+        ]
+      }
+    },
+    "191": {
+      "id": 191,
+      "class_name": "window",
+      "category": "Windows",
+      "room": "bedroom",
+      "properties": [
+        "CAN_OPEN"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          5.000066,
+          1.50000024,
+          2.499999
+        ],
+        "size": [
+          0.113748126,
+          1.02450514,
+          2.11254787
+        ]
+      }
+    },
+    "192": {
+      "id": 192,
+      "class_name": "nightstand",
+      "category": "Furniture",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES",
+        "CAN_OPEN",
+        "CONTAINERS"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          4.423,
+          0.242000014,
+          -0.721
+        ],
+        "size": [
+          0.748,
+          0.484000027,
+          0.748000145
+        ]
+      }
+    },
+    "193": {
+      "id": 193,
+      "class_name": "desk",
+      "category": "Furniture",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES",
+        "CAN_OPEN",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.872,
+          0.475000024,
+          0.386
+        ],
+        "size": [
+          1.06800008,
+          0.950000048,
+          2.028
+        ]
+      }
+    },
+    "194": {
+      "id": 194,
+      "class_name": "chair",
+      "category": "Furniture",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES",
+        "GRABBABLE",
+        "SITTABLE",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          0.013,
+          0.781,
+          0.408
+        ],
+        "size": [
+          0.6341001,
+          1.3277,
+          0.629
+        ]
+      }
+    },
+    "195": {
+      "id": 195,
+      "class_name": "nightstand",
+      "category": "Furniture",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES",
+        "CAN_OPEN",
+        "CONTAINERS"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          1.401,
+          0.242000014,
+          -0.721
+        ],
+        "size": [
+          0.748,
+          0.484000027,
+          0.748000145
+        ]
+      }
+    },
+    "196": {
+      "id": 196,
+      "class_name": "bookshelf",
+      "category": "Furniture",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES",
+        "CAN_OPEN",
+        "CONTAINERS"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -2.249,
+          1.108,
+          4.625
+        ],
+        "size": [
+          0.320000023,
+          2.216,
+          2.114
+        ]
+      }
+    },
+    "197": {
+      "id": 197,
+      "class_name": "bed",
+      "category": "Furniture",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES",
+        "SITTABLE",
+        "LIEABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          2.89800072,
+          0.142582417,
+          0.046
+        ],
+        "size": [
+          1.90541792,
+          0.2851715,
+          2.400742
+        ]
+      }
+    },
+    "198": {
+      "id": 198,
+      "class_name": "sofa",
+      "category": "Furniture",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES",
+        "SITTABLE",
+        "LIEABLE",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          2.7319994,
+          0.531,
+          5.500001
+        ],
+        "size": [
+          2.18110013,
+          0.8976,
+          1.05570042
+        ]
+      }
+    },
+    "199": {
+      "id": 199,
+      "class_name": "table",
+      "category": "Furniture",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          2.526433,
+          0.258000016,
+          3.61609936
+        ],
+        "size": [
+          1.22,
+          0.516,
+          1.24400008
+        ]
+      }
+    },
+    "200": {
+      "id": 200,
+      "class_name": "filingcabinet",
+      "category": "Furniture",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES",
+        "CAN_OPEN",
+        "CONTAINERS"
+      ],
+      "states": [
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          -1.01254237,
+          0.562,
+          5.896
+        ],
+        "size": [
+          0.75,
+          1.124,
+          0.514
+        ]
+      }
+    },
+    "201": {
+      "id": 201,
+      "class_name": "drawing",
+      "category": "Decor",
+      "room": "bedroom",
+      "properties": [
+        "GRABBABLE",
+        "CUTTABLE",
+        "LOOKABLE",
+        "HAS_PAPER",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          2.99999952,
+          1.39499974,
+          -1.172873
+        ],
+        "size": [
+          2.57583141,
+          1.10530043,
+          0.0482554436
+        ]
+      }
+    },
+    "202": {
+      "id": 202,
+      "class_name": "drawing",
+      "category": "Decor",
+      "room": "bedroom",
+      "properties": [
+        "GRABBABLE",
+        "CUTTABLE",
+        "LOOKABLE",
+        "HAS_PAPER",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.31130219e-06,
+          1.54000008,
+          6.17714
+        ],
+        "size": [
+          0.955630541,
+          1.2570436,
+          0.041721344
+        ]
+      }
+    },
+    "203": {
+      "id": 203,
+      "class_name": "mat",
+      "category": "Decor",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES",
+        "GRABBABLE",
+        "SITTABLE",
+        "LIEABLE",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          2.39799976,
+          0.0236432739,
+          4.25300169
+        ],
+        "size": [
+          4.909233,
+          0.03129991,
+          3.76798177
+        ]
+      }
+    },
+    "204": {
+      "id": 204,
+      "class_name": "curtain",
+      "category": "Decor",
+      "room": "bedroom",
+      "properties": [
+        "CAN_OPEN",
+        "COVER_OBJECT",
+        "MOVABLE"
+      ],
+      "states": [
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          4.89139462,
+          1.46755087,
+          1.94499815
+        ],
+        "size": [
+          0.08798599,
+          1.15232825,
+          1.06320214
+        ]
+      }
+    },
+    "205": {
+      "id": 205,
+      "class_name": "curtain",
+      "category": "Decor",
+      "room": "bedroom",
+      "properties": [
+        "CAN_OPEN",
+        "COVER_OBJECT",
+        "MOVABLE"
+      ],
+      "states": [
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          4.89139462,
+          1.46755087,
+          1.94499815
+        ],
+        "size": [
+          0.08798599,
+          1.15232825,
+          1.06320214
+        ]
+      }
+    },
+    "206": {
+      "id": 206,
+      "class_name": "curtain",
+      "category": "Decor",
+      "room": "bedroom",
+      "properties": [
+        "CAN_OPEN",
+        "COVER_OBJECT",
+        "MOVABLE"
+      ],
+      "states": [
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          4.88101,
+          1.46754837,
+          3.32400942
+        ],
+        "size": [
+          0.107337952,
+          1.15232611,
+          0.5931845
+        ]
+      }
+    },
+    "209": {
+      "id": 209,
+      "class_name": "computer",
+      "category": "Electronics",
+      "room": "bedroom",
+      "properties": [
+        "HAS_SWITCH",
+        "LOOKABLE"
+      ],
+      "states": [
+        "OFF"
+      ],
+      "bounding_box": {
+        "center": [
+          -1.69499815,
+          0.367990226,
+          1.0839988
+        ],
+        "size": [
+          0.7459847,
+          0.7359814,
+          0.258682162
+        ]
+      }
+    },
+    "210": {
+      "id": 210,
+      "class_name": "cpuscreen",
+      "category": "Electronics",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.85431075,
+          1.2888025,
+          0.353998542
+        ],
+        "size": [
+          0.288627982,
+          0.6776071,
+          0.9265996
+        ]
+      }
+    },
+    "212": {
+      "id": 212,
+      "class_name": "light",
+      "category": "Electronics",
+      "room": "bedroom",
+      "properties": [
+        "HAS_SWITCH",
+        "HAS_PLUG"
+      ],
+      "states": [
+        "ON"
+      ],
+      "bounding_box": {
+        "center": [
+          -2.447448,
+          1.257,
+          3.093
+        ],
+        "size": [
+          0.005105672,
+          0.0936371461,
+          0.06867787
+        ]
+      }
+    },
+    "213": {
+      "id": 213,
+      "class_name": "mouse",
+      "category": "Electronics",
+      "room": "bedroom",
+      "properties": [
+        "GRABBABLE",
+        "HAS_PLUG",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.59026647,
+          0.9841935,
+          1.00563753
+        ],
+        "size": [
+          0.198166966,
+          0.0402507074,
+          0.138741612
+        ]
+      }
+    },
+    "214": {
+      "id": 214,
+      "class_name": "mousepad",
+      "category": "Electronics",
+      "room": "bedroom",
+      "properties": [
+        "SURFACES",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -1.61199951,
+          0.9585819,
+          1.02600121
+        ],
+        "size": [
+          0.436930478,
+          0.00716543244,
+          0.432462156
+        ]
+      }
+    },
+    "219": {
+      "id": 219,
+      "class_name": "photoframe",
+      "category": "Props",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -2.18045664,
+          0.6762633,
+          5.430281
+        ],
+        "size": [
+          0.136339039,
+          0.212528616,
+          0.175088838
+        ]
+      }
+    },
+    "237": {
+      "id": 237,
+      "class_name": "ceilinglamp",
+      "category": "Lamps",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          1.0,
+          2.09431863,
+          3.00002
+        ],
+        "size": [
+          0.5272212,
+          0.2709794,
+          0.527222157
+        ]
+      }
+    },
+    "238": {
+      "id": 238,
+      "class_name": "tablelamp",
+      "category": "Lamps",
+      "room": "bedroom",
+      "properties": [
+        "HAS_SWITCH"
+      ],
+      "states": [
+        "ON"
+      ],
+      "bounding_box": {
+        "center": [
+          4.41566563,
+          0.7775964,
+          -0.708335459
+        ],
+        "size": [
+          0.279999733,
+          0.5775014,
+          0.26
+        ]
+      }
+    },
+    "239": {
+      "id": 239,
+      "class_name": "tablelamp",
+      "category": "Lamps",
+      "room": "bedroom",
+      "properties": [
+        "HAS_SWITCH"
+      ],
+      "states": [
+        "ON"
+      ],
+      "bounding_box": {
+        "center": [
+          1.434,
+          0.7774272,
+          -0.708
+        ],
+        "size": [
+          0.279999971,
+          0.577501357,
+          0.26
+        ]
+      }
+    },
+    "240": {
+      "id": 240,
+      "class_name": "character",
+      "category": "Characters",
+      "room": "bedroom",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          1.20470446e-07,
+          0.765128434,
+          1.97654068
+        ],
+        "size": [
+          1.34859753,
+          1.67078662,
+          0.515388
+        ]
+      }
+    },
+    "241": {
+      "id": 241,
+      "class_name": "homeoffice",
+      "category": "Rooms",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -13.7480679,
+          1.25000167,
+          4.95259953
+        ],
+        "size": [
+          7.61774445,
+          2.500043,
+          7.550806
+        ]
+      }
+    },
+    "242": {
+      "id": 242,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -13.7500048,
+          1.24999988,
+          8.698001
+        ],
+        "size": [
+          2.5000093,
+          2.50000882,
+          0.0600010045
+        ]
+      }
+    },
+    "243": {
+      "id": 243,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -13.7499952,
+          1.24999988,
+          1.25800133
+        ],
+        "size": [
+          2.5000093,
+          2.50000882,
+          0.0600010045
+        ]
+      }
+    },
+    "244": {
+      "id": 244,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -10.0299988,
+          1.24999571,
+          4.978005
+        ],
+        "size": [
+          0.0600041673,
+          2.50000954,
+          2.500009
+        ]
+      }
+    },
+    "245": {
+      "id": 245,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -17.4700012,
+          1.24999344,
+          4.977992
+        ],
+        "size": [
+          0.059997078,
+          2.50002646,
+          2.50001764
+        ]
+      }
+    },
+    "246": {
+      "id": 246,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -11.2500029,
+          1.25,
+          2.47800064
+        ],
+        "size": [
+          2.50000381,
+          2.500009,
+          2.50000429
+        ]
+      }
+    },
+    "247": {
+      "id": 247,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -11.25,
+          1.25,
+          7.47799826
+        ],
+        "size": [
+          2.500005,
+          2.500009,
+          2.50000453
+        ]
+      }
+    },
+    "248": {
+      "id": 248,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -16.2499981,
+          1.25,
+          7.47800064
+        ],
+        "size": [
+          2.50000381,
+          2.500009,
+          2.50000429
+        ]
+      }
+    },
+    "249": {
+      "id": 249,
+      "class_name": "wall",
+      "category": "Walls",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -16.25,
+          1.2500093,
+          2.47798681
+        ],
+        "size": [
+          2.50000048,
+          2.50002766,
+          2.500045
+        ]
+      }
+    },
+    "250": {
+      "id": 250,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -11.2500086,
+          2.50000024,
+          7.47800064
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.50000048
+        ]
+      }
+    },
+    "251": {
+      "id": 251,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -11.2500086,
+          2.50000024,
+          4.97800064
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.50000048
+        ]
+      }
+    },
+    "252": {
+      "id": 252,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -11.25001,
+          2.50000024,
+          2.47800064
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "253": {
+      "id": 253,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -13.7500086,
+          2.50000024,
+          2.478001
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "254": {
+      "id": 254,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -13.7500086,
+          2.50000024,
+          4.97800064
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.50000024
+        ]
+      }
+    },
+    "255": {
+      "id": 255,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -13.7500086,
+          2.50000024,
+          7.47800064
+        ],
+        "size": [
+          2.5,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "256": {
+      "id": 256,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -16.25001,
+          2.50000024,
+          7.47800064
+        ],
+        "size": [
+          2.500001,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "257": {
+      "id": 257,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -16.25001,
+          2.50000024,
+          4.978001
+        ],
+        "size": [
+          2.500001,
+          9.059906e-06,
+          2.50000024
+        ]
+      }
+    },
+    "258": {
+      "id": 258,
+      "class_name": "ceiling",
+      "category": "Ceiling",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -16.25001,
+          2.50000024,
+          2.478001
+        ],
+        "size": [
+          2.500001,
+          9.059906e-06,
+          2.5
+        ]
+      }
+    },
+    "259": {
+      "id": 259,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -11.25,
+          0.0,
+          7.47800064
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.50000048
+        ]
+      }
+    },
+    "260": {
+      "id": 260,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -11.25,
+          0.0,
+          7.47800064
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.50000048
+        ]
+      }
+    },
+    "261": {
+      "id": 261,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -11.25,
+          0.0,
+          4.97800064
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.50000048
+        ]
+      }
+    },
+    "262": {
+      "id": 262,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -11.250001,
+          0.0,
+          2.47800064
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "263": {
+      "id": 263,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -13.75,
+          0.0,
+          2.478001
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "264": {
+      "id": 264,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -13.75,
+          0.0,
+          4.97800064
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.50000024
+        ]
+      }
+    },
+    "265": {
+      "id": 265,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -13.75,
+          0.0,
+          7.47800064
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "266": {
+      "id": 266,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -16.25,
+          0.0,
+          7.47800064
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "267": {
+      "id": 267,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -16.25,
+          0.0,
+          4.978001
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.50000024
+        ]
+      }
+    },
+    "268": {
+      "id": 268,
+      "class_name": "floor",
+      "category": "Floor",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -16.25,
+          0.0,
+          2.478001
+        ],
+        "size": [
+          2.5,
+          9.049975e-06,
+          2.5
+        ]
+      }
+    },
+    "269": {
+      "id": 269,
+      "class_name": "sofa",
+      "category": "Furniture",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES",
+        "SITTABLE",
+        "LIEABLE",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -15.7993622,
+          0.442879,
+          6.728191
+        ],
+        "size": [
+          3.28798938,
+          0.885772169,
+          3.88881779
+        ]
+      }
+    },
+    "270": {
+      "id": 270,
+      "class_name": "table",
+      "category": "Furniture",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -14.83,
+          0.122000009,
+          6.12800074
+        ],
+        "size": [
+          1.27999985,
+          0.244000018,
+          1.28000009
+        ]
+      }
+    },
+    "271": {
+      "id": 271,
+      "class_name": "chair",
+      "category": "Furniture",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES",
+        "GRABBABLE",
+        "SITTABLE",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -12.5671406,
+          0.781,
+          2.99609971
+        ],
+        "size": [
+          0.7192619,
+          1.3277,
+          0.529514968
+        ]
+      }
+    },
+    "272": {
+      "id": 272,
+      "class_name": "desk",
+      "category": "Furniture",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES",
+        "CAN_OPEN",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -13.1720009,
+          0.475000024,
+          1.85100126
+        ],
+        "size": [
+          2.02799988,
+          0.950000048,
+          1.0680002
+        ]
+      }
+    },
+    "273": {
+      "id": 273,
+      "class_name": "tvstand",
+      "category": "Furniture",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -10.486,
+          0.246,
+          7.125
+        ],
+        "size": [
+          0.760000646,
+          0.492,
+          2.15999985
+        ]
+      }
+    },
+    "275": {
+      "id": 275,
+      "class_name": "bookshelf",
+      "category": "Furniture",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES",
+        "CAN_OPEN",
+        "CONTAINERS"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -10.1915483,
+          0.945000052,
+          1.97000217
+        ],
+        "size": [
+          0.378,
+          1.88800013,
+          1.02200007
+        ]
+      }
+    },
+    "276": {
+      "id": 276,
+      "class_name": "computer",
+      "category": "Electronics",
+      "room": "homeoffice",
+      "properties": [
+        "HAS_SWITCH",
+        "LOOKABLE"
+      ],
+      "states": [
+        "OFF"
+      ],
+      "bounding_box": {
+        "center": [
+          -13.8719988,
+          0.367990226,
+          2.03600287
+        ],
+        "size": [
+          0.258682221,
+          0.7359814,
+          0.7459847
+        ]
+      }
+    },
+    "277": {
+      "id": 277,
+      "class_name": "cpuscreen",
+      "category": "Electronics",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -13.1519985,
+          1.2888025,
+          1.92669
+        ],
+        "size": [
+          0.9265996,
+          0.6776071,
+          0.288628072
+        ]
+      }
+    },
+    "279": {
+      "id": 279,
+      "class_name": "mousepad",
+      "category": "Electronics",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -13.812,
+          0.9535819,
+          2.11099982
+        ],
+        "size": [
+          0.436930567,
+          0.00716543244,
+          0.432462245
+        ]
+      }
+    },
+    "280": {
+      "id": 280,
+      "class_name": "mouse",
+      "category": "Electronics",
+      "room": "homeoffice",
+      "properties": [
+        "GRABBABLE",
+        "HAS_PLUG",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -13.7820005,
+          0.98012507,
+          2.131001
+        ],
+        "size": [
+          0.169668883,
+          0.0402507074,
+          0.2085543
+        ]
+      }
+    },
+    "281": {
+      "id": 281,
+      "class_name": "television",
+      "category": "Electronics",
+      "room": "homeoffice",
+      "properties": [
+        "HAS_SWITCH",
+        "LOOKABLE",
+        "HAS_PLUG"
+      ],
+      "states": [
+        "OFF"
+      ],
+      "bounding_box": {
+        "center": [
+          -10.4279995,
+          1.13571787,
+          7.152003
+        ],
+        "size": [
+          0.365279883,
+          1.27743936,
+          1.71621168
+        ]
+      }
+    },
+    "282": {
+      "id": 282,
+      "class_name": "powersocket",
+      "category": "Electronics",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -10.0558319,
+          0.151,
+          5.54310036
+        ],
+        "size": [
+          0.0160641018,
+          0.154280722,
+          0.0908234343
+        ]
+      }
+    },
+    "283": {
+      "id": 283,
+      "class_name": "light",
+      "category": "Electronics",
+      "room": "homeoffice",
+      "properties": [
+        "HAS_SWITCH",
+        "HAS_PLUG"
+      ],
+      "states": [
+        "ON"
+      ],
+      "bounding_box": {
+        "center": [
+          -10.0535526,
+          1.128,
+          4.366
+        ],
+        "size": [
+          0.00510570453,
+          0.0936371461,
+          0.06867787
+        ]
+      }
+    },
+    "284": {
+      "id": 284,
+      "class_name": "mat",
+      "category": "Decor",
+      "room": "homeoffice",
+      "properties": [
+        "SURFACES",
+        "GRABBABLE",
+        "SITTABLE",
+        "LIEABLE",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -11.287,
+          0.0069701,
+          4.95700026
+        ],
+        "size": [
+          1.69976425,
+          0.0139463525,
+          1.69976425
+        ]
+      }
+    },
+    "288": {
+      "id": 288,
+      "class_name": "drawing",
+      "category": "Decor",
+      "room": "homeoffice",
+      "properties": [
+        "GRABBABLE",
+        "CUTTABLE",
+        "LOOKABLE",
+        "HAS_PAPER",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -13.2020016,
+          1.47300017,
+          8.657141
+        ],
+        "size": [
+          1.05119324,
+          1.38274789,
+          0.041721344
+        ]
+      }
+    },
+    "289": {
+      "id": 289,
+      "class_name": "curtain",
+      "category": "Decor",
+      "room": "homeoffice",
+      "properties": [
+        "CAN_OPEN",
+        "COVER_OBJECT",
+        "MOVABLE"
+      ],
+      "states": [
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          -17.38301,
+          1.46154833,
+          4.1909914
+        ],
+        "size": [
+          0.107336044,
+          1.15232611,
+          0.593183756
+        ]
+      }
+    },
+    "290": {
+      "id": 290,
+      "class_name": "curtain",
+      "category": "Decor",
+      "room": "homeoffice",
+      "properties": [
+        "CAN_OPEN",
+        "COVER_OBJECT",
+        "MOVABLE"
+      ],
+      "states": [
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          -17.38301,
+          1.46154833,
+          4.1909914
+        ],
+        "size": [
+          0.107336044,
+          1.15232611,
+          0.593183756
+        ]
+      }
+    },
+    "291": {
+      "id": 291,
+      "class_name": "curtain",
+      "category": "Decor",
+      "room": "homeoffice",
+      "properties": [
+        "CAN_OPEN",
+        "COVER_OBJECT",
+        "MOVABLE"
+      ],
+      "states": [
+        "CLOSED"
+      ],
+      "bounding_box": {
+        "center": [
+          -17.38601,
+          1.46154845,
+          5.75400257
+        ],
+        "size": [
+          0.107336044,
+          1.15232587,
+          0.5931835
+        ]
+      }
+    },
+    "292": {
+      "id": 292,
+      "class_name": "hanger",
+      "category": "Props",
+      "room": "homeoffice",
+      "properties": [
+        "GRABBABLE",
+        "HANGABLE",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -17.1822929,
+          1.70896077,
+          3.321436
+        ],
+        "size": [
+          0.324188232,
+          0.191701889,
+          0.206150532
+        ]
+      }
+    },
+    "293": {
+      "id": 293,
+      "class_name": "hanger",
+      "category": "Props",
+      "room": "homeoffice",
+      "properties": [
+        "GRABBABLE",
+        "HANGABLE",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -17.1821747,
+          1.70896077,
+          3.2041955
+        ],
+        "size": [
+          0.366611481,
+          0.191701889,
+          0.09550142
+        ]
+      }
+    },
+    "294": {
+      "id": 294,
+      "class_name": "hanger",
+      "category": "Props",
+      "room": "homeoffice",
+      "properties": [
+        "GRABBABLE",
+        "HANGABLE",
+        "MOVABLE"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -17.1821938,
+          1.70896077,
+          3.0631876
+        ],
+        "size": [
+          0.366611481,
+          0.191701889,
+          0.09550142
+        ]
+      }
+    },
+    "303": {
+      "id": 303,
+      "class_name": "ceilinglamp",
+      "category": "Lamps",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -13.74998,
+          2.09431863,
+          4.97800064
+        ],
+        "size": [
+          0.527222157,
+          0.2709794,
+          0.5272212
+        ]
+      }
+    },
+    "304": {
+      "id": 304,
+      "class_name": "walllamp",
+      "category": "Lamps",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -12.1629972,
+          1.490934,
+          1.32699347
+        ],
+        "size": [
+          0.130836427,
+          0.513281941,
+          0.1019862
+        ]
+      }
+    },
+    "305": {
+      "id": 305,
+      "class_name": "walllamp",
+      "category": "Lamps",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -14.1969976,
+          1.49093378,
+          1.326994
+        ],
+        "size": [
+          0.130836368,
+          0.513281763,
+          0.101986162
+        ]
+      }
+    },
+    "306": {
+      "id": 306,
+      "class_name": "walllamp",
+      "category": "Lamps",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -12.163003,
+          1.49093378,
+          8.627007
+        ],
+        "size": [
+          0.130836368,
+          0.513281763,
+          0.101986162
+        ]
+      }
+    },
+    "307": {
+      "id": 307,
+      "class_name": "walllamp",
+      "category": "Lamps",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -14.1970024,
+          1.49093378,
+          8.62700748
+        ],
+        "size": [
+          0.130836368,
+          0.513281763,
+          0.101986162
+        ]
+      }
+    },
+    "308": {
+      "id": 308,
+      "class_name": "doorjamb",
+      "category": "Doors",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -16.2289963,
+          1.029126,
+          1.23835886
+        ],
+        "size": [
+          0.9283974,
+          2.058256,
+          0.122323409
+        ]
+      }
+    },
+    "309": {
+      "id": 309,
+      "class_name": "doorjamb",
+      "category": "Doors",
+      "room": "homeoffice",
+      "properties": [],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -10.0003567,
+          1.029126,
+          4.97800446
+        ],
+        "size": [
+          0.122323252,
+          2.058256,
+          0.9283974
+        ]
+      }
+    },
+    "310": {
+      "id": 310,
+      "class_name": "window",
+      "category": "Windows",
+      "room": "homeoffice",
+      "properties": [
+        "CAN_OPEN"
+      ],
+      "states": [],
+      "bounding_box": {
+        "center": [
+          -17.5000648,
+          1.50000024,
+          4.97800255
+        ],
+        "size": [
+          0.113748632,
+          1.02450514,
+          2.11254787
+        ]
+      }
+    },
+    "1000": {
+      "id": 1000,
+      "class_name": "washingmachine",
+      "category": "Appliances",
+      "room": "diningroom",
+      "properties": [
+        "RECIPIENT",
+        "CAN_OPEN",
+        "HAS_SWITCH",
+        "CONTAINERS",
+        "HAS_PLUG"
+      ],
+      "states": [
+        "CLOSED",
+        "OFF"
+      ],
+      "bounding_box": {
+        "center": [
+          -6.24999857,
+          0.498672158,
+          9.536743e-07
+        ],
+        "size": [
+          0.662400067,
+          0.998400033,
+          0.7248
+        ]
+      }
+    },
+    "1002": {
+      "id": 1002,
+      "class_name": "stove",
+      "category": "Appliances",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES",
+        "CAN_OPEN",
+        "HAS_SWITCH"
+      ],
+      "states": [
+        "CLOSED",
+        "OFF"
+      ],
+      "bounding_box": null
+    },
+    "1004": {
+      "id": 1004,
+      "class_name": "kitchencabinet",
+      "category": "Furniture",
+      "room": "diningroom",
+      "properties": [
+        "SURFACES",
+        "CAN_OPEN",
+        "CONTAINERS"
+      ],
+      "states": [
+        "CLOSED",
+        "CLEAN"
+      ],
+      "bounding_box": {
+        "center": [
+          -6.03460169,
+          0.350006223,
+          -0.215381
+        ],
+        "size": [
+          3.00000262,
+          0.70001173,
+          0.3816766
+        ]
+      }
+    },
+    "1006": {
+      "id": 1006,
+      "class_name": "fridge",
+      "category": "Appliances",
+      "room": "diningroom",
+      "properties": [
+        "CAN_OPEN",
+        "HAS_SWITCH",
+        "CONTAINERS",
+        "HAS_PLUG"
+      ],
+      "states": [
+        "CLOSED",
+        "OFF",
+        "CLEAN"
+      ],
+      "bounding_box": {
+        "center": [
+          -6.176382,
+          1.06300223,
+          0.179783821
+        ],
+        "size": [
+          0.890000045,
+          2.12600017,
+          0.711999834
+        ]
+      }
+    },
+    "1008": {
+      "id": 1008,
+      "class_name": "dresser",
+      "category": "Furniture",
+      "room": "bedroom",
+      "properties": [
+        "CAN_OPEN",
+        "CONTAINERS"
+      ],
+      "states": [
+        "CLOSED",
+        "CLEAN"
+      ],
+      "bounding_box": {
+        "center": [
+          1.25,
+          1.00000179,
+          2.5
+        ],
+        "size": [
+          0.508942842,
+          2.00000715,
+          2.00012684
+        ]
+      }
+    }
+  }
+}
