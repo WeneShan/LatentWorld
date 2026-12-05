@@ -511,15 +511,22 @@ def _result(state, *, ask_cost, obj=-1, answer=-1, ask_visit=-1, voi=0.0,
 
 
 def run_policy_sweep(belief, truth_rec, dist, hub_idx, *, policies, inspect_cost=1.0,
-                     p_unknown=0.0, rng=None, return_trace=False):
+                     p_unknown=0.0, rng=None, return_trace=False, p_env=None, unknown_u=None):
     """Evaluate {label: (rule, price, trigger threshold)} with paired randomness.
 
     Before their single question all arms follow exactly the no-question route.
     Arms asking at the same place about the same object share that continuation.
     This is equivalent to separate policy runs with a common answer coin.
+    p_unknown discounts expected information at planning time. The simulator
+    uses p_env (defaulting to p_unknown) only after a paid question triggers;
+    unknown_u optionally supplies the same episode-level U[0,1) across sweeps.
     """
     if not 0 <= p_unknown <= 1:
         raise ValueError("p_unknown must be in [0,1]")
+    legacy_coin = p_env is None and unknown_u is None
+    p_env = p_unknown if p_env is None else p_env
+    if not 0 <= p_env <= 1 or (unknown_u is not None and not 0 <= unknown_u < 1):
+        raise ValueError("p_env must be in [0,1] and unknown_u in [0,1)")
     pending = dict(policies)
     for rule, price, threshold in pending.values():
         if rule not in ("none", "voi", "entropy") or not np.isfinite(price) or price < 0:
@@ -530,8 +537,10 @@ def run_policy_sweep(belief, truth_rec, dist, hub_idx, *, policies, inspect_cost
     dist = np.asarray(dist, dtype=np.float64)
     q, r = belief.product.shape
     inspect_cost = _cost_vector(inspect_cost, r)
-    unknown_answer = p_unknown == 1 or (
-        p_unknown > 0 and np.random.default_rng(rng).random() < p_unknown)
+    if legacy_coin and 0 < p_env < 1:
+        # Keep the original caller-owned RNG stream aligned even when no arm asks.
+        unknown_u = np.random.default_rng(rng).random()
+    unknown_answer = None
     state = _SearchState(belief, int(hub_idx), np.zeros(r, dtype=bool),
                          np.ones(q, dtype=bool), 0.0, 0.0, False, () if return_trace else None)
     result = {}
@@ -553,6 +562,11 @@ def run_policy_sweep(belief, truth_rec, dist, hub_idx, *, policies, inspect_cost
             gain = scores.voi[obj] if rule == "voi" else scores.entropy_gain[obj]
             if gain <= threshold:
                 continue
+            if unknown_answer is None:
+                coin = unknown_u
+                if 0 < p_env < 1 and coin is None:
+                    coin = np.random.default_rng(rng).random()
+                unknown_answer = p_env == 1 or (p_env > 0 and coin < p_env)
             answer = -1 if unknown_answer else int(truth[obj])
             if obj not in finished:
                 route = scores.best_route if unknown_answer else scores.answer_routes[obj, answer]
@@ -573,7 +587,7 @@ def run_policy_sweep(belief, truth_rec, dist, hub_idx, *, policies, inspect_cost
 
 def run_episode(belief, truth_rec, dist, hub_idx, *, query_rule="voi", ask_cost=6.0,
                 ask_budget=1, threshold=None, inspect_cost=1.0, p_unknown=0.0, rng=None,
-                return_trace=False):
+                return_trace=False, p_env=None, unknown_u=None):
     if ask_budget not in (0, 1):
         raise ValueError("At most one question is allowed per episode")
     if query_rule == "entropy" and threshold is None and ask_budget:
@@ -582,7 +596,7 @@ def run_episode(belief, truth_rec, dist, hub_idx, *, query_rule="voi", ask_cost=
     params = (query_rule if ask_budget else "none", ask_cost, threshold)
     rows = run_policy_sweep(belief, truth_rec, dist, hub_idx, policies={"episode": params},
                             inspect_cost=inspect_cost, p_unknown=p_unknown, rng=rng,
-                            return_trace=return_trace)
+                            return_trace=return_trace, p_env=p_env, unknown_u=unknown_u)
     return rows["episode"]
 
 

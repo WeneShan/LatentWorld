@@ -1,0 +1,247 @@
+{
+  "protocol_hash": "4a5d3136e35c29bc16964761e8af118aec5b8d0e9c2d56c2ae649531d214a8e6",
+  "stage": 2,
+  "smoke": false,
+  "source_manifest": {
+    "b2_protocol.json": "03c72aec609605bb3e6b09b5b08fd93d436532a7998a2857db4caf662a605a3f",
+    "baseline_validation.json": "8ce01bdadff3e53492c2527a48bc62b472842282e7b20d6b2ed14a4acb79a56a",
+    "validation_41.json": "c41d36f60667929786513899892e035a80b5c85bc317ee711a50d617ba3132a9",
+    "checkpoints/clean_flow/41/last.pt": "3dc61e292ab98424cdc9bbe653fb58bfcd1f053fe7532e6c2b295c4cd270fa6e",
+    "checkpoints/clean_ar/41/last.pt": "9e28eba9619f1ccd4134f9af1b07fd75aebd7fbb06d44ac326502d996d900105",
+    "checkpoints/vanilla_blind_flow/41/last.pt": "0316f993c1c00cae5bc072e133d781da11dec4ebcc41b343428137fbd555256d",
+    "checkpoints/vanilla_blind_ar/41/last.pt": "57b3fb181196fd2408907d861aff059883dc6a7a9e0da9cf9a746e9ec5a015c9",
+    "validation_42.json": "c592af3023b46b6bac6c22d70a799a78f89562d9445cd3fd28fb1583c085c099",
+    "checkpoints/clean_flow/42/last.pt": "71ae5bbeef65795b0beb1aee3776d3538905bbda635cd4de2adea6cbe91e84fd",
+    "checkpoints/clean_ar/42/last.pt": "21276ec8aed83cf9c5db6516e12da52a5131d15be85e14e3a54e59f4a6485ba8",
+    "checkpoints/vanilla_blind_flow/42/last.pt": "efb0cca7751f98135745a1e9e52168b39c5fc124aa93b69afa37b2686b83971e",
+    "checkpoints/vanilla_blind_ar/42/last.pt": "e8266c66c743d5968443d3d89591b9288f561f512eb7dab81868ef6c18c4b364",
+    "validation_43.json": "ef7910f7ac36279a9e3768137d708f9c1d7c8471e1d91fc64872d7ecb0aae4e6",
+    "checkpoints/clean_flow/43/last.pt": "742176d6bd3dd01723258b77cdde0c92f22a7f7aa8f465476ef5e369a7cbded9",
+    "checkpoints/clean_ar/43/last.pt": "8a0f16f13d48a5e51784fdaa02e4ba3a6462f0dea4297cd0761be5c406c840bd",
+    "checkpoints/vanilla_blind_flow/43/last.pt": "2cc8297e29111519adc4aff8f375de91ccdbf10adbd955777c28b5047e50a76e",
+    "checkpoints/vanilla_blind_ar/43/last.pt": "deed84ad267fc2519a0ff2bc2f9eea0be6ad05130bd802ff8b2cad632d853abd"
+  },
+  "manifest_sha256": "01f18136efbad8e4633b36362a7a48b13a9bd0e90b5edff0b2ee423c46fa40e8",
+  "source_protocol_hash": "4a7d4cd2c302d3fc3092b93684b4b22be825c74f4958ae295bcaff32bb6cef1f",
+  "inference_ids": {
+    "41": "b53035bd438586de7579b44f4fbdd610c305a7b6063dd4a1a3ea165586f3c55c",
+    "42": "ec8af223583ee008bcbbaaeb12f27a7be6d5021b212a2cec857de6517b1df86f",
+    "43": "daec09a12d799331b20d7ef88649c191282a390980b0bf29117b047c00bacac3"
+  },
+  "validation_inputs": "620c5262c92582ef243d8029efda3882912518f7a24498ecb73ac9ac72c1d78f",
+  "inputs": {
+    "configs/complex_routines_v2.json": "153e432c417c4814ae2369a713285a584e2912c806e9559ca681372b70062f24",
+    "requirements-joint-location.txt": "7f07b9e7cdeebf391dc01925fde66091e63b8353f3baf8413cc0c4ed8e0c3b39",
+    "scripts/b2_blind_training.py": "5386d63a905d5431a26a6a50a701aaf54763e675b2cb07efc511ab0be7d9e9a0",
+    "scripts/b2_stage2_source.py": "59658d90a803d9ac7825c143bf23f9d0bac0b603fc84664d1c1671f403d0c50b",
+    "scripts/run_b2_blind_voi_confirmatory.py": "021bc02b14681514172029cef34bf1ec2835a78eb1a5d8eaac2494ffa903b865",
+    "scripts/run_b2_stage2_calibration.py": "1bae48aba767730b036d0eb60eaf05b8a5fe666cc08dc186c2463fbda3faaef3",
+    "scripts/run_upgrade3_homer.py": "b27a28d63774b89e29c9bc4cf2479aefa2929366af57ad171bc5b11ffa4cc64d",
+    "src/latentworld/active_search.py": "81caebaffb9343e44eb8a905feee16d2dc80ba218cde0137889e6094b1d99a18",
+    "src/latentworld/b2_blind_interactive.py": "5a505b99f93c5fdeaf3ab0007b5a71284079d07817152fc5a27003085f6e3692",
+    "src/latentworld/b2_stage2_replay.py": "1717117d19bdc7db7103477067214e8caba032254cc13657b0509fa6a51222cf",
+    "src/latentworld/b2_stage2_statistics.py": "730eb3e3def38270e29437ffda9fbf59fdd8bcad4d95bb34b9f8ffb07f8d0311",
+    "src/latentworld/blind_routine_flow.py": "52e03635d18dc5931cf01d95518e077e9346900ebcf3a5962ff08c94be6b2bbd",
+    "src/latentworld/common.py": "76c9edabbb338aeeb168dc60a98652ce7b8ded8c8790184ef3a9633c9297dbf1",
+    "src/latentworld/complex_data.py": "854b7b9b7725a789d9c18ea531e3d26b804af7864e7c4884077f43ef32ae4a29",
+    "src/latentworld/complex_flow.py": "ec19fb53a97d6dc19bb6c34adaed9c4ed9f7a8cd6519ca793afc90fba087f88e",
+    "src/latentworld/complex_graphical.py": "5dfae0523976d6b2be9ecb1a674a1066f16293a0881fe7625998efb91ff845f2",
+    "src/latentworld/complex_metrics.py": "bb2b81489bada87fcdf128495a8c256f0b44639abf4e8f960c5a565c3c884ad4",
+    "src/latentworld/complex_routines.py": "491c865d673df3b6d8e536b3738c94a8fe64cecc0d74518a0349fc3f21af7ea1",
+    "src/latentworld/complex_v3_flow.py": "dbd1dde492327e1208cb9a81beddf3a3cb1ae15d82241e39a7a2aa0e4fac705d",
+    "src/latentworld/complex_v4_flow.py": "600b69601c7a6fcceffc87c2f5f78565dc8daf135e3d40af4d71a45ded723ce1",
+    "src/latentworld/extended_metrics.py": "1a15fa62df54df77e444f188fe544cfaa94f91605bc38f0459f55fced91751a8",
+    "src/latentworld/voi_query_planner.py": "fafa987ad477fdfe3454279c63c979c9463b2a57beb0c5548e81b2a7555eb271",
+    "vendor/sgm/memsearch/__init__.py": "5333ff9bee4a7555098a4ca8d1ffdd54198a95fe86a45e8aa14f90bd254f7d0a",
+    "vendor/sgm/memsearch/agents.py": "fe16f17d271806a009222a4c61714b6379157ba64513c3e784b74eb7d667e65d",
+    "vendor/sgm/memsearch/dataset.py": "09b8500003750f31782504772a96b9de2fc1dd4d81ca388a000885f0b14cb4ce",
+    "vendor/sgm/memsearch/experiment_configs.py": "68ac516b014841b8ed0826d16e9633a99bc21ab1791665ea8a248424e6b3a526",
+    "vendor/sgm/memsearch/graphs.py": "a43ae4ded1073a80069fb7f3f70f368b4f06eb8cf05ca9ddc090f9a0ffe906bd",
+    "vendor/sgm/memsearch/igridson_env.py": "4f177e07c1a40828ece3d8178f23a96a305608b850939d972b2b0573f66a902a",
+    "vendor/sgm/memsearch/igridson_utils.py": "fdfa8e042105f545e35d9afd5abc06d7d759bd4127b037f687d89fa2810850ec",
+    "vendor/sgm/memsearch/local_data.py": "351e082564e1f760eaa1a17a158a3d82d558c0d23eb68e615e674c05c502076b",
+    "vendor/sgm/memsearch/metrics.py": "82ce5c2579d866e88bbcef5aa548ea2a66f8ff7c085bf74be470fe86ada53d3f",
+    "vendor/sgm/memsearch/models.py": "7bda75505778d01e78fa5f984645893ce18b694854c37fe38fa4a40d79253fe6",
+    "vendor/sgm/memsearch/running.py": "fd7bb9724ec28ec35e55ff62187d80db526c099f77b81826a89ed36350f2ae6e",
+    "vendor/sgm/memsearch/scene.py": "692b0ad9b3945d1853618d2b17c4f2dcea2c95ea7d3ec8a220d5facb06a30204",
+    "vendor/sgm/memsearch/tasks.py": "c2ca7168e0fdc1a8b3f89c8bfe6ff20122678f5384ad147039457981076e70cb",
+    "vendor/sgm/memsearch/training.py": "ac759001b2fbd521900b99be551d0decc0342204314cbdaf2b9e9fbf564b8afe",
+    "vendor/sgm/memsearch/util.py": "e0c9a456c04da87418d4231c29aeba4e620519463d2162152373c999cfb1d7b2",
+    "vendor/sgm/priors/detailed_prior_graph.pickle": "5be488749aad1e07738899f836b3e502d26a119b311c732b3c044c1067cfa6ab"
+  },
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "steps": [
+    9,
+    10,
+    29,
+    30,
+    59,
+    60
+  ],
+  "samples": 1024,
+  "validation": {
+    "offset": 7200000,
+    "count": 48
+  },
+  "test": {
+    "offset": 7900000,
+    "count": 192
+  },
+  "grids": {
+    "unit_check": [
+      -1,
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.25,
+      1.5,
+      1.75,
+      2,
+      2.5,
+      3,
+      4,
+      6,
+      100000.0
+    ],
+    "room_travel": [
+      -1,
+      0,
+      2,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      16,
+      20,
+      24,
+      100000.0
+    ],
+    "entropy": [
+      -1,
+      0,
+      0.04,
+      0.08,
+      0.12,
+      0.16,
+      0.25,
+      0.32,
+      0.4,
+      0.5,
+      0.6,
+      0.8,
+      1,
+      1.3,
+      100000.0
+    ]
+  },
+  "costs": {
+    "unit_check": [
+      1,
+      1.5,
+      2,
+      3,
+      4
+    ],
+    "room_travel": [
+      2,
+      4,
+      6,
+      8,
+      12
+    ]
+  },
+  "methods": [
+    "clean_flow",
+    "clean_flow_shuffled",
+    "clean_ar",
+    "clean_ar_shuffled",
+    "vanilla_blind_flow",
+    "vanilla_blind_ar",
+    "blind_chow_liu",
+    "blind_bayesian",
+    "slate_entropy_15"
+  ],
+  "hub": 24,
+  "inspect_cost": 1,
+  "query_budget": 1,
+  "units": {
+    "unit_check": "inspections",
+    "room_travel": "equivalent metres (1 per inspection)"
+  },
+  "endpoints": "Strict score > threshold. Select largest threshold among tied minimum validation costs.",
+  "estimation": "Frozen selected best_model weights, baseline parameters and smoothing. All policies, prices, environments and maps share a predictor sample within task.",
+  "order": "Freeze validation thresholds and deciles across all model seeds before opening the test split.",
+  "calibration": "At hub, no-ask cost minus physical cost of forced truthful answer to max-VoI object.",
+  "answer": "NumPy PCG64 via default_rng([20261205, split_id, house, step, seed]).random(); val=1, test=2, one-based step. U < p_env is unknown and incurs full fee.",
+  "nonresponse": {
+    "matched": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.2,
+        0.2
+      ],
+      [
+        0.4,
+        0.4
+      ]
+    ],
+    "transfer": [
+      [
+        0.0,
+        0.2
+      ],
+      [
+        0.0,
+        0.4
+      ]
+    ],
+    "mode": "room_travel",
+    "price": 6
+  },
+  "audit": "Common clean_flow and method-specific first sites. Exclude the site owner even on a miss. Private truth and coupling labels enter only realized outcomes and the post-hoc audit.",
+  "primary": [
+    "raw_minus_calibrated",
+    "no_ask_minus_calibrated",
+    "calibrated_DiD"
+  ],
+  "primary_setting": {
+    "method": "clean_flow",
+    "mode": "room_travel",
+    "price": 6,
+    "p_plan": 0.0,
+    "p_env": 0.0
+  },
+  "statistics": "Average steps and seeds within each house. Paired family-stratified household bootstrap. Two-sided centered bootstrap p, Holm over the three primary hypotheses.",
+  "bootstrap_reps": 10000,
+  "versions": {
+    "python": "3.10.10",
+    "torch": "2.3.1+cu121",
+    "numpy": "1.26.4",
+    "flow_matching_source_hash": "780dbcbaf2f988c605f8f81454a42bea7baeb9e2621b836ecd7bc79db938019b",
+    "cuda": "12.1",
+    "cudnn": 8902,
+    "cublas": ":4096:8",
+    "device": "NVIDIA GeForce RTX 3090"
+  },
+  "validation_locks_sha256": "bd53008e397b1074fd310a2e5cbc6ac07ad3dc0f7f0d4d2665f62f6e84f3b6c7",
+  "validation_records": 864,
+  "paired_records": 3456,
+  "test_family_counts": {
+    "linked": 64,
+    "mixed": 64,
+    "independent": 64
+  }
+}

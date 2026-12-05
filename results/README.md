@@ -4,6 +4,7 @@
 
 | 日期 | 实验 | 内容 |
 |---|---|---|
+| 2026-12-05 | [Stage 2：冻结模型闭环停问校准、全新 192 户确认、拒答扫描与首访后验坍缩审计](2026-12-05_stage2_calibrated_voi/README.md) | 零重训绑定源 17 文件 SHA-256，对等 15 点网格验证校准后开启 `7900000..7900191` 全新 192 测试户（10,000 次分层家庭 bootstrap + Holm 校正）、Hub 校准诊断、匹配/失配拒答扫描及 17,280 条非所属同伴首访真值对数评分增益审计 |
 | 2026-12-05 | [`Interactive SRF` 与 `MC Joint-VoI` 双基准确认实验（`HOMER+` 原生闭柜 + `Benchmark 2` 双成本机制）](2026-12-05_interactive_srf_voi/README.md) | `HOMER+` 原生 VirtualHome 闭柜遮挡（`27.89%`）Go/No-Go 门禁检验，以及自包含无 `LG-VAE` 依赖的 `Benchmark 2` 盲变点 192 新测试户双机制（`unit_check` vs `room_travel`）确认实验、1.5 次物理试探上界核验与同问率 `MC Joint-VoI` vs `SLaTe-PRO` 对比 |
 | 2026-12-04 | [外部真实日程基准 `HOMER+`（CoRL 2023）闭环共享容器行走预算搜索（升级 3）](2026-12-04_upgrade3_homer_closed_loop/README.md) | 跨基准外部泛化验证（3 户 × 10 官方留出测试日 × 18 回合 × 3 种子 = 1,620 配对评估），共享家具同时观测、VirtualHome 平面图移动距离预算 `FA@20m..35m`、无监督耦合边恢复与定性闭环轨迹案例 |
 | 2026-12-04 | [Benchmark 2 主动联合搜索与无重置提示隐式变点推断（事项 A + 事项 B）](2026-12-04_benchmark2_bridge_ab/README.md) | 严格同张量边际对照、带预算找齐率 `FA@6..12`、一步前瞻主动枢纽探测（89.4%），以及拔掉 `reset`/`r=0.20`/软教师拐杖的极简模型 `CleanSelectiveForecaster`（混合户隐藏边 0.772 AUROC、首检扑空隐式变点恢复） |
