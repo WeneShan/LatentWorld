@@ -1,0 +1,29 @@
+{
+  "representative": {
+    "status": "exported",
+    "household": "HouseholdA",
+    "day": 0,
+    "step": 21,
+    "episode_id": 11,
+    "seed": 42
+  },
+  "active_cross_room": {
+    "status": "exported",
+    "household": "HouseholdA",
+    "day": 5,
+    "step": 63,
+    "episode_id": 105,
+    "seed": 42
+  },
+  "upgrade3_case_study": {
+    "status": "exported",
+    "household": "HouseholdA",
+    "day": 4,
+    "step": 96,
+    "episode_id": 73,
+    "seed": 41,
+    "srf_travel_m": 13.75,
+    "baseline_travel_m": 31.25,
+    "meters_saved": 17.5
+  }
+}

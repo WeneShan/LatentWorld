@@ -1,0 +1,48 @@
+{
+  "case": "homer",
+  "policy": "joint",
+  "coordinates": "Schematic Public-Topology Coordinates",
+  "scanned_cost": 30.25,
+  "frames": [
+    {
+      "index": 0,
+      "action": "start",
+      "state": "frame_000.json",
+      "image": "frame_000.png",
+      "increment": 0.0,
+      "total": 0.0
+    },
+    {
+      "index": 1,
+      "action": "visit",
+      "state": "frame_001.json",
+      "image": "frame_001.png",
+      "increment": 6.25,
+      "total": 6.25
+    },
+    {
+      "index": 2,
+      "action": "visit",
+      "state": "frame_002.json",
+      "image": "frame_002.png",
+      "increment": 2.75,
+      "total": 9.0
+    },
+    {
+      "index": 3,
+      "action": "visit",
+      "state": "frame_003.json",
+      "image": "frame_003.png",
+      "increment": 9.75,
+      "total": 18.75
+    },
+    {
+      "index": 4,
+      "action": "visit",
+      "state": "frame_004.json",
+      "image": "frame_004.png",
+      "increment": 11.5,
+      "total": 30.25
+    }
+  ]
+}

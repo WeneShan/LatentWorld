@@ -1,0 +1,303 @@
+{
+  "experiment_id": "76d10989eb588b1212787e6cbd28fb2e3c751e74a0ccc404de1e8a71235e8610",
+  "checksum": "c8b25892563740c0192ea050014e6e164c1b79d33a0cae5ad8bcac4931adbd3f",
+  "profile": {
+    "device": "cuda:0",
+    "batch_size": 1,
+    "samples": 1024,
+    "chunk_size": 65536,
+    "warmups": 1,
+    "repeats": 3,
+    "state_order": "least-significant object first",
+    "measured_scope": "cached public tensors on device; end-to-end includes context encoding and CPU draws",
+    "records": [
+      {
+        "q": 4,
+        "states": 256,
+        "query": [
+          18,
+          39,
+          7,
+          23
+        ],
+        "potential_construction": {
+          "median_ms": 11.882156133651733,
+          "samples_ms": [
+            12.187626212835312,
+            11.882156133651733,
+            11.846844106912613
+          ],
+          "peak_cuda_allocated_bytes": 110057472,
+          "peak_cuda_extra_bytes": 13253632
+        },
+        "flow_1024_end_to_end": {
+          "median_ms": 40.79076275229454,
+          "samples_ms": [
+            40.97077623009682,
+            40.57003930211067,
+            40.79076275229454
+          ],
+          "peak_cuda_allocated_bytes": 110057472,
+          "peak_cuda_extra_bytes": 13253632
+        },
+        "streaming_log_z": {
+          "median_ms": 0.7313527166843414,
+          "samples_ms": [
+            0.738631933927536,
+            0.7313527166843414,
+            0.7010549306869507
+          ],
+          "peak_cuda_allocated_bytes": 96856064,
+          "peak_cuda_extra_bytes": 50176
+        },
+        "exact_1024_end_to_end": {
+          "median_ms": 13.077221810817719,
+          "samples_ms": [
+            13.208921998739243,
+            13.077221810817719,
+            13.071119785308838
+          ],
+          "peak_cuda_allocated_bytes": 110057472,
+          "peak_cuda_extra_bytes": 13253632
+        }
+      },
+      {
+        "q": 6,
+        "states": 4096,
+        "query": [
+          18,
+          39,
+          7,
+          23,
+          31,
+          9
+        ],
+        "potential_construction": {
+          "median_ms": 11.886432766914368,
+          "samples_ms": [
+            12.009035795927048,
+            11.886432766914368,
+            11.847786605358124
+          ],
+          "peak_cuda_allocated_bytes": 112416256,
+          "peak_cuda_extra_bytes": 15612416
+        },
+        "flow_1024_end_to_end": {
+          "median_ms": 53.42961102724075,
+          "samples_ms": [
+            53.239576518535614,
+            53.42961102724075,
+            53.71193587779999
+          ],
+          "peak_cuda_allocated_bytes": 112416256,
+          "peak_cuda_extra_bytes": 15612416
+        },
+        "streaming_log_z": {
+          "median_ms": 0.7942467927932739,
+          "samples_ms": [
+            0.8051730692386627,
+            0.7942467927932739,
+            0.7909610867500305
+          ],
+          "peak_cuda_allocated_bytes": 98006016,
+          "peak_cuda_extra_bytes": 1198592
+        },
+        "exact_1024_end_to_end": {
+          "median_ms": 13.331186026334763,
+          "samples_ms": [
+            13.433948159217834,
+            13.331186026334763,
+            13.277146965265274
+          ],
+          "peak_cuda_allocated_bytes": 112416256,
+          "peak_cuda_extra_bytes": 15612416
+        }
+      },
+      {
+        "q": 8,
+        "states": 65536,
+        "query": [
+          18,
+          39,
+          7,
+          23,
+          31,
+          9,
+          42,
+          26
+        ],
+        "potential_construction": {
+          "median_ms": 11.953234672546387,
+          "samples_ms": [
+            11.954419314861298,
+            11.953234672546387,
+            11.828243732452393
+          ],
+          "peak_cuda_allocated_bytes": 114774016,
+          "peak_cuda_extra_bytes": 17970176
+        },
+        "flow_1024_end_to_end": {
+          "median_ms": 65.078254789114,
+          "samples_ms": [
+            65.17187133431435,
+            65.078254789114,
+            64.88342583179474
+          ],
+          "peak_cuda_allocated_bytes": 114774016,
+          "peak_cuda_extra_bytes": 17970176
+        },
+        "streaming_log_z": {
+          "median_ms": 0.9956918656826019,
+          "samples_ms": [
+            1.0229647159576416,
+            0.9956918656826019,
+            0.9926781058311462
+          ],
+          "peak_cuda_allocated_bytes": 118570496,
+          "peak_cuda_extra_bytes": 21761536
+        },
+        "exact_1024_end_to_end": {
+          "median_ms": 13.666100800037384,
+          "samples_ms": [
+            13.666100800037384,
+            13.603575527668,
+            13.680916279554367
+          ],
+          "peak_cuda_allocated_bytes": 118590976,
+          "peak_cuda_extra_bytes": 21787136
+        }
+      },
+      {
+        "q": 10,
+        "states": 1048576,
+        "query": [
+          18,
+          39,
+          7,
+          23,
+          31,
+          9,
+          42,
+          26,
+          19,
+          0
+        ],
+        "potential_construction": {
+          "median_ms": 11.928189545869827,
+          "samples_ms": [
+            11.820372194051743,
+            11.985193938016891,
+            11.928189545869827
+          ],
+          "peak_cuda_allocated_bytes": 117132800,
+          "peak_cuda_extra_bytes": 20328960
+        },
+        "flow_1024_end_to_end": {
+          "median_ms": 77.17044278979301,
+          "samples_ms": [
+            77.19629630446434,
+            77.17044278979301,
+            76.89817994832993
+          ],
+          "peak_cuda_allocated_bytes": 117132800,
+          "peak_cuda_extra_bytes": 20328960
+        },
+        "streaming_log_z": {
+          "median_ms": 12.37494871020317,
+          "samples_ms": [
+            12.37494871020317,
+            12.363582849502563,
+            12.405067682266235
+          ],
+          "peak_cuda_allocated_bytes": 119630848,
+          "peak_cuda_extra_bytes": 22819328
+        },
+        "exact_1024_end_to_end": {
+          "median_ms": 26.11638978123665,
+          "samples_ms": [
+            25.174152106046677,
+            26.207689195871353,
+            26.11638978123665
+          ],
+          "peak_cuda_allocated_bytes": 119641088,
+          "peak_cuda_extra_bytes": 22837248
+        }
+      },
+      {
+        "q": 12,
+        "states": 16777216,
+        "query": [
+          18,
+          39,
+          7,
+          23,
+          31,
+          9,
+          42,
+          26,
+          19,
+          0,
+          41,
+          38
+        ],
+        "potential_construction": {
+          "median_ms": 11.841680854558945,
+          "samples_ms": [
+            11.841680854558945,
+            12.1685191988945,
+            11.787697672843933
+          ],
+          "peak_cuda_allocated_bytes": 120154624,
+          "peak_cuda_extra_bytes": 23350784
+        },
+        "flow_1024_end_to_end": {
+          "median_ms": 88.73365446925163,
+          "samples_ms": [
+            88.84290605783463,
+            88.73365446925163,
+            88.50421383976936
+          ],
+          "peak_cuda_allocated_bytes": 120154624,
+          "peak_cuda_extra_bytes": 23350784
+        },
+        "streaming_log_z": {
+          "median_ms": 262.1244974434376,
+          "samples_ms": [
+            262.1667757630348,
+            262.1244974434376,
+            260.40956377983093
+          ],
+          "peak_cuda_allocated_bytes": 120807936,
+          "peak_cuda_extra_bytes": 23993344
+        },
+        "exact_1024_end_to_end": {
+          "median_ms": 272.5956663489342,
+          "samples_ms": [
+            272.2947783768177,
+            272.5956663489342,
+            275.12677386403084
+          ],
+          "peak_cuda_allocated_bytes": 120797696,
+          "peak_cuda_extra_bytes": 23993856
+        }
+      }
+    ]
+  },
+  "validation_house": 7200000,
+  "step": 9,
+  "seed": 41,
+  "nested_query_order": [
+    18,
+    39,
+    7,
+    23,
+    31,
+    9,
+    42,
+    26,
+    19,
+    0,
+    41,
+    38
+  ]
+}

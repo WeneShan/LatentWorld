@@ -1,0 +1,387 @@
+{
+  "b2": {
+    "rule": "Scale 1, seed 42, linked/redraw, miss at Clean Flow's first actual site. Nearest household mean to the median of eligible household means, then nearest eligible task to that household mean. Ties favor lower IDs.",
+    "screened": 192,
+    "eligible_tasks": 147,
+    "eligible_households": 63,
+    "selected": {
+      "seed": 42,
+      "step": 30,
+      "scale": 1.0,
+      "shuffled_cost": 119.75,
+      "house": 7900033,
+      "family": "linked",
+      "timing": "redraw",
+      "common_first_miss": true,
+      "joint_cost": 113.25
+    },
+    "gap": 6.5,
+    "household_mean": 21.166666666666668,
+    "median_household_mean": 21.166666666666668,
+    "household_means": [
+      {
+        "house": 7900000,
+        "n": 2,
+        "gap": 20.25
+      },
+      {
+        "house": 7900003,
+        "n": 3,
+        "gap": 27.166666666666668
+      },
+      {
+        "house": 7900006,
+        "n": 2,
+        "gap": 10.25
+      },
+      {
+        "house": 7900009,
+        "n": 2,
+        "gap": 9.25
+      },
+      {
+        "house": 7900012,
+        "n": 3,
+        "gap": 30.0
+      },
+      {
+        "house": 7900015,
+        "n": 3,
+        "gap": 15.166666666666666
+      },
+      {
+        "house": 7900018,
+        "n": 3,
+        "gap": 43.833333333333336
+      },
+      {
+        "house": 7900021,
+        "n": 2,
+        "gap": 39.75
+      },
+      {
+        "house": 7900024,
+        "n": 2,
+        "gap": 5.25
+      },
+      {
+        "house": 7900027,
+        "n": 2,
+        "gap": 18.0
+      },
+      {
+        "house": 7900030,
+        "n": 3,
+        "gap": 9.0
+      },
+      {
+        "house": 7900033,
+        "n": 3,
+        "gap": 21.166666666666668
+      },
+      {
+        "house": 7900036,
+        "n": 2,
+        "gap": 24.0
+      },
+      {
+        "house": 7900039,
+        "n": 3,
+        "gap": 18.833333333333332
+      },
+      {
+        "house": 7900042,
+        "n": 3,
+        "gap": 40.0
+      },
+      {
+        "house": 7900045,
+        "n": 3,
+        "gap": 36.5
+      },
+      {
+        "house": 7900048,
+        "n": 2,
+        "gap": 22.5
+      },
+      {
+        "house": 7900051,
+        "n": 3,
+        "gap": 19.5
+      },
+      {
+        "house": 7900057,
+        "n": 3,
+        "gap": 49.166666666666664
+      },
+      {
+        "house": 7900060,
+        "n": 1,
+        "gap": 34.0
+      },
+      {
+        "house": 7900063,
+        "n": 3,
+        "gap": 4.333333333333333
+      },
+      {
+        "house": 7900066,
+        "n": 2,
+        "gap": 30.5
+      },
+      {
+        "house": 7900069,
+        "n": 2,
+        "gap": 36.5
+      },
+      {
+        "house": 7900072,
+        "n": 3,
+        "gap": 6.166666666666667
+      },
+      {
+        "house": 7900075,
+        "n": 2,
+        "gap": -21.5
+      },
+      {
+        "house": 7900078,
+        "n": 2,
+        "gap": 15.75
+      },
+      {
+        "house": 7900081,
+        "n": 2,
+        "gap": 19.25
+      },
+      {
+        "house": 7900084,
+        "n": 3,
+        "gap": 12.166666666666666
+      },
+      {
+        "house": 7900087,
+        "n": 2,
+        "gap": 18.0
+      },
+      {
+        "house": 7900090,
+        "n": 1,
+        "gap": 59.0
+      },
+      {
+        "house": 7900093,
+        "n": 1,
+        "gap": 50.0
+      },
+      {
+        "house": 7900096,
+        "n": 1,
+        "gap": 2.5
+      },
+      {
+        "house": 7900099,
+        "n": 3,
+        "gap": 31.833333333333332
+      },
+      {
+        "house": 7900102,
+        "n": 2,
+        "gap": -3.5
+      },
+      {
+        "house": 7900105,
+        "n": 3,
+        "gap": 25.666666666666668
+      },
+      {
+        "house": 7900108,
+        "n": 2,
+        "gap": 13.5
+      },
+      {
+        "house": 7900111,
+        "n": 2,
+        "gap": -13.75
+      },
+      {
+        "house": 7900114,
+        "n": 2,
+        "gap": 57.0
+      },
+      {
+        "house": 7900117,
+        "n": 3,
+        "gap": 32.5
+      },
+      {
+        "house": 7900120,
+        "n": 3,
+        "gap": 23.333333333333332
+      },
+      {
+        "house": 7900123,
+        "n": 2,
+        "gap": 21.5
+      },
+      {
+        "house": 7900126,
+        "n": 2,
+        "gap": -1.25
+      },
+      {
+        "house": 7900129,
+        "n": 2,
+        "gap": 23.5
+      },
+      {
+        "house": 7900132,
+        "n": 2,
+        "gap": 45.25
+      },
+      {
+        "house": 7900135,
+        "n": 1,
+        "gap": -14.0
+      },
+      {
+        "house": 7900138,
+        "n": 3,
+        "gap": 43.166666666666664
+      },
+      {
+        "house": 7900141,
+        "n": 3,
+        "gap": 33.166666666666664
+      },
+      {
+        "house": 7900144,
+        "n": 1,
+        "gap": 0.5
+      },
+      {
+        "house": 7900147,
+        "n": 2,
+        "gap": 17.0
+      },
+      {
+        "house": 7900150,
+        "n": 3,
+        "gap": 6.833333333333333
+      },
+      {
+        "house": 7900153,
+        "n": 2,
+        "gap": 11.25
+      },
+      {
+        "house": 7900156,
+        "n": 3,
+        "gap": 20.333333333333332
+      },
+      {
+        "house": 7900159,
+        "n": 2,
+        "gap": 31.75
+      },
+      {
+        "house": 7900162,
+        "n": 3,
+        "gap": 28.5
+      },
+      {
+        "house": 7900165,
+        "n": 2,
+        "gap": 41.0
+      },
+      {
+        "house": 7900168,
+        "n": 1,
+        "gap": -20.5
+      },
+      {
+        "house": 7900171,
+        "n": 3,
+        "gap": 3.0
+      },
+      {
+        "house": 7900174,
+        "n": 2,
+        "gap": 25.0
+      },
+      {
+        "house": 7900177,
+        "n": 3,
+        "gap": 13.666666666666666
+      },
+      {
+        "house": 7900180,
+        "n": 3,
+        "gap": 28.666666666666668
+      },
+      {
+        "house": 7900183,
+        "n": 3,
+        "gap": 9.833333333333334
+      },
+      {
+        "house": 7900186,
+        "n": 2,
+        "gap": 25.0
+      },
+      {
+        "house": 7900189,
+        "n": 3,
+        "gap": 43.833333333333336
+      }
+    ]
+  },
+  "homer": {
+    "rule": "Scale 1, seed 42, native_closed, raw VoI at price 6, zero paid asks, initial mean marginal top-1 probability at least the pooled validation Q75. Choose the first household, day and episode in ascending order.",
+    "val_q75": 0.9759873688996734,
+    "screened": 540,
+    "unasked": 530,
+    "eligible": 136,
+    "selected": {
+      "seed": 42,
+      "step": 21,
+      "scale": 1.0,
+      "shuffled_cost": 30.25,
+      "household": "HouseholdA",
+      "day": 0,
+      "episode_id": 11,
+      "sensor": "native_closed",
+      "price": 6,
+      "asks": 0,
+      "initial_top1": 0.9866524810840273,
+      "joint_cost": 30.25,
+      "joint_noask_cost": 30.25,
+      "active": false,
+      "spans_rooms": true,
+      "noask_walk_gain": 0.0
+    }
+  },
+  "homer_motion": {
+    "rule": "Seed 42, nominal map, at least one queried object moved since the preceding grid step, true target sites span multiple rooms, positive no-question walking gain. Maximum shuffled minus SRF walking metres; ties by household/day/episode.",
+    "eligible": 2,
+    "selected": {
+      "seed": 42,
+      "step": 63,
+      "scale": 1.0,
+      "shuffled_cost": 40.75,
+      "household": "HouseholdA",
+      "day": 5,
+      "episode_id": 105,
+      "sensor": "native_closed",
+      "price": 6,
+      "asks": 0,
+      "initial_top1": 0.8844390641592957,
+      "joint_cost": 36.25,
+      "joint_noask_cost": 36.25,
+      "active": true,
+      "spans_rooms": true,
+      "noask_walk_gain": 3.5
+    },
+    "interpretation": "Descriptive maximum among eligible held-out tasks."
+  }
+}

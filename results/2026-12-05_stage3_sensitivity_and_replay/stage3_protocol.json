@@ -1,0 +1,86 @@
+{
+  "identity": "e731172be0efb5647f8738aa10c4ce39072eb6a6eb7f88904fb0e2c6904fda0b",
+  "smoke": false,
+  "sources": {
+    "b2": "01f18136efbad8e4633b36362a7a48b13a9bd0e90b5edff0b2ee423c46fa40e8",
+    "stage2_files": {
+      "b2_stage2_protocol.json": "65ac64d5c445c82e4905ce4ac935beb2fe7c0747df3d2d123eb8160543996130",
+      "b2_stage2_episodes.jsonl.gz": "8e06038f6d3d55700530d3132fb9615e559a2198db2c7d43ad90ed4e00b0bfc5",
+      "stage2_validation_locks.json": "75988efed5d775f52db35091187306f29411fa34ab6b97cf6e8c3ab68296282a"
+    },
+    "b2_test_inputs": "7294ff9958a4cfa479bfd80af861f5cad0a7cbe32e82f60f91f17ad2d9709479",
+    "b2_inference_ids": {
+      "41": "b53035bd438586de7579b44f4fbdd610c305a7b6063dd4a1a3ea165586f3c55c",
+      "42": "ec8af223583ee008bcbbaaeb12f27a7be6d5021b212a2cec857de6517b1df86f",
+      "43": "daec09a12d799331b20d7ef88649c191282a390980b0bf29117b047c00bacac3"
+    },
+    "homer": "c54673358a622b893308d6746c98a580d97d0cc431ce11d19261dd86a6fdb8e2",
+    "homer_inputs": "86c3c4f0d23e0ffedcecf3219c90d8bae1cb00cf4027306324dffd3202816f52"
+  },
+  "code": {
+    "run_stage3_sensitivity_and_replay.py": "941273ecfae4f01707219776c88a21914536841e4302b513e49c411f0d5855b5",
+    "stage3_homer_source.py": "aff6e9dcc4cfc32893ff93496fea73148866ef11c5ea249591cae45a48a40453",
+    "stage3_b2_source.py": "07e41cc90b6e1be50f36d00c2327accbab1a02325808f06f3348c6583d2fbadd",
+    "stage3_smoke.py": "ba1098334f3d344d5a5d312f52f52c1375df12d617f86d68b07d507d23682db9",
+    "stage3_vh_export.py": "9c82af76ccb93a36a5b54387febac1b8da77ccb4031d14fcec5d5a5656c27a52",
+    "stage3_sensitivity.py": "39e9c38687b59e6996b734537a7ac1d44f2cdc2d4e2c7967e5cfb61878c2bbe6",
+    "stage3_figures.py": "efcbcbbd7667f226702add3195d7349a40977058cb4e02bfd8a7d60e3f934ba5",
+    "voi_query_planner.py": "fafa987ad477fdfe3454279c63c979c9463b2a57beb0c5548e81b2a7555eb271",
+    "b2_stage2_source.py": "59658d90a803d9ac7825c143bf23f9d0bac0b603fc84664d1c1671f403d0c50b",
+    "run_homer_interactive_srf.py": "eaa061054b539cf2ce4563631121c6bb2bf88fe4cfbab8adb7d29c94110f28eb"
+  },
+  "scales": [
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5
+  ],
+  "hub_to_room_m": "3.5 * scale",
+  "inspect_cost": 1,
+  "prices": [
+    1,
+    6
+  ],
+  "validation": "All thresholds at s=1; higher threshold among minimum-cost ties. B2 c6 reuses Stage 2. HOMER retains original raw VoI and entropy c6.",
+  "confidence_cut": "linear empirical Q75 of seed 42 validation episode average marginal max, pooled by episode",
+  "cases": "B2 eligible median household then nearest gap. HOMER first qualifying raw c6 row.",
+  "vh_template": "e6941c0c974122f3dcf53f60ecb41bc08af3d3f876d8cda417f9d109823b95ac",
+  "replications": 10000,
+  "coordinate_system": "Schematic Public-Topology Coordinates",
+  "versions": {
+    "torch": "2.3.1+cu121",
+    "numpy": "1.26.4",
+    "cuda": "12.1",
+    "device": "NVIDIA GeForce RTX 3090"
+  },
+  "validation_sha256": "4d121278ef76793aa5adfbe6c97ca9c8789522333e4a1250b7434aac5e57db1e",
+  "vh_exports": {
+    "representative": {
+      "status": "exported",
+      "household": "HouseholdA",
+      "day": 0,
+      "step": 21,
+      "episode_id": 11,
+      "seed": 42
+    },
+    "active_cross_room": {
+      "status": "exported",
+      "household": "HouseholdA",
+      "day": 5,
+      "step": 63,
+      "episode_id": 105,
+      "seed": 42
+    }
+  },
+  "frame_manifests": {
+    "b2/joint": "472dc6e79b481f645bfaa0e10b5f4ac7ea34362b207d26a7fe6502390ec8ed5b",
+    "b2/shuffled": "ac36a477004b2fe73ed05c2da1174350e1b712c72f0b5031df0e0d658c084ce7",
+    "homer/joint": "cced13694a3c626ae217e40bfe31dcf28b5a11f48ecc0c095128373498aa50a4",
+    "homer/shuffled": "af42b3c50b0925088535b6b20b42e5b15ad9d4fdaf78e54e6b8c54d4df093dc2"
+  },
+  "verified_tasks": {
+    "b2": 3456,
+    "homer": 1620
+  }
+}

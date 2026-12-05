@@ -1,0 +1,417 @@
+{
+  "scene": 1,
+  "scene_id": 1,
+  "scene_name": "TestScene2",
+  "template_name": "CustomScene2",
+  "template_path": "/gpfs/work/cpt/jiachenhou23/datasets/rail_tasksim_homer/example_graphs/CustomScene2_graph.json",
+  "template_sha256": "e6941c0c974122f3dcf53f60ecb41bc08af3d3f876d8cda417f9d109823b95ac",
+  "synthetic_fixture": false,
+  "household": "HouseholdA",
+  "day": 5,
+  "step": 63,
+  "episode_id": 105,
+  "seed": 42,
+  "selection": "Seed 42, nominal map, at least one queried object moved since the preceding grid step, true target sites span multiple rooms, positive no-question walking gain. Maximum shuffled minus SRF walking metres; ties by household/day/episode.",
+  "frame": {
+    "routine_path": "/gpfs/work/cpt/jiachenhou23/datasets/HOMER_PLUS/HouseholdA/routines_test/005.json",
+    "routine_sha256": "ce8c4793d01f55aee2d7810cf2cf96aa9ff0b917048cbafeda192243d4941b7a",
+    "processed_path": "/gpfs/work/cpt/jiachenhou23/datasets/HOMER_PLUS/HouseholdA/processed_seqLM_coarse/test/005.pt",
+    "processed_sha256": "69c1739ef560a2544462243e91175e4d9fa08ff4746fb813783348c36a31edd3",
+    "frame_index": 115,
+    "grid_time": 990.0,
+    "raw_time": 989.999999999997,
+    "frame_count": 195,
+    "alignment": "last float32 raw time <= processed ten-minute grid time, including equal-time ties"
+  },
+  "graph_nodes": 417,
+  "graph_edges": 3687,
+  "query_node_ids": [
+    1117,
+    1059,
+    1115,
+    1106,
+    1034,
+    1123
+  ],
+  "target_site_node_ids": [
+    1002,
+    123,
+    1006,
+    117,
+    275,
+    200
+  ],
+  "baseline_script": "actions_baseline.txt",
+  "baseline_method": "srf_shuffled",
+  "script_format": "VirtualHome v1.0.0 native ([ACTION] <class_name> (node_id), no <char0> prefix)",
+  "policies": {
+    "srf": {
+      "script": "actions_srf.txt",
+      "visits": 7,
+      "travel_meters": 29.25,
+      "inspection_fees": 7,
+      "asks": 0,
+      "ask_fees": 0,
+      "total_cost": 36.25,
+      "visit_trace": [
+        {
+          "visit": 1,
+          "site_index": 25,
+          "node_id": 275,
+          "class_name": "bookshelf",
+          "category": "Furniture",
+          "room_node_ids": [
+            241
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1034
+          ],
+          "travel_meters": 5.25
+        },
+        {
+          "visit": 2,
+          "site_index": 18,
+          "node_id": 200,
+          "class_name": "filing_cabinet",
+          "category": "Furniture",
+          "room_node_ids": [
+            162,
+            241
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1123
+          ],
+          "travel_meters": 8.75
+        },
+        {
+          "visit": 3,
+          "site_index": 29,
+          "node_id": 1006,
+          "class_name": "fridge",
+          "category": "Appliances",
+          "room_node_ids": [
+            41
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1115
+          ],
+          "travel_meters": 19.25
+        },
+        {
+          "visit": 4,
+          "site_index": 6,
+          "node_id": 117,
+          "class_name": "cupboard",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1106
+          ],
+          "travel_meters": 22.75
+        },
+        {
+          "visit": 5,
+          "site_index": 10,
+          "node_id": 123,
+          "class_name": "kitchen_counter",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1059
+          ],
+          "travel_meters": 24.25
+        },
+        {
+          "visit": 6,
+          "site_index": 8,
+          "node_id": 120,
+          "class_name": "sink",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": false,
+          "found_node_ids": [],
+          "travel_meters": 25.75
+        },
+        {
+          "visit": 7,
+          "site_index": 27,
+          "node_id": 1002,
+          "class_name": "stove",
+          "category": "Appliances",
+          "room_node_ids": [
+            41
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1117
+          ],
+          "travel_meters": 29.25
+        }
+      ]
+    },
+    "srf_shuffled": {
+      "script": "actions_srf_shuffled.txt",
+      "visits": 8,
+      "travel_meters": 32.75,
+      "inspection_fees": 8,
+      "asks": 0,
+      "ask_fees": 0,
+      "total_cost": 40.75,
+      "visit_trace": [
+        {
+          "visit": 1,
+          "site_index": 25,
+          "node_id": 275,
+          "class_name": "bookshelf",
+          "category": "Furniture",
+          "room_node_ids": [
+            241
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1034
+          ],
+          "travel_meters": 5.25
+        },
+        {
+          "visit": 2,
+          "site_index": 18,
+          "node_id": 200,
+          "class_name": "filing_cabinet",
+          "category": "Furniture",
+          "room_node_ids": [
+            162,
+            241
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1123
+          ],
+          "travel_meters": 8.75
+        },
+        {
+          "visit": 3,
+          "site_index": 29,
+          "node_id": 1006,
+          "class_name": "fridge",
+          "category": "Appliances",
+          "room_node_ids": [
+            41
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1115
+          ],
+          "travel_meters": 19.25
+        },
+        {
+          "visit": 4,
+          "site_index": 6,
+          "node_id": 117,
+          "class_name": "cupboard",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1106
+          ],
+          "travel_meters": 22.75
+        },
+        {
+          "visit": 5,
+          "site_index": 10,
+          "node_id": 123,
+          "class_name": "kitchen_counter",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1059
+          ],
+          "travel_meters": 24.25
+        },
+        {
+          "visit": 6,
+          "site_index": 8,
+          "node_id": 120,
+          "class_name": "sink",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": false,
+          "found_node_ids": [],
+          "travel_meters": 25.75
+        },
+        {
+          "visit": 7,
+          "site_index": 5,
+          "node_id": 114,
+          "class_name": "table",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": false,
+          "found_node_ids": [],
+          "travel_meters": 29.25
+        },
+        {
+          "visit": 8,
+          "site_index": 27,
+          "node_id": 1002,
+          "class_name": "stove",
+          "category": "Appliances",
+          "room_node_ids": [
+            41
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1117
+          ],
+          "travel_meters": 32.75
+        }
+      ]
+    },
+    "ecrom_hmm": {
+      "script": "actions_ecrom_hmm.txt",
+      "visits": 7,
+      "travel_meters": 29.25,
+      "inspection_fees": 7,
+      "asks": 0,
+      "ask_fees": 0,
+      "total_cost": 36.25,
+      "visit_trace": [
+        {
+          "visit": 1,
+          "site_index": 18,
+          "node_id": 200,
+          "class_name": "filing_cabinet",
+          "category": "Furniture",
+          "room_node_ids": [
+            162,
+            241
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1123
+          ],
+          "travel_meters": 5.25
+        },
+        {
+          "visit": 2,
+          "site_index": 25,
+          "node_id": 275,
+          "class_name": "bookshelf",
+          "category": "Furniture",
+          "room_node_ids": [
+            241
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1034
+          ],
+          "travel_meters": 8.75
+        },
+        {
+          "visit": 3,
+          "site_index": 29,
+          "node_id": 1006,
+          "class_name": "fridge",
+          "category": "Appliances",
+          "room_node_ids": [
+            41
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1115
+          ],
+          "travel_meters": 19.25
+        },
+        {
+          "visit": 4,
+          "site_index": 6,
+          "node_id": 117,
+          "class_name": "cupboard",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1106
+          ],
+          "travel_meters": 22.75
+        },
+        {
+          "visit": 5,
+          "site_index": 10,
+          "node_id": 123,
+          "class_name": "kitchen_counter",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1059
+          ],
+          "travel_meters": 24.25
+        },
+        {
+          "visit": 6,
+          "site_index": 8,
+          "node_id": 120,
+          "class_name": "sink",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": false,
+          "found_node_ids": [],
+          "travel_meters": 25.75
+        },
+        {
+          "visit": 7,
+          "site_index": 27,
+          "node_id": 1002,
+          "class_name": "stove",
+          "category": "Appliances",
+          "room_node_ids": [
+            41
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1117
+          ],
+          "travel_meters": 29.25
+        }
+      ]
+    }
+  },
+  "sha256": {
+    "init_graph.json": "ad78e0ac638690e0e17f05dd0cd909648d2f1a4d1e1cf8c3be8dc0cf9afc50c6",
+    "actions_srf.txt": "f1dcc6bd063778d442ea1aeab53dc5b7e43865bf27401430fab17fac0debe378",
+    "actions_srf_shuffled.txt": "9a65760b8469f17f95686b7ebef913d1377b46b85a1bdb33ad927c43190b2faf",
+    "actions_ecrom_hmm.txt": "660dc7a8ddcc3b3b3d845e6f71f6962569ba7ea1c27efe1cbc03abe7faaca489",
+    "actions_baseline.txt": "9a65760b8469f17f95686b7ebef913d1377b46b85a1bdb33ad927c43190b2faf"
+  },
+  "unity_tested": false,
+  "usage": "Reset Unity scene index 1, pass init_graph.json directly to expand_scene, then pass one actions file as a list of lines to render_script.",
+  "limitations": "Offline native-node alignment and action/cost checks only. Travel uses the HOMER+ floorplan metric from its modeled hallway hub. Unity navigation, physical interactions, prefab placement and rendering are untested. FIND records a confirmed target. Each physical visit costs one inspection unit."
+}

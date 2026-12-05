@@ -1,0 +1,177 @@
+{
+  "key": "e731172be0efb5647f8738aa10c4ce39072eb6a6eb7f88904fb0e2c6904fda0b",
+  "checksum": "4d121278ef76793aa5adfbe6c97ca9c8789522333e4a1250b7434aac5e57db1e",
+  "locks": {
+    "b2": {
+      "41": {
+        "thresholds": {
+          "voi": {
+            "1": 4,
+            "6": 4
+          },
+          "entropy": {
+            "1": 0.16,
+            "6": 0.16
+          }
+        },
+        "validation_tasks": 288
+      },
+      "42": {
+        "thresholds": {
+          "voi": {
+            "1": 6,
+            "6": 12
+          },
+          "entropy": {
+            "1": 0.25,
+            "6": 0.25
+          }
+        },
+        "validation_tasks": 288
+      },
+      "43": {
+        "thresholds": {
+          "voi": {
+            "1": 8,
+            "6": 9
+          },
+          "entropy": {
+            "1": 0.08,
+            "6": 0.32
+          }
+        },
+        "validation_tasks": 288
+      }
+    },
+    "homer": {
+      "HouseholdA/41": {
+        "thresholds": {
+          "voi": {
+            "1": 2,
+            "6": 100000.0
+          },
+          "entropy": {
+            "1": 0.12,
+            "6": 100000.0
+          }
+        },
+        "old_entropy_c6": 1000000000.0,
+        "validation_tasks": 90
+      },
+      "HouseholdA/42": {
+        "thresholds": {
+          "voi": {
+            "1": 2,
+            "6": 6
+          },
+          "entropy": {
+            "1": 0.12,
+            "6": 100000.0
+          }
+        },
+        "old_entropy_c6": 1000000000.0,
+        "validation_tasks": 90
+      },
+      "HouseholdA/43": {
+        "thresholds": {
+          "voi": {
+            "1": 4,
+            "6": 4
+          },
+          "entropy": {
+            "1": 0.08,
+            "6": 100000.0
+          }
+        },
+        "old_entropy_c6": 1000000000.0,
+        "validation_tasks": 90
+      },
+      "HouseholdB/41": {
+        "thresholds": {
+          "voi": {
+            "1": 2,
+            "6": 100000.0
+          },
+          "entropy": {
+            "1": 0.16,
+            "6": 100000.0
+          }
+        },
+        "old_entropy_c6": 1000000000.0,
+        "validation_tasks": 90
+      },
+      "HouseholdB/42": {
+        "thresholds": {
+          "voi": {
+            "1": 2,
+            "6": 100000.0
+          },
+          "entropy": {
+            "1": 0.25,
+            "6": 100000.0
+          }
+        },
+        "old_entropy_c6": 1000000000.0,
+        "validation_tasks": 90
+      },
+      "HouseholdB/43": {
+        "thresholds": {
+          "voi": {
+            "1": 2,
+            "6": 100000.0
+          },
+          "entropy": {
+            "1": 100000.0,
+            "6": 100000.0
+          }
+        },
+        "old_entropy_c6": 1000000000.0,
+        "validation_tasks": 90
+      },
+      "HouseholdC/41": {
+        "thresholds": {
+          "voi": {
+            "1": 4,
+            "6": 100000.0
+          },
+          "entropy": {
+            "1": 0.6,
+            "6": 1
+          }
+        },
+        "old_entropy_c6": 0.8,
+        "validation_tasks": 90
+      },
+      "HouseholdC/42": {
+        "thresholds": {
+          "voi": {
+            "1": 2,
+            "6": 100000.0
+          },
+          "entropy": {
+            "1": 0.5,
+            "6": 100000.0
+          }
+        },
+        "old_entropy_c6": 1000000000.0,
+        "validation_tasks": 90
+      },
+      "HouseholdC/43": {
+        "thresholds": {
+          "voi": {
+            "1": 4,
+            "6": 100000.0
+          },
+          "entropy": {
+            "1": 0.6,
+            "6": 100000.0
+          }
+        },
+        "old_entropy_c6": 1000000000.0,
+        "validation_tasks": 90
+      }
+    },
+    "homer_q75": 0.9759873688996734,
+    "homer_q75_validation_count": 270
+  }
+}

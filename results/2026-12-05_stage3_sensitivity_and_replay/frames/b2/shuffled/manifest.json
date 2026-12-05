@@ -1,0 +1,176 @@
+{
+  "case": "b2",
+  "policy": "shuffled",
+  "coordinates": "Schematic Public-Topology Coordinates",
+  "scanned_cost": 119.75,
+  "frames": [
+    {
+      "index": 0,
+      "action": "start",
+      "state": "frame_000.json",
+      "image": "frame_000.png",
+      "increment": 0.0,
+      "total": 0.0
+    },
+    {
+      "index": 1,
+      "action": "visit",
+      "state": "frame_001.json",
+      "image": "frame_001.png",
+      "increment": 6.25,
+      "total": 6.25
+    },
+    {
+      "index": 2,
+      "action": "visit",
+      "state": "frame_002.json",
+      "image": "frame_002.png",
+      "increment": 4.5,
+      "total": 10.75
+    },
+    {
+      "index": 3,
+      "action": "visit",
+      "state": "frame_003.json",
+      "image": "frame_003.png",
+      "increment": 4.5,
+      "total": 15.25
+    },
+    {
+      "index": 4,
+      "action": "visit",
+      "state": "frame_004.json",
+      "image": "frame_004.png",
+      "increment": 11.5,
+      "total": 26.75
+    },
+    {
+      "index": 5,
+      "action": "visit",
+      "state": "frame_005.json",
+      "image": "frame_005.png",
+      "increment": 4.5,
+      "total": 31.25
+    },
+    {
+      "index": 6,
+      "action": "visit",
+      "state": "frame_006.json",
+      "image": "frame_006.png",
+      "increment": 4.5,
+      "total": 35.75
+    },
+    {
+      "index": 7,
+      "action": "visit",
+      "state": "frame_007.json",
+      "image": "frame_007.png",
+      "increment": 4.5,
+      "total": 40.25
+    },
+    {
+      "index": 8,
+      "action": "visit",
+      "state": "frame_008.json",
+      "image": "frame_008.png",
+      "increment": 4.5,
+      "total": 44.75
+    },
+    {
+      "index": 9,
+      "action": "visit",
+      "state": "frame_009.json",
+      "image": "frame_009.png",
+      "increment": 11.5,
+      "total": 56.25
+    },
+    {
+      "index": 10,
+      "action": "visit",
+      "state": "frame_010.json",
+      "image": "frame_010.png",
+      "increment": 4.5,
+      "total": 60.75
+    },
+    {
+      "index": 11,
+      "action": "visit",
+      "state": "frame_011.json",
+      "image": "frame_011.png",
+      "increment": 4.5,
+      "total": 65.25
+    },
+    {
+      "index": 12,
+      "action": "visit",
+      "state": "frame_012.json",
+      "image": "frame_012.png",
+      "increment": 4.5,
+      "total": 69.75
+    },
+    {
+      "index": 13,
+      "action": "visit",
+      "state": "frame_013.json",
+      "image": "frame_013.png",
+      "increment": 4.5,
+      "total": 74.25
+    },
+    {
+      "index": 14,
+      "action": "visit",
+      "state": "frame_014.json",
+      "image": "frame_014.png",
+      "increment": 11.5,
+      "total": 85.75
+    },
+    {
+      "index": 15,
+      "action": "visit",
+      "state": "frame_015.json",
+      "image": "frame_015.png",
+      "increment": 4.5,
+      "total": 90.25
+    },
+    {
+      "index": 16,
+      "action": "visit",
+      "state": "frame_016.json",
+      "image": "frame_016.png",
+      "increment": 4.5,
+      "total": 94.75
+    },
+    {
+      "index": 17,
+      "action": "visit",
+      "state": "frame_017.json",
+      "image": "frame_017.png",
+      "increment": 4.5,
+      "total": 99.25
+    },
+    {
+      "index": 18,
+      "action": "visit",
+      "state": "frame_018.json",
+      "image": "frame_018.png",
+      "increment": 4.5,
+      "total": 103.75
+    },
+    {
+      "index": 19,
+      "action": "visit",
+      "state": "frame_019.json",
+      "image": "frame_019.png",
+      "increment": 11.5,
+      "total": 115.25
+    },
+    {
+      "index": 20,
+      "action": "visit",
+      "state": "frame_020.json",
+      "image": "frame_020.png",
+      "increment": 4.5,
+      "total": 119.75
+    }
+  ]
+}

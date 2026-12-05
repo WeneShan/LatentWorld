@@ -4,6 +4,8 @@
 
 | 日期 | 实验 | 内容 |
 |---|---|---|
+| 2026-12-05 | [Stage 3：公开拓扑边权敏感性扫描、无头二维机理矢量图与 VirtualHome 3D 回放包](2026-12-05_stage3_sensitivity_and_replay/README.md) | 冻结 Stage 1/2 模型与 $s=1$ 验证阈值，完成双基准五档跨房边权敏感性扫描（$s \in \{0.5, 0.75, 1.0, 1.25, 1.5\}$，10,000 次配对簇 bootstrap）、预注册无挑图二维矢量图（`.pdf/.svg/.png`）及供本地 Windows `SynVid.exe` 渲染与导出三维坐标的 `vh_3d_replay/` 数据包 |
+| 2026-12-05 | [Part A：精确归一化成对 MRF 对照、零样本 $Q=6 \to Q=12$ 组合查询泛化与 GPU 扩展性验证](2026-12-05_parta_exact_mrf_and_q12/README.md) | 4,096 态精确配分函数 $\log Z$ 成对 MRF（无门控 vs 选择性门控）对照、全新 192 测试户（`8000000..8000191`）未知分组复合查询 $Q=12$（$16{,}777{,}216$ 态）零样本泛化与 `block_product` 上界参考、以及 RTX 3090 上 $Q \in \{4,6,8,10,12\}$ 耗时交叉曲线（$Q=12$ 下 `clean_flow` `88.7 ms` vs 精确枚举 `272.6 ms`） |
 | 2026-12-05 | [Stage 2：冻结模型闭环停问校准、全新 192 户确认、拒答扫描与首访后验坍缩审计](2026-12-05_stage2_calibrated_voi/README.md) | 零重训绑定源 17 文件 SHA-256，对等 15 点网格验证校准后开启 `7900000..7900191` 全新 192 测试户（10,000 次分层家庭 bootstrap + Holm 校正）、Hub 校准诊断、匹配/失配拒答扫描及 17,280 条非所属同伴首访真值对数评分增益审计 |
 | 2026-12-05 | [`Interactive SRF` 与 `MC Joint-VoI` 双基准确认实验（`HOMER+` 原生闭柜 + `Benchmark 2` 双成本机制）](2026-12-05_interactive_srf_voi/README.md) | `HOMER+` 原生 VirtualHome 闭柜遮挡（`27.89%`）Go/No-Go 门禁检验，以及自包含无 `LG-VAE` 依赖的 `Benchmark 2` 盲变点 192 新测试户双机制（`unit_check` vs `room_travel`）确认实验、1.5 次物理试探上界核验与同问率 `MC Joint-VoI` vs `SLaTe-PRO` 对比 |
 | 2026-12-04 | [外部真实日程基准 `HOMER+`（CoRL 2023）闭环共享容器行走预算搜索（升级 3）](2026-12-04_upgrade3_homer_closed_loop/README.md) | 跨基准外部泛化验证（3 户 × 10 官方留出测试日 × 18 回合 × 3 种子 = 1,620 配对评估），共享家具同时观测、VirtualHome 平面图移动距离预算 `FA@20m..35m`、无监督耦合边恢复与定性闭环轨迹案例 |

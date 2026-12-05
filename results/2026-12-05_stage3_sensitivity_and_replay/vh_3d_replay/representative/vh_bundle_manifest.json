@@ -1,0 +1,281 @@
+{
+  "scene": 1,
+  "scene_id": 1,
+  "scene_name": "TestScene2",
+  "template_name": "CustomScene2",
+  "template_path": "/gpfs/work/cpt/jiachenhou23/datasets/rail_tasksim_homer/example_graphs/CustomScene2_graph.json",
+  "template_sha256": "e6941c0c974122f3dcf53f60ecb41bc08af3d3f876d8cda417f9d109823b95ac",
+  "synthetic_fixture": false,
+  "household": "HouseholdA",
+  "day": 0,
+  "step": 21,
+  "episode_id": 11,
+  "seed": 42,
+  "selection": "Scale 1, seed 42, native_closed, raw VoI at price 6, zero paid asks, initial mean marginal top-1 probability at least the pooled validation Q75. Choose the first household, day and episode in ascending order.",
+  "frame": {
+    "routine_path": "/gpfs/work/cpt/jiachenhou23/datasets/HOMER_PLUS/HouseholdA/routines_test/000.json",
+    "routine_sha256": "4f3389529dac1895a4ec10a959bc393da4619fa4c263b508f205e315ceefbad9",
+    "processed_path": "/gpfs/work/cpt/jiachenhou23/datasets/HOMER_PLUS/HouseholdA/processed_seqLM_coarse/test/000.pt",
+    "processed_sha256": "c4116188aff258a4f7dd1edd17b242aee9e7844c0e8cee2a1c025a8757af58dd",
+    "frame_index": 61,
+    "grid_time": 570.0,
+    "raw_time": 551.9999999999995,
+    "frame_count": 193,
+    "alignment": "last float32 raw time <= processed ten-minute grid time, including equal-time ties"
+  },
+  "graph_nodes": 417,
+  "graph_edges": 3662,
+  "query_node_ids": [
+    1126,
+    1184,
+    1058,
+    1048,
+    1174,
+    1154
+  ],
+  "target_site_node_ids": [
+    241,
+    17,
+    117,
+    117,
+    17,
+    200
+  ],
+  "baseline_script": "actions_baseline.txt",
+  "baseline_method": "srf_shuffled",
+  "script_format": "VirtualHome v1.0.0 native ([ACTION] <class_name> (node_id), no <char0> prefix)",
+  "policies": {
+    "srf": {
+      "script": "actions_srf.txt",
+      "visits": 4,
+      "travel_meters": 26.25,
+      "inspection_fees": 4,
+      "asks": 0,
+      "ask_fees": 0,
+      "total_cost": 30.25,
+      "visit_trace": [
+        {
+          "visit": 1,
+          "site_index": 18,
+          "node_id": 200,
+          "class_name": "filing_cabinet",
+          "category": "Furniture",
+          "room_node_ids": [
+            162,
+            241
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1154
+          ],
+          "travel_meters": 5.25
+        },
+        {
+          "visit": 2,
+          "site_index": 19,
+          "node_id": 241,
+          "class_name": "home_office",
+          "category": "Rooms",
+          "room_node_ids": [
+            241
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1126
+          ],
+          "travel_meters": 7.0
+        },
+        {
+          "visit": 3,
+          "site_index": 1,
+          "node_id": 17,
+          "class_name": "bathroom_cabinet",
+          "category": "Furniture",
+          "room_node_ids": [
+            1
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1184,
+            1174
+          ],
+          "travel_meters": 15.75
+        },
+        {
+          "visit": 4,
+          "site_index": 6,
+          "node_id": 117,
+          "class_name": "cupboard",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1058,
+            1048
+          ],
+          "travel_meters": 26.25
+        }
+      ]
+    },
+    "srf_shuffled": {
+      "script": "actions_srf_shuffled.txt",
+      "visits": 4,
+      "travel_meters": 26.25,
+      "inspection_fees": 4,
+      "asks": 0,
+      "ask_fees": 0,
+      "total_cost": 30.25,
+      "visit_trace": [
+        {
+          "visit": 1,
+          "site_index": 18,
+          "node_id": 200,
+          "class_name": "filing_cabinet",
+          "category": "Furniture",
+          "room_node_ids": [
+            162,
+            241
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1154
+          ],
+          "travel_meters": 5.25
+        },
+        {
+          "visit": 2,
+          "site_index": 19,
+          "node_id": 241,
+          "class_name": "home_office",
+          "category": "Rooms",
+          "room_node_ids": [
+            241
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1126
+          ],
+          "travel_meters": 7.0
+        },
+        {
+          "visit": 3,
+          "site_index": 1,
+          "node_id": 17,
+          "class_name": "bathroom_cabinet",
+          "category": "Furniture",
+          "room_node_ids": [
+            1
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1184,
+            1174
+          ],
+          "travel_meters": 15.75
+        },
+        {
+          "visit": 4,
+          "site_index": 6,
+          "node_id": 117,
+          "class_name": "cupboard",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1058,
+            1048
+          ],
+          "travel_meters": 26.25
+        }
+      ]
+    },
+    "ecrom_hmm": {
+      "script": "actions_ecrom_hmm.txt",
+      "visits": 4,
+      "travel_meters": 26.25,
+      "inspection_fees": 4,
+      "asks": 0,
+      "ask_fees": 0,
+      "total_cost": 30.25,
+      "visit_trace": [
+        {
+          "visit": 1,
+          "site_index": 19,
+          "node_id": 241,
+          "class_name": "home_office",
+          "category": "Rooms",
+          "room_node_ids": [
+            241
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1126
+          ],
+          "travel_meters": 3.5
+        },
+        {
+          "visit": 2,
+          "site_index": 18,
+          "node_id": 200,
+          "class_name": "filing_cabinet",
+          "category": "Furniture",
+          "room_node_ids": [
+            162,
+            241
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1154
+          ],
+          "travel_meters": 5.25
+        },
+        {
+          "visit": 3,
+          "site_index": 1,
+          "node_id": 17,
+          "class_name": "bathroom_cabinet",
+          "category": "Furniture",
+          "room_node_ids": [
+            1
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1184,
+            1174
+          ],
+          "travel_meters": 15.75
+        },
+        {
+          "visit": 4,
+          "site_index": 6,
+          "node_id": 117,
+          "class_name": "cupboard",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1058,
+            1048
+          ],
+          "travel_meters": 26.25
+        }
+      ]
+    }
+  },
+  "sha256": {
+    "init_graph.json": "62628e5a9fc94c5427c61ef6560d869d5bd07d2ccdf9ab60fae79893a5de6b7b",
+    "actions_srf.txt": "1051b55b6bb5dd72346ae352a716c0c551c84f6596536c443edbe2e3a20e0301",
+    "actions_srf_shuffled.txt": "1051b55b6bb5dd72346ae352a716c0c551c84f6596536c443edbe2e3a20e0301",
+    "actions_ecrom_hmm.txt": "e06991ed6c123522a4952805ecb400ee6c350b6e40dcac54ea7e78695f498737",
+    "actions_baseline.txt": "1051b55b6bb5dd72346ae352a716c0c551c84f6596536c443edbe2e3a20e0301"
+  },
+  "unity_tested": false,
+  "usage": "Reset Unity scene index 1, pass init_graph.json directly to expand_scene, then pass one actions file as a list of lines to render_script.",
+  "limitations": "Offline native-node alignment and action/cost checks only. Travel uses the HOMER+ floorplan metric from its modeled hallway hub. Unity navigation, physical interactions, prefab placement and rendering are untested. FIND records a confirmed target. Each physical visit costs one inspection unit."
+}

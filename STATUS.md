@@ -1,8 +1,8 @@
 # Current status — 2026-12-05
 
-## 单轨顶会推进（IROS 2027 / IEEE RA-L）：Stage 1 与 Stage 2 确认实验全部完成并封板
+## 单轨顶会推进（IROS 2027 / IEEE RA-L）：Stage 1–3 及 Part A（精确 MRF + $Q=12$ 扩展性）全部完成并归档
 
-围绕单轨投稿路线（**[升级路线图](docs/S2_FRONTIER_SURVEY_AND_UPGRADE_ROADMAP.md)**），已完成当前 XJTLU HPC 工作区独立环境重建，并在 `gpu3090n6` 上跑通三套预注册配对实验，结果归档于 **[`results/2026-12-05_interactive_srf_voi/`](results/2026-12-05_interactive_srf_voi/README.md)** 与 **[`results/2026-12-05_stage2_calibrated_voi/`](results/2026-12-05_stage2_calibrated_voi/README.md)**：
+围绕单轨投稿路线（**[升级路线图](docs/S2_FRONTIER_SURVEY_AND_UPGRADE_ROADMAP.md)**），已在 `gpu3090n6` 上跑通全部五套预注册配对实验与可视化/3D 回放数据包，结果归档于 **[`results/2026-12-05_interactive_srf_voi/`](results/2026-12-05_interactive_srf_voi/README.md)**、**[`results/2026-12-05_stage2_calibrated_voi/`](results/2026-12-05_stage2_calibrated_voi/README.md)**、**[`results/2026-12-05_parta_exact_mrf_and_q12/`](results/2026-12-05_parta_exact_mrf_and_q12/README.md)** 与 **[`results/2026-12-05_stage3_sensitivity_and_replay/`](results/2026-12-05_stage3_sensitivity_and_replay/README.md)**：
 
 1. **Stage 1 `HOMER+` 原生闭柜曝光受限巡检 + `MC Joint-VoI` Go/No-Go 实验（Job `3294549`）**：
    - 基于 VirtualHome 原生属性（`CAN_OPEN` 且 `CLOSED`）区分开放承载面与封闭容器，遮挡 **`27.89%`** 测试巡检（阳性目击 `9,231 → 2,858`），全知最短路余量相对透明巡检显著扩大 **`+0.175 [+0.023, +0.327] m`**（由 `1.045 m` 升至 **`1.221 m`**）。
@@ -18,6 +18,14 @@
    - **高价/拒答止损与低价净收益**：在高于盈亏线的问价（`unit_check c=2/3/4` 省 `0.311/0.299/0.156` 次，`room_travel c=8/12` 省 `1.798/2.831` eq-m）及匹配拒答率（`c=6, p=0.2/0.4` 相对 `raw` 减轻损失 `0.939/1.670` eq-m）下，验证集校准大幅压缩无效提问；在低问价（`unit_check c=1` 净省 `+0.282`，`room_travel c=2/4` 净省 `+3.778/+1.867` eq-m）下保持显著净收益。
    - **首访物理证据跨物体后验坍缩审计（`17,280` 条非所属同伴观测）**：在 `room_travel` 共同首站下，`clean_flow` 对其余 5 个未直接受检同伴取得真值对数评分增益 **`+0.132 [+0.118, +0.147]` nats/peer**（相对 `Shuffled` `+0.143 [+0.127, +0.160]`，相对 `blind_chow_liu` `+0.086 [+0.075, +0.098]`；两个解析独立对照恒为 `0.000`）；`linked/redraw/miss` 单次扑空达 **`+0.524 [+0.450, +0.599]` nats/peer**，`mixed` 户内真值评分正增益集中于耦合同伴 **`C->C`（`+0.195 [+0.163, +0.229]`）**，其余三类跨独立物配对区间均跨零。
    - *口径修正备忘*：`Benchmark 2` 共 60 步，其中强制重采样步为 `times = [10, 30, 60]`（共 3 步），时间均匀生成边缘重采样率为 $(57\times 0.20 + 3\times 1.00)/60 = 0.240$；`CleanSelectiveForecaster` 中的 `hazard`（`0.268–0.290`）是有效共观测计数 `n_eff` 的可学习衰减率。
+4. **Part A 精确归一化成对 MRF 对照、零样本 $Q=6 \to Q=12$ 复合查询泛化与 GPU 扩展性验证（Jobs `3296021` + `3296269`）**：
+   - 在与 `clean_flow` 共享同一 60 步盲因果编码器下训练 4,096 态精确 $\log Z$ 归一化成对 MRF（`exact_mrf_ungated` vs `exact_mrf_selective`），并在全新 192 测试户（`8000000..8000191`）上评估 $Q=6$ 与未知分组边界 $Q=12$（$16{,}777{,}216$ 态）：
+   - 三项 Holm 主检验中，`clean_flow` 在 $Q=6$ 上显著优于无门控精确 MRF `exact_mrf_ungated`（**`+0.848 [+0.178, +1.524]` eq-m，Holm $p = 0.0417$**）；精确 MRF 内加入选择性门控将 `mixed` 隐藏边恢复从 `0.6952 AUROC / 0.6276 AP` 提升至 **`0.7636 AUROC / 0.7273 AP`**（物理成本差 `+0.245 [-0.299, +0.788]` eq-m 未达显著，`clean_flow` 相对 `exact_mrf_selective` 为 `+0.603 [-0.004, +1.212]` eq-m，`clean_ar` 与 `clean_flow` 持平），支持核心贡献在于**跨模型通用的选择性规律结构建模**。
+   - 在零重训 $Q=6 \to Q=12$ 打乱未知分组复合查询（全 66 对边）上，`clean_flow` 保持 **`0.7911 AUROC / 0.5526 AP`**（`clean_ar` `0.7944`，`vanilla_blind_flow` 跌至 `0.6475`），检索成本比 `vanilla_blind_flow` 省 `+0.600 [+0.064, +1.130]` eq-m（名义 $p=0.0270$，Holm $p=0.0540$；每目标交互项 `-0.044 [-0.134, +0.047]`，相对已知真实分块 `block_product` 仍有 `3.403 [2.860, 3.960]` eq-m 余量）。
+   - RTX 3090 实测扩展性曲线明确交叉点：$Q=6$ 时精确推断更快（`13.33 ms` vs `53.43 ms`），至 $Q=12$（`16,777,216` 态）时 `clean_flow` 端到端 **`88.73 ms`** 反超精确流式枚举（**`272.60 ms`**）约 **3.07 倍**。
+5. **Stage 3 公开拓扑五档边权敏感性、无挑图二维矢量图与 VirtualHome 3D 回放数据包（Job `3296283`）**：
+   - 冻结 Stage 1/2 权重与 $s=1.0$ 验证锁定阈值，在 $s \in \{0.5, 0.75, 1.0, 1.25, 1.5\}$ 五档走廊跨房边权下重跑闭环：`Benchmark 2` 禁问纯导航优势点估计从 **`+5.410` 单调增至 `+6.452` eq-m**（五档全正），$c=1$ 校准净收益五档均正（`+4.734 ~ +5.303` eq-m），$c=6$ 五档均跨零；`HOMER+` 在 $c=1$ 五档单调正收益（`+0.562 → +0.703` eq-m）；且在双基准 × 五档尺度 × `25%/50%` 同问率共 **20 格**中，`MC Joint-VoI` 相对同信念边际熵全部显著少走物理路程（`B2` 省 `0.362–0.875 m`，`HOMER+` 省 `0.136–0.344 m`）。
+   - 产出预注册无挑图双基准矢量图（`stage3_{b2_case,homer_case,overview_figure}.{pdf,svg,png}`，显式标明 `Schematic Public-Topology Coordinates`），并导出供本地 Windows `VirtualHome v1.0.0 (SynVid.exe)` 一键回放与导出三维坐标的 [`vh_3d_replay/`](results/2026-12-05_stage3_sensitivity_and_replay/vh_3d_replay/README.md)（含省路 `17.50 m` 的跨房案例 `upgrade3_case_study`、`active_cross_room`、`representative` 及 `public_receptacles_manifest.json`）。
 
 ---
 

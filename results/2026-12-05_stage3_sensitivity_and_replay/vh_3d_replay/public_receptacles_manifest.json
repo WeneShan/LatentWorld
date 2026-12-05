@@ -1,0 +1,676 @@
+{
+  "scene_id": 1,
+  "scene_name": "TestScene2",
+  "template_name": "CustomScene2",
+  "households": {
+    "HouseholdA": {
+      "num_receptacles": 31,
+      "hub_idx": 36,
+      "receptacles": [
+        {
+          "site_index": 0,
+          "node_id": 1,
+          "label": "bathroom@bathroom#1",
+          "class_name": "bathroom",
+          "room": "bathroom"
+        },
+        {
+          "site_index": 1,
+          "node_id": 17,
+          "label": "bathroom_cabinet@bathroom#17",
+          "class_name": "bathroom_cabinet",
+          "room": "bathroom"
+        },
+        {
+          "site_index": 2,
+          "node_id": 18,
+          "label": "bathroom_counter@bathroom#18",
+          "class_name": "bathroom_counter",
+          "room": "bathroom"
+        },
+        {
+          "site_index": 3,
+          "node_id": 41,
+          "label": "dining_room@dining_room#41",
+          "class_name": "dining_room",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 4,
+          "node_id": 102,
+          "label": "mat@dining_room#102",
+          "class_name": "mat",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 5,
+          "node_id": 114,
+          "label": "table@dining_room#114",
+          "class_name": "table",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 6,
+          "node_id": 117,
+          "label": "cupboard@dining_room#117",
+          "class_name": "cupboard",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 7,
+          "node_id": 119,
+          "label": "kitchen_counter@dining_room#119",
+          "class_name": "kitchen_counter",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 8,
+          "node_id": 120,
+          "label": "sink@dining_room#120",
+          "class_name": "sink",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 9,
+          "node_id": 122,
+          "label": "kitchen_counter@dining_room#122",
+          "class_name": "kitchen_counter",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 10,
+          "node_id": 123,
+          "label": "kitchen_counter@dining_room#123",
+          "class_name": "kitchen_counter",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 11,
+          "node_id": 124,
+          "label": "bookshelf@dining_room#124",
+          "class_name": "bookshelf",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 12,
+          "node_id": 130,
+          "label": "coffe_maker@dining_room#130",
+          "class_name": "coffe_maker",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 13,
+          "node_id": 135,
+          "label": "microwave@dining_room#135",
+          "class_name": "microwave",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 14,
+          "node_id": 162,
+          "label": "bedroom@bedroom#162",
+          "class_name": "bedroom",
+          "room": "bedroom"
+        },
+        {
+          "site_index": 15,
+          "node_id": 194,
+          "label": "chair@bedroom#194",
+          "class_name": "chair",
+          "room": "bedroom"
+        },
+        {
+          "site_index": 16,
+          "node_id": 196,
+          "label": "bookshelf@bedroom#196",
+          "class_name": "bookshelf",
+          "room": "bedroom"
+        },
+        {
+          "site_index": 17,
+          "node_id": 198,
+          "label": "sofa@bedroom#198",
+          "class_name": "sofa",
+          "room": "bedroom"
+        },
+        {
+          "site_index": 18,
+          "node_id": 200,
+          "label": "filing_cabinet@home_office#200",
+          "class_name": "filing_cabinet",
+          "room": "home_office"
+        },
+        {
+          "site_index": 19,
+          "node_id": 241,
+          "label": "home_office@home_office#241",
+          "class_name": "home_office",
+          "room": "home_office"
+        },
+        {
+          "site_index": 20,
+          "node_id": 269,
+          "label": "sofa@home_office#269",
+          "class_name": "sofa",
+          "room": "home_office"
+        },
+        {
+          "site_index": 21,
+          "node_id": 270,
+          "label": "table@home_office#270",
+          "class_name": "table",
+          "room": "home_office"
+        },
+        {
+          "site_index": 22,
+          "node_id": 271,
+          "label": "chair@home_office#271",
+          "class_name": "chair",
+          "room": "home_office"
+        },
+        {
+          "site_index": 23,
+          "node_id": 272,
+          "label": "desk@home_office#272",
+          "class_name": "desk",
+          "room": "home_office"
+        },
+        {
+          "site_index": 24,
+          "node_id": 273,
+          "label": "tvstand@home_office#273",
+          "class_name": "tvstand",
+          "room": "home_office"
+        },
+        {
+          "site_index": 25,
+          "node_id": 275,
+          "label": "bookshelf@home_office#275",
+          "class_name": "bookshelf",
+          "room": "home_office"
+        },
+        {
+          "site_index": 26,
+          "node_id": 999,
+          "label": "outside@outside#999",
+          "class_name": "outside",
+          "room": "outside"
+        },
+        {
+          "site_index": 27,
+          "node_id": 1002,
+          "label": "stove@dining_room#1002",
+          "class_name": "stove",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 28,
+          "node_id": 1004,
+          "label": "kitchen_cabinet@dining_room#1004",
+          "class_name": "kitchen_cabinet",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 29,
+          "node_id": 1006,
+          "label": "fridge@dining_room#1006",
+          "class_name": "fridge",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 30,
+          "node_id": 1008,
+          "label": "dresser@bedroom#1008",
+          "class_name": "dresser",
+          "room": "bedroom"
+        }
+      ]
+    },
+    "HouseholdB": {
+      "num_receptacles": 31,
+      "hub_idx": 36,
+      "receptacles": [
+        {
+          "site_index": 0,
+          "node_id": 1,
+          "label": "bathroom@bathroom#1",
+          "class_name": "bathroom",
+          "room": "bathroom"
+        },
+        {
+          "site_index": 1,
+          "node_id": 17,
+          "label": "bathroom_cabinet@bathroom#17",
+          "class_name": "bathroom_cabinet",
+          "room": "bathroom"
+        },
+        {
+          "site_index": 2,
+          "node_id": 18,
+          "label": "bathroom_counter@bathroom#18",
+          "class_name": "bathroom_counter",
+          "room": "bathroom"
+        },
+        {
+          "site_index": 3,
+          "node_id": 41,
+          "label": "dining_room@dining_room#41",
+          "class_name": "dining_room",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 4,
+          "node_id": 102,
+          "label": "mat@dining_room#102",
+          "class_name": "mat",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 5,
+          "node_id": 114,
+          "label": "table@dining_room#114",
+          "class_name": "table",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 6,
+          "node_id": 117,
+          "label": "cupboard@dining_room#117",
+          "class_name": "cupboard",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 7,
+          "node_id": 119,
+          "label": "kitchen_counter@dining_room#119",
+          "class_name": "kitchen_counter",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 8,
+          "node_id": 120,
+          "label": "sink@dining_room#120",
+          "class_name": "sink",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 9,
+          "node_id": 122,
+          "label": "kitchen_counter@dining_room#122",
+          "class_name": "kitchen_counter",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 10,
+          "node_id": 123,
+          "label": "kitchen_counter@dining_room#123",
+          "class_name": "kitchen_counter",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 11,
+          "node_id": 124,
+          "label": "bookshelf@dining_room#124",
+          "class_name": "bookshelf",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 12,
+          "node_id": 130,
+          "label": "coffe_maker@dining_room#130",
+          "class_name": "coffe_maker",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 13,
+          "node_id": 135,
+          "label": "microwave@dining_room#135",
+          "class_name": "microwave",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 14,
+          "node_id": 162,
+          "label": "bedroom@bedroom#162",
+          "class_name": "bedroom",
+          "room": "bedroom"
+        },
+        {
+          "site_index": 15,
+          "node_id": 194,
+          "label": "chair@bedroom#194",
+          "class_name": "chair",
+          "room": "bedroom"
+        },
+        {
+          "site_index": 16,
+          "node_id": 196,
+          "label": "bookshelf@bedroom#196",
+          "class_name": "bookshelf",
+          "room": "bedroom"
+        },
+        {
+          "site_index": 17,
+          "node_id": 198,
+          "label": "sofa@bedroom#198",
+          "class_name": "sofa",
+          "room": "bedroom"
+        },
+        {
+          "site_index": 18,
+          "node_id": 200,
+          "label": "filing_cabinet@home_office#200",
+          "class_name": "filing_cabinet",
+          "room": "home_office"
+        },
+        {
+          "site_index": 19,
+          "node_id": 241,
+          "label": "home_office@home_office#241",
+          "class_name": "home_office",
+          "room": "home_office"
+        },
+        {
+          "site_index": 20,
+          "node_id": 269,
+          "label": "sofa@home_office#269",
+          "class_name": "sofa",
+          "room": "home_office"
+        },
+        {
+          "site_index": 21,
+          "node_id": 270,
+          "label": "table@home_office#270",
+          "class_name": "table",
+          "room": "home_office"
+        },
+        {
+          "site_index": 22,
+          "node_id": 271,
+          "label": "chair@home_office#271",
+          "class_name": "chair",
+          "room": "home_office"
+        },
+        {
+          "site_index": 23,
+          "node_id": 272,
+          "label": "desk@home_office#272",
+          "class_name": "desk",
+          "room": "home_office"
+        },
+        {
+          "site_index": 24,
+          "node_id": 273,
+          "label": "tvstand@home_office#273",
+          "class_name": "tvstand",
+          "room": "home_office"
+        },
+        {
+          "site_index": 25,
+          "node_id": 275,
+          "label": "bookshelf@home_office#275",
+          "class_name": "bookshelf",
+          "room": "home_office"
+        },
+        {
+          "site_index": 26,
+          "node_id": 999,
+          "label": "outside@outside#999",
+          "class_name": "outside",
+          "room": "outside"
+        },
+        {
+          "site_index": 27,
+          "node_id": 1002,
+          "label": "stove@dining_room#1002",
+          "class_name": "stove",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 28,
+          "node_id": 1004,
+          "label": "kitchen_cabinet@dining_room#1004",
+          "class_name": "kitchen_cabinet",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 29,
+          "node_id": 1006,
+          "label": "fridge@dining_room#1006",
+          "class_name": "fridge",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 30,
+          "node_id": 1008,
+          "label": "dresser@bedroom#1008",
+          "class_name": "dresser",
+          "room": "bedroom"
+        }
+      ]
+    },
+    "HouseholdC": {
+      "num_receptacles": 31,
+      "hub_idx": 36,
+      "receptacles": [
+        {
+          "site_index": 0,
+          "node_id": 1,
+          "label": "bathroom@bathroom#1",
+          "class_name": "bathroom",
+          "room": "bathroom"
+        },
+        {
+          "site_index": 1,
+          "node_id": 17,
+          "label": "bathroom_cabinet@bathroom#17",
+          "class_name": "bathroom_cabinet",
+          "room": "bathroom"
+        },
+        {
+          "site_index": 2,
+          "node_id": 18,
+          "label": "bathroom_counter@bathroom#18",
+          "class_name": "bathroom_counter",
+          "room": "bathroom"
+        },
+        {
+          "site_index": 3,
+          "node_id": 41,
+          "label": "dining_room@dining_room#41",
+          "class_name": "dining_room",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 4,
+          "node_id": 102,
+          "label": "mat@dining_room#102",
+          "class_name": "mat",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 5,
+          "node_id": 114,
+          "label": "table@dining_room#114",
+          "class_name": "table",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 6,
+          "node_id": 117,
+          "label": "cupboard@dining_room#117",
+          "class_name": "cupboard",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 7,
+          "node_id": 119,
+          "label": "kitchen_counter@dining_room#119",
+          "class_name": "kitchen_counter",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 8,
+          "node_id": 120,
+          "label": "sink@dining_room#120",
+          "class_name": "sink",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 9,
+          "node_id": 122,
+          "label": "kitchen_counter@dining_room#122",
+          "class_name": "kitchen_counter",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 10,
+          "node_id": 123,
+          "label": "kitchen_counter@dining_room#123",
+          "class_name": "kitchen_counter",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 11,
+          "node_id": 124,
+          "label": "bookshelf@dining_room#124",
+          "class_name": "bookshelf",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 12,
+          "node_id": 130,
+          "label": "coffe_maker@dining_room#130",
+          "class_name": "coffe_maker",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 13,
+          "node_id": 135,
+          "label": "microwave@dining_room#135",
+          "class_name": "microwave",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 14,
+          "node_id": 162,
+          "label": "bedroom@bedroom#162",
+          "class_name": "bedroom",
+          "room": "bedroom"
+        },
+        {
+          "site_index": 15,
+          "node_id": 194,
+          "label": "chair@bedroom#194",
+          "class_name": "chair",
+          "room": "bedroom"
+        },
+        {
+          "site_index": 16,
+          "node_id": 196,
+          "label": "bookshelf@bedroom#196",
+          "class_name": "bookshelf",
+          "room": "bedroom"
+        },
+        {
+          "site_index": 17,
+          "node_id": 198,
+          "label": "sofa@bedroom#198",
+          "class_name": "sofa",
+          "room": "bedroom"
+        },
+        {
+          "site_index": 18,
+          "node_id": 200,
+          "label": "filing_cabinet@home_office#200",
+          "class_name": "filing_cabinet",
+          "room": "home_office"
+        },
+        {
+          "site_index": 19,
+          "node_id": 241,
+          "label": "home_office@home_office#241",
+          "class_name": "home_office",
+          "room": "home_office"
+        },
+        {
+          "site_index": 20,
+          "node_id": 269,
+          "label": "sofa@home_office#269",
+          "class_name": "sofa",
+          "room": "home_office"
+        },
+        {
+          "site_index": 21,
+          "node_id": 270,
+          "label": "table@home_office#270",
+          "class_name": "table",
+          "room": "home_office"
+        },
+        {
+          "site_index": 22,
+          "node_id": 271,
+          "label": "chair@home_office#271",
+          "class_name": "chair",
+          "room": "home_office"
+        },
+        {
+          "site_index": 23,
+          "node_id": 272,
+          "label": "desk@home_office#272",
+          "class_name": "desk",
+          "room": "home_office"
+        },
+        {
+          "site_index": 24,
+          "node_id": 273,
+          "label": "tvstand@home_office#273",
+          "class_name": "tvstand",
+          "room": "home_office"
+        },
+        {
+          "site_index": 25,
+          "node_id": 275,
+          "label": "bookshelf@home_office#275",
+          "class_name": "bookshelf",
+          "room": "home_office"
+        },
+        {
+          "site_index": 26,
+          "node_id": 999,
+          "label": "outside@outside#999",
+          "class_name": "outside",
+          "room": "outside"
+        },
+        {
+          "site_index": 27,
+          "node_id": 1002,
+          "label": "stove@dining_room#1002",
+          "class_name": "stove",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 28,
+          "node_id": 1004,
+          "label": "kitchen_cabinet@dining_room#1004",
+          "class_name": "kitchen_cabinet",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 29,
+          "node_id": 1006,
+          "label": "fridge@dining_room#1006",
+          "class_name": "fridge",
+          "room": "dining_room"
+        },
+        {
+          "site_index": 30,
+          "node_id": 1008,
+          "label": "dresser@bedroom#1008",
+          "class_name": "dresser",
+          "room": "bedroom"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "scene": 1,
+  "scene_id": 1,
+  "scene_name": "TestScene2",
+  "template_name": "CustomScene2",
+  "template_path": "/gpfs/work/cpt/jiachenhou23/datasets/rail_tasksim_homer/example_graphs/CustomScene2_graph.json",
+  "template_sha256": "e6941c0c974122f3dcf53f60ecb41bc08af3d3f876d8cda417f9d109823b95ac",
+  "synthetic_fixture": false,
+  "household": "HouseholdA",
+  "day": 4,
+  "step": 96,
+  "episode_id": 73,
+  "seed": 41,
+  "selection": "Exact Upgrade 3 held-out case study (HouseholdA, day=4, step=96, 22:00, rate_greedy): SRF 13.75m (4 visits in dining_room) vs SRF-Shuffled 31.25m (5 visits with cross-room detour to bookshelf@home_office#275).",
+  "frame": {
+    "routine_path": "/gpfs/work/cpt/jiachenhou23/datasets/HOMER_PLUS/HouseholdA/routines_test/004.json",
+    "routine_sha256": "b222c06caaeb72c403ac636fa3416f63482a329a5ab3c6c0765b179a8a8a208d",
+    "processed_path": "/gpfs/work/cpt/jiachenhou23/datasets/HOMER_PLUS/HouseholdA/processed_seqLM_coarse/test/004.pt",
+    "processed_sha256": "85da563176659fbd4e4fd2a2dd0f3b24a8c9d5f665b04b5e390ff8261cbdf1f1",
+    "frame_index": 218,
+    "grid_time": 1320.0,
+    "raw_time": 1311.0000000000007,
+    "frame_count": 220,
+    "alignment": "last float32 raw time <= processed ten-minute grid time, including equal-time ties"
+  },
+  "graph_nodes": 417,
+  "graph_edges": 3705,
+  "query_node_ids": [
+    1089,
+    1117,
+    1034,
+    1167,
+    1070,
+    1116
+  ],
+  "target_site_node_ids": [
+    1006,
+    117,
+    124,
+    117,
+    117,
+    120
+  ],
+  "baseline_script": "actions_baseline.txt",
+  "baseline_method": "srf_shuffled",
+  "script_format": "VirtualHome v1.0.0 native ([ACTION] <class_name> (node_id), no <char0> prefix)",
+  "policies": {
+    "srf": {
+      "script": "actions_srf.txt",
+      "visits": 4,
+      "travel_meters": 13.75,
+      "inspection_fees": 4,
+      "asks": 0,
+      "ask_fees": 0,
+      "total_cost": 17.75,
+      "visit_trace": [
+        {
+          "visit": 1,
+          "site_index": 6,
+          "node_id": 117,
+          "class_name": "cupboard",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1117,
+            1167,
+            1070
+          ],
+          "travel_meters": 5.25
+        },
+        {
+          "visit": 2,
+          "site_index": 8,
+          "node_id": 120,
+          "class_name": "sink",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1116
+          ],
+          "travel_meters": 6.75
+        },
+        {
+          "visit": 3,
+          "site_index": 29,
+          "node_id": 1006,
+          "class_name": "fridge",
+          "category": "Appliances",
+          "room_node_ids": [
+            41
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1089
+          ],
+          "travel_meters": 10.25
+        },
+        {
+          "visit": 4,
+          "site_index": 11,
+          "node_id": 124,
+          "class_name": "bookshelf",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1034
+          ],
+          "travel_meters": 13.75
+        }
+      ]
+    },
+    "srf_shuffled": {
+      "script": "actions_srf_shuffled.txt",
+      "visits": 5,
+      "travel_meters": 31.25,
+      "inspection_fees": 5,
+      "asks": 0,
+      "ask_fees": 0,
+      "total_cost": 36.25,
+      "visit_trace": [
+        {
+          "visit": 1,
+          "site_index": 6,
+          "node_id": 117,
+          "class_name": "cupboard",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1117,
+            1167,
+            1070
+          ],
+          "travel_meters": 5.25
+        },
+        {
+          "visit": 2,
+          "site_index": 8,
+          "node_id": 120,
+          "class_name": "sink",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1116
+          ],
+          "travel_meters": 6.75
+        },
+        {
+          "visit": 3,
+          "site_index": 29,
+          "node_id": 1006,
+          "class_name": "fridge",
+          "category": "Appliances",
+          "room_node_ids": [
+            41
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1089
+          ],
+          "travel_meters": 10.25
+        },
+        {
+          "visit": 4,
+          "site_index": 25,
+          "node_id": 275,
+          "class_name": "bookshelf",
+          "category": "Furniture",
+          "room_node_ids": [
+            241
+          ],
+          "opened": false,
+          "found_node_ids": [],
+          "travel_meters": 20.75
+        },
+        {
+          "visit": 5,
+          "site_index": 11,
+          "node_id": 124,
+          "class_name": "bookshelf",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1034
+          ],
+          "travel_meters": 31.25
+        }
+      ]
+    },
+    "ecrom_hmm": {
+      "script": "actions_ecrom_hmm.txt",
+      "visits": 5,
+      "travel_meters": 31.25,
+      "inspection_fees": 5,
+      "asks": 0,
+      "ask_fees": 0,
+      "total_cost": 36.25,
+      "visit_trace": [
+        {
+          "visit": 1,
+          "site_index": 6,
+          "node_id": 117,
+          "class_name": "cupboard",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1117,
+            1167,
+            1070
+          ],
+          "travel_meters": 5.25
+        },
+        {
+          "visit": 2,
+          "site_index": 8,
+          "node_id": 120,
+          "class_name": "sink",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1116
+          ],
+          "travel_meters": 6.75
+        },
+        {
+          "visit": 3,
+          "site_index": 29,
+          "node_id": 1006,
+          "class_name": "fridge",
+          "category": "Appliances",
+          "room_node_ids": [
+            41
+          ],
+          "opened": true,
+          "found_node_ids": [
+            1089
+          ],
+          "travel_meters": 10.25
+        },
+        {
+          "visit": 4,
+          "site_index": 25,
+          "node_id": 275,
+          "class_name": "bookshelf",
+          "category": "Furniture",
+          "room_node_ids": [
+            241
+          ],
+          "opened": false,
+          "found_node_ids": [],
+          "travel_meters": 20.75
+        },
+        {
+          "visit": 5,
+          "site_index": 11,
+          "node_id": 124,
+          "class_name": "bookshelf",
+          "category": "Furniture",
+          "room_node_ids": [
+            41
+          ],
+          "opened": false,
+          "found_node_ids": [
+            1034
+          ],
+          "travel_meters": 31.25
+        }
+      ]
+    }
+  },
+  "sha256": {
+    "init_graph.json": "fb4412ff8bb6095b401e67a4bf357ec8fd660d82e0576c8bfeb0e2d6fb557074",
+    "actions_srf.txt": "cf8ae3cf3d3980797ecc71af8c5a801d66c9fe6543e38aa3af03b85d7c486f51",
+    "actions_srf_shuffled.txt": "5529dd26ffe772f3ea30655a8845157276d27c7e0a57c72b388ab46e2b58f0b4",
+    "actions_ecrom_hmm.txt": "5529dd26ffe772f3ea30655a8845157276d27c7e0a57c72b388ab46e2b58f0b4",
+    "actions_baseline.txt": "5529dd26ffe772f3ea30655a8845157276d27c7e0a57c72b388ab46e2b58f0b4"
+  },
+  "unity_tested": false,
+  "usage": "Reset Unity scene index 1, pass init_graph.json directly to expand_scene, then pass one actions file as a list of lines to render_script.",
+  "limitations": "Offline native-node alignment and action/cost checks only. Travel uses the HOMER+ floorplan metric from its modeled hallway hub. Unity navigation, physical interactions, prefab placement and rendering are untested. FIND records a confirmed target. Each physical visit costs one inspection unit."
+}
