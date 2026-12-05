@@ -1,6 +1,8 @@
 # LatentWorld: Selective Routine Flow for Multi-Object Household Forecasting & Search
 
-> **制作海报 / 毕业论文 / 顶会手稿直达入口**：请直接阅读 **[`docs/POSTER_AND_PAPER_GUIDE.md`](docs/POSTER_AND_PAPER_GUIDE.md)** —— 内含统一方法命名词典（避免把我们共享模块的 AR 变体误认为外部基线）、完整故事主线、海报排版蓝图、全部可复制主表及本地离线出图的 JSON 数据路径索引。
+> **新会话交接 / 制作海报 / 毕业论文 / 顶会手稿直达入口**：
+> - **项目完整交接与核心讨论纪要**：请先阅读 **[`docs/PROJECT_HANDOFF.md`](docs/PROJECT_HANDOFF.md)**（记录本轮全部关键设计讨论、Flow vs. AR 叙事定案、方法学防踩坑共识及集群资产地图）。
+> - **海报与论文排版及绘图字典**：请阅读 **[`docs/POSTER_AND_PAPER_GUIDE.md`](docs/POSTER_AND_PAPER_GUIDE.md)**（内含统一命名词典、海报四栏排版蓝图、全部可复制主表及本地离线出图的 JSON 数据路径索引）。
 
 **LatentWorld** 研究部分可观测家庭环境中的多物体联合位置预测与预算交互搜索问题。现有场景图记忆方法（如 [SGM, ICML 2023](https://proceedings.mlr.press/v202/kurenkov23a.html)）按单物体边际分布独立预测每个物品的位置；而在真实家庭中，部分物品会随人类生活规律（routine）成组联动迁移（如笔记本电脑、充电器与鼠标），另一部分物品则彼此独立移动。
 
@@ -114,6 +116,7 @@ Benchmark 2 包含 192 训练 / 48 验证 / 192 未见测试家庭（4 房间、
 
 | 目录 / 文件 | 说明 |
 |---|---|
+| **[`docs/PROJECT_HANDOFF.md`](docs/PROJECT_HANDOFF.md)** | **项目完整交接文档与核心讨论纪要（新会话上手第一站：研发决策脉络、关键争鸣结论与避坑指南）** |
 | **[`docs/POSTER_AND_PAPER_GUIDE.md`](docs/POSTER_AND_PAPER_GUIDE.md)** | **海报、毕业论文与顶会写作总指南（命名对照表、排版蓝图、主表与本地绘图 JSON 索引）** |
 | **[`results/README.md`](results/README.md)** | **全部实验版本归档总目录（含机器可读 `.json` 与 `.md` 报告）** |
 | `src/latentworld/complex_routines.py` | Benchmark 2 多候选（$K=4$）、异质家庭（`linked` / `mixed` / `independent`）日程生成器与精确后验参考 |

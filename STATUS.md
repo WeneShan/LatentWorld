@@ -2,7 +2,7 @@
 
 ## 主线里程碑已完成：Selective Routine Flow (`SRF`) 与盲变点交互搜索
 
-当前仓库已围绕统一主方法 **`Selective Routine Flow (SRF)`** 完成整理与归档（制作海报、毕业论文与顶会手稿请优先查阅 **[`docs/POSTER_AND_PAPER_GUIDE.md`](docs/POSTER_AND_PAPER_GUIDE.md)** 与 **[`README.md`](README.md)**）：
+当前仓库已围绕统一主方法 **`Selective Routine Flow (SRF)`** 完成整理与归档（新会话接手请先读 **[`docs/PROJECT_HANDOFF.md`](docs/PROJECT_HANDOFF.md)**，制作海报、毕业论文与顶会手稿请查阅 **[`docs/POSTER_AND_PAPER_GUIDE.md`](docs/POSTER_AND_PAPER_GUIDE.md)** 与 **[`README.md`](README.md)**）：
 
 1. **Benchmark 2 标准主表与最强基线对照（192 测试家庭，$Q=6, K=4$，4,096 态）**：
    - `SRF`（`v4_flow`）取得 6-Cell Brier **`0.8914`**、首猜找齐 **`20.41%`**、Hit@4 **`35.15%`**、平均检查 **`10.33` 次**，显著优于 `Online Chow-Liu Forest`（`0.9218 / 15.56% / 10.87`）、`Vanilla Flow`（`0.9515 / 14.41%`）、`Vanilla AR`（`0.9493 / 14.19%`）、`Single-Object Bayesian`（`0.9687 / 12.34%`）及官方 SGM `NEP-GCN`（`0.9751 / 9.45%`）。
