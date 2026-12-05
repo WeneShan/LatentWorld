@@ -118,6 +118,7 @@ Benchmark 2 包含 192 训练 / 48 验证 / 192 未见测试家庭（4 房间、
 |---|---|
 | **[`docs/PROJECT_HANDOFF.md`](docs/PROJECT_HANDOFF.md)** | **项目完整交接文档与核心讨论纪要（新会话上手第一站：研发决策脉络、关键争鸣结论与避坑指南）** |
 | **[`docs/POSTER_AND_PAPER_GUIDE.md`](docs/POSTER_AND_PAPER_GUIDE.md)** | **海报、毕业论文与顶会写作总指南（命名对照表、排版蓝图、主表与本地绘图 JSON 索引）** |
+| **[`docs/S2_FRONTIER_SURVEY_AND_UPGRADE_ROADMAP.md`](docs/S2_FRONTIER_SURVEY_AND_UPGRADE_ROADMAP.md)** | **2025–2026 前沿文献调研与 S2 升级路线图（3D 视觉具身仿真 + 非平稳多模式记忆 + 联合 VoI 主动提问）** |
 | **[`results/README.md`](results/README.md)** | **全部实验版本归档总目录（含机器可读 `.json` 与 `.md` 报告）** |
 | `src/latentworld/complex_routines.py` | Benchmark 2 多候选（$K=4$）、异质家庭（`linked` / `mixed` / `independent`）日程生成器与精确后验参考 |
 | `src/latentworld/complex_flow.py` | 通用 $(Q, K)$ 掩码离散流、随机顺序 AR 及成对势基础模块 |
