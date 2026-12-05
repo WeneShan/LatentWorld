@@ -26,9 +26,10 @@
 
 1. **选择性跨物体日程学习（抗混合场景伪相关）**：在混合家庭（4 耦合 + 2 独立）中，原始 Flow/AR 因乱连假边而产生负迁移；`SRF` 通过前置局部边门控抑制假边，在零边标签监督下将混合家庭内隐藏耦合边识别提升至 **`0.7717 AUROC / 0.7397 AUPRC`**（盲设定有效关系势 $|g\cdot R|$）。
 2. **同边际控制下的真实交互搜索收益**：在完全相同的 1,024 抽单物体边际分布下（逐列置换打乱对照 `SRF-Shuffled`），保留跨物体配对使平均检查次数减少 **`1.69` 次**（95% CI `[-1.92, -1.46]`），**10 次检查内找齐率 `FA@10` 提升 `+15.45` 个百分点**（`[+12.91, +17.99]`）。
-3. **无重置提示下的隐式多物体变点推断（一查联动）**：当不告知模型是否发生日程切换、也不提供真实切换率 `r=0.20` 时，`SRF-Blind` 不仅自主学出理论无偏边缘切换率（收敛至 `0.283–0.288`，理论真值 `0.280`），而且在未通知重置步首次检查老位置扑空后，**单次扑空即触发其余耦合物体大幅信念迁移（TV 偏移 `0.424`）**，将 10 次内找齐率从单物体贝叶斯的 `0.68%` 和 Chow-Liu 的 `6.58%` 拉升至 **`44.09%`**。
+3. **无重置提示下的隐式多物体变点推断（一查联动）**：当不告知模型是否发生日程切换、也不提供真实切换率 `r=0.20` 时，`SRF-Blind` 通过可学习共现衰减参数 `hazard`（收敛至 `0.283–0.290`；注：60 步含 3 个强制重置步，均匀生成边缘重采样率为 `0.240`）自适应加权历史共现，并在未通知重置步首次检查老位置扑空后，**单次扑空即触发其余耦合物体大幅信念迁移（TV 偏移 `0.424`）**，将 10 次内找齐率从单物体贝叶斯的 `0.68%` 和 Chow-Liu 的 `6.58%` 拉升至 **`44.09%`**。
 4. **跨生成器的共享设计验证**：将同一套选择性规律模块独立用于随机顺序自回归训练（`SRF w/ AR Variant`），同样相对 `Vanilla AR` 实现同量级跃升（`+6.31` 个百分点首猜命中率），确证核心收益源于选择性规律结构建模而非单一采样器巧合。
 5. **外部真实日常基准 `HOMER+`（CoRL 2023）闭环物理距离搜索验证（Upgrade 3）**：在完全独立于自建生成器的第三方纵向家庭活动数据集 `HOMER+`（`HouseholdA/B/C`，30 个官方留出测试日、1,620 次配对评估，支持共享容器一次查出多物与平面图米级移动成本）上，`SRF` 在充电桩待命盲时间调度场景取得 **`Joint Brier = 0.4880` / `Joint NLL = 1.4013`**（显著优于同张量 `SRF-Shuffled` `NLL -0.1372`、`Vanilla Flow` `NLL -0.0984`、`Chow-Liu` `Brier -0.0677` 与 `HMM` `Brier -0.0999`），无监督隐藏耦合边识别达 **`0.6896 AUROC`**（`AR` 变体 `0.7215`），并在活跃日程上相比纵向 `HMM` 显著缩短 **`1.09–1.17 m`** 行走距离。
+6. **双基准路径感知主动提问（`MC Joint-VoI`）与物理试探边界验证**：在零 `LG-VAE` 依赖的 `Benchmark 2` 192 新确认测试户与 `HOMER+` 原生闭柜（遮挡 `27.89%` 巡检）上（[2026-12-05_interactive_srf_voi/README.md](results/2026-12-05_interactive_srf_voi/README.md)），`SRF-Blind` 纯闭环搜索在 4 房间地图上比同边际 `Shuffled` 节省 **`6.10 m` 等价总成本**（少走 `4.88 m` + 少查 `1.22` 次，隐藏边 `|g*R|` 达 **`0.783 AUROC`**）；实证核验纯检查 $(K-1)/2 = 1.5$ 试探上界与跨房反转（`probe - paid` 从 `-0.333` 次反转为 **`+9.569` eq-m**）；并在匹配提问率下证明耦合路线成本的 `MC Joint-VoI` 在 `Benchmark 2`（省 `0.189–1.026` eq-m）与 `HOMER+`（25%/50% 问率少走 `0.337 m / 0.198 m`）上均显著优于同一信念上的 `SLaTe-PRO` 边际熵选问。
 
 ---
 
@@ -118,7 +119,7 @@ Benchmark 2 包含 192 训练 / 48 验证 / 192 未见测试家庭（4 房间、
 |---|---|
 | **[`docs/PROJECT_HANDOFF.md`](docs/PROJECT_HANDOFF.md)** | **项目完整交接文档与核心讨论纪要（新会话上手第一站：研发决策脉络、关键争鸣结论与避坑指南）** |
 | **[`docs/POSTER_AND_PAPER_GUIDE.md`](docs/POSTER_AND_PAPER_GUIDE.md)** | **海报、毕业论文与顶会写作总指南（命名对照表、排版蓝图、主表与本地绘图 JSON 索引）** |
-| **[`docs/S2_FRONTIER_SURVEY_AND_UPGRADE_ROADMAP.md`](docs/S2_FRONTIER_SURVEY_AND_UPGRADE_ROADMAP.md)** | **2025–2026 前沿文献调研与 S2 升级路线图（3D 视觉具身仿真 + 非平稳多模式记忆 + 联合 VoI 主动提问）** |
+| **[`docs/S2_FRONTIER_SURVEY_AND_UPGRADE_ROADMAP.md`](docs/S2_FRONTIER_SURVEY_AND_UPGRADE_ROADMAP.md)** | **2025–2026 前沿文献调研与单轨 IROS 2027 / IEEE RA-L 升级路线图（封闭容器曝光受限巡检 + 修正版 Joint-VoI 主动提问 + VirtualHome 3D 闭环）** |
 | **[`results/README.md`](results/README.md)** | **全部实验版本归档总目录（含机器可读 `.json` 与 `.md` 报告）** |
 | `src/latentworld/complex_routines.py` | Benchmark 2 多候选（$K=4$）、异质家庭（`linked` / `mixed` / `independent`）日程生成器与精确后验参考 |
 | `src/latentworld/complex_flow.py` | 通用 $(Q, K)$ 掩码离散流、随机顺序 AR 及成对势基础模块 |
@@ -128,11 +129,15 @@ Benchmark 2 包含 192 训练 / 48 验证 / 192 未见测试家庭（4 房间、
 | `src/latentworld/active_search.py` | 严格同张量边际置换、Cramér's-V 收缩后验更新与一步期望检查主动前瞻搜索 |
 | `src/latentworld/blind_routine_flow.py` | `SRF-Blind`（`CleanSelectiveForecaster` 极简无重置模型）与同编码器 `BlindVanillaForecaster` 基线 |
 | `src/latentworld/homer_closed_loop.py` | 外部 `HOMER+`（CoRL 2023）异质候选支持掩码 `SRF`、纵向 `HMM / Chow-Liu` 基线与共享容器平面图闭环搜索 |
+| `src/latentworld/homer_stage1.py` | `HOMER+` 原生 VirtualHome 闭柜曝光受限巡检特征与前后端曝光校准滤波 |
+| `src/latentworld/voi_query_planner.py` | 零负偏共享路线池 `MC Joint-VoI` 主动提问规划器、`SLaTe-PRO` 边际熵对照与匹配物理试探对照（`probe_substitute`） |
+| `src/latentworld/b2_blind_interactive.py` | 自包含 SGM `Benchmark 2` 采集器、严格因果 48 维公开节点特征编码与 4 房间/纯检查双成本地图 |
 | `scripts/run_complex_v4_test.py` | Benchmark 2 保留测试集（192 家庭）主评估脚本 |
 | `scripts/run_upgrade1_baselines.py` / `run_b2_nepgcn.py` | 升级 1（Chow-Liu、打乱边际、隐藏边审计、官方 `NEP-GCN`）运行脚本 |
 | `scripts/run_upgrade2a_ood.py` / `run_upgrade2b_ablations.py` | 升级 2（3 组冻结权重 OOD 压测 + 6 组对称机制消融）运行脚本 |
 | `scripts/run_bridge_a_active_search.py` / `run_bridge_b_blind_reset.py` | 事项 A（主动搜索与预算找齐率）与事项 B（盲变点推断与 2×2 基线对照）运行脚本 |
 | `scripts/run_upgrade3_homer.py` | 升级 3（外部 `HOMER+` 平面图闭环主动搜索与定性轨迹提取）运行脚本 |
+| `scripts/run_homer_interactive_srf.py` / `run_b2_blind_voi_confirmatory.py` | Stage 1 `HOMER+` 原生闭柜 Go/No-Go 与 `Benchmark 2` 盲变点双成本机制 `MC Joint-VoI` 确认实验脚本 |
 | `tests/` | 单元测试套件（`test_active_search.py`、`test_blind_routine_flow.py`、`test_complex_v4_flow.py`、`test_complex_graphical.py` 等） |
 | [`STATUS.md`](STATUS.md) · [`docs/`](docs/) | 项目里程碑状态记录、早期 LG-VAE 图记忆重建文档与历史归档（`docs/legacy/`） |
 

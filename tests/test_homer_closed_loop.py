@@ -172,12 +172,30 @@ def test_cross_furniture_belief_shift_beats_shuffled_control():
         assert ep_joint['travel_meters'] < ep_shuf['travel_meters'] - 1.0
 
 
-@pytest.mark.skipif(
-    not Path('/gpfs/work/cpt/haoranzheng23/dataset/HOMER_PLUS/HouseholdA').exists(),
-    reason='HOMER+ dataset not locally mounted',
-)
+def _resolve_homer_root():
+    import os
+    candidates = []
+    if os.environ.get('LATENTWORLD_HOMER_ROOT'):
+        candidates.append(Path(os.environ['LATENTWORLD_HOMER_ROOT']))
+    candidates.extend([
+        Path('/gpfs/work/cpt/jiachenhou23/datasets/HOMER_PLUS'),
+        Path('/gpfs/work/cpt/haoranzheng23/dataset/HOMER_PLUS'),
+    ])
+    for cand in candidates:
+        try:
+            if (cand / 'HouseholdA').is_dir():
+                return cand
+        except OSError:
+            continue
+    return None
+
+
+_HOMER_ROOT = _resolve_homer_root()
+
+
+@pytest.mark.skipif(_HOMER_ROOT is None, reason='HOMER+ dataset not locally mounted')
 def test_homer_floorplan_zero_truth_leakage_and_classical_baselines():
-    data = load_homer_household('/gpfs/work/cpt/haoranzheng23/dataset/HOMER_PLUS', 'HouseholdA', train_days=20)
+    data = load_homer_household(_HOMER_ROOT, 'HouseholdA', train_days=20)
     dist = data['floorplan']['dist']
     n_s = data['num_receptacles']
     assert np.allclose(dist, dist.T)
