@@ -25,7 +25,7 @@
    - RTX 3090 实测扩展性曲线明确交叉点：$Q=6$ 时精确推断更快（`13.33 ms` vs `53.43 ms`），至 $Q=12$（`16,777,216` 态）时 `clean_flow` 端到端 **`88.73 ms`** 反超精确流式枚举（**`272.60 ms`**）约 **3.07 倍**。
 5. **Stage 3 公开拓扑五档边权敏感性、无挑图二维矢量图与 VirtualHome 3D 回放数据包（Job `3296283`）**：
    - 冻结 Stage 1/2 权重与 $s=1.0$ 验证锁定阈值，在 $s \in \{0.5, 0.75, 1.0, 1.25, 1.5\}$ 五档走廊跨房边权下重跑闭环：`Benchmark 2` 禁问纯导航优势点估计从 **`+5.410` 单调增至 `+6.452` eq-m**（五档全正），$c=1$ 校准净收益五档均正（`+4.734 ~ +5.303` eq-m），$c=6$ 五档均跨零；`HOMER+` 在 $c=1$ 五档单调正收益（`+0.562 → +0.703` eq-m）；且在双基准 × 五档尺度 × `25%/50%` 同问率共 **20 格**中，`MC Joint-VoI` 相对同信念边际熵全部显著少走物理路程（`B2` 省 `0.362–0.875 m`，`HOMER+` 省 `0.136–0.344 m`）。
-   - 产出预注册无挑图双基准矢量图（`stage3_{b2_case,homer_case,overview_figure}.{pdf,svg,png}`，显式标明 `Schematic Public-Topology Coordinates`），并导出供本地 Windows `VirtualHome v1.0.0 (SynVid.exe)` 一键回放与导出三维坐标的 [`vh_3d_replay/`](results/2026-12-05_stage3_sensitivity_and_replay/vh_3d_replay/README.md)（含省路 `17.50 m` 的跨房案例 `upgrade3_case_study`、`active_cross_room`、`representative` 及 `public_receptacles_manifest.json`）。
+   - 产出预注册无挑图双基准矢量图（`stage3_{b2_case,homer_case,overview_figure}.{pdf,svg,png}`，显式标明 `Schematic Public-Topology Coordinates`），导出 [`vh_3d_replay/`](results/2026-12-05_stage3_sensitivity_and_replay/vh_3d_replay/README.md)，并已完成本地 Windows `VirtualHome v1.0.0 (SynVid.exe)` 真实三维包围盒导出（[`assets/virtualhome/vh_custom_scene2_3d_bboxes.json`](assets/virtualhome/vh_custom_scene2_3d_bboxes.json)）与四组双视角分屏对比视频及关键帧渲染（[`assets/virtualhome/renders/`](assets/virtualhome/renders/)）。
 
 ---
 
