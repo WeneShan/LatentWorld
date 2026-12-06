@@ -1,0 +1,181 @@
+{
+  "homer": {
+    "native_closed": {
+      "chow_liu": {
+        "n_records": 1620,
+        "joint_nll": 1.4519691943893756,
+        "joint_brier": 0.5842677994706331,
+        "single_top1": 0.8965020576131688,
+        "travel_meters": 23.715123456790124,
+        "visits": 4.4487654320987655,
+        "total_cost": 28.163888888888888,
+        "oracle_m": 22.508333333333333,
+        "headroom_m": 1.2067901234567913,
+        "max_cost_err": 0.0
+      },
+      "ecrom_hmm": {
+        "n_records": 1620,
+        "joint_nll": 1.8550797039869213,
+        "joint_brier": 0.6211913190232765,
+        "single_top1": 0.8876543209876543,
+        "travel_meters": 23.867592592592594,
+        "visits": 4.472222222222222,
+        "total_cost": 28.339814814814815,
+        "oracle_m": 22.508333333333333,
+        "headroom_m": 1.359259259259261,
+        "max_cost_err": 0.0
+      },
+      "slate_entropy": {
+        "n_records": 1620,
+        "joint_nll": 1.5535664136884253,
+        "joint_brier": 0.5276780976842497,
+        "single_top1": 0.9054012345679012,
+        "travel_meters": 23.729012345679013,
+        "visits": 4.456172839506173,
+        "total_cost": 28.185185185185187,
+        "oracle_m": 22.508333333333333,
+        "headroom_m": 1.2206790123456805,
+        "max_cost_err": 0.0
+      },
+      "srf": {
+        "n_records": 1620,
+        "joint_nll": 1.5535664136884253,
+        "joint_brier": 0.5276780976842497,
+        "single_top1": 0.9054012345679012,
+        "travel_meters": 23.729012345679013,
+        "visits": 4.456172839506173,
+        "total_cost": 28.185185185185187,
+        "oracle_m": 22.508333333333333,
+        "headroom_m": 1.2206790123456805,
+        "max_cost_err": 0.0
+      },
+      "srf_shuffled": {
+        "n_records": 1620,
+        "joint_nll": 1.7035523466894436,
+        "joint_brier": 0.5314127540006216,
+        "single_top1": 0.9054012345679012,
+        "travel_meters": 23.72145061728395,
+        "visits": 4.453086419753086,
+        "total_cost": 28.174537037037037,
+        "oracle_m": 22.508333333333333,
+        "headroom_m": 1.2131172839506164,
+        "max_cost_err": 0.0
+      },
+      "vanilla_flow": {
+        "n_records": 1620,
+        "joint_nll": 1.6140555090202293,
+        "joint_brier": 0.5344071286885288,
+        "single_top1": 0.9076131687242798,
+        "travel_meters": 23.665586419753087,
+        "visits": 4.425925925925926,
+        "total_cost": 28.091512345679014,
+        "oracle_m": 22.508333333333333,
+        "headroom_m": 1.1572530864197539,
+        "max_cost_err": 0.0
+      }
+    },
+    "transparent": {
+      "chow_liu": {
+        "n_records": 1620,
+        "joint_nll": 1.4429055605585595,
+        "joint_brier": 0.5795673347670738,
+        "single_top1": 0.8961419753086419,
+        "travel_meters": 23.756635802469138,
+        "visits": 4.463580246913581,
+        "total_cost": 28.220216049382717,
+        "oracle_m": 22.508333333333333,
+        "headroom_m": 1.2483024691358047,
+        "max_cost_err": 0.0
+      },
+      "ecrom_hmm": {
+        "n_records": 1620,
+        "joint_nll": 1.8271990439999846,
+        "joint_brier": 0.6162225337302776,
+        "single_top1": 0.8898148148148148,
+        "travel_meters": 23.789814814814815,
+        "visits": 4.455555555555556,
+        "total_cost": 28.24537037037037,
+        "oracle_m": 22.508333333333333,
+        "headroom_m": 1.2814814814814817,
+        "max_cost_err": 0.0
+      },
+      "slate_entropy": {
+        "n_records": 1620,
+        "joint_nll": 1.4597829542533194,
+        "joint_brier": 0.5079954502897089,
+        "single_top1": 0.9131172839506173,
+        "travel_meters": 23.55354938271605,
+        "visits": 4.419753086419753,
+        "total_cost": 27.973302469135803,
+        "oracle_m": 22.508333333333333,
+        "headroom_m": 1.0452160493827165,
+        "max_cost_err": 0.0
+      },
+      "srf": {
+        "n_records": 1620,
+        "joint_nll": 1.4597829542533194,
+        "joint_brier": 0.5079954502897089,
+        "single_top1": 0.9131172839506173,
+        "travel_meters": 23.55354938271605,
+        "visits": 4.419753086419753,
+        "total_cost": 27.973302469135803,
+        "oracle_m": 22.508333333333333,
+        "headroom_m": 1.0452160493827165,
+        "max_cost_err": 0.0
+      },
+      "srf_shuffled": {
+        "n_records": 1620,
+        "joint_nll": 1.6345118744877798,
+        "joint_brier": 0.5110745689594802,
+        "single_top1": 0.9131172839506173,
+        "travel_meters": 23.579166666666666,
+        "visits": 4.420987654320988,
+        "total_cost": 28.000154320987654,
+        "oracle_m": 22.508333333333333,
+        "headroom_m": 1.0708333333333329,
+        "max_cost_err": 0.0
+      },
+      "vanilla_flow": {
+        "n_records": 1620,
+        "joint_nll": 1.5493181333510737,
+        "joint_brier": 0.5338569935711078,
+        "single_top1": 0.9103909465020577,
+        "travel_meters": 23.397067901234568,
+        "visits": 4.374074074074074,
+        "total_cost": 27.77114197530864,
+        "oracle_m": 22.508333333333333,
+        "headroom_m": 0.8887345679012348,
+        "max_cost_err": 0.0
+      }
+    }
+  },
+  "b2_c1": {
+    "n_episodes": 3456,
+    "n_houses": 192,
+    "never_ask_mean": 76.40538194444444,
+    "always_ask_c1_mean": 71.61950231481482,
+    "calibrated_c1_mean": 71.67158564814815,
+    "calibrated_c1_ask_rate": 0.9557291666666666,
+    "always_minus_calibrated_c1": {
+      "mean": -0.05208333333333285,
+      "ci_low": -0.18157190393518446,
+      "ci_high": 0.07972005208333424,
+      "p_two_sided": 0.4263573642635736,
+      "n_houses": 192
+    },
+    "never_minus_calibrated_c1": {
+      "mean": 4.733796296296297,
+      "ci_low": 4.286017071759258,
+      "ci_high": 5.176388888888888,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 192
+    },
+    "never_minus_always_c1": {
+      "mean": 4.78587962962963,
+      "ci_low": 4.319730179398148,
+      "ci_high": 5.242187499999999,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 192
+    }
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "n_episodes": 3456,
+  "n_houses": 192,
+  "methods": {
+    "clean_flow": {
+      "joint_nll": 8.044846964072862,
+      "joint_brier": 0.9382665849983919,
+      "unit_checks": 11.159722222222221,
+      "room_walk": 65.71006944444444,
+      "room_visits": 11.692708333333334,
+      "room_total_cost": 77.40277777777777,
+      "peer_log_gain": 0.12063250141722541,
+      "peer_tv": 0.0854526022960857
+    },
+    "clean_flow_analytic_product": {
+      "joint_nll": 8.35870148274758,
+      "joint_brier": 0.9562013130718398,
+      "unit_checks": 12.11863425925926,
+      "room_walk": 70.0,
+      "room_visits": 12.952546296296298,
+      "room_total_cost": 82.95254629629629,
+      "peer_log_gain": 7.848820616074692e-18,
+      "peer_tv": 7.04530633935488e-18
+    },
+    "clean_flow_shuffled": {
+      "joint_nll": 9.606579572860387,
+      "joint_brier": 0.956882307717921,
+      "unit_checks": 12.221932870370368,
+      "room_walk": 71.06843171296298,
+      "room_visits": 13.057581018518519,
+      "room_total_cost": 84.12601273148148,
+      "peer_log_gain": -0.007274413958856762,
+      "peer_tv": 0.013920247416253688
+    },
+    "exact_mrf_selective_posterior": {
+      "joint_nll": 6.167009463656501,
+      "joint_brier": 0.9514604316523516,
+      "unit_checks": 10.76707175925926,
+      "room_walk": 62.68909143518518,
+      "room_visits": 11.430844907407407,
+      "room_total_cost": 74.1199363425926,
+      "peer_log_gain": 0.18335003200915886,
+      "peer_tv": 0.08077044030749243
+    },
+    "exact_mrf_selective_sampled": {
+      "joint_nll": 8.508626499958224,
+      "joint_brier": 0.950851751811529,
+      "unit_checks": 11.331597222222221,
+      "room_walk": 66.19212962962963,
+      "room_visits": 11.81365740740741,
+      "room_total_cost": 78.00578703703704,
+      "peer_log_gain": 0.15673393017579726,
+      "peer_tv": 0.07627199847787573
+    },
+    "exact_mrf_ungated_posterior": {
+      "joint_nll": 6.2384960996119725,
+      "joint_brier": 0.9508595552230464,
+      "unit_checks": 10.824652777777777,
+      "room_walk": 62.68605324074073,
+      "room_visits": 11.471064814814815,
+      "room_total_cost": 74.15711805555556,
+      "peer_log_gain": 0.16793627258945495,
+      "peer_tv": 0.07795996685641336
+    },
+    "exact_mrf_ungated_sampled": {
+      "joint_nll": 8.62137148940486,
+      "joint_brier": 0.9503466198645283,
+      "unit_checks": 11.436631944444443,
+      "room_walk": 66.39265046296298,
+      "room_visits": 11.858217592592593,
+      "room_total_cost": 78.25086805555556,
+      "peer_log_gain": 0.1433762484961567,
+      "peer_tv": 0.07423403587666837
+    }
+  },
+  "paired_contrasts": {
+    "exact_mrf_selective_sampled_minus_posterior": {
+      "room_total_cost": {
+        "mean": 3.8858506944444446,
+        "ci_low": 3.3521303530092594,
+        "ci_high": 4.424768518518518,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      },
+      "room_walk": {
+        "mean": 3.5030381944444446,
+        "ci_low": 3.0462962962962963,
+        "ci_high": 3.96484375,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      },
+      "unit_checks": {
+        "mean": 0.5645254629629629,
+        "ci_low": 0.46816406250000014,
+        "ci_high": 0.6626157407407408,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      }
+    },
+    "exact_mrf_ungated_sampled_minus_posterior": {
+      "room_total_cost": {
+        "mean": 4.09375,
+        "ci_low": 3.556416377314815,
+        "ci_high": 4.650336371527778,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      },
+      "room_walk": {
+        "mean": 3.7065972222222228,
+        "ci_low": 3.248842592592593,
+        "ci_high": 4.178530092592593,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      },
+      "unit_checks": {
+        "mean": 0.6119791666666666,
+        "ci_low": 0.5242983217592592,
+        "ci_high": 0.7008101851851851,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      }
+    },
+    "exact_mrf_ungated_posterior_minus_clean_flow": {
+      "room_total_cost": {
+        "mean": -3.2456597222222228,
+        "ci_low": -3.8858543113425927,
+        "ci_high": -2.619169560185186,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      },
+      "room_walk": {
+        "mean": -3.0240162037037037,
+        "ci_low": -3.5668402777777772,
+        "ci_high": -2.4933195891203703,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      },
+      "unit_checks": {
+        "mean": -0.3350694444444444,
+        "ci_low": -0.4227430555555555,
+        "ci_high": -0.24537037037037038,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      }
+    },
+    "exact_mrf_selective_posterior_minus_clean_flow": {
+      "room_total_cost": {
+        "mean": -3.2828414351851856,
+        "ci_low": -3.892364728009259,
+        "ci_high": -2.6779477719907407,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      },
+      "room_walk": {
+        "mean": -3.0209780092592595,
+        "ci_low": -3.543572771990741,
+        "ci_high": -2.499395978009259,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      },
+      "unit_checks": {
+        "mean": -0.39265046296296297,
+        "ci_low": -0.48409288194444444,
+        "ci_high": -0.30034722222222227,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      }
+    },
+    "exact_mrf_ungated_posterior_minus_selective_posterior": {
+      "room_total_cost": {
+        "mean": 0.03718171296296293,
+        "ci_low": -0.38671875,
+        "ci_high": 0.4498046874999999,
+        "p_two_sided": 0.8667133286671332,
+        "n_houses": 192
+      },
+      "room_walk": {
+        "mean": -0.0030381944444444384,
+        "ci_low": -0.35346860532407404,
+        "ci_high": 0.3372395833333333,
+        "p_two_sided": 0.9869013098690131,
+        "n_houses": 192
+      },
+      "unit_checks": {
+        "mean": 0.057581018518518524,
+        "ci_low": -0.012449363425925931,
+        "ci_high": 0.12760416666666666,
+        "p_two_sided": 0.1060893910608939,
+        "n_houses": 192
+      }
+    },
+    "clean_flow_analytic_product_minus_clean_flow": {
+      "room_total_cost": {
+        "mean": 5.549768518518519,
+        "ci_low": 4.871784577546297,
+        "ci_high": 6.252900752314815,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      },
+      "room_walk": {
+        "mean": 4.289930555555556,
+        "ci_low": 3.7257884837962956,
+        "ci_high": 4.879340277777778,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      },
+      "unit_checks": {
+        "mean": 0.9589120370370371,
+        "ci_low": 0.840277777777778,
+        "ci_high": 1.0813078703703702,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      }
+    },
+    "clean_flow_shuffled_minus_clean_flow": {
+      "room_total_cost": {
+        "mean": 6.723234953703703,
+        "ci_low": 6.067704716435185,
+        "ci_high": 7.383293547453704,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      },
+      "room_walk": {
+        "mean": 5.358362268518519,
+        "ci_low": 4.813487413194444,
+        "ci_high": 5.912326388888888,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      },
+      "unit_checks": {
+        "mean": 1.0622106481481481,
+        "ci_low": 0.9505208333333334,
+        "ci_high": 1.1753544560185183,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      }
+    },
+    "clean_flow_analytic_product_minus_shuffled": {
+      "room_total_cost": {
+        "mean": -1.1734664351851851,
+        "ci_low": -1.5591796874999997,
+        "ci_high": -0.7700991030092594,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      },
+      "room_walk": {
+        "mean": -1.068431712962963,
+        "ci_low": -1.398607494212963,
+        "ci_high": -0.7240776909722225,
+        "p_two_sided": 9.999000099990002e-05,
+        "n_houses": 192
+      },
+      "unit_checks": {
+        "mean": -0.10329861111111112,
+        "ci_low": -0.162037037037037,
+        "ci_high": -0.044560185185185196,
+        "p_two_sided": 0.00039996000399960006,
+        "n_houses": 192
+      }
+    }
+  }
+}

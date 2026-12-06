@@ -148,28 +148,28 @@ def make_fig2_architecture():
 
     # Boxes
     box(1.6, 17.0, 20.2, 11.4, "Sparse Patrol History",
-        "Open surfaces: $\\alpha_t \\in (0,1]$\nClosed cabinets: $\\alpha_t = 0$\nInputs $(\\alpha_t, y_t, \\alpha_t(1\\!-\\!y_t))$",
+        "Object-indexed $\\alpha_t(i,u)\\in[0,1]$\nINSIDE / ON / open surfaces\nInputs $(\\alpha_t, y_t, \\alpha_t(1\\!-\\!y_t))$",
         fc="#eef4f6", ec="#5a7684")
     box(1.6, 2.5, 20.2, 11.2, "Causal Episodic GRU",
-        "Per-object unary logits $u_i$\nLearnable decay hazard $\\lambda$\nEffective co-exposure $n_{\\mathrm{eff}}(i,j)$",
+        "Per-object unary logits $u_i$\nDecay hazard $\\lambda\\in(0,1)$\nRecurrence $n_{\\mathrm{eff}}(i,j)$",
         fc="#eef4f6", ec="#5a7684")
 
-    box(25.6, 17.0, 21.4, 11.4, "Pre-Prop Local Edge Gate",
-        "Zero edge-label supervision\nSparse gate $g_{ij} \\in (0,1)$ + L1 reg.\nEffective potential $W_{ij} = g_{ij} \\odot R_{ij}$",
+    box(25.6, 17.0, 21.4, 11.4, "Two-Stage Sparse Gate",
+        "Zero edge-label supervision\nPre-gate $g_0 \\odot R$, L1-regularized\nCentered 2-hop + final gate $g$",
         fc="#e6f3f4", ec=TEAL, lw=1.25)
-    box(25.6, 2.5, 21.4, 11.2, "Two-Hop Closure",
-        "Propagate only gated edges\nSuppress independent pairs ($g_{ij}\\!\\to\\!0$)\nWorks in Flow, AR, or MRF",
+    box(25.6, 2.5, 21.4, 11.2, "Selective Pairwise Term",
+        "Symmetric $W_{ij}$ with support mask\nSuppresses spurious edges ($g\\!\\to\\!0$)\nWorks in Flow, AR, or MRF",
         fc="#e6f3f4", ec=TEAL, lw=1.05)
 
     box(49.5, 7.8, 21.2, 16.0, "Conditional Masked\nDiscrete Flow",
-        "Unary $u_i$ + gated $W_{ij}$\nGenerates $N\\!=\\!1024$ joint\nparticle configs $\\mathcal{S}_t$\n88.7 ms @ $Q\\!=\\!12$ (16.8M)",
+        "Random pairs ($K^2$-state tokens)\nMixture path + gen.-KL loss\nDraws $N\\!=\\!1024$ particles $\\mathcal{S}_t$\n88.7 ms sampling @ $Q\\!=\\!12$",
         fc="#d8ecee", ec=TEAL, lw=1.4, title_c="#004a58")
 
-    box(74.6, 17.0, 23.6, 11.4, "MC Joint-VoI Querying",
-        "$\\widehat{\\mathrm{VoI}}(q_j)=\\widehat{D}_{\\mathrm{MC}}(\\mathcal{S}_t)-\\mathbb{E}_a[\\widehat{D}^*(\\mathcal{S}_t|X_j\\!=\\!a)]$\nAsk if $>\\tau(c, p_{\\mathrm{nr}})$ (else silent)\nProbing bound $\\leq 1.5$ checks ($K\\!\\leq\\!4$)",
+    box(74.6, 17.0, 23.6, 11.4, "Shared-Library MC-VoI",
+        "Min over shared route library $\\Pi$\nNonnegative free-query value\nAsk if $>\\tau(c, p_{\\mathrm{nr}})$; $\\leq 1.5$-check bound",
         fc="#fdf3ea", ec=AMBER, lw=1.2, title_c="#8c4308")
     box(74.6, 2.5, 23.6, 11.2, "Physical Container Visit",
-        "1-step lookahead to site $u^*$\nBayes conditioning on hit/miss\nUpdates unseen coupled peers",
+        "Execute first site $u^*$, replan\nBayes update on hit/miss\nUpdates unseen coupled peers",
         fc="#eef6f1", ec="#2b7a52", lw=1.2, title_c="#1f593c")
 
     # Arrows
@@ -203,6 +203,9 @@ def make_fig4_voi_and_scaling():
     s2_nr = json.loads(
         (ROOT / "results/2026-12-05_stage2_calibrated_voi/b2_stage2_nonresponse.json").read_text()
     )
+    s2_paired = json.loads(
+        (ROOT / "results/2026-12-05_stage2_calibrated_voi/b2_stage2_paired_summary.json").read_text()
+    )["panels"]["room_travel"]
     s3 = json.loads(
         (ROOT / "results/2026-12-05_stage3_sensitivity_and_replay/stage3_sensitivity_summary.json").read_text()
     )
@@ -212,39 +215,38 @@ def make_fig4_voi_and_scaling():
 
     fig, axes = plt.subplots(2, 2, figsize=(7.16, 4.35), constrained_layout=True)
 
-    # (a) Stage 2 cost-dependent net saving over Never Ask (room_travel, 192 homes 7900000+)
+    # (a) Stage 2/3 cost-dependent net saving over Never Ask (room_travel, 192 homes 7900000+)
     ax = axes[0, 0]
     prices = np.array([1, 2, 4, 6, 8, 12], dtype=float)
-    # From Stage 3 s=1.0 (c=1) & Stage 2 report (c=2,4,6,8,12) on identical 7900000..7900191 split
-    # no_ask = 76.405; cal = [71.671, 72.627, 74.539, 76.529, 76.412, 76.405]
-    # raw = [71.671 (not plotted for c=1), 72.618, 74.593, 76.523, 78.211, 79.237]
-    cal_net = np.array([
-        s3["b2"]["scales"]["1.0"]["prices"]["1"]["no_ask_minus_paid"]["voi"]["total_cost"]["mean"],
-        76.405 - 72.627,
-        76.405 - 74.539,
-        76.405 - 76.529,
-        76.405 - 76.412,
-        76.405 - 76.405,
-    ])
+    c1_cell = s3["b2"]["scales"]["1.0"]["prices"]["1"]["no_ask_minus_paid"]["voi"]["total_cost"]
+    cal_cells = [c1_cell] + [s2_paired[str(int(p))]["clean_flow"]["no_ask_minus_calibrated"]["total_cost"] for p in prices[1:]]
+    cal_net = np.array([c["mean"] for c in cal_cells])
+    cal_lo = np.array([c["mean"] - c["ci95"][0] for c in cal_cells])
+    cal_hi = np.array([c["ci95"][1] - c["mean"] for c in cal_cells])
+
     raw_prices = np.array([2, 4, 6, 8, 12], dtype=float)
     raw_net = np.array([
-        76.405 - 72.618,
-        76.405 - 74.593,
-        76.405 - 76.523,
-        76.405 - 78.211,
-        76.405 - 79.237,
+        s2_paired[str(int(p))]["clean_flow"]["no_ask"]["total_cost"]["mean"]
+        - s2_paired[str(int(p))]["clean_flow"]["raw"]["total_cost"]["mean"]
+        for p in raw_prices
     ])
+    # Always-Ask at hub: mean free realized saving 5.7859 - c
+    always_net = 5.78588 - prices
+
     ax.axhline(0.0, color="#8fa0a8", lw=0.8, ls="--")
     ax.axvline(5.786, color=GRAY, lw=0.8, ls=":")
-    ax.text(5.95, 3.85, "Realized free\nsaving (5.79)", fontsize=6.2, color=GRAY, va="top")
-    ax.plot(prices, cal_net, "-o", color=TEAL, lw=1.6, ms=4.0, label="Calibrated MC-VoI")
-    ax.plot(raw_prices, raw_net, "--s", color=AMBER, lw=1.4, ms=3.8, label="Uncalibrated Raw VoI")
+    ax.text(5.98, 4.2, "Hub free\nsaving (5.79)", fontsize=6.0, color=GRAY, va="top")
+    ax.plot(prices, always_net, ":", color="#6b7f8a", lw=1.2, label="Always Ask (hub)")
+    ax.errorbar(prices, cal_net, yerr=[cal_lo, cal_hi], fmt="-o", color=TEAL, lw=1.55, ms=3.8, capsize=2.0,
+                label="Calibrated MC-VoI")
+    ax.plot(raw_prices, raw_net, "--s", color=AMBER, lw=1.35, ms=3.6, label="Uncalibrated Raw VoI")
     ax.set_xlabel("Query price $c$ (eq-m)")
     ax.set_ylabel("Net saving vs. Never Ask (eq-m)")
     ax.set_title("(a) Cost-Dependent Value of Asking (B2, 192 Homes)", loc="left", fontweight="bold")
     ax.set_xticks([1, 2, 4, 6, 8, 12])
+    ax.set_ylim(-6.6, 5.6)
     ax.grid(alpha=0.25, lw=0.6)
-    ax.legend(frameon=False, loc="lower left")
+    ax.legend(frameon=False, loc="lower left", fontsize=6.2)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
@@ -311,8 +313,8 @@ def make_fig4_voi_and_scaling():
                 arrowprops=dict(arrowstyle="->", color=SLATE, lw=0.9),
                 fontsize=6.5, fontweight="bold", color=TEAL)
     ax.set_xlabel("Queried objects $Q$ ($4^Q$ joint states)")
-    ax.set_ylabel("End-to-end latency (ms)")
-    ax.set_title("(d) RTX 3090 Runtime Crossover ($Q=4 \\to 12$)", loc="left", fontweight="bold")
+    ax.set_ylabel("Forecast sampling latency (ms)")
+    ax.set_title("(d) RTX 3090 Forecast Sampling ($Q=4 \\to 12$)", loc="left", fontweight="bold")
     ax.set_xticks(qs, [f"{q}\n($4^{{{q}}}$)" if q < 10 else f"{q}\n($4^{{{q}}}$)" for q in qs], fontsize=6.5)
     ax.grid(alpha=0.25, lw=0.6)
     ax.legend(frameon=False, loc="upper left", fontsize=6.4)

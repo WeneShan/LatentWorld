@@ -10,22 +10,26 @@
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{proposition}{Proposition}
+\setlength{\textfloatsep}{7pt plus 1.5pt minus 1.5pt}
+\setlength{\dbltextfloatsep}{7pt plus 1.5pt minus 1.5pt}
+\setlength{\abovecaptionskip}{3.5pt}
+\setlength{\belowcaptionskip}{0pt}
 
 \markboth{IEEE Robotics and Automation Letters. Preprint Version.}%
-{Hou \MakeLowercase{\textit{et al.}}: Selective Routine Flow for Household Multi-Object Search}
+{Selective Routine Flow for Household Multi-Object Search}
 
 \title{Selective Routine Flow: Learning Cross-Object Belief Updates and Cost-Aware Querying for Household Search}
 
-\author{Jiachen~Hou and Yushan~Pan%
-\thanks{Manuscript prepared for IEEE Robotics and Automation Letters (RA-L).}%
-\thanks{The authors are with the School of Advanced Technology, Xi'an Jiaotong-Liverpool University, Suzhou, China (e-mail: \texttt{jiachen.hou23@student.xjtlu.edu.cn}).}%
+\author{Anonymous Authors%
+\thanks{Manuscript prepared for IEEE Robotics and Automation Letters (RA-L). Author details and acknowledgments are omitted in this draft.}%
 }
 
 \begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
 \maketitle
 
 \begin{abstract}
-When a household service robot opens a cabinet to look for one object, which other unseen objects should have their location beliefs updated—and given that physical inspection also gathers information, when is it worth asking a human? Existing scene-graph memory methods typically forecast object locations independently, ignoring routine co-relocation, whereas ungated joint generative models overfit spurious correlations in mixed households containing both coupled and independent items. We introduce \emph{Selective Routine Flow (SRF)}, which estimates effective co-observation from sparse, exposure-censored patrol histories without edge-label supervision and applies a local sparse gate before propagating pairwise evidence into a conditional masked discrete flow. Using the same joint particle belief, we formulate a zero-negative-bias Monte Carlo value-of-information (\emph{MC Joint-VoI}) query criterion and derive a $1.5$-inspection overhead bound for physical probing when travel is free and $K \le 4$. Across held-out multi-room households (Benchmark~2) and longitudinal human routines (\textsc{HOMER+}), we isolate the effect of joint structure via a column-shuffled control that preserves every sampled single-object marginal. On Benchmark~2, a common first physical inspection improves the true-location log score of non-owner peers by $0.132\;[0.118, 0.147]$~nats/target ($+0.195$ on coupled pairs in mixed homes), saving $0.867\;[0.747, 0.988]$ unit checks and $6.104\;[5.478, 6.719]$ equivalent metres in room-to-room retrieval while outperforming an exact $4{,}096$-state ungated pairwise MRF ($+0.848$~eq-m, Holm $p=0.0417$) and scaling zero-shot to $Q=12$ ($16.8\text{M}$ states) in $88.7$~ms ($3.07\times$ faster than exact enumeration). On native closed-container \textsc{HOMER+}, SRF reduces joint NLL by $0.150$~nats while revealing a practical navigation boundary where strong storage priors leave only $1.221$~topological metres of omniscient headroom. Finally, calibrated MC Joint-VoI saves $4.734$ and $0.645$~eq-m at low query price ($c=1$), curbs over-querying at high prices and under non-response, and reduces walking relative to same-belief entropy querying across all five map scales at matched $25\%$ and $50\%$ ask rates.
+When a household service robot opens a container to search for one object, which unseen targets should have their location beliefs updated—and when does asking a human outperform autonomous physical probing? Existing scene-graph memories typically forecast object locations independently, whereas ungated joint models overfit spurious correlations in mixed households containing both coupled and independent items. We introduce \emph{Selective Routine Flow (SRF)}, which accumulates hazard-decayed effective co-observation from sparse, exposure-censored patrols without edge labels and applies two-stage sparse gating prior to two-hop propagation inside a conditional masked discrete flow. Using the same joint belief, we score human queries via a nonnegative shared-route-library Monte Carlo value-of-information (\emph{MC Joint-VoI}) rule and prove a $1.5$-inspection physical probing bound under zero travel and $K\le 4$. Isolating joint structure against exact-marginal shuffled (\emph{SRF-Shuffled}) and zero-MI analytic-product controls on Benchmark~2, a common first visit improves non-owner peer log score by $0.132\;[0.118, 0.147]$~nats/peer ($+0.195$ on coupled pairs in mixed homes), saving $0.959$ unit checks and $5.550\;[4.872, 6.253]$~eq-m over the exact analytic product ($6.723$~eq-m over \emph{SRF-Shuffled}). Pairing against exact $4{,}096$-state MRFs exposes an accuracy--scalability frontier: exact posterior planning reaches $74.120$~eq-m at $Q=6$ ($3.283$~eq-m ahead of 1,024-draw SRF), whereas under matched 1,024-draw deployment SRF beats ungated MRF ($+0.848$~eq-m, Holm $p=0.0417$) and samples $Q=12$ ($16.8\text{M}$ states) in $88.7$~ms on an RTX~3090 ($3.07\times$ faster than exact enumeration). On simulated \textsc{HOMER+} routines under native closed-container censoring, SRF cuts joint NLL by $0.150$~nats while exposing a prior-saturation boundary ($1.221$~m omniscient headroom). Finally, calibrated MC Joint-VoI matches always-asking at $c=1$ ($4.734$ / $0.645$~eq-m over never asking), curbs over-querying at high fees and under non-response, and cuts walking vs.\ same-belief entropy at matched $25\%/50\%$ ask rates across five map scales.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -42,22 +46,22 @@ Service Robotics, Probability and Statistical Methods, Planning under Uncertaint
     \item \emph{Because physically opening a container also yields information, under what cost conditions does asking a human actually outperform autonomous physical probing?}
 \end{enumerate}
 
-Prior work leaves a sharp structural gap between these two regimes. Scene-graph memory models such as SGM~\cite{kurenkov2023sgm} and retrospective exposure-calibrated memories such as ECROM~\cite{wang2026ecrom} track objects independently, discarding cross-object feedback: discovering that a laptop has left the living room tells an independent filter nothing about its charger. Conversely, applying an unconstrained joint generative model (e.g., an ungated discrete flow~\cite{gat2024dfm} or autoregressive decoder) to a \emph{mixed} household—where only a subset of objects share a routine—induces spurious edges between independent items that happen to co-occur in sparse patrols, degrading search performance below single-object Bayesian filtering. On the interaction side, proactive query policies such as SLaTe-PRO~\cite{patel2023homer} select questions by single-object marginal entropy, ignoring both multi-room travel geometry and the fact that physical confirmation at the true receptacle remains mandatory even after a human answers.
+Prior work leaves a sharp structural gap between these two regimes. Scene-graph memory models such as SGM~\cite{kurenkov2023sgm} leverage graph context to forecast object locations but do not expose a joint distribution that can be conditioned on arbitrary physical observations; similarly, retrospective exposure-calibrated memories such as ECROM~\cite{wang2026ecrom} filter targets independently, so discovering that a laptop has left the living room yields zero belief update on its charger. Conversely, applying an unconstrained joint generative model (e.g., an ungated discrete flow~\cite{gat2024dfm,campbell2024dflow} or pairwise MRF) to a \emph{mixed} household—where only a subset of items share a routine—induces spurious edges between independent objects that happen to co-occur in sparse patrols. On the interaction side, proactive query policies such as SLaTe-PRO~\cite{patel2023homer} rank clarifications by uncertainty/entropy reduction rather than downstream multi-room travel cost, and ignore that physical confirmation at the reported receptacle remains mandatory even after an accurate answer.
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=\textwidth]{figures/fig1_teaser.pdf}
-    \caption{\textbf{Why joint structure reroutes search under identical single-object marginals.} (a)~VirtualHome~v1.0.0 3D split-screen replay of a held-out \textsc{HOMER+} episode (\texttt{HouseholdA}, Day~4, 22:00): given identical 1,024-draw single-object marginals, \emph{SRF-Shuffled} (left) detours to the home office (\texttt{bookshelf\#275}) and returns ($31.25$~m, 5~visits), whereas \emph{SRF} (right) finishes inside the dining room ($13.75$~m, 4~visits, $-17.50$~m). Quantitative distances follow the public \textsc{HOMER+} floorplan metric; 3D video replays on colocated native \texttt{TestScene2} NavMesh nodes. (b)~First-visit non-owner true-location log-score gain $\Delta\log b_j(x_j^*)$ on Benchmark~2 (192 held-out homes, 17,280 peer observations): SRF yields $+0.132\;[0.118, 0.147]$~nats/target overall, $+0.524$ on unannounced-reset misses, and concentrates positive gains on coupled peers (\texttt{C->C}: $+0.195$) while cross-independent pairs (\texttt{C->I}: $-0.011$) span zero.}
+    \includegraphics[width=0.86\textwidth]{figures/fig1_teaser.pdf}
+    \caption{\textbf{Why joint structure reroutes search under identical single-object marginals.} (a)~VirtualHome~v1.0.0 3D split-screen replay (\texttt{HouseholdA}, Day~4, 22:00, early \texttt{rate\_greedy}, seed~41): under identical 1,024-draw marginals, \emph{SRF-Shuffled} (left) detours to \texttt{bookshelf\#275} ($31.25$~modeled topological metres, 5~visits), whereas \emph{SRF} (right) finishes in the dining room ($13.75$~m, 4~visits, $-17.50$~m); 3D video visualizes colocated native \texttt{TestScene2} NavMesh nodes. (b)~First-visit non-owner log-score gain $\Delta\log b_j(x_j^*)$ on Benchmark~2 (192 homes \texttt{7900000+}, 17,280 peer obs.): SRF yields $+0.132\;[0.118, 0.147]$~nats/peer ($+0.524$ on reset misses), concentrating on coupled peers (\texttt{C->C}: $+0.195$) while \texttt{C->I} ($-0.011$) spans zero.}
     \label{fig:teaser}
 \end{figure*}
 
-We address both questions in a unified framework, \textbf{Selective Routine Flow (SRF)} (Fig.~\ref{fig:teaser} and Fig.~\ref{fig:arch}). From sparse patrol histories—explicitly censoring unopened closed containers so absence of a sighting is not mistaken for confirmed emptiness—SRF learns a transition-weighted effective co-observation statistic $n_{\mathrm{eff}}(i,j)$ with a learnable decay hazard and gates pairwise potentials $W_{ij}=g_{ij}\odot R_{ij}$ \emph{before} two-hop propagation, without any edge-label supervision. A conditional masked discrete flow then generates calibrated joint particle configurations $\mathcal{S}_t$, which drive both closed-loop container conditioning and a zero-negative-bias Monte Carlo value-of-information (\emph{MC Joint-VoI}) query rule.
+We address both questions in \textbf{Selective Routine Flow (SRF)} (Fig.~\ref{fig:teaser} and Fig.~\ref{fig:arch}). From sparse patrol histories with object-indexed exposure censoring, SRF accumulates a hazard-decayed effective co-observation statistic $n_{\mathrm{eff}}(i,j)$ and applies two-stage sparse gating prior to two-hop closure without edge-label supervision. A conditional masked discrete flow over randomly paired $K^2$-state object tokens then generates $N=1{,}024$ joint particles $\mathcal{S}_t$, driving both closed-loop container conditioning and a nonnegative shared-route-library \emph{MC Joint-VoI} query rule.
 
-Our empirical protocol is designed around strict falsifiability. To prove that search gains stem from cross-object coupling rather than stronger single-object marginals, we compare SRF against \emph{SRF-Shuffled}, formed by column-permuting the exact same $1{,}024$-sample prediction tensor so every single-object marginal matches to machine precision. We further benchmark against exact $4{,}096$-state normalized pairwise Markov Random Fields (MRFs), zero-shot $Q=6\to 12$ ($16.8\text{M}$-state) unknown-partition compositions, and pre-registered held-out confirmatory tests on both Benchmark~2 and external \textsc{HOMER+} routines~\cite{patel2023homer}. Our contributions are threefold:
+Our empirical protocol centers on falsifiability: we isolate joint structure via \emph{SRF-Shuffled} (column-permuted draws matching every single-object marginal) and exact analytic-product controls, compare against exact $4{,}096$-state normalized pairwise MRFs (both sampled and exact-posterior), test zero-shot $Q=6\to 12$ ($16.8\text{M}$-state) unknown-partition composition, and evaluate pre-registered held-out splits on Benchmark~2 and external simulated \textsc{HOMER+} routines~\cite{patel2023homer}. Our contributions are threefold:
 \begin{enumerate}
-    \item \textbf{Learning which objects an inspection should inform:} We introduce Selective Routine Flow, which estimates effective co-observation from sparse, exposure-censored patrols and gates pairwise evidence prior to propagation. On 192 held-out Benchmark~2 homes, a common first physical visit improves the true-location log score of non-owner peers by $\mathbf{0.132\;[0.118, 0.147]}$~nats/target (concentrating on coupled peers at $+0.195$ in mixed homes), while scaling zero-shot to $Q=12$ in $\mathbf{88.7}$~ms ($3.07\times$ faster than exact enumeration).
-    \item \textbf{Isolating the search value of a joint belief:} Against the exact marginal-preserving shuffled control, retaining joint structure saves $\mathbf{0.867\;[0.747, 0.988]}$ inspections under unit costs and $\mathbf{6.104\;[5.478, 6.719]}$ equivalent metres under multi-room travel on Benchmark~2, and outperforms an exact normalized ungated MRF ($\mathbf{+0.848}$~eq-m, Holm $p=0.0417$). On native closed-container \textsc{HOMER+}, the same control reveals a $\mathbf{0.150}$-nat joint NLL gain while exposing a practical boundary where strong storage priors leave only $\mathbf{1.221}$~topological metres of omniscient headroom and unconfirmed no-query travel savings ($-0.011$~eq-m).
-    \item \textbf{Cost-dependent value of asking against physical probing:} We value location questions by expected route-cost reduction under the same joint belief and prove a $\mathbf{1.5}$-inspection overhead bound for physical probing when travel is free and $K\le 4$. At query price $c=1$~eq-m on nominal maps, calibrated querying saves $\mathbf{4.734}$ (B2) and $\mathbf{0.645}$~eq-m (\textsc{HOMER+}) over never asking; shows no confirmed net gain at the prespecified break-even price $c=6$ ($-0.124$~eq-m); curbs over-querying at higher prices or under non-response; and reduces travel relative to same-belief entropy querying at matched $25\%$ and $50\%$ ask rates across all five map scales on both benchmarks.
+    \item \textbf{Selective cross-object belief modeling:} SRF accumulates hazard-decayed co-observation from sparse, exposure-censored patrols and applies two-stage sparse gating prior to two-hop closure without edge labels, lifting non-owner peer log score by $\mathbf{+0.132\;[0.118, 0.147]}$~nats/peer ($+0.195$ on coupled peers in mixed homes) and sampling $Q=12$ forecasts in $\mathbf{88.7}$~ms on an RTX~3090 ($3.07\times$ faster than exact enumeration).
+    \item \textbf{Isolating joint-structure value and the exact--particle frontier:} Joint structure saves $\mathbf{0.959}$ unit checks and $\mathbf{5.550}$~eq-m over the exact analytic product of SRF's own marginals ($\mathbf{6.723}$~eq-m over \emph{SRF-Shuffled}). Pairing exact $4{,}096$-state MRF posteriors against 1,024-draw deployments reveals exact posterior planning is $3.283$--$4.094$~eq-m stronger at $Q=6$, whereas under matched 1,024-draw sampling SRF beats ungated MRF ($\mathbf{+0.848}$~eq-m, Holm $p=0.0417$) and scales to $Q=12$. On native closed-container \textsc{HOMER+}, SRF cuts joint NLL by $0.150$~nats while exposing a $1.221$~m prior-saturation boundary.
+    \item \textbf{Cost-aware querying vs.\ physical probing:} We formulate a nonnegative shared-route-library MC Joint-VoI criterion and prove a $\mathbf{1.5}$-inspection physical probing bound ($d\equiv 0, K\le 4$). We separate \emph{which object to ask} (MC Joint-VoI beats same-belief entropy at matched $25\%/50\%$ ask rates across all five map scales) from \emph{when to ask} (matching always-asking at $c=1$, null gain at $c=6$, and preventing over-querying at high fees and under non-response).
 \end{enumerate}
 
 % =========================================================================
@@ -65,26 +69,29 @@ Our empirical protocol is designed around strict falsifiability. To prove that s
 \label{sec:related}
 
 \textbf{Dynamic Scene-Graph Memory and Household Routines.}
-Scene Graph Memory (SGM)~\cite{kurenkov2023sgm} formalizes partial-observability object location prediction using spatio-temporal graph neural networks, but predicts per-object marginals independently. Recent 2026 embodied memory frameworks extend single-object retrieval to open-vocabulary spatio-temporal loops (STAR~\cite{chen2026star}), exposure-calibrated retrospective priors (ECROM~\cite{wang2026ecrom}), articulated 3D containers (MoMa-SG~\cite{buchner2026momasg}), and raw-history retention under routine shifts~\cite{wang2026routinechange}. None of these learns sparse, selective cross-object joint beliefs from sparse patrols without edge labels, nor audits post-inspection belief collapse on unseen peers.
+3D dynamic scene graphs~\cite{rosinol2020dsg} and metric-semantic spatio-temporal SLAM (Khronos~\cite{schmid2024khronos}) represent observable spatial structure and sensor-detected changes, while FreMEn~\cite{krajnik2017fremen} models periodic occupancy frequencies. Scene Graph Memory (SGM)~\cite{kurenkov2023sgm} predicts partially observed object locations via spatio-temporal GNNs, and recent embodied memory systems extend single-target retrieval to open-vocabulary memory-action loops (STAR~\cite{chen2026star}, DynaMem~\cite{liu2025dynamem}), exposure-calibrated retrospective filtering (ECROM~\cite{wang2026ecrom}), articulated 3D containers (MoMa-SG~\cite{buchner2026momasg}), and routine-shift retention~\cite{wang2026routinechange}. However, none learns sparse, selective cross-object joint beliefs from sparse patrols without edge labels, nor audits post-inspection posterior updates on unseen peers.
 
-\textbf{Correlated Multi-Object Search.}
-Multi-object navigation benchmarks such as MultiON~\cite{wani2020multion} and ObjectNav~\cite{anderson2018evaluation} measure budgeted success and path efficiency, while COS-POMDP~\cite{zheng2021cospomdp} exploits static spatial object-object correlations during 3D search, and CMAR-search~\cite{liao2026cmar} couples LLM commonsense with hierarchical 3D scene graphs. Classical structure learners such as Chow-Liu trees~\cite{chow1968approximating} fit maximum-weight mutual-information spanning trees, which overfit spurious finite-sample edges in mixed households. SRF instead learns household-specific selective pairwise potentials that generalize across discrete flow matching~\cite{gat2024dfm}, autoregressive, and exact MRF decoders.
+\textbf{Correlated Multi-Object Search and POMDPs.}
+Formalizing object search as a POMDP~\cite{kaelbling1998pomdp} has driven semantic exploration~\cite{chaplot2020semexp}, ObjectNav evaluation~\cite{anderson2018evaluation,batra2020objectnav}, ordered multi-object navigation (MultiON~\cite{wani2020multion}), lifelong multi-modal navigation (GOAT-Bench~\cite{khanna2024goat}), and hierarchical interactive multi-object search with articulated containers (HIMOS~\cite{schmalstieg2023himos}). Multi-resolution 3D-MOS~\cite{zheng2021_3dmos} and COS-POMDP~\cite{zheng2022_cospomdp} exploit static spatial object-object correlations, while CMAR-search~\cite{liao2026cmar} combines LLM commonsense with hierarchical 3D scene graphs. Rather than static spatial priors or ordered waypoint benchmarks, SRF targets unordered multi-object retrieval on known household topologies under latent, household-specific co-relocation routines.
 
-\textbf{Proactive Human Querying.}
-HOMER+ / SLaTe-PRO~\cite{patel2023homer} introduced longitudinal VirtualHome~\cite{puig2018virtualhome} household routines and active clarification via marginal entropy reduction. Classic decision analysis~\cite{howard1966voi} values information by expected downstream cost reduction rather than entropy. We build directly on the public \textsc{HOMER+} routines to define an on-demand multi-object retrieval and paid-query task, showing that path-aware \emph{MC Joint-VoI} reduces topological travel at matched ask rates relative to SLaTe-PRO-style marginal entropy on the exact same belief, while rigorously characterizing when physical probing dominates paid querying.
+\textbf{Graphical Models and Discrete Flow Matching.}
+Exact inference over factor graphs~\cite{kschischang2001factor} is tractable on low-treewidth structures such as Chow-Liu dependence trees~\cite{chow1968approximating}, which tend to overfit spurious finite-sample edges in mixed households. Discrete denoising diffusion~\cite{austin2021d3pm}, continuous-time Markov chains~\cite{campbell2022ctmc}, and discrete flow matching~\cite{gat2024dfm,campbell2024dflow} enable scalable sampling over high-dimensional categorical spaces. Our contribution lies not in a new flow path, but in selective pre-propagation gating that transfers across discrete flow, autoregressive, and exact MRF decoders and supports strictly proper joint scoring~\cite{brier1950verification,gneiting2007strictly}.
+
+\textbf{Proactive Human Querying and Value of Information.}
+Decision-theoretic value of information~\cite{howard1966voi} and optimal observation selection in graphical models~\cite{krause2009voi} price queries by downstream utility. In robotics, prior work studies generating intelligible help requests via inverse semantics~\cite{tellex2014asking}, uncertainty-aligned LLM planners (KnowNo~\cite{ren2023knowno}), learning when to ask during navigation~\cite{igbinedion2024when}, and proactive routine assistance in HOMER / HOMER+ (SLaTe-PRO)~\cite{patel2022homer,patel2023homer} on VirtualHome~\cite{puig2018virtualhome}. Building on the public \textsc{HOMER+} simulated routines, we define an on-demand multi-object retrieval and paid-query task, showing when path-aware MC Joint-VoI outperforms SLaTe-PRO-style entropy querying on the same joint belief and characterizing when autonomous physical probing dominates paid querying.
 
 % =========================================================================
 \section{Problem Formulation}
 \label{sec:problem}
 
-Consider a household with $M$ static receptacles $\mathcal{R}=\{1,\dots,M\}$ grouped into rooms, and a query set $\mathcal{Q}=\{1,\dots,Q\}$ of target objects. Each object $i\in\mathcal{Q}$ occupies a legal candidate receptacle $X_i \in \mathcal{C}_i \subseteq \mathcal{R}$ with $|\mathcal{C}_i| \le K$. Before retrieval starts at time $T$, the robot accumulates a sparse patrol history $\mathcal{H}_{1:T} = \{(\alpha_t(u), y_t(i,u))\}_{t=1}^T$, where $\alpha_t(u)\in[0,1]$ denotes the physical exposure of receptacle $u$ at step $t$ and $y_t(i,u)\in\{0,1\}$ indicates whether object $i$ was detected at $u$. Crucially, under \emph{exposure-censored patrols}, open surfaces (e.g., tables, counters) provide $\alpha_t(u)>0$ on pass-by, whereas closed containers (\texttt{CAN\_OPEN} and \texttt{CLOSED} in VirtualHome) have $\alpha_t(u)=0$ unless physically opened, preventing non-sightings from being encoded as negative evidence.
+Consider a household with $M$ static receptacles $\mathcal{R}=\{1,\dots,M\}$ grouped into rooms, and an unordered query set $\mathcal{Q}=\{1,\dots,Q\}$ of target objects whose true locations $X^*=(X_1^*,\dots,X_Q^*)$ remain stationary during retrieval. Each object $i\in\mathcal{Q}$ occupies a legal candidate receptacle $X_i \in \mathcal{C}_i \subseteq \mathcal{R}$ with $|\mathcal{C}_i| \le K$. Before retrieval begins at time $T$, the robot collects a sparse patrol history $\mathcal{H}_{1:T} = \{(\alpha_t(i,u), y_t(i,u))\}_{t=1}^T$, where $\alpha_t(i,u)\in[0,1]$ is the object-indexed exposure of object $i$ at receptacle $u$ and $y_t(i,u)\in\{0,1\}$ is a binary sighting. Under \emph{exposure-censored patrols}, open surfaces provide $\alpha_t(i,u)>0$ on pass-by; in \textsc{HOMER+}, closed containers (\texttt{CAN\_OPEN} and \texttt{CLOSED}) yield $\alpha_t(i,u)=0$ for \texttt{INSIDE} placements unless actively opened, while permitting non-zero exterior exposure weighted by training-estimated $P(\mathrm{ON}\mid i,u)$ when objects may sit on top of a closed container.
 
-At retrieval time $T$, the robot starts at a hallway hub $u_0$ with a symmetric shortest-path topological floorplan metric $d(u,v)$ (in topological metres). Each physical visit to receptacle $u$ incurs travel $d(u_{\mathrm{prev}}, u)$ plus inspection effort $c_{\mathrm{inspect}}=1$~eq-m and reveals the exact presence or absence of all queried objects at $u$ (shared containers can yield multiple targets simultaneously). Optionally, the robot may ask at most $B_{\mathrm{ask}}\le 1$ human location query $q_j$ (\emph{``Where is object $j$?''}) at fee $c_{\mathrm{ask}}\ge 0$~eq-m; with probability $p_{\mathrm{nr}}$, the human responds ``unknown'' (still incurring $c_{\mathrm{ask}}$). Even when answered, the robot must physically visit the reported container to retrieve object $j$. Total episode cost is disaggregated into physical travel $D_{\mathrm{topo}}$, container inspections $V$, and questions $A$:
+At retrieval time $T$, the robot starts at hallway hub $u_0$ with unresolved targets $U_0=\mathcal{Q}$ and a symmetric shortest-path modeled topological metric $d(u,v)$ (in topological metres). Visiting receptacle $u$ incurs travel $d(u_{\mathrm{prev}}, u)$ plus inspection cost $c_{\mathrm{inspect}}=1$~eq-m and reveals exact presence/absence for every $i\in U_t$ at $u$ (shared containers can yield multiple targets). The robot may issue at most $B_{\mathrm{ask}}\le 1$ structured location query $q_j$ (\emph{``Where is object $j$?''}) at fee $c_{\mathrm{ask}}\ge 0$~eq-m; with independent probability $p_{\mathrm{nr}}$, the human replies ``unknown'' (still incurring $c_{\mathrm{ask}}$), and otherwise returns the exact true site $X_j^*$. Physical confirmation at $X_j^*$ remains mandatory even after an accurate answer. Episode cost decomposes into physical travel $D_{\mathrm{topo}}$, receptacle inspections $V$, and questions $A$:
 \begin{equation}
     C = D_{\mathrm{topo}} + c_{\mathrm{inspect}} V + c_{\mathrm{ask}} A.
     \label{eq:cost}
 \end{equation}
-We always report raw physical components ($D_{\mathrm{topo}}$, $V$, $A$) alongside scalarized $C$ so conclusions never rest on an opaque weighting.
+We report raw physical units ($D_{\mathrm{topo}}$, $V$, $A$) alongside scalarized $C$ throughout.
 
 % =========================================================================
 \section{Methodology}
@@ -92,57 +99,58 @@ We always report raw physical components ($D_{\mathrm{topo}}$, $V$, $A$) alongsi
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=\textwidth]{figures/fig2_architecture.pdf}
-    \caption{\textbf{Overview of Selective Routine Flow (SRF) and unified closed-loop search.} (1)~Exposure-censored patrol histories drive a causal episodic encoder producing unary logits $u_i$ and hazard-decayed effective co-exposure $n_{\mathrm{eff}}(i,j)$. (2)~A pre-propagation local sparse gate filters pairwise relations $W_{ij}=g_{ij}\odot R_{ij}$ before two-hop closure and conditional masked discrete flow sampling ($N=1{,}024$ particles). (3)~The same joint particle belief guides 1-step physical lookahead conditioning and zero-negative-bias MC Joint-VoI querying.}
+    \includegraphics[width=0.84\textwidth]{figures/fig2_architecture.pdf}
+    \caption{\textbf{Overview of Selective Routine Flow (SRF) and closed-loop search.} (1)~Object-indexed exposure-censored patrols feed a causal GRU producing unary logits $u_i$ and hazard-decayed $n_{\mathrm{eff}}(i,j)$. (2)~Two-stage sparse gating filters $W_{ij}$ before conditional masked discrete flow sampling ($N=1{,}024$ particles). (3)~The same joint belief drives receding-horizon visits and nonnegative shared-route-library MC Joint-VoI.}
     \label{fig:arch}
 \end{figure*}
 
-\subsection{Exposure-Censored Encoding and Effective Co-Exposure}
-For each object $i$ and legal site $c\in\mathcal{C}_i$, we construct a three-channel exposure-aware observation tensor $(\alpha_t(c), y_t(i,c), \alpha_t(c)(1-y_t(i,c)))$ so that closed containers ($\alpha_t=0$) inject strictly zero negative evidence. A shared causal episodic GRU processes $\mathcal{H}_{1:T}$ (without any reset indicators or hardcoded changepoint rates) to produce per-object unary logits $u_i \in \mathbb{R}^{K}$ and embeddings $h_i$.
+\subsection{Exposure-Censored Encoding and Effective Co-Observation}
+For each object $i$ and legal site $c\in\mathcal{C}_i$, we form a three-channel observation tensor $(\alpha_t(i,c), y_t(i,c), \alpha_t(i,c)(1-y_t(i,c)))$ so unexposed closed interiors ($\alpha_t=0$) inject zero negative evidence. A causal episodic GRU processes $\mathcal{H}_{1:T}$ (blind to reset indicators and changepoint rates) to emit per-object unary logits $u_i \in \mathbb{R}^{K}$ and embeddings $h_i$.
 
-In sparse patrols, two independent objects that remain stationary can be observed together repeatedly without sharing a routine. To separate genuine co-relocation from repeated static sightings under blind changepoints, we maintain a learnable decay hazard $\lambda = \sigma(\theta_\lambda)\in(0,1)$ and accumulate transition-weighted effective co-exposure $n_{\mathrm{eff}}(i,j)$ across steps where both $i$ and $j$ receive positive exposure, down-weighting consecutive redundant sightings by $(1-\lambda)$ while preserving fresh co-movement evidence.
+To separate genuine co-relocation from repeated sightings of stationary independent items, we maintain a learnable decay hazard $\lambda=\sigma(\theta_\lambda)\in(0,1)$ and accumulate effective co-observation $n_{\mathrm{eff}}(i,j)$ across patrol steps where both $i$ and $j$ are co-observed: the first joint observation contributes $1$, and each subsequent joint observation after gap $\Delta\ge 1$ adds $1-(1-\lambda)^\Delta$ (soft-weighted by $\alpha_t(i,\cdot)\alpha_t(j,\cdot)$ in \textsc{HOMER+}), down-weighting consecutive static sightings to $\lambda$ while preserving fresh co-movement evidence.
 
-\subsection{Pre-Propagation Selective Edge Gating and Discrete Flow}
-Given pairwise co-occurrence statistics $(n_{\mathrm{eff}}(i,j), \text{agreement features})$ and unary embeddings, a local relation head predicts a symmetric compatibility table $R_{ij}\in\mathbb{R}^{K\times K}$ and a scalar gate $g_{ij}=\sigma(\psi(f_{ij}))\in(0,1)$ trained with zero edge-label supervision under $\ell_1$ sparsity regularization $\beta_g \sum_{i<j} g_{ij}$. Crucially, we apply the gate \emph{prior} to two-hop transitive closure:
+\subsection{Two-Stage Selective Edge Gating and Masked Discrete Flow}
+From pairwise statistics ($n_{\mathrm{eff}}(i,j)$ and co-occurrence agreement) and unary embeddings, a local head predicts a symmetric compatibility table $R_{ij}\in\mathbb{R}^{K\times K}$ ($R_{ji}=R_{ij}^\top$, masked to valid candidate supports) and a pre-propagation scalar gate $g_{0,ij}=\sigma(\psi_0(f_{ij}))\in(0,1)$ regularized by $\ell_1$ sparsity $\beta_g\sum_{i<j} g_{0,ij}$ with zero edge-label supervision. We gate \emph{before} two-hop closure and apply a final gate $g_{ij}=\sigma(\psi_1(f_{ij}))$:
 \begin{align}
-    W_{ij}^{(0)} &= g_{ij} \odot R_{ij}, \nonumber \\
-    W_{ij} &= W_{ij}^{(0)} + \gamma \sum_{k\neq i,j} \tilde{g}_{ik}\tilde{g}_{kj}\big(W_{ik}^{(0)} W_{kj}^{(0)}\big),
+    M_{ij}^{(1)} &= g_{0,ij}\,\tau_r \tanh(R_{ij}/\tau_r), \nonumber \\
+    M_{ij}^{(2)} &= \frac{1}{Q-2}\sum_{k\neq i,j} M_{ik}^{(1)} M_{kj}^{(1)}, \nonumber \\
+    W_{ij} &= g_{ij}\,\mathcal{C}\!\big(w_1 M_{ij}^{(1)} + w_2 M_{ij}^{(2)}\big),
     \label{eq:gate}
 \end{align}
-where $\tilde{g}_{ik}$ normalizes gated neighbor weights. Pre-propagation gating prevents an independent object from contaminating a coupled cluster during message passing. On longitudinal \textsc{HOMER+} data where objects are stationary $\sim 88\%$ of the time, we avoid the multiplicative saddle point $(g=0, R=0)$ via a $600$-step linear warmup on $\beta_g$ and an auxiliary all-pairs composite cross-entropy over $\mathrm{sg}(u_i)+\mathrm{sg}(u_j)+g_{ij}R_{ij}$ whose Bayes-optimal gain equals conditional mutual information $I(X_i; X_j \mid \mathcal{H}_{1:T})$.
+where $\tau_r$ scales the bounded potential, $(w_1,w_2)$ are learned hop weights, and $\mathcal{C}(\cdot)$ double-centers each $K\times K$ matrix over valid slots. Pre-gating $g_0$ blocks independent items from leaking into coupled clusters during two-hop aggregation. On \textsc{HOMER+}—where objects remain unchanged between consecutive patrol steps $\sim 88\%$ of the time—we avoid the $(g=0, R=0)$ saddle point by holding $\beta_g=0$ for the first $600$ updates before linearly ramping to its target value, combined with an auxiliary all-pairs composite cross-entropy over $\mathrm{sg}(u_i)+\mathrm{sg}(u_j)+W_{ij}$; in the ideal-calibration limit where unary terms match true conditional marginals, its Bayes-optimal gain equals conditional mutual information $I(X_i; X_j \mid \mathcal{H}_{1:T})$.
 
-To sample unordered joint configurations $X=(X_1,\dots,X_Q)\in\prod_i \mathcal{C}_i$ without exponential partition-function enumeration, we condition a masked discrete flow~\cite{gat2024dfm} on $(u_i, W_{ij})$ and integrate $S$ flow steps to draw $N=1{,}024$ joint particles $\mathcal{S}_t = \{X^{(n)}\}_{n=1}^N$, blended with a validation-tuned smoothing floor $(\epsilon,\beta)$ for zero-mass safety during Bayes conditioning. Because $(u_i, W_{ij})$ is decoder-agnostic, we also evaluate the exact same selective representation inside a random-order autoregressive decoder (\emph{SRF w/ AR}) and an exact $4{,}096$-state normalized pairwise MRF (\emph{Exact MRF Selective}).
+To sample unordered configurations $X\in\prod_i \mathcal{C}_i$ without $K^Q$ enumeration, we condition a masked discrete flow~\cite{gat2024dfm} on $(u_i, W_{ij})$: at each step we randomly pair objects into $K^2$-state tokens, train with a convex mixture probability path and generalized-KL objective, and draw $N=1{,}024$ joint particles $\mathcal{S}_t=\{X^{(n)}\}_{n=1}^N$ via sequential random-reveal integration, blended with a validation-tuned analytic independent product floor $(\epsilon,\beta)$ for zero-mass safety during Bayes conditioning. Because $(u_i, W_{ij})$ is decoder-agnostic, we evaluate the exact same selective representation in a random-order autoregressive decoder (\emph{SRF w/ AR}) and an exact $4{,}096$-state normalized pairwise MRF (\emph{Exact MRF Selective}).
 
-\subsection{Closed-Loop Conditioning and Zero-Negative-Bias MC Joint-VoI}
-When the robot visits receptacle $u$ and observes hits $H\subseteq U_t$ and misses $U_t\setminus H$, surviving particles in $\mathcal{S}_t$ are reweighted by exact likelihood masking ($\mathbb{I}[X_i=u]$ for $i\in H$, $\mathbb{I}[X_i\neq u]$ for $i\notin H$), immediately updating marginals $b_j(\cdot)$ of all unseen targets $j\in U_t$. Navigation selects the next unvisited receptacle $u^*$ by minimizing 1-step expected remaining route cost.
+\subsection{Closed-Loop Conditioning and Shared-Route-Library MC-VoI}
+When the robot visits receptacle $u$ and observes hits $H\subseteq U_t$ and misses $U_t\setminus H$, both the empirical particle mixture and product fallback are updated by exact factored likelihood conditioning ($\mathbb{I}[X_i=u]$ for $i\in H$, $\mathbb{I}[X_i\neq u]$ for $i\notin H$), immediately shifting marginals $b_j(\cdot)$ of unseen peers $j\in U_t$. The controller executes the first site of the best route in a candidate route library and replans after every observation.
 
-To evaluate whether asking $q_j$ is worth fee $c_{\mathrm{ask}}$, naively approximating the remaining route completion probability by a product of single-object marginals can produce \emph{negative} free value of information on mutually exclusive distributions. Instead, for any candidate ordering $\pi=(u_1,\dots,u_L)$ from current position $u_0$, we evaluate the exact Monte Carlo particle completion curve:
+To value location query $q_j$, naively substituting single-object marginal products into completion probabilities can yield negative free VoI. Instead, given current belief $\mathcal{B}_t$ (empirical particles plus product fallback), we construct a \emph{shared route library} $\Pi$ comprising the greedy rate-ordered parent route, one forced-first-site route per feasible unvisited receptacle, and greedy routes replanned under each unresolved object's top-two most probable answers. For any route $\pi=(u_1,\dots,u_L)\in\Pi$, exact expected completion cost under a belief $\mathcal{B}$ is
 \begin{align}
-    \widehat{D}_{\mathrm{MC}}(\mathcal{S}_t, u_0; \pi)
-    &= \sum_{\ell=1}^{L} \widehat{P}_{X\sim\mathcal{S}_t}\!\big(\exists i\!\in\! U_t,\; X_i\!\notin\!\{u_1,\dots,u_{\ell-1}\}\big) \nonumber \\
+    D(\mathcal{B}; \pi)
+    &= \sum_{\ell=1}^{L} P_{X\sim\mathcal{B}}\!\big(\exists i\!\in\! U_t,\; X_i\!\notin\!\{u_1,\dots,u_{\ell-1}\}\big) \nonumber \\
     &\qquad \cdot \big(d(u_{\ell-1}, u_\ell) + c_{\mathrm{inspect}}\big).
     \label{eq:dmc}
 \end{align}
-Let $\pi_0 = \pi(\mathcal{S}_t)$ be the greedy rate-ordered route before asking, and for each possible answer $X_j=a$ let $\mathcal{S}_t^{(j,a)}$ be the conditioned particle set with replanned route $\pi_{j,a}=\pi(\mathcal{S}_t^{(j,a)})$. Defining the post-answer cost over the inclusive route set $\widehat{D}^*(\mathcal{S}_t^{(j,a)}) = \min_{\pi\in\{\pi_0,\pi_{j,a}\}} \widehat{D}_{\mathrm{MC}}(\mathcal{S}_t^{(j,a)}, u_0; \pi)$ yields:
+Enumerating all feasible answers $a$ with probabilities $p_a = b_j(a)$ and conditioned beliefs $\mathcal{B}_t^{(j,a)}$, the library-valued free VoI is
 \begin{align}
-    \widehat{\mathrm{VoI}}(q_j) &= (1 - p_{\mathrm{nr}})\Big(\widehat{D}_{\mathrm{MC}}(\mathcal{S}_t, u_0; \pi_0) \nonumber \\
-    &\qquad - \mathbb{E}_{a\sim b_j}\big[\widehat{D}^*(\mathcal{S}_t^{(j,a)})\big]\Big) \ge 0.
+    \widehat{\mathrm{VoI}}(q_j) &= (1 - p_{\mathrm{nr}})\!\left[\min_{\pi\in\Pi}\sum_a p_a D\big(\mathcal{B}_t^{(j,a)};\pi\big) \right. \nonumber \\
+    &\qquad \left. - \sum_a p_a \min_{\pi\in\Pi} D\big(\mathcal{B}_t^{(j,a)};\pi\big)\right] \ge 0.
     \label{eq:voi}
 \end{align}
-Because $\pi_0$ is always retained in the minimum, $\widehat{\mathrm{VoI}}(q_j)\ge 0$ holds identically for every particle set. To correct open-loop optimism relative to closed-loop replanning, we calibrate a scalar stopping threshold $\tau(c_{\mathrm{ask}}, p_{\mathrm{nr}})$ on a 15-point validation grid (identical budget for entropy baselines) and ask $\arg\max_j \widehat{\mathrm{VoI}}(q_j)$ iff it exceeds $\tau$.
+Nonnegativity holds identically on every belief because each answer branch may reuse the pre-query minimizer $\pi^*\in\Pi$ (note this guarantees a nonnegative free-query estimate on $\Pi$, not unbiasedness relative to optimal closed-loop Bellman VoI). To correct open-loop optimism, we tune a scalar stopping threshold $\tau(c_{\mathrm{ask}}, p_{\mathrm{nr}})$ on a 15-point validation grid (identical budget for entropy baselines) and ask $\arg\max_j \widehat{\mathrm{VoI}}(q_j)$ iff it exceeds $\tau$.
 
 \subsection{Physical Probing Substitute Bound}
-When travel cost is negligible relative to inspection cost, physically probing object $j$'s legal sites directly competes with paying to ask.
+When travel is negligible relative to inspection cost, physically probing object $j$'s legal sites directly competes with paying to ask.
 
 \begin{proposition}[Physical Probing Overhead Bound]
 \label{prop:bound}
-Suppose travel is zero ($d\equiv 0$), each container inspection costs $c_{\mathrm{inspect}}=1$, physical confirmation of $X_j$ is mandatory even after an answer, and object $j$ has $m \le K$ remaining unvisited legal receptacles. Consider the matched physical substitute that inspects those $m$ sites in uniformly random order until finding $j$, then executes the identical post-answer continuation. Its expected extra inspections relative to a paid answer are bounded by $(m-1)/2 \le (K-1)/2$.
+Assume target locations $X^*$ are stationary during retrieval, legal supports are complete, inspections and answered queries are error-free, travel is zero ($d\equiv 0$), each inspection costs $c_{\mathrm{inspect}}=1$, physical confirmation of $X_j^*$ is mandatory even after an answer, and previously inspected sites may be cached without re-inspection. For any single-query policy that triggers $q_j$ when $m\le K$ unvisited legal sites remain for $j$ and receives an accurate answer, there exists a matched physical substitute whose expected extra inspections relative to the paid policy are at most $(m-1)/2 \le (K-1)/2$.
 \end{proposition}
 \begin{proof}
-Finding $j$ in a uniform permutation of $m$ sites requires $(m+1)/2$ expected inspections, whereas an answered query still requires $1$ mandatory confirmation visit to $X_j$ (and reveals strictly less negative evidence on the other $m-1$ sites). Subtracting the mandatory visit leaves at most $(m+1)/2 - 1 = (m-1)/2 \le (K-1)/2$ extra inspections.
+Fix the history at the query trigger, the true configuration $X^*$, and any internal randomness of the paid policy. Draw an independent uniform permutation of the $m$ remaining legal sites for $j$, and let $R\in\{1,\dots,m\}$ be the rank of $X_j^*$. The substitute inspects those sites in permutation order until finding $j$ (recording hits and misses for all targets at every probed site), then simulates the paid policy's post-answer continuation, skipping any site already cached during probing. Because the paid policy must eventually visit $X_j^*$ at least once, every site visited by the substitute beyond the paid policy's visits is among the $R-1$ misses preceding $X_j^*$. Thus the substitute incurs at most $R-1$ extra inspections on every realization. Taking expectation over the uniform permutation gives $\mathbb{E}[R-1]=(m-1)/2 \le (K-1)/2$.
 \end{proof}
 
-For $K=4$, the expected physical overhead is at most $\mathbf{1.5}$ inspections: any query fee $c_{\mathrm{ask}} > 1.5$ checks cannot beat physical probing under unit costs. Once multi-room travel ($d > 0$) dominates, however, this bound disappears—predicting a sharp cross-regime reversal that we test empirically below.
+For $K=4$, expected physical overhead is at most $\mathbf{1.5}$ inspections, so any query fee $c_{\mathrm{ask}}>1.5$ checks cannot beat physical probing under unit costs. Once multi-room travel ($d>0$) dominates, this bound vanishes—predicting a sharp regime reversal verified below.
 
 % =========================================================================
 \section{Experimental Evaluation}
@@ -155,157 +163,155 @@ We evaluate across two complementary household benchmarks:
     \item \textbf{\textsc{HOMER+} (External Longitudinal Routines~\cite{patel2023homer}):} 3 VirtualHome households (\texttt{HouseholdA/B/C}, 31 public receptacles across 4 rooms + outside), 55 train / 10 val / 10 official held-out test days (30 test days, 540 episodes $\times$ 3 seeds = 1,620 paired runs), evaluated under both \emph{native closed-container} exposure censoring (27.89\% of patrol inspections occluded, dropping positive sightings from 9,231 to 2,858) and \emph{docked 3-hour clock-blind} scheduling.
 \end{itemize}
 
-\textbf{Baselines and Controls.} We compare \emph{SRF} (\texttt{clean\_flow} / \texttt{srf\_flow}) against: (i)~\emph{SRF-Shuffled} (exact same 1,024-draw tensor column-permuted per object), (ii)~\emph{SRF w/ AR} (shared selective architecture with random-order AR decoder), (iii)~\emph{Exact MRF (Ungated / Selective)} trained via exact $4{,}096$-state $\log Z$ on the identical encoder, (iv)~\emph{Vanilla Blind-Flow / AR} (same encoder without gating), (v)~\emph{Blind / Longitudinal Chow-Liu Forest}~\cite{chow1968approximating}, (vi)~\emph{Blind Bayesian / ECROM-style HMM}~\cite{wang2026ecrom}, and (vii)~same-belief \emph{SLaTe-PRO}-style marginal-entropy querying~\cite{patel2023homer}. All 95\% confidence intervals use 10,000 paired cluster bootstrap resamples (by household stratified on dynamics family in B2; by household-day in \textsc{HOMER+}) with Holm multiplicity correction~\cite{holm1979simple} on pre-registered primary tests.
+\textbf{Baselines and Controls.} We compare \emph{SRF} (\texttt{clean\_flow} / \texttt{srf\_flow}) against: (i)~\emph{SRF-Shuffled} (column-permuted 1,024-draw tensor) and \emph{SRF Analytic Product} (zero-MI exact product of SRF's deployed marginals), (ii)~\emph{SRF w/ AR} (shared selective gate with random-order AR decoder), (iii)~\emph{Exact MRF (Ungated / Selective)} trained via exact $4{,}096$-state $\log Z$ on the identical encoder, evaluated both with matched 1,024-draw sampling and with exact 4,096-state posteriors fed directly to the planner, (iv)~\emph{Vanilla Blind-Flow / AR} (same encoder without gating), (v)~\emph{Blind / Longitudinal Chow-Liu Forest}~\cite{chow1968approximating}, (vi)~\emph{Blind Bayesian / ECROM-style HMM}~\cite{wang2026ecrom}, and (vii)~same-belief \emph{SLaTe-PRO}-style marginal-entropy querying~\cite{patel2023homer} (scoring average marginal entropy reduction across unresolved targets). Unless noted per table, B2 Stage~2/3 and Part~A CIs use 10,000 stratified household-level paired bootstrap resamples (B2 Stage~1 uses 1,000), \textsc{HOMER+} primary intervals use paired $t_{29}$ over 30 household-days, and pre-registered primary families use Holm correction~\cite{holm1979simple}.
 
 \subsection{Main Closed-Loop Search, Exact MRF Isolation, and First-Visit Audit}
 \label{sec:exp_main}
 
 \begin{table*}[t]
 \centering
-\caption{Benchmark~2 Blind Unannounced-Changepoint Closed-Loop Retrieval (No Questions, 192 Fresh Test Homes \texttt{8000000..8000191}, 3 Seeds). Physical Units Are Disaggregated; Positive Contrasts Favor Lower Cost.}
+\caption{Benchmark~2 Blind Unannounced-Changepoint Closed-Loop Retrieval (No Questions, 192 Fresh Test Homes \texttt{8000000..8000191}, 3 Seeds, 3,456 Runs; 10,000-Rep Stratified Household Bootstrap CIs). Top/Middle: Matched 1,024-Draw or Independent Deployment; Bottom: Exact 4,096-State Posterior Upper Bound.}
 \label{tab:b2_main}
 \scriptsize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3.8pt}
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
-Method & Joint NLL $\downarrow$ & Joint Brier $\downarrow$ & Mixed AUROC $\uparrow$ & Unit Checks $\downarrow$ & Topo.\ Travel (m) $\downarrow$ & Room Visits $\downarrow$ & Room Total [95\% CI] (eq-m) $\downarrow$ \\
+Method & Deployed NLL $\downarrow$ & Brier $\downarrow$ & Mixed AUROC $\uparrow$ & Unit Checks $\downarrow$ & Topo.\ Walk (m) $\downarrow$ & Room Visits $\downarrow$ & Room Total [95\% CI] (eq-m) $\downarrow$ \\
 \midrule
 Blind Bayesian & 9.216 & 0.980 & 0.500 & 12.273 & 71.224 & 12.713 & 83.937 [82.672, 85.195] \\
 SRF-Shuffled (Matched Marginals) & 9.607 & 0.957 & 0.506 & 12.222 & 71.068 & 13.058 & 84.126 [83.057, 85.194] \\
+SRF Analytic Product (Zero-MI) & 8.359 & 0.956 & 0.500 & 12.119 & 70.000 & 12.953 & 82.953 [81.894, 84.011] \\
 Blind Chow-Liu Forest & 10.098 & 0.958 & 0.592 & 12.117 & 69.946 & 12.487 & 82.433 [81.255, 83.604] \\
 Vanilla Blind-AR & 9.153 & 0.961 & 0.583 & 11.748 & 68.182 & 12.025 & 80.207 [79.133, 81.302] \\
 Vanilla Blind-Flow & 8.587 & 0.973 & 0.645 & 11.345 & 66.867 & 11.571 & 78.438 [77.398, 79.491] \\
-Exact Pairwise MRF (Ungated, 4096-state) & 8.621 & 0.950 & 0.695 & 11.437 & 66.393 & 11.858 & 78.251 [77.288, 79.245] \\
-Exact Pairwise MRF (Selective, 4096-state) & 8.509 & 0.951 & 0.764 & 11.332 & 66.192 & 11.814 & 78.006 [77.029, 78.994] \\
+Exact Pairwise MRF (Ungated, 1024 draws) & 8.621 & 0.950 & 0.695 & 11.437 & 66.393 & 11.858 & 78.251 [77.288, 79.245] \\
+Exact Pairwise MRF (Selective, 1024 draws) & 8.509 & 0.951 & 0.764 & 11.332 & 66.192 & 11.814 & 78.006 [77.029, 78.994] \\
+\textbf{SRF (Clean Flow, 1024 draws)} & \textbf{8.045} & 0.938 & \textbf{0.792} & 11.160 & 65.710 & 11.693 & 77.403 [76.525, 78.266] \\
+\textit{SRF w/ AR Variant (Shared Gate, 1024 draws)} & \textit{8.205} & \textit{\textbf{0.937}} & \textit{0.782} & \textit{\textbf{11.147}} & \textit{\textbf{65.704}} & \textit{\textbf{11.604}} & \textit{\textbf{77.308}} [76.379, 78.257] \\
 \midrule
-\textbf{SRF (Clean Flow, Ours)} & \textbf{8.045} & 0.938 & \textbf{0.792} & 11.160 & 65.710 & 11.693 & \textbf{77.403} [76.525, 78.266] \\
-\textit{SRF w/ AR Variant (Shared Gate)} & \textit{8.205} & \textit{0.937} & \textit{0.782} & \textit{11.147} & \textit{65.704} & \textit{11.604} & \textit{77.308} [76.379, 78.257] \\
+Exact Pairwise MRF (Ungated, Exact 4096-state) & 6.238 & 0.951 & 0.695 & 10.825 & 62.686 & 11.471 & 74.157 \\
+Exact Pairwise MRF (Selective, Exact 4096-state) & \textbf{6.167} & 0.952 & 0.764 & \textbf{10.767} & \textbf{62.689} & \textbf{11.431} & \textbf{74.120} \\
 \bottomrule
 \end{tabular}}
 \end{table*}
 
-Table~\ref{tab:b2_main} disaggregates forecasting quality, unsupervised mixed-household edge recovery, and raw physical search costs on the 192 fresh \texttt{8000000+} homes (consistent with the \texttt{7800000+} and \texttt{7900000+} splits, where SRF saved $0.867\;[0.747, 0.988]$ unit checks and $6.104$--$6.131$~eq-m over SRF-Shuffled). Three findings stand out:
+Table~\ref{tab:b2_main} disaggregates predictive scoring, unsupervised mixed-home edge recovery, and raw physical search costs on the 192 fresh \texttt{8000000+} homes (consistent with \texttt{7800000+} and \texttt{7900000+}, where SRF saved $0.867\;[0.747, 0.988]$ unit checks and $6.104$--$6.131$~eq-m over \emph{SRF-Shuffled}). Three findings stand out:
 \begin{enumerate}
-    \item \textbf{Dominance on raw physical units:} Against exact-marginal SRF-Shuffled, SRF simultaneously reduces topological walking by $5.358$~m ($4.884$~m on \texttt{7900000+}) \emph{and} physical inspections by $1.365$ visits ($1.246$ on \texttt{7900000+}). Consequently, SRF dominates SRF-Shuffled for \emph{any} non-negative inspection weight $c_{\mathrm{inspect}}\ge 0$.
-    \item \textbf{Selective modeling vs.\ exact $4{,}096$-state MRFs:} Under exact normalized $\log Z$ training on the same encoder, adding our selective gate to an exact MRF lifts mixed-home edge recovery from $0.695$ to $0.764$ AUROC (AP $0.628\to 0.727$; exact NLL $6.238\to 6.167$), though the pure MRF physical cost difference ($+0.245\;[-0.299, 0.788]$~eq-m, Holm $p=0.376$) is modest at $Q=6$. Critically, SRF significantly outperforms the exact ungated MRF by $\mathbf{+0.848\;[0.178, 1.524]}$~eq-m (Holm $p=0.0417$), while matching \emph{SRF w/ AR} ($77.308$~eq-m) and maintaining $+0.603\;[-0.004, 1.212]$~eq-m over the selective MRF. This confirms that the primary algorithmic driver is \emph{selective routine modeling}, transferable across decoders.
-    \item \textbf{Direct first-visit posterior audit (Fig.~\ref{fig:teaser}b and Fig.~\ref{fig:b2_case}):} Because Benchmark~2's six objects have disjoint legal sites, the first physical visit directly tests only one owner object. Conditioning on the identical first-site outcome across 17,280 non-owner peer observations (192 homes, \texttt{7900000+}), \emph{Exact Product} and \emph{Blind Bayesian} yield $0.000$~nats/peer, \emph{SRF-Shuffled} yields $-0.011$ (finite-sample noise), and \emph{Blind Chow-Liu} yields $+0.046$, whereas \emph{SRF} achieves $\mathbf{+0.132\;[0.118, 0.147]}$~nats/peer ($+0.524\;[0.450, 0.599]$ on unannounced-reset misses in linked homes). Inside mixed homes, confirmed positive gain concentrates on coupled peers (\texttt{C->C}: $+0.195\;[0.163, 0.229]$), while cross-independent pairs (\texttt{C->I}: $-0.011$, \texttt{I->C}: $+0.017$, \texttt{I->I}: $-0.005$) all have 95\% CIs spanning zero. Fig.~\ref{fig:b2_case} illustrates this mechanism on the pre-registered median-gap household (\texttt{7900033}, Step~30).
+    \item \textbf{Dominance beyond permutation noise:} Finite-sample shuffling incurs $-1.173\;[-1.559, -0.770]$~eq-m vs.\ zero-MI \emph{SRF Analytic Product} ($82.953$ vs.\ $84.126$). Yet SRF still cuts travel by $4.290$~m and inspections by $1.260$ visits vs.\ \emph{SRF Analytic Product} ($\mathbf{+5.550\;[4.872, 6.253]}$~eq-m; $\mathbf{+0.959}$ unit checks, $p=0.0001$) and $+6.723$~eq-m vs.\ \emph{SRF-Shuffled}, dominating both controls for any $c_{\mathrm{inspect}}\ge 0$ on fixed trajectories.
+    \item \textbf{Exact $4{,}096$-state MRF frontier:} Under matched 1,024-draw deployment, SRF beats ungated MRF by $\mathbf{+0.848\;[0.178, 1.524]}$~eq-m (Holm $p=0.0417$) while \emph{SRF w/ AR} reaches $77.308$~eq-m ($+0.603$ for SRF over selective sampled MRF; selective vs.\ ungated MRF $+0.245$, Holm $p=0.376$), showing selective routine modeling transfers across decoders. Feeding the exact $4{,}096$-state MRF posterior directly into the same route library (Table~\ref{tab:b2_main}, bottom) removes finite-particle depletion and cuts selective MRF cost by $\mathbf{+3.886\;[3.352, 4.425]}$~eq-m (to $74.120$, $3.283$ ahead of 1,024-draw SRF; peer log gain $+0.183$ vs.\ $+0.157$ sampled and $+0.121$ SRF). Exact posteriors thus excel when $K^Q$ is small ($Q\le 10$), whereas particle SRF scales when $K^Q$ explodes ($Q=12$).
+    \item \textbf{First-visit posterior audit (Fig.~\ref{fig:teaser}b):} Conditioning on SRF's first-site outcome across 17,280 non-owner peer observations (192 homes, \texttt{7900000+}), \emph{Exact Product} and \emph{Blind Bayesian} yield $0.000$~nats/peer, \emph{SRF-Shuffled} $-0.011$, and \emph{Chow-Liu} $+0.046$, whereas \emph{SRF} yields $\mathbf{+0.132\;[0.118, 0.147]}$~nats/peer ($+0.143$ paired over \emph{SRF-Shuffled}; $+0.524$ on reset misses). In mixed homes, gains concentrate on coupled peers (\texttt{C->C}: $+0.195\;[0.163, 0.229]$), while independent pairs (\texttt{C->I}: $-0.011$, \texttt{I->C}: $+0.017$, \texttt{I->I}: $-0.005$) span zero (residual TV $0.049$--$0.068$). A median-benefit walkthrough (\texttt{house 7900033}, Step~30) appears in the supplementary video.
 \end{enumerate}
-
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=\textwidth]{figures/fig3_b2_case.pdf}
-    \caption{\textbf{Pre-registered median-benefit Benchmark~2 case study} (\texttt{house 7900033}, step~30, seed~42, linked/redraw; schematic public-topology coordinates). Missing at site~3 causes SRF (\emph{Joint}) to immediately shift mass off stale locations for all unseen coupled peers, finishing in $113.25$~eq-m, while \emph{Shuffled} keeps peer marginals frozen and spends $119.75$~eq-m.}
-    \label{fig:b2_case}
-\end{figure*}
 
 \subsection{External Longitudinal \textsc{HOMER+} Benchmark and Prior-Saturation Boundary}
 \label{sec:exp_homer}
 
 \begin{table}[t]
 \centering
-\caption{External \textsc{HOMER+} Closed-Loop Search (3 Households, 30 Held-Out Test Days, 1,620 Paired Runs, No Questions).}
+\caption{External Simulated \textsc{HOMER+} Closed-Loop Search (3 Households, 30 Held-Out Test Days, 1,620 Runs, No Questions; $C=D+V$).}
 \label{tab:homer_main}
 \scriptsize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.6pt}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{llcccc}
+\begin{tabular}{llccccc}
 \toprule
-Protocol & Method & Joint NLL $\downarrow$ & Brier $\downarrow$ & Travel (m) $\downarrow$ & Total (eq-m) $\downarrow$ \\
+Protocol & Method & Joint NLL $\downarrow$ & Brier $\downarrow$ & Walk (m) $\downarrow$ & Visits $\downarrow$ & Total $\downarrow$ \\
 \midrule
 \multirow{5}{*}{\shortstack[l]{Native\\Closed\\(27.9\%\\occluded)}}
- & ECROM-HMM & 1.883 & 0.524 & 23.688 & 28.340 \\
- & Chow-Liu & 1.384 & 0.491 & 23.541 & 28.164 \\
- & Vanilla Flow & 1.430 & 0.449 & 23.469 & 28.092 \\
- & SRF-Shuffled & 1.471 & 0.443 & 23.521 & 28.175 \\
- & \textbf{SRF (Ours)} & \textbf{1.321} & \textbf{0.440} & 23.532 & 28.185 \\
+ & ECROM-style HMM & 1.855 & 0.621 & 23.868 & 4.472 & 28.340 \\
+ & Chow-Liu & \textbf{1.452} & 0.584 & 23.715 & 4.449 & 28.164 \\
+ & Vanilla Flow & 1.614 & 0.534 & \textbf{23.666} & \textbf{4.426} & \textbf{28.092} \\
+ & SRF-Shuffled & 1.704 & 0.531 & 23.721 & 4.453 & 28.175 \\
+ & \textbf{SRF (Ours)} & 1.554 & \textbf{0.528} & 23.729 & 4.456 & 28.185 \\
 \midrule
 \multirow{4}{*}{\shortstack[l]{Docked\\3h Blind\\(Look-\\ahead)}}
- & Long.\ HMM & 1.851 & 0.588 & 23.754 & --- \\
- & Long.\ Chow-Liu & 1.392 & 0.556 & 23.492 & --- \\
- & SRF-Shuffled & 1.539 & 0.492 & 23.442 & --- \\
- & \textbf{SRF (Ours)} & \textbf{1.401} & \textbf{0.488} & \textbf{23.423} & --- \\
+ & Long.\ HMM & 1.851 & 0.588 & 23.754 & --- & --- \\
+ & Long.\ Chow-Liu & \textbf{1.392} & 0.556 & 23.492 & --- & --- \\
+ & SRF-Shuffled & 1.539 & 0.492 & 23.442 & --- & --- \\
+ & \textbf{SRF (Ours)} & 1.401 & \textbf{0.488} & \textbf{23.423} & --- & --- \\
 \midrule
-\multicolumn{2}{l}{\textit{Omniscient Shortest Tour}} & --- & --- & \textit{22.508} & --- \\
+\multicolumn{2}{l}{\textit{Omniscient Shortest Tour}} & --- & --- & \textit{22.508} & --- & --- \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-Table~\ref{tab:homer_main} summarizes external transfer to real longitudinal \textsc{HOMER+} routines. Under native closed-container sensing, occluding closed cabinets significantly widens omniscient travel headroom by $+0.175\;[0.023, 0.327]$~m relative to transparent patrols (from $1.045$ to $1.221\;[0.875, 1.567]$~m). Against exact-marginal SRF-Shuffled, SRF significantly improves probabilistic calibration (\textbf{Joint NLL $-0.150\;[-0.214, -0.087]$~nats}, Joint Brier $-0.0037\;[-0.0062, -0.0013]$), and in the docked clock-blind protocol significantly shortens travel relative to single-object Longitudinal HMM by $-0.331\;[-0.494, -0.168]$~m overall ($-1.09$~m on active-displacement episodes under lookahead, $+3.27$~pp \texttt{FA@20m}).
+Table~\ref{tab:homer_main} summarizes results trained on the external simulated \textsc{HOMER+} routines and tested on held-out future days within the same three households (paired $t_{29}$ intervals over 30 household-days). Under native closed-container sensing, occluding closed cabinets widens omniscient travel headroom by $+0.175\;[0.023, 0.327]$~m relative to transparent patrols (from $1.045$ to $1.221\;[0.875, 1.567]$~m). Against exact-marginal \emph{SRF-Shuffled}, SRF improves strictly proper probabilistic scores~\cite{brier1950verification,gneiting2007strictly} (\textbf{Joint NLL $-0.150\;[-0.214, -0.087]$~nats}, Joint Brier $-0.0037\;[-0.0062, -0.0013]$), though Chow-Liu achieves lower native NLL ($1.452$) and Vanilla Flow slightly lower no-query cost ($28.092$~eq-m). In the docked clock-blind protocol, SRF shortens travel relative to single-object Longitudinal HMM by $-0.331\;[-0.494, -0.168]$~m overall ($-1.09$~m on active-displacement episodes under lookahead, $+3.27$~pp \texttt{FA@20m}, fraction of episodes finished within $20$~m).
 
-Equally important, \textsc{HOMER+} exposes a clear practical boundary: because household items return to habitual storage $\sim 88\%$ of the time, SRF's single-object Top-1 accuracy already reaches $90.54\%$ even under closed-container occlusion, leaving only $1.221$~m of average headroom to the omniscient tour. Consequently, the unconditioned no-query cost difference between SRF and SRF-Shuffled is $-0.011\;[-0.050, 0.028]$~eq-m (unconfirmed). Substantial physical detours occur on active cross-room episodes such as Fig.~\ref{fig:teaser}a ($-17.50$~m), rather than routine stationary hours.
+Equally important, \textsc{HOMER+} exposes a practical boundary: because objects remain stationary between consecutive patrol steps $\sim 88\%$ of the time and frequently occupy habitual receptacles, SRF's single-object Top-1 accuracy already reaches $90.54\%$ under closed-container occlusion, leaving only $1.221$~modeled topological metres of omniscient headroom ($23.729 - 22.508$). Consequently, the unconditioned no-query cost difference between SRF and \emph{SRF-Shuffled} is $-0.011\;[-0.050, 0.028]$~eq-m (unconfirmed). Substantial detours arise on active cross-room episodes (e.g., Fig.~\ref{fig:teaser}a), not stationary hours.
 
 \subsection{Cost-Dependent Query Valuation, Calibration, and 5-Scale Sensitivity}
 \label{sec:exp_voi}
 
 \begin{figure*}[t]
     \centering
-    \includegraphics[width=\textwidth]{figures/fig4_voi_and_scaling.pdf}
-    \caption{\textbf{Query cost regimes, non-response calibration, 5-scale topological robustness, and $Q=12$ GPU scaling.} (a)~Calibrated MC Joint-VoI yields net savings below the $5.79$~eq-m realized free saving ($+4.73, +3.78, +1.87$~eq-m at $c=1,2,4$) and stops over-querying above it ($c=8,12$). (b)~At $c=6$, matched non-response calibration ($p\in\{0,0.2,0.4\}$) contracts ask rate from $77.4\%$ to $2.6\%$, preventing $+0.94$--$1.67$~eq-m loss vs.\ raw VoI. (c)~At matched $25\%$ and $50\%$ ask rates, path-aware MC Joint-VoI reduces topological travel vs.\ same-belief entropy across all 5 hub-edge scales $s\in\{0.5..1.5\}$ on both benchmarks (all 20 pointwise 95\% CIs $>0$). (d)~RTX~3090 end-to-end 1,024-draw latency crosses over at $Q=12$ ($16.8\text{M}$ states: $88.7$ vs.\ $272.6$~ms, $3.07\times$ faster).}
+    \includegraphics[width=0.82\textwidth]{figures/fig4_voi_and_scaling.pdf}
+    \caption{\textbf{Query cost regimes, non-response calibration, 5-scale topological robustness, and $Q=12$ GPU forecast sampling.} (a)~Calibrated MC Joint-VoI matches hub Always-Ask at low fee ($c=1$: $71.672$ vs.\ $71.620$~eq-m), shows null net gain near the $5.79$~eq-m hub free saving ($c=6$), and curbs over-querying above it ($c=8,12$; 95\% CIs shown). (b)~At $c=6$, matched non-response calibration ($p\in\{0,0.2,0.4\}$) contracts ask rate from $77.4\%$ to $2.6\%$, saving $+0.94$--$1.67$~eq-m vs.\ raw VoI. (c)~At matched $25\%$ and $50\%$ ask rates, path-aware MC Joint-VoI reduces walking vs.\ same-belief entropy across all 5 hub-edge scales $s\in\{0.5..1.5\}$ on both benchmarks (all 20 pointwise 95\% CIs $>0$). (d)~RTX~3090 forecast sampling latency (batch 1, 1,024 draws, cached inputs) crosses over at $Q=12$ ($88.7$ vs.\ $272.6$~ms, $3.07\times$ faster).}
     \label{fig:voi_scaling}
 \end{figure*}
 
 \textbf{Empirical Verification of Proposition~\ref{prop:bound}.}
-On the exact same 192 Benchmark~2 homes (\texttt{7800000+}), the matched physical probing substitute beats paid querying under unit costs at $c=2$ (\texttt{probe $-$ paid} $= \mathbf{-0.333\;[-0.344, -0.322]}$ checks, confirming the $1.5$-check bound), whereas under 4-room travel at $c=6$~eq-m it sharply reverses to $\mathbf{+9.569\;[9.428, 9.717]}$~eq-m because walking across rooms to probe one target is costly.
+On 192 Benchmark~2 homes (\texttt{7800000+}, 1,000-rep household bootstrap), the matched physical probing substitute beats paid querying under unit costs at $c=2$ (\texttt{probe $-$ paid} $= \mathbf{-0.333\;[-0.344, -0.322]}$ checks, including fee and unqueried episodes, consistent with the $1.5$-check bound), whereas under 4-room travel at $c=6$~eq-m it reverses to $\mathbf{+9.569\;[9.428, 9.717]}$~eq-m because cross-room travel makes physical probing costly.
 
-\textbf{Calibration Across Prices and Non-Response (Fig.~\ref{fig:voi_scaling}a--b).}
-On the fresh Stage~2 confirmation split (\texttt{7900000+}), hub diagnostics show that a forced free question saves $5.786$~eq-m in closed-loop execution ($6.043$~eq-m on validation) vs.\ $9.447$ predicted open-loop VoI, with weak per-episode correlation ($r=0.065$). Thus, scalar validation calibration governs the \emph{regime ask rate} rather than cherry-picking rare outlier episodes:
+\textbf{Separating ``Which Object'' from ``When to Ask'' (Fig.~\ref{fig:voi_scaling}a--b).}
+On the Stage~2 split (\texttt{7900000+}, 10,000-rep stratified household bootstrap), a forced free hub question saves $5.786$~eq-m in closed-loop execution ($6.043$~eq-m on validation) vs.\ $9.447$ predicted open-loop VoI, with weak per-episode correlation ($r=0.065$). Accordingly, scalar validation calibration governs the \emph{regime ask rate} rather than fine-grained episode selection:
 \begin{itemize}
-    \item \emph{Below break-even:} At $c=1$~eq-m (nominal map), calibrated MC Joint-VoI saves $\mathbf{+4.734\;[4.280, 5.196]}$~eq-m on B2 and $\mathbf{+0.645\;[0.352, 1.009]}$~eq-m on \textsc{HOMER+} over never asking (and $+3.778 / +1.867$~eq-m on B2 at $c=2/4$; $+0.282$ checks at unit $c=1$).
-    \item \emph{At break-even ($c=6$, pre-registered primary test):} Because $c=6$ sits directly on the $5.786$~eq-m realized mean saving, none of the three Holm-corrected paid-query superiority contrasts is confirmed (\texttt{raw $-$ cal} $= -0.006$, \texttt{no\_ask $-$ cal} $= -0.124\;[-0.500, 0.263]$, $\mathrm{DiD}_{\mathrm{cal}} = -0.221$, all Holm $p=1.000$). Even so, calibrated SRF still beats SRF-Shuffled by $5.910\;[5.231, 6.599]$~eq-m (driven by autonomous search) and beats equal-budget 15-point \emph{SLaTe-PRO} entropy by $+0.410\;[0.042, 0.775]$~eq-m.
-    \item \emph{Above break-even and under non-response:} Calibration suppresses ask rates to $0\%$ at unit $c\ge 2$ (saving $+0.156$--$0.311$ checks vs.\ raw VoI), to $6.2\%/0\%$ at room $c=8/12$ (saving $\mathbf{+1.798 / +2.831}$~eq-m), and to $22.9\%/2.6\%$ at $c=6$ under matched non-response $p_{\mathrm{nr}}=0.2/0.4$ (saving $\mathbf{+0.939 / +1.670}$~eq-m vs.\ raw VoI, whereas unadapted thresholds lose $1.04$--$1.94$~eq-m). On \textsc{HOMER+} at $c=6$, SRF avoids ECROM-HMM's over-querying loss by $+0.300\;[0.180, 0.419]$~eq-m.
+    \item \emph{Low fee ($c=1$) vs.\ Always-Ask:} On the nominal map ($p_{\mathrm{nr}}=0$), calibrated MC Joint-VoI saves $\mathbf{+4.734\;[4.286, 5.176]}$~eq-m on B2 ($71.672$ vs.\ $76.405$~eq-m never asking; $95.6\%$ ask rate) and $\mathbf{+0.645\;[0.352, 1.009]}$~eq-m on \textsc{HOMER+}. Always asking at the hub with the same VoI object rule reaches $71.620$~eq-m (\texttt{always $-$ cal} $= -0.052\;[-0.182, 0.080]$, $p=0.426$), confirming that low-fee gains reflect cheap accurate answers while calibrated stopping pays off at high fees and non-response.
+    \item \emph{Pre-registered $c=6$ primary test:} Near the $5.786$~eq-m hub free saving, all three Holm-corrected paid-query contrasts are null (\texttt{raw $-$ cal} $= -0.006$, \texttt{no\_ask $-$ cal} $= -0.124\;[-0.500, 0.263]$, $\mathrm{DiD}_{\mathrm{cal}} = -0.221$, Holm $p=1.000$), though calibrated SRF beats \emph{SRF-Shuffled} by $5.910\;[5.231, 6.599]$~eq-m and equal-budget \emph{SLaTe-PRO}-style entropy by $+0.410\;[0.042, 0.775]$~eq-m.
+    \item \emph{High fees and non-response:} Calibration drops ask rates to $0\%$ at unit $c\ge 2$ ($+0.156$--$0.311$ checks vs.\ raw VoI), $6.2\%/0\%$ at room $c=8/12$ ($\mathbf{+1.798 / +2.831}$~eq-m vs.\ raw VoI; $+2.21 / +6.21$~eq-m vs.\ always asking), and $22.9\%/2.6\%$ at $c=6, p_{\mathrm{nr}}=0.2/0.4$ ($\mathbf{+0.939 / +1.670}$~eq-m vs.\ raw VoI; unadapted thresholds lose $1.04$--$1.94$~eq-m). On \textsc{HOMER+} at $c=6$, SRF avoids ECROM-style HMM over-querying by $+0.300\;[0.180, 0.419]$~eq-m.
 \end{itemize}
 
-\textbf{Matched Ask-Rate Advantage Across 5 Map Scales (Fig.~\ref{fig:voi_scaling}c).}
-Scaling hub-to-room edges $d_{\mathrm{hub}}=3.5s$~m for $s\in\{0.5, 0.75, 1.0, 1.25, 1.5\}$ while transferring frozen $s=1.0$ validation thresholds unchanged confirms regime stability: B2 no-query navigation gain $G_{\mathrm{nav}}$ increases monotonically from $5.410$ to $6.452$~eq-m (all 5 CIs $>0$), $c=1$ net savings remain strictly positive at every scale on both B2 ($4.734$--$5.303$~eq-m) and \textsc{HOMER+} ($0.562$--$0.703$~eq-m), and at matched $25\%$ and $50\%$ ask rates—where query fees cancel identically—MC Joint-VoI reduces topological walking relative to same-belief entropy across \emph{all 20 benchmark$\times$scale$\times$rate cells} ($0.362$--$0.875$~m on B2; $0.136$--$0.344$~m on \textsc{HOMER+}).
+\textbf{Matched Ask-Rate Advantage Across 5 Hub-Edge Scales (Fig.~\ref{fig:voi_scaling}c).}
+Scaling cross-room hub edges $d_{\mathrm{hub}}=3.5s$~m for $s\in\{0.5, 0.75, 1.0, 1.25, 1.5\}$ on the same episodes while reusing frozen $s=1.0$ thresholds confirms parameter-scale robustness: B2 no-query gain increases from $5.410$ to $6.452$~eq-m, $c=1$ savings remain positive across all scales on B2 ($4.734$--$5.303$~eq-m) and \textsc{HOMER+} ($0.562$--$0.703$~eq-m), and—isolating \emph{which object to ask} at matched $25\%$ and $50\%$ ask rates (interpolated within each bootstrap resample, 1,000-rep household-day bootstrap on \textsc{HOMER+})—path-aware MC Joint-VoI reduces walking versus same-belief entropy across \emph{all 20 benchmark$\times$scale$\times$rate cells} ($0.362$--$0.875$~m on B2; $0.136$--$0.344$~m on \textsc{HOMER+}).
 
 \subsection{Zero-Shot $Q=12$ Scalability, OOD Shifts, and Ablations}
 \label{sec:exp_scale}
 
 \begin{table}[t]
 \centering
-\caption{Zero-Shot $Q=6\to 12$ ($16.8\text{M}$ States, 192 Homes \texttt{8000000+}) and Zero-Retraining OOD Stress Tests (288 Homes, 6-Cell Brier $\downarrow$).}
+\caption{Zero-Shot $Q=6\to 12$ ($16.8\text{M}$ States, 192 Homes \texttt{8000000+}) and Frozen-Weight OOD Stress Tests (288 Homes, Known-Reset 6-Cell Brier $\downarrow$).}
 \label{tab:scale_ood}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{lcccc}
 \toprule
-\multicolumn{5}{l}{\textbf{Panel A: Zero-Shot $Q=12$ Unknown-Partition Composite Search (66 Pairs)}} \\
-Method & All-66 AUROC $\uparrow$ & Cross Score $\downarrow$ & Cross $\Delta\log b$ & Total (eq-m) $\downarrow$ \\
+\multicolumn{5}{l}{\textbf{Panel A: Zero-Shot $Q=12$ Composite Search (66 Pairs)}} \\
+Method & All-66 AUROC $\uparrow$ & \multicolumn{2}{c}{Cross $\Delta\log b$} & Total (eq-m) $\downarrow$ \\
 \midrule
-Blind Chow-Liu & 0.581 & 0.133 & $-0.060$ & 105.645 \\
-SRF-Shuffled & 0.503 & 0.004 & $-0.037$ & 105.069 \\
-Vanilla Blind-AR & 0.579 & 0.756 & $-0.030$ & 104.306 \\
-Vanilla Blind-Flow & 0.648 & 1.131 & $-0.043$ & 103.640 \\
-\textbf{SRF (Clean Flow)} & \textbf{0.791} & \textbf{0.193} & \textbf{$-0.016$} & \textbf{103.040} \\
-\textit{SRF w/ AR Variant} & \textit{0.794} & \textit{0.193} & \textit{$-0.023$} & \textit{102.907} \\
-\textit{Oracle Block-Product} & \textit{0.962} & \textit{0.000} & \textit{$0.000$} & \textit{99.637} \\
+Blind Chow-Liu & 0.581 & \multicolumn{2}{c}{$-0.060$} & 105.645 \\
+SRF-Shuffled & 0.503 & \multicolumn{2}{c}{$-0.037$} & 105.069 \\
+Vanilla Blind-AR & 0.579 & \multicolumn{2}{c}{$-0.030$} & 104.306 \\
+Vanilla Blind-Flow & 0.648 & \multicolumn{2}{c}{$-0.043$} & 103.640 \\
+\textbf{SRF (Clean Flow)} & 0.791 & \multicolumn{2}{c}{\textbf{$-0.016$}} & 103.040 \\
+\textit{SRF w/ AR Variant} & \textit{\textbf{0.794}} & \multicolumn{2}{c}{\textit{$-0.023$}} & \textit{\textbf{102.907}} \\
+\textit{Oracle Block-Product} & \textit{0.962} & \multicolumn{2}{c}{\textit{$0.000$}} & \textit{99.637} \\
 \midrule
 \multicolumn{5}{l}{\textbf{Panel B: Frozen-Weight OOD Shift Brier $\downarrow$ (Known-Reset Protocol)}} \\
 Method & In-Dist ($r=.2$) & Slow ($r=.05$) & Fast ($r=.40$) & Noisy ($p=.80$) \\
 \midrule
 Single-Obj.\ Bayesian & 0.969 & 0.920 & 0.992 & 0.974 \\
-Online Chow-Liu & 0.922 & 0.805 & 0.972 & 0.979 \\
-\textbf{SRF (Ours)} & \textbf{0.891} & \textbf{0.772} & \textbf{0.938} & \textbf{0.953} \\
+Online Chow-Liu & 0.922 & 0.805 & 0.972 & 0.977 \\
+\textbf{SRF (Flow)} & \textbf{0.891} & \textbf{0.772} & 0.938 & 0.953 \\
+\textit{SRF w/ AR Variant} & \textit{0.892} & \textit{0.774} & \textit{\textbf{0.934}} & \textit{\textbf{0.952}} \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-\textbf{Zero-Shot $Q=6\to 12$ Generalization and GPU Crossover.}
-On fresh \texttt{8000000+} homes, we compose two shuffled 6-object groups into $Q=12$ queries ($4^{12}=16{,}777{,}216$ states, 30 within-block and 36 zero-coupling cross-block pairs, unknown group boundaries) without retraining (Table~\ref{tab:scale_ood}A). SRF retains $0.791$ all-66 AUROC (vs.\ $0.648$ Vanilla Flow, $0.581$ Chow-Liu), suppresses cross-block spurious leakage by $5.9\times$ relative to Vanilla Flow ($0.193$ vs.\ $1.131$), and reduces retrieval cost by $+0.600\;[0.064, 1.130]$~eq-m vs.\ Vanilla Flow (unadjusted $p=0.0270$, Holm $p=0.0540$; per-target scale interaction $-0.044\;[-0.134, 0.047]$) and $+2.029$~eq-m vs.\ SRF-Shuffled. Comparing against an oracle-partitioned product $b_A\otimes b_B$ ($99.637$~eq-m) transparently quantifies a $3.403\;[2.860, 3.960]$~eq-m modularity gap when block boundaries are unknown. Crucially, Fig.~\ref{fig:voi_scaling}d documents the RTX~3090 end-to-end runtime crossover: exact enumeration is faster at $Q\le 10$ ($13.3$~ms vs.\ $53.4$~ms at $Q=6$), but jumps $16\times$ per two added objects to $272.6$~ms at $Q=12$, where SRF scales linearly at $\mathbf{88.7}$~ms ($3.07\times$ faster).
+\textbf{Zero-Shot $Q=6\to 12$ Generalization and GPU Forecast Timing.}
+On fresh \texttt{8000000+} homes, we compose two shuffled 6-object groups into $Q=12$ queries ($4^{12}=16{,}777{,}216$ states, 30 within-block and 36 zero-coupling cross-block pairs, unknown group boundaries) without retraining (Table~\ref{tab:scale_ood}A). SRF retains $0.791$ all-66 AUROC (vs.\ $0.648$ Vanilla Flow, $0.581$ Chow-Liu), limits cross-block counterfactual log-score drift to $-0.016$ nats (vs.\ $-0.043$ Vanilla Flow), and reduces retrieval cost by $+0.600\;[0.064, 1.130]$~eq-m vs.\ Vanilla Flow (unadjusted $p=0.0270$, Holm $p=0.0540$; per-target scale interaction $-0.044\;[-0.134, 0.047]$) and $+2.029$~eq-m vs.\ \emph{SRF-Shuffled}. Comparing against an oracle-partitioned product $b_A\otimes b_B$ ($99.637$~eq-m) quantifies a $3.403\;[2.860, 3.960]$~eq-m modularity gap when block boundaries are unknown. Fig.~\ref{fig:voi_scaling}d profiles RTX~3090 forecast sampling latency (batch~1, 1,024 draws, cached inputs, median of 3 timed runs after warm-up; excluding route-library planning): exact enumeration is faster at $Q\le 10$ ($13.3$~ms vs.\ $53.4$~ms at $Q=6$), but jumps $16\times$ per two added objects to $272.6$~ms at $Q=12$, whereas SRF (with $O(Q^2K^2)$ pairwise terms) takes $\mathbf{88.7}$~ms ($3.07\times$ faster).
 
 \textbf{OOD Robustness and Ablations.}
-On three zero-retraining OOD shifts (Table~\ref{tab:scale_ood}B), SRF ranks first across slow switching ($r=0.05$), fast switching ($r=0.40$), and stochastic decoupling ($p_{\mathrm{follow}}=0.80$, where Chow-Liu degrades below single-object Bayesian due to finite-sample spurious edges). Symmetric mechanism ablations (Benchmark~2 known-reset, 192 homes) confirm that removing the learned gate causes the largest degradation (Hit@4 $35.15\%\to 32.54\%$, Brier $+0.0083$), while moving the gate after propagation drops mixed-home gate AUROC by $-0.030$ (Flow) and $-0.051$ (AR).
+On three zero-retraining OOD shifts under the known-reset protocol (Table~\ref{tab:scale_ood}B), selective routine models (SRF Flow and AR) outperform single-object Bayesian and Online Chow-Liu across slow switching ($r=0.05$), fast switching ($r=0.40$), and stochastic decoupling ($p_{\mathrm{follow}}=0.80$, where Chow-Liu degrades to $0.977$ below Bayesian $0.974$ due to finite-sample spurious edges), with AR slightly edging Flow on fast-switch ($0.934$ vs.\ $0.938$) and noisy ($0.952$ vs.\ $0.953$). Known-reset mechanism ablations (192 homes) confirm that removing the learned gate causes the largest degradation (\texttt{Hit@4}—top-4 joint set recall—$35.15\%\to 32.54\%$, Brier $+0.0083$), while moving the gate after propagation drops mixed-home gate AUROC by $-0.030$ (Flow) and $-0.051$ (AR).
 
 % =========================================================================
 \section{Limitations and Conclusion}
 \label{sec:conclusion}
 
-\textbf{Limitations.} Four boundaries merit explicit acknowledgment. First, our physical distances use modeled topological floorplan metrics rather than continuous 3D NavMesh geodesics or physical robot perception, and our VirtualHome~v1.0.0 3D videos visualize trajectories on colocated native \texttt{TestScene2} furniture. Second, on \textsc{HOMER+}, strong static storage priors saturate single-object accuracy ($90.5\%$), limiting average coupling travel gains to active cross-room episodes. Third, open-loop VoI exhibits weak per-episode correlation with closed-loop savings ($r=0.065$), making validation calibration effective for regime-level ask rates rather than fine-grained outlier selection. Fourth, zero-shot $Q=12$ composition leaves a $3.40$~eq-m gap to oracle-partitioned blocks, pointing to explicit block-discovery priors as promising future work.
+\textbf{Limitations.} Five boundaries merit explicit acknowledgment: (1)~distances use modeled topological floorplan metrics rather than 3D NavMesh geodesics or onboard perception, with VirtualHome~v1.0.0 videos visualizing colocated \texttt{TestScene2} nodes; (2)~Benchmark~2 evaluates six fixed family$\times$timing cells (steps 9/29/59 ordinary, 10/30/60 forced redraw); (3)~on simulated \textsc{HOMER+}, strong habitual priors ($90.5\%$ Top-1) leave only $1.221$~m of omniscient headroom, concentrating coupling gains on active cross-room episodes; (4)~the human interface assumes exact answers or independent non-response, and weak open-loop VoI correlation ($r=0.065$) limits calibration to regime-level ask rates; and (5)~zero-shot $Q=12$ leaves a $3.40$~eq-m gap to oracle-partitioned blocks, motivating explicit block-discovery priors.
 
-\textbf{Conclusion.} We presented \emph{Selective Routine Flow}, a selective cross-object belief and cost-aware querying framework for partial-observability household search. By combining exposure-censored effective co-observation, pre-propagation sparse edge gating, conditional discrete flow sampling, and zero-negative-bias MC Joint-VoI, SRF turns single physical inspections into targeted cross-object belief updates, scales linearly to $16.8\text{M}$-state queries, and delineates when human clarification pays off versus autonomous physical probing.
+\textbf{Conclusion.} We presented \emph{Selective Routine Flow}, combining object-indexed exposure-censored co-observation, two-stage pre-propagation sparse gating, conditional masked discrete flow sampling, and shared-route-library MC Joint-VoI. SRF turns single inspections into targeted cross-object belief updates, scales to $16.8\text{M}$-state queries on one GPU, and clarifies when human querying pays off versus autonomous physical probing.
 
+\setlength{\IEEEbibitemsep}{0pt}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 
