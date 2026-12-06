@@ -1,0 +1,151 @@
+{
+  "n_episodes": 3456,
+  "n_houses": 192,
+  "blind_pregate_ablation": {
+    "clean_flow_room_cost": {
+      "mean": 77.40277777777777,
+      "ci_low": 76.51920934606481,
+      "ci_high": 78.27799479166666,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 192
+    },
+    "no_pregate_room_cost": {
+      "mean": 78.25318287037037,
+      "ci_low": 77.30396050347223,
+      "ci_high": 79.19662181712962,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 192
+    },
+    "no_pregate_minus_clean_room_cost": {
+      "mean": 0.8504050925925926,
+      "ci_low": 0.36588179976851853,
+      "ci_high": 1.3415979456018519,
+      "p_two_sided": 0.0005999400059994001,
+      "n_houses": 192
+    },
+    "clean_flow_unit_checks": {
+      "mean": 11.159722222222221,
+      "ci_low": 10.98407841435185,
+      "ci_high": 11.328703703703704,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 192
+    },
+    "no_pregate_unit_checks": {
+      "mean": 11.3359375,
+      "ci_low": 11.14958767361111,
+      "ci_high": 11.52084056712963,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 192
+    },
+    "no_pregate_minus_clean_unit_checks": {
+      "mean": 0.1762152777777778,
+      "ci_low": 0.11747685185185186,
+      "ci_high": 0.23785445601851843,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 192
+    },
+    "mixed_room_cost_diff": {
+      "mean": -0.021701388888888867,
+      "ci_low": -0.8845594618055556,
+      "ci_high": 0.8285590277777777,
+      "p_two_sided": 0.9622037796220378,
+      "n_houses": 64
+    },
+    "mixed_auroc_clean": {
+      "mean": 0.7846096965020576,
+      "ci_low": 0.7696433738425926,
+      "ci_high": 0.8004597479423867,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 64
+    },
+    "mixed_auroc_no_pregate": {
+      "mean": 0.7507073045267489,
+      "ci_low": 0.7331693672839507,
+      "ci_high": 0.7690329218106995,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 64
+    },
+    "mixed_auroc_diff": {
+      "mean": 0.03390239197530864,
+      "ci_low": 0.028581532921810704,
+      "ci_high": 0.039271476337448555,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 64
+    },
+    "clean_peer_log_gain": {
+      "mean": 0.12063250141722541,
+      "ci_low": 0.10822241372506601,
+      "ci_high": 0.13364554771711543,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 192
+    },
+    "no_pregate_peer_log_gain": {
+      "mean": 0.10490797541784125,
+      "ci_low": 0.09383747517557105,
+      "ci_high": 0.11650987743024457,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 192
+    },
+    "mixed_peer_log_gain_clean": {
+      "mean": 0.044639247526609124,
+      "ci_low": 0.030208617002907064,
+      "ci_high": 0.06001022649310641,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 64
+    },
+    "mixed_peer_log_gain_no_pregate": {
+      "mean": 0.04158969543641139,
+      "ci_low": 0.02771382744157529,
+      "ci_high": 0.05597382355380998,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 64
+    },
+    "mixed_peer_log_gain_diff": {
+      "mean": 0.0030495520901977335,
+      "ci_low": -0.001230957483033311,
+      "ci_high": 0.007083955800778431,
+      "p_two_sided": 0.14778522147785222,
+      "n_houses": 64
+    }
+  },
+  "q12_public_2color": {
+    "connected_rate": 0.9965277777777778,
+    "connected_tasks": 1148,
+    "total_tasks": 1152,
+    "q12_clean_flow_cost": {
+      "mean": 103.04036458333333,
+      "ci_low": 102.40376519097222,
+      "ci_high": 103.69560185185185,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 192
+    },
+    "q12_public_2color_cost": {
+      "mean": 99.79788773148148,
+      "ci_low": 99.21207682291666,
+      "ci_high": 100.40481047453704,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 192
+    },
+    "q12_public_2color_walk": {
+      "mean": 83.46426504629629,
+      "ci_low": 82.97916666666666,
+      "ci_high": 83.97270688657407,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 192
+    },
+    "q12_public_2color_visits": {
+      "mean": 16.333622685185187,
+      "ci_low": 16.22828414351852,
+      "ci_high": 16.43721064814815,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 192
+    },
+    "clean_minus_2color_cost": {
+      "mean": 3.2424768518518516,
+      "ci_low": 2.76605541087963,
+      "ci_high": 3.7307942708333335,
+      "p_two_sided": 9.999000099990002e-05,
+      "n_houses": 192
+    }
+  }
+}
