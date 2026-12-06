@@ -155,7 +155,7 @@ def make_fig2_architecture():
         fc="#eef4f6", ec="#5a7684")
 
     box(25.6, 17.0, 21.4, 11.4, "Two-Stage Sparse Gate",
-        "Zero edge-label supervision\nPre-gate $g_0 \\odot R$, L1-regularized\nCentered 2-hop + final gate $g$",
+        "Zero edge-label supervision\nDirect $g_0 R$ + weighted 2-hop\nFinal gate $g$ with off-diag. L1",
         fc="#e6f3f4", ec=TEAL, lw=1.25)
     box(25.6, 2.5, 21.4, 11.2, "Selective Pairwise Term",
         "Symmetric $W_{ij}$ with support mask\nSuppresses spurious edges ($g\\!\\to\\!0$)\nWorks in Flow, AR, or MRF",

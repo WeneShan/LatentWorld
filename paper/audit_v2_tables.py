@@ -130,9 +130,63 @@ def audit_b2_always_ask_c1():
     )
 
 
+def audit_forced_hub_tau_neg1():
+    """Verify tau=-1 (forced ask at hub) Entropy vs MC Joint-VoI walk on B2 (192 homes) & HOMER+ (30 household-days)."""
+    out = {}
+    for bench in ("b2", "homer"):
+        s3_dir = ROOT / f"runs/stage3_20261205/shards/test/{bench}"
+        by_cluster = defaultdict(list)
+        cluster_strata = {}
+        n_rows = 0
+        for shard in sorted(s3_dir.rglob("*.json.gz")):
+            with gzip.open(shard, "rt", encoding="utf-8") as f:
+                data = json.load(f)
+            for r in data["rows"]:
+                n_rows += 1
+                g = r["scales"]["1.0"]["grid"]
+                ask_v, walk_v = g["voi"][0]
+                ask_e, walk_e = g["entropy"][0]
+                assert ask_v == 1 and ask_e == 1, f"Expected forced ask at tau=-1 in {bench}"
+                if bench == "b2":
+                    cid = int(r["house"])
+                    cluster_strata[cid] = r["family"]
+                else:
+                    cid = (r["house"], int(r["day"]))
+                    cluster_strata[cid] = r["house"]
+                by_cluster[cid].append((float(walk_e), float(walk_v)))
+        cids = sorted(by_cluster)
+        strata = [cluster_strata[c] for c in cids]
+        walk_e_c = [float(np.mean([x[0] for x in by_cluster[c]])) for c in cids]
+        walk_v_c = [float(np.mean([x[1] for x in by_cluster[c]])) for c in cids]
+        diffs = [e - v for e, v in zip(walk_e_c, walk_v_c)]
+        out[bench] = dict(
+            n_records=n_rows,
+            n_clusters=len(cids),
+            entropy_walk_mean=float(np.mean(walk_e_c)),
+            voi_walk_mean=float(np.mean(walk_v_c)),
+            entropy_minus_voi_walk=stratified_bootstrap(diffs, strata, reps=10000, seed=20261206),
+        )
+    return out
+
+
+def audit_homer_docked():
+    d = json.loads((ROOT / "results/2026-12-04_upgrade3_homer_closed_loop/upgrade3_homer_docked_summary.json").read_text())
+    out = {}
+    for m in ("longitudinal_hmm", "longitudinal_chow_liu", "srf_flow_shuffled", "srf_flow", "oracle_tour"):
+        row = d["overall_search"][m]["lookahead"]
+        out[m] = dict(
+            travel_meters=float(row["travel_meters"]),
+            visits=float(row["visits"]),
+            total_effort=float(row["total_effort"]),
+        )
+    return out
+
+
 if __name__ == "__main__":
     homer = audit_homer_table2()
+    docked = audit_homer_docked()
     b2_c1 = audit_b2_always_ask_c1()
+    tau_neg1 = audit_forced_hub_tau_neg1()
     print("=== HOMER+ Table II (verified C == D + V) ===")
     for sensor in ("native_closed", "docked"):
         if sensor not in homer:
@@ -142,8 +196,11 @@ if __name__ == "__main__":
             print(f"  {m:18s} | NLL={v['joint_nll']:.4f} | Brier={v['joint_brier']:.4f} | "
                   f"Walk={v['travel_meters']:.3f} | Visits={v['visits']:.3f} | "
                   f"Cost={v['total_cost']:.3f} | Headroom={v['headroom_m']:.3f}")
-    print("\n=== B2 c=1, p_nr=0 Paired Always-Ask vs Calibrated vs Never-Ask ===")
-    print(json.dumps(b2_c1, indent=2))
+    print("\n=== HOMER+ Docked Lookahead (from upgrade3_homer_docked_summary.json) ===")
+    for m, v in docked.items():
+        print(f"  {m:22s} | Walk={v['travel_meters']:.3f} | Visits={v['visits']:.3f} | Total={v['total_effort']:.3f}")
+    print("\n=== Forced-at-Hub (tau=-1) Entropy vs MC Joint-VoI Walk ===")
+    print(json.dumps(tau_neg1, indent=2))
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(json.dumps(dict(homer=homer, b2_c1=b2_c1), indent=2), encoding="utf-8")
+    OUT_PATH.write_text(json.dumps(dict(homer=homer, homer_docked=docked, b2_c1=b2_c1, forced_hub_tau_neg1=tau_neg1), indent=2), encoding="utf-8")
     print(f"\nSaved {OUT_PATH}")

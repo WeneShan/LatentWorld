@@ -192,8 +192,11 @@ def summarize(all_rows):
         by_house[r["house"]].append(r)
 
     method_means = {}
+    method_cis = {}
+    per_household = {str(h): {"family": house_fam[h], "methods": {}} for h in houses}
     for m in methods:
         stats = {}
+        cis = {}
         for key, fn in [
             ("joint_nll", lambda r, m=m: r["methods"][m]["forecast"]["joint_nll"]),
             ("joint_brier", lambda r, m=m: r["methods"][m]["forecast"]["joint_brier"]),
@@ -206,7 +209,13 @@ def summarize(all_rows):
         ]:
             h_vals = [float(np.mean([fn(r) for r in by_house[h]])) for h in houses]
             stats[key] = float(np.mean(h_vals))
+            if key in ("room_total_cost", "room_walk", "room_visits", "unit_checks"):
+                b = stratified_bootstrap(h_vals, families)
+                cis[key] = [b["ci_low"], b["ci_high"]]
+            for h, v in zip(houses, h_vals):
+                per_household[str(h)]["methods"].setdefault(m, {})[key] = v
         method_means[m] = stats
+        method_cis[m] = cis
 
     pairs = [
         ("exact_mrf_selective_sampled_minus_posterior", "exact_mrf_selective_sampled", "exact_mrf_selective_posterior"),
@@ -230,7 +239,8 @@ def summarize(all_rows):
             paired[label][metric] = stratified_bootstrap(diffs, families)
 
     return dict(n_episodes=len(all_rows), n_houses=len(houses),
-                methods=method_means, paired_contrasts=paired)
+                methods=method_means, method_ci95=method_cis,
+                paired_contrasts=paired, per_household=per_household)
 
 
 def format_report(summary):
@@ -246,9 +256,10 @@ def format_report(summary):
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for m, s in summary["methods"].items():
+        ci = summary["method_ci95"][m]["room_total_cost"]
         lines.append(
             f"| {m} | {s['joint_nll']:.3f} | {s['joint_brier']:.4f} | {s['unit_checks']:.3f} | "
-            f"{s['room_walk']:.3f} | {s['room_visits']:.3f} | {s['room_total_cost']:.3f} | "
+            f"{s['room_walk']:.3f} | {s['room_visits']:.3f} | {s['room_total_cost']:.3f} [{ci[0]:.3f}, {ci[1]:.3f}] | "
             f"{s['peer_log_gain']:+.4f} | {s['peer_tv']:.4f} |"
         )
     lines += [

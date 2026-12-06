@@ -149,6 +149,33 @@
       }
     }
   },
+  "homer_docked": {
+    "longitudinal_hmm": {
+      "travel_meters": 23.75354938271605,
+      "visits": 4.419135802469135,
+      "total_effort": 28.172685185185184
+    },
+    "longitudinal_chow_liu": {
+      "travel_meters": 23.493827160493826,
+      "visits": 4.378395061728395,
+      "total_effort": 27.872222222222224
+    },
+    "srf_flow_shuffled": {
+      "travel_meters": 23.44243827160494,
+      "visits": 4.3654320987654325,
+      "total_effort": 27.80787037037037
+    },
+    "srf_flow": {
+      "travel_meters": 23.42253086419753,
+      "visits": 4.362345679012345,
+      "total_effort": 27.784876543209876
+    },
+    "oracle_tour": {
+      "travel_meters": 22.508333333333333,
+      "visits": 4.098148148148148,
+      "total_effort": 26.60648148148148
+    }
+  },
   "b2_c1": {
     "n_episodes": 3456,
     "n_houses": 192,
@@ -176,6 +203,34 @@
       "ci_high": 5.242187499999999,
       "p_two_sided": 9.999000099990002e-05,
       "n_houses": 192
+    }
+  },
+  "forced_hub_tau_neg1": {
+    "b2": {
+      "n_records": 3456,
+      "n_clusters": 192,
+      "entropy_walk_mean": 60.370949074074076,
+      "voi_walk_mean": 60.27575231481481,
+      "entropy_minus_voi_walk": {
+        "mean": 0.09519675925925904,
+        "ci_low": -0.22685185185185167,
+        "ci_high": 0.4131944444444438,
+        "p_two_sided": 0.551044895510449,
+        "n_houses": 192
+      }
+    },
+    "homer": {
+      "n_records": 1620,
+      "n_clusters": 30,
+      "entropy_walk_mean": 23.036882716049384,
+      "voi_walk_mean": 22.945524691358024,
+      "entropy_minus_voi_walk": {
+        "mean": 0.09135802469135813,
+        "ci_low": 0.0308641975308646,
+        "ci_high": 0.1629668209876544,
+        "p_two_sided": 0.008099190080991902,
+        "n_houses": 30
+      }
     }
   }
 }
