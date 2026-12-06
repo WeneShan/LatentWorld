@@ -1,0 +1,835 @@
+现在可以访问了。我已经阅读了完整的 8 页论文，并检查了 `joint-location-flow` 分支中的核心模型实现、实验协议、消融实验、统计结果及部分复现脚本。
+
+我还确认了 GitHub 中的 `paper/main.pdf` 和你之前上传的 PDF 完全一致。
+
+下面我会以一个相对严格的 **IEEE Robotics and Automation Letters（RA-L）审稿人**的视角评价这篇论文，同时给出我认为你在交给导师之前最值得做的修改。
+
+---
+
+# 一、总体评价
+
+**论文标题**
+
+*Selective Routine Flow: Learning Cross-Object Belief Updates and Cost-Aware Querying for Household Search*
+
+**审阅版本**：[GitHub，commit `f7c6a0b`](https://github.com/WeneShan/LatentWorld/tree/f7c6a0b2cd1b5152ca080e0bbca47c4d7124c15e)
+
+## 1. 模拟审稿评分
+
+以下是我的主观评价，采用十分制，方便你判断各部分的成熟程度。
+
+| 评价维度 | 评分 | 评价 |
+|---|---:|---|
+| 研究问题与机器人领域相关性 | 8/10 | 问题具有实际意义 |
+| 方法创新性 | 6.5/10 | 组合具有价值，核心创新需要进一步聚焦 |
+| 技术严谨性 | 7.5/10 | 整体方法合理，部分定义和实现细节不足 |
+| 实验完整性 | 8.5/10 | 实验非常丰富，对照设计认真 |
+| 实验说服力 | 6.5/10 | 核心方法的优势受到较强条件限制 |
+| 统计分析 | 8.5/10 | 配对检验、置信区间和多重比较处理值得肯定 |
+| 机器人实际应用验证 | 5.5/10 | 主要停留在模拟拓扑搜索 |
+| 论文可读性 | 6/10 | 信息密度过高，主线不够突出 |
+| 可复现性 | 6.5/10 | 代码丰富，但公开仓库缺少部分复现输入 |
+| **综合评价** | **7/10** | **具有 RA-L 投稿潜力，建议较大修改** |
+
+### 模拟审稿决定
+
+> **Revise and Resubmit（修改后重新提交）**
+
+如果遇到非常重视真实机器人实验、方法创新性或者强基线优势的审稿人，目前版本也存在被直接拒稿的风险。
+
+不过，我先告诉你一个重要判断：
+
+**这篇论文已经具备完整的研究工作量，完全可以拿给导师讨论。**
+
+你当前最大的问题是论文的贡献定位。你做了大量实验，其中一些非常有价值，但这些实验也削弱了论文当前试图强调的部分创新点。
+
+如果我是你的导师，我首先会问你：
+
+> 你这篇论文究竟想证明什么？是 Flow 比其他生成模型更好，是选择性门控更好，是联合信念更好，还是机器人主动询问人类更好？
+
+这四个问题，目前得到的实验支持程度差异很大。
+
+---
+
+# 二、论文中真正值得保留的优点
+
+## Strength 1：研究问题本身有价值
+
+论文最吸引我的地方是这个问题。
+
+当机器人打开一个柜子寻找笔记本电脑时，如果没有找到电脑，那么它是否应该同步更新对充电器、鼠标、文件夹等其他物体位置的判断？
+
+进一步来说，为什么应该更新鼠标的位置，却不应该更新钥匙的位置？
+
+这个问题自然引出了：
+
+- 动态家庭环境中的物体位置预测
+- 稀疏观测下的跨物体依赖学习
+- 负观测带来的联合信念更新
+- 信息获取与机器人行动成本之间的权衡
+
+我认为这个研究切入点比单纯提高物体位置预测准确率更有吸引力，也更符合 RA-L 对机器人决策问题的关注。
+
+**建议保留 Introduction 第一段的问题设定，并进一步强化。**
+
+## Strength 2：Analytic Product 对照设计非常好
+
+这是我认为你整篇论文中最有说服力的实验之一。
+
+Table I 中有如下结果：
+
+| 方法 | Total Cost ↓ |
+|---|---:|
+| SRF-Shuffled | 84.126 |
+| SRF Analytic Product | 82.953 |
+| SRF | **77.403** |
+
+三者之间的区别非常重要。
+
+SRF-Shuffled 保留每个物体的边缘分布，但有限粒子置换仍然会产生残余相关性。Analytic Product 进一步消除了这种采样干扰。
+
+即便和精确独立乘积分布比较，SRF 仍然获得：
+
+- **5.550 eq-m** 的搜索成本收益
+- **0.959 次**单位检查收益
+- 约 **6.69%** 的总成本下降
+
+我检查了对应的[实现代码](https://github.com/WeneShan/LatentWorld/blob/joint-location-flow/scripts/run_b2_exact_posterior_mrf.py)，其中确实使用了 SRF 部署时的边缘概率，并设置 `floor=0.0` 构造独立分布。
+
+这个实验相当有力地说明，在 Benchmark 2 的设定下，保留物体之间的联合依赖能够改善闭环搜索。
+
+**我建议将它提升为全文最重要的证据。**
+
+## Strength 3：实验诚实性值得肯定
+
+你主动报告了很多对自身方法不利的结果，例如：
+
+- Exact MRF 在 \(Q=6\) 时表现更好。
+- AR 与 Flow 的表现接近。
+- HOMER+ 的搜索收益没有得到显著支持。
+- \(Q=12\) 的部分比较经过 Holm 校正后不再显著。
+- VoI 与实际单回合收益的相关性很弱。
+- Public 2-Coloring 优于直接使用 SRF。
+
+这些结果实际上体现了研究的严谨性。
+
+不要为了让论文看起来更强而删除这些结果。应该调整论文主张，使它们能够共同解释方法的适用范围。
+
+## Strength 4：统计设计明显经过认真考虑
+
+我查看了仓库的实验报告和统计代码，你已经考虑了：
+
+- Household-level paired bootstrap
+- 多随机种子
+- 独立测试家庭
+- Holm 多重比较校正
+- 验证集阈值锁定
+- 同边缘分布对照
+- 相同询问率对照
+- 非响应概率敏感性
+- 不同拓扑距离尺度
+
+这部分工作比许多只报告均值的机器人论文扎实得多。
+
+---
+
+# 三、Major Concerns：最可能导致拒稿的问题
+
+以下是我认为必须认真处理的部分，按重要性排序。
+
+## 🔴 Major Concern 1：为什么一定要使用 Flow？
+
+**严重程度：最高**
+
+这是我作为审稿人最先提出的问题。
+
+根据 Table I：
+
+| 方法 | NLL ↓ | Unit Checks ↓ | Total Cost ↓ |
+|---|---:|---:|---:|
+| Vanilla Blind-Flow | 8.587 | 11.345 | 78.438 |
+| SRF | 8.045 | 11.160 | 77.403 |
+| SRF w/ AR | 8.205 | 11.147 | **77.308** |
+| Exact MRF Selective | **6.167** | **10.767** | **74.120** |
+
+SRF 存在两个比较明显的问题。
+
+第一，使用相同选择性关系模块的 AR 方法，在主要搜索成本指标上略优于 Flow。
+
+第二，Exact MRF 在小规模问题上具有明显优势。
+
+到了 \(Q=12\)，情况依然如此。
+
+| 方法 | Total Cost ↓ |
+|---|---:|
+| Vanilla Blind-Flow | 103.640 |
+| SRF | 103.040 |
+| SRF w/ AR | **102.907** |
+| Public 2-Coloring | **99.798** |
+
+审稿人很可能会写：
+
+> The manuscript does not convincingly establish the necessity or specific advantage of discrete flow matching over simpler autoregressive or graphical-model alternatives.
+
+这条意见很难通过现有结果直接反驳。
+
+### 我的修改建议
+
+重新定位整篇论文的核心贡献。
+
+把重点放在 **Selective Cross-Object Belief Modeling**，将 masked discrete flow 定义为实现该联合信念的一种生成方式。
+
+你真正具有跨模型证据的贡献包括：
+
+1. Hazard-aware effective co-observation
+2. Selective pre-propagation gating
+3. Cross-object posterior updating
+4. Joint-belief-driven search and querying
+
+Flow、AR 和 MRF 可以作为不同的实现和验证方式。
+
+### 我更推荐的标题
+
+> **Learning Selective Cross-Object Dependencies for Cost-Aware Household Object Search**
+
+或者保留你现在的方法名称：
+
+> **Selective Routine Flow: Learning Cross-Object Dependencies for Household Object Search**
+
+我个人更倾向于第一个，因为它和当前实验能够支持的贡献更加一致。
+
+---
+
+## 🔴 Major Concern 2：选择性门控的核心动机没有被完全验证
+
+**严重程度：最高**
+
+这可能是全文最需要补强的技术问题。
+
+你提出 Pre-gate 的主要动机是避免独立物体产生的虚假关系通过二跳传播污染耦合物体。
+
+按照这一动机，最有代表性的环境应该是 **Mixed Households**。
+
+我专门查看了你最近完成的 [V4 消融实验](https://github.com/WeneShan/LatentWorld/tree/joint-location-flow/results/2026-12-06_v4_ablation_and_2color)。
+
+结果如下：
+
+| 指标 | 有 Pre-gate | 无 Pre-gate |
+|---|---:|---:|
+| Overall Cost ↓ | **77.403** | 78.253 |
+| Mixed AUROC ↑ | **0.785** | 0.751 |
+| Mixed Peer Log Gain ↑ | **0.0446** | 0.0416 |
+| Mixed Cost 改善 | \(-0.022\) eq-m | — |
+
+Mixed Cost 改善的置信区间为：
+
+\[
+[-0.885,\;0.829]
+\]
+
+对应 \(p\approx0.962\)。
+
+这意味着：
+
+- Pre-gate 确实提高了隐藏关系的识别能力。
+- Pre-gate 确实改善了总体搜索成本。
+- 当前证据尚未证明它改善了混合家庭中的搜索成本。
+
+而混合家庭恰好是你设计这一模块最主要的动机。
+
+### 另一个需要注意的实现细节
+
+我检查了[原始模型](https://github.com/WeneShan/LatentWorld/blob/joint-location-flow/src/latentworld/blind_routine_flow.py)和[消融模型](https://github.com/WeneShan/LatentWorld/blob/joint-location-flow/scripts/run_v4_ablation_and_q12_2color.py)。
+
+当前 \(g_0\) 同时影响：
+
+- 直接关系项 \(g_{0,ij}R_{ij}\)
+- 二跳消息传播
+- 二跳权重网络的输入
+- 最终门控网络的输入
+
+因此，当前消融可以证明预门控模块具有总体价值，但还不能单独证明收益来自抑制二跳污染。
+
+### 建议增加的最关键消融
+
+| 模型 | Direct Gate | Two-hop Gate | Two-hop Propagation |
+|---|---|---|---|
+| Full SRF | ✓ | ✓ | ✓ |
+| Direct-only Gate | ✓ | × | ✓ |
+| Propagation-only Gate | × | ✓ | ✓ |
+| No Pre-gate | × | × | ✓ |
+| No Two-hop | ✓ | — | × |
+
+保持最终门控、训练预算、采样数量和规划器一致，并控制门控特征输入的变化。
+
+这组实验能够真正回答选择性传播为什么有用。
+
+**如果你只能再做一组模型消融，我最推荐这一组。**
+
+---
+
+## 🔴 Major Concern 3：Benchmark 2 的评估时间分布可能高估方法的平均收益
+
+这是我阅读代码和实验协议之后发现的一个重要问题。
+
+你的 Benchmark 2 设置为：
+
+- 每个家庭 60 个时间步。
+- 普通时间步以 \(0.2\) 的概率重新采样。
+- 第 10、30、60 步强制重新采样。
+
+因此，整个序列的平均重新采样概率是：
+
+\[
+\frac{57\times0.2+3\times1}{60}=0.24.
+\]
+
+论文对此描述正确。
+
+然而，你的主测试只选择了：
+
+\[
+\{9,10,29,30,59,60\}.
+\]
+
+其中有三个时间步是强制重新采样。
+
+也就是说，在主测试的六个评估时刻中，预期重新采样比例为：
+
+\[
+\frac{3\times0.2+3\times1}{6}=0.60.
+\]
+
+| 统计对象 | 预期重新采样比例 |
+|---|---:|
+| 完整 60 步序列 | 24% |
+| 当前主测试时刻 | 60% |
+
+这里的重新采样并不意味着物体必然改变位置，但评估分布确实明显偏向发生状态重采样的时间。
+
+由于你的方法恰好在物体关联变化、原位置查找失败的情况下更有优势，这一点会直接影响审稿人对总体收益的解释。
+
+### 仓库中已经存在相关证据
+
+我查看了 Part A 的分组统计。
+
+在 \(Q=12\) 下，SRF 相对于 Vanilla Blind-Flow 的成本改善为：
+
+| 时间类型 | SRF 成本改善 | 95% CI |
+|---|---:|---:|
+| Ordinary | -0.632 | [-1.330, 0.092] |
+| Forced Redraw | **+1.831** | [1.005, 2.637] |
+| 当前等权总体 | +0.600 | [0.064, 1.130] |
+
+这说明优势对时间分布比较敏感。
+
+### 建议修改
+
+保留当前六个时间点的实验，将其明确称为受控的事件分层评估。
+
+然后增加一个更接近日常使用的评估：
+
+- 在完整 60 个时间步中随机抽取检索时刻。
+- 允许普通时刻和强制变化时刻按照实际生成频率出现。
+- 使用冻结模型，无需重新训练。
+- 分别报告总体、普通时刻和变化时刻的表现。
+
+我还建议增加随机化强制变化时刻的测试，以排除模型利用固定时间规律的可能性。
+
+**这项实验的优先级非常高，而且可能只需要重新评估已有模型。**
+
+---
+
+## 🔴 Major Concern 4：外部 HOMER+ 实验尚未证明机器人搜索收益
+
+Table II 中的结果会让严格的审稿人产生疑问。
+
+| 方法 | Joint NLL ↓ | Total Cost ↓ |
+|---|---:|---:|
+| ECROM-HMM | 1.855 | 28.340 |
+| Chow-Liu | **1.452** | 28.164 |
+| Vanilla Flow | 1.614 | **28.092** |
+| SRF-Shuffled | 1.704 | 28.175 |
+| SRF | 1.554 | 28.185 |
+
+SRF 在 Joint Brier 上表现较好，也优于 Shuffled 的 Joint NLL，但没有获得最好的实际搜索成本。
+
+你将这个现象解释为 **Prior Saturation**，我认为这是合理的解释方向。
+
+不过，审稿人仍然可能追问：
+
+> 如果真实家庭的大部分时间本来就具有较强的物体位置先验，那么这种联合模型在实际部署中的收益有多大？
+
+另外，HOMER+ 仅包含三个模拟家庭，训练和测试使用相同家庭的不同日期。因此，目前支持的是家庭内部的未来时间泛化，跨家庭泛化仍需要验证。
+
+### 我特别建议补一个低成本实验
+
+你在 Benchmark 2 上已经发现，Shuffled 相对于 Analytic Product 额外引入了 1.173 eq-m 的成本。
+
+但是 HOMER+ 当前主要使用 Shuffled 对照。
+
+因此，建议在 HOMER+ 上也补充：
+
+> **SRF Analytic Product**
+
+比较以下指标：
+
+- Joint NLL
+- Joint Brier
+- Non-owner posterior log gain
+- Closed-loop cost
+
+这能明确 HOMER+ 上的联合预测提升有多少来自真实依赖关系，有多少受到有限粒子置换的影响。
+
+### 是否必须做实机实验？
+
+我的判断是，实机实验会明显增强论文竞争力，但我不会把它列为唯一可行的补救措施。
+
+如果实验室目前没有方便使用的机器人，更实际的选择是补充：
+
+1. 非完美物体检测。
+2. 搜索时存在漏检。
+3. 不同容器的检查成本。
+4. 更真实的导航距离。
+5. 人类回答错误，而不仅是拒答。
+
+现阶段最值得优先考虑的是**检索阶段的漏检**，因为当前精确 hit/miss conditioning 对错误负观测可能比较敏感。
+
+---
+
+## 🟠 Major Concern 5：Human Querying 部分的创新性和实际收益有限
+
+你目前的标题明确包含：
+
+> Cost-Aware Querying
+
+因此，审稿人会把主动询问当作核心贡献来审查。
+
+但论文自己的结果显示：
+
+- Predicted VoI 为 9.447 eq-m。
+- 实际闭环收益为 5.786 eq-m。
+- 单回合相关系数仅为 \(r=0.065\)。
+- 简单的二选一策略与校准后的 MC-VoI 差距在约 0.13 eq-m 以内。
+- 在主要价格 \(c=6\) 下，关键比较没有显著收益。
+- 低价格时，Always Ask 和校准策略表现接近。
+
+这些结果意味着，你的方法已经能够在一定程度上处理不同询问代价，但尚未有力证明它能识别每个具体回合中是否值得询问。
+
+另外，Equation (4) 中的非负性主要来源于共享可行路线集合下的一个基本不等式：
+
+\[
+\min_\pi\sum_a p_a D_a(\pi)
+\geq
+\sum_a p_a\min_\pi D_a(\pi).
+\]
+
+这个性质正确，也具有实用价值，但作为独立理论创新，分量有限。
+
+### 我的建议
+
+将主动询问定位为联合信念的一项下游应用。
+
+保留：
+
+- Shared-route-library VoI
+- Physical Probing Bound
+- Cost-dependent regime analysis
+- Matched ask-rate comparison
+
+缩减大量不同价格下的逐项文字讨论，把空间留给选择性联合建模和闭环更新过程。
+
+---
+
+## 🟠 Major Concern 6：\(Q=12\) 实验的可扩展性论证需要收敛
+
+你在摘要中强调：
+
+> 88.7 ms，3.07× faster than enumeration.
+
+这个结果本身可以保留。
+
+但需要注意，当前比较的是缓存输入后的预测采样时间，没有包含完整路线规划和询问决策。
+
+更重要的是，你已经发现：
+
+- 12 个查询物体由两个六物体组构成。
+- 公开候选位置的重叠图可以恢复绝大部分真实分组。
+- 2-Coloring 在 1,152 个任务中成功恢复了 1,148 个。
+- 恢复率达到 **99.65%**。
+
+这种情况下，直接枚举 \(4^{12}\) 个联合状态，并不能充分代表最具竞争力的结构化推断方式。
+
+### 建议补充
+
+| 方法 | Forecast Time | Planning Time | Total Time | Search Cost |
+|---|---:|---:|---:|---:|
+| SRF | 已有 | 待补 | 待补 | 已有 |
+| AR | 待补 | 待补 | 待补 | 已有 |
+| Full Enumeration | 已有 | 待补 | 待补 | 可补 |
+| Public Block Product | 待补 | 待补 | 待补 | 已有 |
+
+另外，最好增加不能通过简单图二染色精确恢复分组的测试环境。
+
+如果当前没有时间做这部分，可以将 \(Q=12\) 的结论明确缩小为：
+
+> Demonstration of zero-shot compositional sampling scalability under structured household queries.
+
+---
+
+# 四、我从你的实验数据中重新计算的结果
+
+我使用了仓库中保存的 [192 户逐家庭统计结果](https://github.com/WeneShan/LatentWorld/blob/joint-location-flow/results/2026-12-06_v2_exact_posterior_mrf/exact_posterior_mrf_summary.json)，重新计算了不同家庭类型下 SRF 相对 Analytic Product 的收益。
+
+这里的正值表示 SRF 更好。
+
+| 家庭类型 | 平均成本改善 | 重新计算的 95% CI | SRF 成本更低的家庭 |
+|---|---:|---:|---:|
+| Linked | **14.136** | [12.622, 15.747] | **64/64** |
+| Mixed | **3.269** | [2.227, 4.292] | **48/64** |
+| Independent | -0.755 | [-1.590, 0.088] | 29/64 |
+
+置信区间由我使用 10,000 次家庭级 bootstrap 计算，因此与原稿可能存在轻微差异。
+
+**我非常建议把最后一列加入论文。**
+
+尤其是：
+
+> SRF reduces search cost in all 64 linked households compared with the analytic product of its own marginals.
+
+这是一个相当直观、有说服力的结果。
+
+同时，这也暴露了一个新的研究机会。
+
+如果能够在检测到物体相互独立时自动切换到独立信念，或者抑制有限粒子引入的虚假相关性，就可能进一步改善 Independent 场景。
+
+这与论文的 Selective 主题非常契合。
+
+---
+
+# 五、数学公式和实现层面的具体问题
+
+## 1. Effective Co-observation 的表述不够准确
+
+在 Section IV-A 中使用了：
+
+> hazard-decayed co-observation
+
+然而，从代码看：
+
+\[
+n_{\mathrm{eff}}
+=
+1+\sum_k\left[1-(1-\lambda)^{\Delta_k}\right].
+\]
+
+该统计量对重复观测的增量进行折扣，但历史累计值本身并没有随时间衰减。
+
+建议使用：
+
+> Hazard-adjusted effective co-observation count
+
+并明确区分：
+
+- 证据累积
+- 重复观测折扣
+- 历史证据遗忘
+
+这三个概念。
+
+## 2. Five-channel observation 的论文描述与实现存在差异
+
+论文描述后两个通道为其他候选位置上的 sightings 和 misses。
+
+但在代码 `BlindEpisodicEncoder` 中，实际计算的是：
+
+```python
+insp.sum(2, keepdim=True) - insp
+seen.sum(2, keepdim=True) - seen
+```
+
+即其他位置的：
+
+- 总检查或曝光量
+- 总目击量
+
+建议直接在论文中列出五维输入向量，避免歧义。
+
+## 3. 流模型的训练目标描述不充分
+
+你目前只用较短篇幅介绍了 masked discrete flow。
+
+但是代码中的训练损失还包括：
+
+- Joint generation loss
+- Unary cross-entropy
+- Pair-table marginal cross-entropy
+- Gate sparsity regularization
+
+对于 Benchmark 2 的主要模型，可以根据实现写为：
+
+\[
+\mathcal L =
+\mathcal L_{\mathrm{joint}}
++0.5\mathcal L_{\mathrm{unary}}
++0.5\mathcal L_{\mathrm{pair\text{-}marginal}}
++\beta_g\mathcal L_{\mathrm{gate}}.
+\]
+
+建议将其明确写进正文，并说明 HOMER+ 训练目标的额外调整。
+
+这是提高方法完整性最容易完成的修改之一。
+
+## 4. Product fallback 的定义需要公式
+
+当前论文只提到 \((\epsilon,\beta)\) 平滑。
+
+建议明确写出部署信念：
+
+\[
+B(X)
+=
+(1-\epsilon)\hat P_N(X)
++
+\epsilon\prod_i \tilde p_i(X_i).
+\]
+
+其中 \(\tilde p_i\) 为加入伪计数后的边缘分布。
+
+还应说明观测到来后如何更新混合权重。
+
+由于搜索过程中可能发生粒子耗尽，这部分直接影响实验表现，值得放在正文。
+
+## 5. Proposition 1 基本成立，但适用范围必须清楚
+
+我检查了证明和 `probe_substitute` 实现。
+
+在以下条件成立时，证明是合理的：
+
+- 目标静止。
+- 检查和回答准确。
+- 候选位置集合完整。
+- 物理检查结果可以缓存。
+- 必须最终实际访问目标位置。
+- 移动成本为零。
+
+不过，这个命题提供的是期望额外检查次数上界。
+
+当 \(K=4\) 时：
+
+\[
+\mathbb E[\Delta V]\leq1.5.
+\]
+
+它不能直接证明具有非零旅行成本时必然发生询问策略反转。
+
+建议将反转表述为实验观察，并明确说明非零移动成本使原有的统一上界失去适用性。
+
+---
+
+# 六、论文写作和排版问题
+
+我认为你目前的论文看起来有一些明显的工程实验报告痕迹。
+
+## 1. Abstract 数据过多
+
+当前摘要同时包含：
+
+- 预门控
+- 联合预测收益
+- 闭环搜索成本
+- 统计显著性
+- Exact MRF
+- Q=12
+- GPU 延迟
+- HOMER+
+- Physical Probing Bound
+
+读者第一次阅读时很难记住核心发现。
+
+建议只保留最重要的三类结果。
+
+1. 联合信念显著改善搜索。
+2. 选择性门控改善关系识别。
+3. 外部环境揭示方法适用边界。
+
+## 2. 大量内部实验名称应该删除
+
+正文中出现了：
+
+- Benchmark 2
+- Stage 1
+- Stage 2/3
+- Part A
+- `clean_flow`
+- `srf_flow`
+- `7800000+`
+- `7900000+`
+- `8000000+`
+
+这些名字适合项目管理和复现文档，放在论文里容易让人产生正在阅读实验日志的感觉。
+
+尤其是 Benchmark 2。
+
+读者会很自然地问，Benchmark 1 在哪里？
+
+建议改为：
+
+> Synthetic Multi-Room Household Benchmark
+
+或者为这个环境定义一个简洁、统一的正式名称。
+
+## 3. Table I 中 AUROC 口径需要统一
+
+当前主表报告 SRF 的 Mixed AUROC 为 **0.792**，而预门控消融报告 **0.785**。
+
+我查看代码后发现，两者使用了不同聚合方法：
+
+- 主实验对相同物理边跨种子平均后进行汇总排名。
+- 消融实验先按任务计算 AUROC，再进行家庭级平均。
+
+这可以解释数值差异，但读者无法从当前表述中看出来。
+
+建议统一计算方式，或明确标注 pooled AUROC 和 mean per-task AUROC。
+
+## 4. 仓库复现入口需要修复
+
+我尝试调用 `paper/audit_v2_tables.py` 中的审计函数，发现当前公开分支缺少脚本依赖的部分原始文件，例如：
+
+```text
+runs/stage1_gonogo_20261205/episodes.jsonl.gz
+runs/b2_stage2_20261205/b2_stage2_episodes.jsonl.gz
+```
+
+因此，公开分支虽然包含大量结果汇总和源代码，但尚不能直接从原始回合日志完整复算论文表格。
+
+建议在投稿前整理：
+
+- 原始逐回合结果
+- 训练模型权重或重新训练命令
+- 表格生成脚本
+- 数据下载说明
+- 实验配置与论文表格对应关系
+
+## 5. 当前 LaTeX 模板可以保留
+
+虽然仓库 `paper/README.md` 声称使用 `IEEEtran`，实际 `main.tex` 使用的是：
+
+```latex
+\documentclass[letterpaper, 10 pt, conference]{ieeeconf}
+```
+
+这个设置与 RA-L 官方初投稿模板一致，修改 README 即可。[IEEE Robotics and Automation Society Website](https://www.ieee-ras.org/publications/ra-l/ra-l-information-for-authors/?utm_source=chatgpt.com)
+
+另外，你刚刚将个人 GitHub 仓库设为公开。正式投稿时请注意双匿名要求，避免在稿件中直接提供能够暴露作者身份的仓库链接，可以准备匿名化代码版本。[ieee-ras.org](https://www.ieee-ras.org/publications/rules-for-the-double-anonymous-review-process/?utm_source=chatgpt.com)
+
+---
+
+# 七、如果我是你的导师，我会优先问这八个问题
+
+建议你提前准备好答案。
+
+| 导师可能提出的问题 | 当前准备程度 |
+|---|---|
+| 1. 为什么使用 Flow？AR 不是表现更好吗？ | 🔴 需要调整贡献定位 |
+| 2. Exact MRF 更好，你的方法优势在哪里？ | 🟠 需要明确计算和任务规模边界 |
+| 3. Pre-gate 为什么在 Mixed 环境没有改善搜索成本？ | 🔴 需要机制分析 |
+| 4. 测试中强制变化的比例是否过高？ | 🔴 建议补实验 |
+| 5. HOMER+ 上为什么没有搜索收益？ | 🟠 已有解释，需要进一步验证 |
+| 6. 简单 Always/Never 策略已经很好，为什么需要 VoI？ | 🟠 需要缩小主张 |
+| 7. VirtualHome 视频是否代表真实机器人导航验证？ | 🟠 必须明确是回放 |
+| 8. 你的方法真正独有的技术贡献是什么？ | 🔴 需要重新组织论文 |
+
+---
+
+# 八、交给导师之前的修改优先级
+
+我不建议你现在推翻整个方法，也不建议继续无目标地增加大量实验。
+
+## P0：建议在给导师看之前完成
+
+- [ ] 重新确定论文的核心创新点。
+- [ ] 调整标题、摘要和 Introduction。
+- [ ] 将 Analytic Product 对照提升为核心结果。
+- [ ] 解释 Benchmark 2 的评估时间分布。
+- [ ] 补充完整训练损失公式。
+- [ ] 修正观测通道和预门控消融的描述。
+- [ ] 统一 AUROC 统计口径或解释差异。
+- [ ] 删除内部实验管理术语。
+- [ ] 修复复现脚本依赖说明。
+
+## P1：最值得补充的实验
+
+按我个人认为的投入产出比排序：
+
+| 优先级 | 实验 | 是否需要重新训练 |
+|---|---|---|
+| 1 | 全时间分布随机检索评估 | 否 |
+| 2 | HOMER+ Analytic Product | 否 |
+| 3 | Direct Gate 与 Two-hop Gate 解耦消融 | 是 |
+| 4 | 粒子数量及平滑参数敏感性 | 通常不需要 |
+| 5 | 检索阶段漏检鲁棒性 | 可先冻结模型 |
+| 6 | 完整推断与规划耗时比较 | 否 |
+
+## P2：有条件再做
+
+- 实机机器人搜索。
+- 更真实的 NavMesh 距离。
+- 未见家庭泛化。
+- 非二分结构的大规模联合搜索。
+- 人类错误回答模型。
+
+---
+
+# 九、建议重新组织论文的贡献
+
+如果允许我重新设计你这篇论文的叙事，我会将贡献归纳为三点。
+
+### Contribution 1 — Selective Cross-Object Dependency Learning
+
+从曝光受限的稀疏巡检历史中，在不使用关系标签的情况下学习家庭特定的物体依赖，并通过选择性传播提高隐藏依赖识别能力。
+
+### Contribution 2 — Joint Belief Updates for Closed-Loop Search
+
+通过严格同边缘分布对照和首次访问后的后验分析，量化跨物体依赖对机器人闭环搜索的实际价值及适用条件。
+
+### Contribution 3 — Cost-Aware Information Acquisition
+
+利用联合信念评估主动询问和物理探查之间的权衡，给出特定条件下的探查成本上界，并分析不同成本区间中的询问收益。
+
+这样组织之后：
+
+- AR 表现接近 Flow 可以支持方法的通用性。
+- Exact MRF 表现更好可以用于分析推断误差。
+- HOMER+ 没有明显搜索改善可以用于解释适用边界。
+- VoI 收益有限可以作为关于信息获取成本的经验发现。
+
+你现有的大部分实验都能够保留下来。
+
+---
+
+# 十、我对这篇论文最真实的看法
+
+我读完论文和仓库后的第一感受是，**你已经完成了相当多的研究工作，但还没有把这些工作整理成一条足够清晰的学术论证。**
+
+你的优势非常明确：
+
+- 有真实的研究问题。
+- 有自己的方法设计。
+- 有深入的对照实验。
+- 有相对完整的理论分析。
+- 有大量诚实报告的正负实验结果。
+
+目前的风险也很明确：
+
+- Flow 的必要性不足。
+- 选择性传播的机制证据不够直接。
+- 主要测试分布偏向物体重采样时刻。
+- 外部环境的机器人任务收益有限。
+- 论文试图在八页内同时承担太多贡献。
+
+**我的最终建议是保留现有研究主体，重新聚焦论文，完成两到三个针对性实验，再考虑正式投稿。**
+
+至于你担心导师批评这件事，我认为你没有必要一直等到论文完全成熟才给导师看。论文已经达到值得进行正式学术讨论的程度，尤其是研究方向和贡献定位，越早得到导师反馈越好。
+
+最后说明一下本次审阅的范围：我阅读了论文全文，检查了关键代码和归档实验结果，也独立复算了部分家庭级统计数据。由于公开分支缺少部分原始日志和训练产物，我没有完整重跑模型，也没有完成覆盖所有最新相关工作的独立查新。因此，上面的评价属于有代码和实验依据的投稿前模拟审稿，不是对录用概率的保证。
