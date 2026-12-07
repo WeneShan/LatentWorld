@@ -22,3 +22,21 @@ __pycache__/
 # Slurm runtime logs; reports belong under results/.
 /logs/
 /outputs/
+
+# LaTeX build logs and multi-hundred-MB raw per-episode JSONL shards (summary.json + e5 rows.jsonl tracked)
+paper/*.log
+paper/*.blg
+paper/*.aux
+paper/*.out
+paper/*.bbl
+results/2026-12-06_v5_*/shards/
+results/2026-12-06_v5_*/*.lock
+results/2026-12-06_v5_*/folds/*.lock
+results/2026-12-06_v5_e4_homer/episodes/
+results/2026-12-06_v5_e1_e3/rows*.jsonl
+results/2026-12-06_v5_e2_q12/rows*.jsonl
+results/2026-12-06_v5_e4_homer/rows*.jsonl
+results/2026-12-07_bstar_*/shards/
+results/2026-12-07_bstar_*/*.lock
+results/2026-12-07_bstar_fresh_e1_e2/rows*.jsonl
+results/2026-12-07_bstar_e4_occlusion/rows*.jsonl

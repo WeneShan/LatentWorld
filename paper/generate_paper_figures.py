@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Generate publication-grade IEEE RA-L vector figures from sealed JSON archives."""
-from pathlib import Path
+"""Generate publication-grade IEEE RA-L vector figures from prospective B* and sealed V5 archives."""
+import argparse
+from collections import defaultdict
 import json
-import shutil
+from pathlib import Path
+
 import numpy as np
 import matplotlib
 matplotlib.use("Agg")
@@ -11,30 +13,33 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "paper" / "figures"
-OUT.mkdir(parents=True, exist_ok=True)
+DEFAULT_OUT = ROOT / "paper" / "figures"
 
 TEAL = "#006c78"
-TEAL_LIGHT = "#34969a"
+TEAL_LIGHT = "#2d9596"
 AMBER = "#c46210"
 SLATE = "#1e323c"
-GRAY = "#6c7a82"
+GRAY = "#607078"
 RED = "#b53838"
 BLUE = "#2b6cb0"
+GREEN = "#23744b"
+PURPLE = "#6b46c1"
+NAVY = "#1a365d"
 BG = "#f5f8f9"
 
+# Designed at exact IEEE two-column width (7.0 in) so rendered font sizes >= 7.5-9.0 pt with zero downscaling.
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
-    "font.size": 8.0,
-    "axes.titlesize": 8.5,
-    "axes.labelsize": 8.0,
-    "xtick.labelsize": 7.2,
-    "ytick.labelsize": 7.2,
-    "legend.fontsize": 7.0,
+    "font.size": 8.2,
+    "axes.titlesize": 8.6,
+    "axes.labelsize": 8.1,
+    "xtick.labelsize": 7.5,
+    "ytick.labelsize": 7.5,
+    "legend.fontsize": 7.2,
     "pdf.fonttype": 42,
     "ps.fonttype": 42,
     "axes.edgecolor": "#465963",
-    "axes.linewidth": 0.7,
+    "axes.linewidth": 0.75,
     "text.color": SLATE,
     "axes.labelcolor": SLATE,
     "xtick.color": SLATE,
@@ -42,291 +47,574 @@ plt.rcParams.update({
 })
 
 
-def save_both(fig, stem):
-    fig.savefig(OUT / f"{stem}.pdf", bbox_inches="tight", facecolor="white", dpi=200)
-    fig.savefig(OUT / f"{stem}.png", bbox_inches="tight", facecolor="white", dpi=220)
+def save_both(fig, out_dir: Path, stem: str):
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_dir / f"{stem}.pdf", bbox_inches="tight", facecolor="white", dpi=260)
+    fig.savefig(out_dir / f"{stem}.png", bbox_inches="tight", facecolor="white", dpi=260)
     plt.close(fig)
 
 
-def make_fig1_teaser():
-    """Fig. 1: (a) Real 3D VirtualHome split-screen comparison + (b) First-visit peer log-score gain."""
-    fvs = json.loads(
-        (ROOT / "results/2026-12-05_stage2_calibrated_voi/b2_stage2_first_visit_shift.json").read_text()
-    )["groups"]["common"]["room_travel"]
+def _find_contrast_table(bstar_sum: dict, experiment: str, shift: str, clock: str,
+                         family: str, draw_count: int, scenario: str = "nominal"):
+    for tbl in bstar_sum["report"]["contrasts"]:
+        if (tbl["experiment"] == experiment and tbl["shift"] == shift
+                and tbl["clock"] == clock and tbl["family"] == family
+                and tbl["draw_count"] == draw_count and tbl["scenario"] == scenario):
+            return tbl
+    raise KeyError((experiment, shift, clock, family, draw_count, scenario))
 
+
+def _paired_delta(tbl: dict, method: str, reference: str):
+    if method == reference:
+        return 0.0, [0.0, 0.0]
+    for p in tbl["paired_cost"]:
+        if p["method"] == method and p["reference"] == reference:
+            return float(p["delta"]), [float(p["ci95"][0]), float(p["ci95"][1])]
+        if p["method"] == reference and p["reference"] == method:
+            return float(-p["delta"]), [float(-p["ci95"][1]), float(-p["ci95"][0])]
+    raise KeyError((method, reference))
+
+
+def _family_avg_cost(bstar_sum: dict, experiment: str, shift: str, clock: str,
+                     families: tuple, draw_count: int, scenario: str, method: str,
+                     metric: str = "penalized_cost"):
+    vals = []
+    for fam in families:
+        tbl = _find_contrast_table(bstar_sum, experiment, shift, clock, fam, draw_count, scenario)
+        vals.append(float(tbl["means"][method][metric]))
+    return float(np.mean(vals))
+
+
+def make_fig1_teaser(bstar_sum: dict, out_dir: Path, *, smoke_mode: bool = False):
+    """Fig. 1: (a) Correctly attributed VirtualHome 3D trace + (b) E1 Mixed H1/H2 + (c) E2 Q=12 paired gains."""
     img_top = Image.open(ROOT / "assets/virtualhome/renders/upgrade3_case_study/comparison_split_keyframe.png")
 
-    fig = plt.figure(figsize=(7.6, 2.7))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.15, 1.0], wspace=0.42, left=0.01, right=0.98, top=0.89, bottom=0.18)
+    fig = plt.figure(figsize=(7.7, 2.68))
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.12, 0.96, 0.98], wspace=0.56,
+                          left=0.01, right=0.99, top=0.87, bottom=0.22)
 
-    # Panel (a): 3D VirtualHome split-screen top-down keyframe
+    # (a) Illustrative VirtualHome 3D replay with exact provenance label
     ax_a = fig.add_subplot(gs[0, 0])
     ax_a.imshow(img_top)
     ax_a.axis("off")
-    ax_a.set_title("(a) VirtualHome 3D Replay (Matched Marginals)", loc="left", fontweight="bold", pad=5, fontsize=8.3)
+    ax_a.set_title("(a) 3D VirtualHome Replay", loc="left",
+                   fontweight="bold", pad=5, fontsize=8.5)
     ax_a.text(
-        0.5, -0.06,
-        "Left: SRF-Shuffled detours to home office (31.25 m, 5 visits)\nRight: SRF finishes inside dining room (13.75 m, 4 visits)",
-        transform=ax_a.transAxes, ha="center", va="top", fontsize=6.5, color="#3b4d56", linespacing=1.28,
+        0.48, -0.06,
+        "Legacy SRF vs. Shuffled-SRF (floorplan m):\n"
+        "Office detour 31.25 m (5v) vs. Dining 13.75 m (4v)",
+        transform=ax_a.transAxes, ha="center", va="top", fontsize=7.6, color="#2f414a", linespacing=1.28,
     )
 
-    # Panel (b): First-visit non-owner true-location log-score gain (192 homes, 17,280 peer obs)
+    # (b) Prospective E1 Mixed (4,1,1) paired delta vs. Analytic Product (N=1024, 95% CIs)
     ax_b = fig.add_subplot(gs[0, 1])
-    items = [
-        ("Exact Product", fvs["exact_product"]["overall"]["log_gain"], GRAY),
-        ("Blind Bayesian", fvs["blind_bayesian"]["overall"]["log_gain"], GRAY),
-        ("SRF-Shuffled", fvs["clean_flow_shuffled"]["overall"]["log_gain"], AMBER),
-        ("Blind Chow-Liu", fvs["blind_chow_liu"]["overall"]["log_gain"], BLUE),
-        ("SRF (Overall)", fvs["clean_flow"]["overall"]["log_gain"], TEAL),
-        ("SRF Mixed C->C", fvs["clean_flow"]["mixed/C->C"]["log_gain"], TEAL_LIGHT),
-        ("SRF Mixed C->I", fvs["clean_flow"]["mixed/C->I"]["log_gain"], "#8ea5ad"),
-        ("SRF Linked/Miss", fvs["clean_flow"]["linked/redraw/miss"]["log_gain"], "#004a58"),
+    t_e1_mix = _find_contrast_table(bstar_sum, "E1", "random", "local", "mixed", 1024, "nominal")
+    e1_specs = [
+        ("Monolithic", "monolithic", RED),
+        ("Adaptive Ctrl", "adaptive_regime_control", AMBER),
+        ("B* Decision", "bstar_decision", TEAL),
+        ("B* Predictive", "bstar_predictive", TEAL_LIGHT),
+        ("Chow-Liu Tree", "chow_liu_tree", PURPLE),
+        ("B* BF-Only", "bstar_bf_only", GRAY),
+        ("Oracle Block", "oracle_partition", GREEN),
     ]
-    labels = [x[0] for x in items]
-    means = [x[1]["mean"] for x in items]
-    lo = [x[1]["mean"] - x[1]["ci95"][0] for x in items]
-    hi = [x[1]["ci95"][1] - x[1]["mean"] for x in items]
-    colors = [x[2] for x in items]
-    y = np.arange(len(items))
+    yb = np.arange(len(e1_specs))
+    means_b, lo_b, hi_b, cols_b = [], [], [], []
+    for _, mkey, col in e1_specs:
+        d_val, ci = _paired_delta(t_e1_mix, mkey, "analytic_product")
+        sv = -d_val
+        sv_lo, sv_hi = -ci[1], -ci[0]
+        means_b.append(sv)
+        lo_b.append(max(0.0, sv - sv_lo))
+        hi_b.append(max(0.0, sv_hi - sv))
+        cols_b.append(col)
 
-    ax_b.axvline(0.0, color="#8fa0a8", lw=0.8, ls="--", zorder=1)
-    ax_b.barh(y, means, xerr=[lo, hi], color=colors, height=0.64,
-              error_kw=dict(ecolor=SLATE, lw=0.8, capsize=2.0), zorder=3)
-    ax_b.set_yticks(y, labels, fontsize=6.9)
+    ax_b.axvline(0.0, color="#7d8f98", lw=0.9, ls="--", zorder=1)
+    ax_b.barh(yb, means_b, xerr=[lo_b, hi_b], height=0.62, color=cols_b, alpha=0.92, zorder=3,
+              error_kw=dict(ecolor=SLATE, lw=0.85, capsize=2.0))
+    ax_b.set_yticks(yb, [x[0] for x in e1_specs], fontsize=7.4)
     ax_b.invert_yaxis()
-    ax_b.set_xlabel(r"Non-owner peer $\Delta \log b_j(x_j^*)$ (nats/target, 95% CI)")
-    ax_b.set_title("(b) First-Visit Cross-Object Posterior Update (B2, 192 Homes)", loc="left", fontweight="bold", pad=4)
-    ax_b.set_xlim(-0.07, 0.70)
+    ax_b.set_xlabel("Saving vs. Product (eq-m $\\uparrow$)", fontsize=7.9)
+    ax_b.set_title("(b) E1 Mixed $(4,1,1)$ ($Q\\!=\\!6$)", loc="left", fontweight="bold", pad=4, fontsize=8.4)
     ax_b.grid(axis="x", alpha=0.25, lw=0.6, zorder=0)
     ax_b.spines["top"].set_visible(False)
     ax_b.spines["right"].set_visible(False)
-    for idx, m in enumerate(means):
-        if m >= 0:
-            ax_b.text(m + hi[idx] + 0.014, idx, f"{m:+.3f}", va="center", ha="left", fontsize=6.4)
-        else:
-            ax_b.text(max(0.018, m + hi[idx] + 0.014), idx, f"{m:+.3f}", va="center", ha="left", fontsize=6.4, color=GRAY)
 
-    save_both(fig, "fig1_teaser")
+    # (c) Prospective E2 Non-Bipartite Q=12 paired saving vs. Monolithic across all 192 homes (N=1024)
+    ax_c = fig.add_subplot(gs[0, 2])
+    e2_specs = [
+        ("Oracle Block", "oracle_partition", GREEN),
+        ("Analytic Prod.", "analytic_product", BLUE),
+        ("Adaptive Ctrl", "adaptive_regime_control", AMBER),
+        ("B* BF-Only", "bstar_bf_only", GRAY),
+        ("B* Decision", "bstar_decision", TEAL),
+        ("B* Predictive", "bstar_predictive", TEAL_LIGHT),
+        ("Chow-Liu Tree", "chow_liu_tree", PURPLE),
+    ]
+    yc = np.arange(len(e2_specs))
+    fams = ("linked", "mixed", "independent")
+    means_c = []
+    for _, mkey, _ in e2_specs:
+        d_fams = [_paired_delta(_find_contrast_table(bstar_sum, "E2", "random", "local", f, 1024, "nominal"),
+                                mkey, "monolithic")[0] for f in fams]
+        means_c.append(-float(np.mean(d_fams)))
+    cols_c = [x[2] for x in e2_specs]
+
+    xerr_lo = np.zeros(len(e2_specs))
+    xerr_hi = np.zeros(len(e2_specs))
+    paired_means_path = ROOT / "results" / "2026-12-07_bstar_fresh_e1_e2" / "household_paired_means.json"
+    if not smoke_mode and not paired_means_path.exists():
+        raise FileNotFoundError(
+            f"Missing required Git-tracked household paired snapshot for Fig. 1c CIs: {paired_means_path}"
+        )
+    if paired_means_path.exists():
+        pm = json.loads(paired_means_path.read_text())
+        by_fam = {
+            c["family"]: c["penalized_cost"]
+            for c in pm["cells"]
+            if (c["experiment"], c["shift"], c["clock"], c["draw_count"], c["scenario"])
+            == ("E2", "random", "local", 1024, "nominal")
+        }
+        if not smoke_mode and set(by_fam) != set(fams):
+            raise ValueError(
+                f"Incomplete E2 family snapshot in {paired_means_path}: got {sorted(by_fam)}, expected {sorted(fams)}"
+            )
+        if set(by_fam) == set(fams):
+            for idx_m, (_, mkey, _) in enumerate(e2_specs):
+                rng = np.random.default_rng(5001)
+                f_boots = []
+                for f in fams:
+                    dif = np.asarray(by_fam[f]["monolithic"]) - np.asarray(by_fam[f][mkey])
+                    cnts = rng.multinomial(len(dif), np.full(len(dif), 1.0 / len(dif)), size=10000)
+                    f_boots.append((cnts @ dif) / len(dif))
+                sv_lo, sv_hi = np.quantile(np.mean(f_boots, axis=0), [0.025, 0.975])
+                xerr_lo[idx_m] = max(0.0, means_c[idx_m] - float(sv_lo))
+                xerr_hi[idx_m] = max(0.0, float(sv_hi) - means_c[idx_m])
+    else:
+        h4_test = next((t for t in bstar_sum["report"]["tests"] if t["test"] == "H4"), None)
+        if h4_test and h4_test.get("ci95") is not None:
+            idx_dec = [x[1] for x in e2_specs].index("bstar_decision")
+            sv_dec = -float(h4_test["delta"])
+            sv_lo, sv_hi = -float(h4_test["ci95"][1]), -float(h4_test["ci95"][0])
+            xerr_lo[idx_dec] = max(0.0, sv_dec - sv_lo)
+            xerr_hi[idx_dec] = max(0.0, sv_hi - sv_dec)
+
+    ax_c.axvline(0.0, color="#7d8f98", lw=0.9, ls="--", zorder=1)
+    ax_c.barh(yc, means_c, xerr=[xerr_lo, xerr_hi], height=0.62, color=cols_c, alpha=0.92, zorder=3,
+              error_kw=dict(ecolor=SLATE, lw=0.85, capsize=2.0))
+    ax_c.set_yticks(yc, [x[0] for x in e2_specs], fontsize=7.4)
+    ax_c.invert_yaxis()
+    ax_c.set_xlabel("Saving vs. Monolithic (eq-m $\\uparrow$)", fontsize=7.9)
+    ax_c.set_title("(c) E2 Non-Bipartite ($Q\\!=\\!12$)", loc="left", fontweight="bold", pad=4, fontsize=8.4)
+    span_c = max(0.4, max(v + h for v, h in zip(means_c, xerr_hi)))
+    ax_c.set_xlim(-0.04, span_c * 1.32)
+    for idx, (sv, hi_e) in enumerate(zip(means_c, xerr_hi)):
+        ax_c.text(max(sv + hi_e, 0.0) + 0.03 * span_c, idx, f"{sv:+.2f}",
+                  va="center", ha="left", fontsize=7.2, color=SLATE)
+    ax_c.grid(axis="x", alpha=0.25, lw=0.6, zorder=0)
+    ax_c.spines["top"].set_visible(False)
+    ax_c.spines["right"].set_visible(False)
+
+    save_both(fig, out_dir, "fig1_teaser")
 
 
-def make_fig2_architecture():
-    """Fig. 2: Clean vector schematic of Selective Routine Flow + Unified MC Joint-VoI Planner."""
-    fig, ax = plt.subplots(figsize=(9.6, 3.15))
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 34)
+def make_fig2_architecture(out_dir: Path):
+    """Fig. 2: Publication-grade IEEE Architecture Diagram (zero border touches, crisp >= 6.2-7.0 pt rendered text)."""
+    fig, ax = plt.subplots(figsize=(10.1, 2.92))
+    ax.set_xlim(0, 151)
+    ax.set_ylim(0, 40)
     ax.axis("off")
 
-    def box(x, y, w, h, title, body, fc=BG, ec=TEAL, title_c=SLATE, lw=1.15):
+    def box(x, y, w, h, title, body, fc=BG, ec=TEAL, title_c=SLATE, lw=1.25):
         ax.add_patch(FancyBboxPatch(
-            (x, y), w, h, boxstyle="round,pad=0.30,rounding_size=1.1",
+            (x, y), w, h, boxstyle="round,pad=0.25,rounding_size=1.1",
             facecolor=fc, edgecolor=ec, linewidth=lw, zorder=2
         ))
-        title_lines = title.count("\n") + 1
-        title_h = 2.4 * title_lines + 0.8
-        ax.text(x + w / 2, y + h - 1.1, title, ha="center", va="top",
-                fontsize=8.2, fontweight="bold", color=title_c, linespacing=1.15, zorder=3)
-        ax.text(x + w / 2, y + (h - title_h) / 2 + 0.2, body, ha="center", va="center",
-                fontsize=7.0, color="#30444e", linespacing=1.35, zorder=3)
+        ax.text(x + w / 2, y + h - 1.0, title, ha="center", va="top",
+                fontsize=8.9, fontweight="bold", color=title_c, linespacing=1.12, zorder=3)
+        ax.text(x + w / 2, y + (h - 3.8) / 2 + 0.3, body, ha="center", va="center",
+                fontsize=7.9, color="#233741", linespacing=1.32, zorder=3)
 
     def arrow(x1, y1, x2, y2, color=SLATE, rad=0.0):
         ax.add_patch(FancyArrowPatch(
             (x1, y1), (x2, y2),
             connectionstyle=f"arc3,rad={rad}",
             arrowstyle="-|>,head_length=5.0,head_width=3.0",
-            color=color, linewidth=1.2, zorder=4
+            color=color, linewidth=1.25, zorder=4
         ))
 
-    # Stage bands
-    for x0, w, lbl in [(0.5, 22.4, "1. Exposure-Censored Patrol"),
-                       (24.4, 47.4, "2. Selective Routine Flow (SRF)"),
-                       (73.3, 26.2, "3. Closed-Loop Search & VoI")]:
+    bands = [
+        (0.6, 50.8, "1. General-Q Selective Flow"),
+        (53.2, 50.6, "2. Observable-Outcome B* Selection"),
+        (105.6, 44.8, "3. Packed Revisitable Search"),
+    ]
+    for x0, w, lbl in bands:
         ax.add_patch(FancyBboxPatch(
-            (x0, 0.8), w, 32.2, boxstyle="round,pad=0.2,rounding_size=1.2",
-            facecolor="#fbfcfd", edgecolor="#cfd9de", linewidth=0.8, linestyle="--", zorder=0
+            (x0, 0.7), w, 38.4, boxstyle="round,pad=0.2,rounding_size=1.2",
+            facecolor="#fbfcfd", edgecolor="#c8d4da", linewidth=0.9, linestyle="--", zorder=0
         ))
-        ax.text(x0 + w / 2, 32.1, lbl, ha="center", va="top", fontsize=7.8, fontweight="bold", color=GRAY)
+        ax.text(x0 + w / 2, 38.3, lbl, ha="center", va="top",
+                fontsize=9.0, fontweight="bold", color="#4d5e68")
 
-    # Boxes
-    box(1.6, 17.0, 20.2, 11.4, "Sparse Patrol History",
-        "Object-indexed $\\alpha_t(i,u)\\in[0,1]$\nINSIDE / ON / open surfaces\nInputs $(\\alpha_t, y_t, \\alpha_t(1\\!-\\!y_t))$",
+    # Band 1 (0.6 .. 51.4)
+    box(1.8, 20.2, 23.0, 14.5, "Censored Patrols",
+        "5-ch $(\\alpha,y,\\alpha\\bar{y})$+alt\n"
+        "Causal GRU unaries\n"
+        "Co-insp. $n_{\\mathrm{eff}}(i,j)$",
         fc="#eef4f6", ec="#5a7684")
-    box(1.6, 2.5, 20.2, 11.2, "Causal Episodic GRU",
-        "Per-object unary logits $u_i$\nDecay hazard $\\lambda\\in(0,1)$\nRecurrence $n_{\\mathrm{eff}}(i,j)$",
-        fc="#eef4f6", ec="#5a7684")
-
-    box(25.6, 17.0, 21.4, 11.4, "Two-Stage Sparse Gate",
-        "Zero edge-label supervision\nDirect $g_0 R$ + weighted 2-hop\nFinal gate $g$ with off-diag. L1",
+    box(27.2, 20.2, 23.0, 14.5, "Two-Stage Gate",
+        "Pre-gate $g_{\\mathrm{dir},ij}(\\delta_{\\mathrm{dir}}) R_{ij}$\n"
+        "2-hop $\\delta_2 w_{ij} H_{ij}(\\delta_{\\mathrm{hop}})$\n"
+        "Final gate $g_{ij}(z)$",
         fc="#e6f3f4", ec=TEAL, lw=1.25)
-    box(25.6, 2.5, 21.4, 11.2, "Selective Pairwise Term",
-        "Symmetric $W_{ij}$ with support mask\nSuppresses spurious edges ($g\\!\\to\\!0$)\nWorks in Flow, AR, or MRF",
-        fc="#e6f3f4", ec=TEAL, lw=1.05)
+    box(1.8, 2.1, 48.4, 14.8, "General-Q Masked Discrete Flow",
+        "$\\lfloor Q/2\\rfloor$ $K^2$-pairs + odd $K$-token ($N$ draws)\n"
+        "$B_0(x\\mid h)=(1\\!-\\!\\epsilon)\\hat{p}_{\\mathrm{emp}}(x)+\\epsilon\\prod_i \\tilde{p}_i(x_i)$",
+        fc="#d8ecee", ec=TEAL, lw=1.35, title_c="#004a58")
 
-    box(49.5, 7.8, 21.2, 16.0, "Conditional Masked\nDiscrete Flow",
-        "Random pairs ($K^2$-state tokens)\nMixture path + gen.-KL loss\nDraws $N\\!=\\!1024$ particles $\\mathcal{S}_t$\n88.7 ms sampling @ $Q\\!=\\!12$",
-        fc="#d8ecee", ec=TEAL, lw=1.4, title_c="#004a58")
+    # Band 2 (53.2 .. 103.8)
+    box(54.5, 20.2, 48.0, 14.5, "Matched-Null BF & Subset DP (B*)",
+        "Soft-map LLR $\\ell_{ij}^{\\mathrm{patrol}}$ ($K^K\\!=\\!256$, zero null)\n"
+        "5-feat ratio-assoc. $\\hat{\\mu}_C$, exact $O(3^Q)$ DP ($|C|\\!\\leq\\!6$)",
+        fc="#f3eefb", ec=PURPLE, lw=1.25, title_c="#442b84")
+    box(54.5, 2.1, 48.0, 14.8, "Nested Menu & Block Projection",
+        "$B_{\\mathcal{P}}^{\\mathrm{proj}}=\\prod_{C\\in\\mathcal{P}}\\mathrm{Marg}_C(B_0)$, $|\\Delta b_i^0|\\!\\leq\\!4{\\times}10^{-15}$\n"
+        "Menu $\\mathcal{M}_{B^*}=\\mathcal{M}_{\\mathrm{ctrl}}\\cup\\{\\mathcal{P}_{B^*}(0.5\\lambda,1\\lambda,1.5\\lambda)\\}$",
+        fc="#eaf4f4", ec=TEAL, lw=1.35, title_c="#004a58")
 
-    box(74.6, 17.0, 23.6, 11.4, "Shared-Library MC-VoI",
-        "Min over shared route library $\\Pi$\nNonnegative free-query value\nAsk if $>\\tau(c, p_{\\mathrm{nr}})$; $\\leq 1.5$-check bound",
-        fc="#fdf3ea", ec=AMBER, lw=1.2, title_c="#8c4308")
-    box(74.6, 2.5, 23.6, 11.2, "Physical Container Visit",
-        "Execute first site $u^*$, replan\nBayes update on hit/miss\nUpdates unseen coupled peers",
-        fc="#eef6f1", ec="#2b7a52", lw=1.2, title_c="#1f593c")
+    # Band 3 (105.6 .. 150.4)
+    box(106.9, 20.2, 42.2, 14.5, "Packed Contractions & VoI",
+        "Unified blocks, tree & $M\\!=\\!2$ $F_B^\\pi(k)$\n"
+        "Adaptive query $\\widehat{\\mathrm{VoI}}_\\Pi(q_j;B)\\!>\\!c_{\\mathrm{ask}}$",
+        fc="#fdf3ea", ec=AMBER, lw=1.25, title_c="#8c4308")
+    box(106.9, 2.1, 42.2, 14.8, "2-Branch Shared Occlusion",
+        "Gate $O_{u,v}\\!\\sim\\!\\mathrm{Bern}(p_{\\mathrm{open}}(u))$, $d_{iu}\\mathbf{1}[x_i\\!=\\!u]$\n"
+        "Exact open/closed posterior mixture",
+        fc="#eef6f1", ec=GREEN, lw=1.25, title_c="#1f593c")
 
-    # Arrows
-    arrow(11.7, 16.7, 11.7, 14.1)
-    arrow(22.1, 22.7, 25.3, 22.7)
-    arrow(22.1, 8.1, 25.3, 20.0, color=TEAL)
-    arrow(36.3, 16.7, 36.3, 14.1, color=TEAL)
-    arrow(47.3, 21.5, 49.2, 18.8, color=TEAL)
-    arrow(47.3, 9.2, 49.2, 12.6, color=TEAL)
-    arrow(71.0, 18.2, 74.3, 21.8, color=AMBER)
-    arrow(71.0, 13.0, 74.3, 8.5, color="#2b7a52")
-    arrow(86.4, 16.7, 86.4, 14.1, color=AMBER)
+    # Connecting arrows
+    arrow(25.1, 27.4, 26.9, 27.4, color=TEAL)
+    arrow(13.3, 20.0, 13.3, 17.1, color="#5a7684")
+    arrow(38.7, 20.0, 38.7, 17.1, color=TEAL)
+    arrow(50.5, 9.5, 54.2, 9.5, color=TEAL)
+    arrow(50.5, 27.0, 54.2, 27.0, color=PURPLE)
+    arrow(78.5, 20.0, 78.5, 17.1, color=PURPLE)
+    arrow(102.8, 11.0, 106.6, 24.6, color=TEAL, rad=-0.06)
+    arrow(102.8, 8.6, 106.6, 8.6, color=GREEN)
+    arrow(128.0, 20.0, 128.0, 17.1, color=AMBER)
 
-    save_both(fig, "fig2_architecture")
-
-
-def make_fig3_b2_case():
-    """Fig. 3: Reuse the exact verified pre-registered B2 Stage 3 vector figure."""
-    shutil.copy2(
-        ROOT / "results/2026-12-05_stage3_sensitivity_and_replay/stage3_b2_case.pdf",
-        OUT / "fig3_b2_case.pdf",
-    )
-    shutil.copy2(
-        ROOT / "results/2026-12-05_stage3_sensitivity_and_replay/stage3_b2_case.png",
-        OUT / "fig3_b2_case.png",
-    )
+    save_both(fig, out_dir, "fig2_architecture")
 
 
-def make_fig4_voi_and_scaling():
-    """Fig. 4: 2x2 panel covering Stage 2 cost/non-response calibration, Stage 3 5-scale sensitivity, and Part A Q=12 scaling."""
-    s2_nr = json.loads(
-        (ROOT / "results/2026-12-05_stage2_calibrated_voi/b2_stage2_nonresponse.json").read_text()
-    )
-    s2_paired = json.loads(
-        (ROOT / "results/2026-12-05_stage2_calibrated_voi/b2_stage2_paired_summary.json").read_text()
-    )["panels"]["room_travel"]
-    s3 = json.loads(
-        (ROOT / "results/2026-12-05_stage3_sensitivity_and_replay/stage3_sensitivity_summary.json").read_text()
-    )
-    scaling = json.loads(
-        (ROOT / "results/2026-12-05_parta_exact_mrf_and_q12/b2_mrf_q12_scaling.json").read_text()
-    )["profile"]["records"]
+def make_fig3_mechanisms_and_homer(bstar_sum: dict, v5_e1_sum: dict, e4_occl_sum: dict, out_dir: Path):
+    """Fig. 3: (a) E1 2x2 Schedules/Clocks, (b) E1 Common 12-Step Sensor/Query Sweep, (c) E3 2x2 Gate, (d) E4 Occlusion."""
+    fig, axes = plt.subplots(2, 2, figsize=(7.0, 4.38), constrained_layout=True)
 
-    fig, axes = plt.subplots(2, 2, figsize=(7.16, 4.35), constrained_layout=True)
-
-    # (a) Stage 2/3 cost-dependent net saving over Never Ask (room_travel, 192 homes 7900000+)
+    # (a) Prospective E1 Shift Schedule x Latent Clock on Coupled/Mixed (common 12-step sweep, N=1024)
     ax = axes[0, 0]
-    prices = np.array([1, 2, 4, 6, 8, 12], dtype=float)
-    c1_cell = s3["b2"]["scales"]["1.0"]["prices"]["1"]["no_ask_minus_paid"]["voi"]["total_cost"]
-    cal_cells = [c1_cell] + [s2_paired[str(int(p))]["clean_flow"]["no_ask_minus_calibrated"]["total_cost"] for p in prices[1:]]
-    cal_net = np.array([c["mean"] for c in cal_cells])
-    cal_lo = np.array([c["mean"] - c["ci95"][0] for c in cal_cells])
-    cal_hi = np.array([c["ci95"][1] - c["mean"] for c in cal_cells])
-
-    raw_prices = np.array([2, 4, 6, 8, 12], dtype=float)
-    raw_net = np.array([
-        s2_paired[str(int(p))]["clean_flow"]["no_ask"]["total_cost"]["mean"]
-        - s2_paired[str(int(p))]["clean_flow"]["raw"]["total_cost"]["mean"]
-        for p in raw_prices
-    ])
-    # Always-Ask at hub: mean free realized saving 5.7859 - c
-    always_net = 5.78588 - prices
-
-    ax.axhline(0.0, color="#8fa0a8", lw=0.8, ls="--")
-    ax.axvline(5.786, color=GRAY, lw=0.8, ls=":")
-    ax.text(5.98, 4.2, "Hub free\nsaving (5.79)", fontsize=6.0, color=GRAY, va="top")
-    ax.plot(prices, always_net, ":", color="#6b7f8a", lw=1.2, label="Always Ask (hub)")
-    ax.errorbar(prices, cal_net, yerr=[cal_lo, cal_hi], fmt="-o", color=TEAL, lw=1.55, ms=3.8, capsize=2.0,
-                label="Calibrated MC-VoI")
-    ax.plot(raw_prices, raw_net, "--s", color=AMBER, lw=1.35, ms=3.6, label="Uncalibrated Raw VoI")
-    ax.set_xlabel("Query price $c$ (eq-m)")
-    ax.set_ylabel("Net saving vs. Never Ask (eq-m)")
-    ax.set_title("(a) Cost-Dependent Value of Asking (B2, 192 Homes)", loc="left", fontweight="bold")
-    ax.set_xticks([1, 2, 4, 6, 8, 12])
-    ax.set_ylim(-6.6, 5.6)
-    ax.grid(alpha=0.25, lw=0.6)
-    ax.legend(frameon=False, loc="lower left", fontsize=6.2)
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-
-    # (b) Non-response calibration at c = 6 (Stage 2)
-    ax = axes[0, 1]
-    p_vals = [0.0, 0.2, 0.4]
-    x = np.arange(len(p_vals))
-    w = 0.26
-    cal_c = [s2_nr["scenarios"][f"matched_{p}"]["clean_flow"]["calibrated"]["total_cost"]["mean"] for p in p_vals]
-    raw_c = [s2_nr["scenarios"][f"matched_{p}"]["clean_flow"]["raw"]["total_cost"]["mean"] for p in p_vals]
-    shf_c = [cal_c[0]] + [s2_nr["scenarios"][f"shifted_{p}"]["clean_flow"]["calibrated"]["total_cost"]["mean"] for p in p_vals[1:]]
-    noask = s2_nr["scenarios"]["matched_0.0"]["clean_flow"]["no_ask"]["total_cost"]["mean"]
-
-    ax.axhline(noask, color=SLATE, lw=0.9, ls="--", label=f"Never Ask ({noask:.2f})")
-    ax.bar(x - w, cal_c, width=w, color=TEAL, label="Matched Calibrated")
-    ax.bar(x, raw_c, width=w, color=AMBER, label="Uncalibrated Raw VoI")
-    ax.bar(x + w, shf_c, width=w, color=RED, alpha=0.82, label="Unadapted (Shift)")
-    ax.set_xticks(x, ["$p=0.0$", "$p=0.2$", "$p=0.4$"])
-    ax.set_ylim(75.5, 79.3)
-    ax.set_xlabel("Human non-response probability $p_{\\mathrm{nr}}$")
-    ax.set_ylabel("Total cost at $c=6$ (eq-m)")
-    ax.set_title("(b) Non-Response Calibration at $c=6$ (B2)", loc="left", fontweight="bold")
+    designs = [
+        ("Rand/\nLocal", "random", "local"),
+        ("Rand/\nShared", "random", "shared"),
+        ("Fixed/\nLocal", "fixed", "local"),
+        ("Fixed/\nShared", "fixed", "shared"),
+    ]
+    x = np.arange(len(designs))
+    w = 0.20
+    bar_specs = [
+        (-1.5 * w, "monolithic", "Monolithic", RED),
+        (-0.5 * w, "analytic_product", "Product", BLUE),
+        (0.5 * w, "adaptive_regime_control", "Adapt. Ctrl", AMBER),
+        (1.5 * w, "bstar_decision", "B* Decision", TEAL),
+    ]
+    for offset, dep, lbl, col in bar_specs:
+        vals = [
+            _family_avg_cost(bstar_sum, "E1", sh, cl, ("linked", "mixed"), 1024, "nominal", dep)
+            for _, sh, cl in designs
+        ]
+        ax.bar(x + offset, vals, width=w, color=col, label=lbl, alpha=0.92)
+    ax.set_xticks(x, [d[0] for d in designs], fontsize=7.4)
+    ax.set_ylabel("Coupled/Mixed cost (eq-m $\\downarrow$)", fontsize=7.8)
+    ax.set_title("(a) E1 Shift $\\times$ Clock ($Q\\!=\\!6$, 12-Step)", loc="left", fontweight="bold")
+    vals_all = [p.get_height() for p in ax.patches if np.isfinite(p.get_height()) and p.get_height() > 0]
+    if vals_all:
+        lo_v, hi_v = min(vals_all), max(vals_all)
+        pad = max(1.2, 0.30 * (hi_v - lo_v))
+        ax.set_ylim(max(0.0, lo_v - pad), hi_v + 1.55 * pad)
     ax.grid(axis="y", alpha=0.25, lw=0.6)
-    ax.legend(frameon=False, loc="upper left", fontsize=6.3, ncol=2)
+    ax.legend(frameon=False, loc="upper right", ncol=2, fontsize=6.9)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
-    # (c) Stage 3 Matched Ask-Rate Travel Reduction Across 5 Map Scales
-    ax = axes[1, 0]
-    scales = [0.5, 0.75, 1.0, 1.25, 1.5]
-    for bench, rate, col, mk, ls, lbl in [
-        ("b2", "0.25", TEAL, "o", "-", "B2 (25% ask)"),
-        ("b2", "0.5", TEAL_LIGHT, "s", "--", "B2 (50% ask)"),
-        ("homer", "0.25", AMBER, "^", "-", "HOMER+ (25% ask)"),
-        ("homer", "0.5", RED, "d", "--", "HOMER+ (50% ask)"),
+    # (b) Prospective E1 Imperfect Sensor, Occlusion & Adaptive Query Sweep (paired saving vs. Analytic Product!)
+    ax = axes[0, 1]
+    scen_list = [
+        ("Perf.\n$1.0$", "perfect"),
+        ("Nom.\n$.85$", "nominal"),
+        ("Low\n$.70$", "low"),
+        ("Mism.\n$.85/.70$", "mismatch"),
+        ("Shr.\nOccl.", "shared"),
+        ("Ask\n$c\\!=\\!1$", "ask_1"),
+        ("Ask\n$c\\!=\\!6$", "ask_6"),
+    ]
+    xs = np.arange(len(scen_list))
+    ax.axhline(0.0, color="#7d8f98", lw=0.85, ls="--")
+    prod_ys = [
+        _family_avg_cost(bstar_sum, "E1", "random", "local", ("linked", "mixed"), 1024, sc, "analytic_product")
+        for _, sc in scen_list
+    ]
+    for dep, lbl, col, mk, ls in [
+        ("monolithic", "Monolithic", RED, "s", "--"),
+        ("adaptive_regime_control", "Adapt. Ctrl", AMBER, "d", "-."),
+        ("bstar_predictive", "B* Pred.", TEAL_LIGHT, "P", "-"),
+        ("bstar_decision", "B* Decision", TEAL, "o", "-"),
     ]:
-        ys, lo, hi = [], [], []
-        for s in scales:
-            cell = s3[bench]["scales"][str(s)]["matched_rate"][rate]["entropy_minus_voi_walk"]
-            m = cell["mean"]
-            ys.append(m)
-            lo.append(m - cell["ci95"][0])
-            hi.append(cell["ci95"][1] - m)
-        ax.errorbar(scales, ys, yerr=[lo, hi], color=col, marker=mk, ls=ls, lw=1.35, ms=3.8, capsize=2.2, label=lbl)
-    ax.axhline(0.0, color="#8fa0a8", lw=0.8, ls="--")
-    ax.set_xlabel("Cross-room hub edge scale $s$ ($d_{\\mathrm{hub}}=3.5s$ m)")
-    ax.set_ylabel("Entropy $-$ MC-VoI walk (m)")
-    ax.set_title("(c) Matched Ask-Rate Travel Saving", loc="left", fontweight="bold")
-    ax.set_xticks(scales)
-    ax.set_ylim(-0.04, 1.32)
+        ys = [
+            p_y - _family_avg_cost(bstar_sum, "E1", "random", "local", ("linked", "mixed"), 1024, sc, dep)
+            for p_y, (_, sc) in zip(prod_ys, scen_list)
+        ]
+        ax.plot(xs, ys, marker=mk, ls=ls, color=col, lw=1.45, ms=4.2, label=lbl)
+    ax.set_xticks(xs, [s[0] for s in scen_list], fontsize=7.0)
+    ax.set_ylabel("Saving vs. Product (eq-m $\\uparrow$)", fontsize=7.8)
+    ax.set_title("(b) E1 Sensor & Query Saving vs. Product", loc="left", fontweight="bold")
+    ax.set_ylim(-0.08, 0.86)
     ax.grid(alpha=0.25, lw=0.6)
-    ax.legend(frameon=False, loc="upper right", fontsize=6.2, ncol=2)
+    ax.legend(frameon=False, loc="upper right", fontsize=6.9, ncol=2)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
-    # (d) Part A RTX 3090 Runtime Scaling Crossover (Q = 4..12)
+    # (c) Sealed E3 Matched 2x2 Gate Interventions separating Linked vs. Mixed households
+    ax = axes[1, 0]
+    e3_rows = v5_e1_sum["report"].get("E3_household_paired", [])
+    contrasts = [
+        ("Direct\n(Hop On)", "direct_at_hop_on"),
+        ("Direct\n(Hop Off)", "direct_at_hop_off"),
+        ("2-Hop\n(Dir On)", "hop_at_direct_on"),
+        ("2-Hop $\\times$\nDirect", "interaction"),
+        ("Remove\n2-Hop", "remove_hop2"),
+    ]
+    xc = np.arange(len(contrasts))
+    wc = 0.20
+    for offset, dep, fam, lbl, col, al in [
+        (-1.5 * wc, "monolithic", "linked", "Mono. Linked", RED, 0.92),
+        (-0.5 * wc, "monolithic", "mixed", "Mono. Mixed", AMBER, 0.88),
+        (0.5 * wc, "learned_factorized", "linked", "Proj. Linked", TEAL, 0.92),
+        (1.5 * wc, "learned_factorized", "mixed", "Proj. Mixed", BLUE, 0.88),
+    ]:
+        vals_e3 = []
+        for _, cname in contrasts:
+            rec = next((r for r in e3_rows
+                        if r["intervention"] == "retrained" and r["deployment"] == dep
+                        and r["family"] == fam and r["contrast"] == cname), None)
+            vals_e3.append(float(rec["delta_cost"]) if rec is not None else 0.0)
+        ax.bar(xc + offset, vals_e3, width=wc, color=col, label=lbl, alpha=al)
+    ax.axhline(0.0, color="#7d8f98", lw=0.85, ls="--")
+    ax.set_xticks(xc, [c[0] for c in contrasts], fontsize=6.9)
+    ax.set_ylim(-0.21, 0.63)
+    ax.set_ylabel("$\\Delta$ Penalized cost (eq-m)", fontsize=7.8)
+    ax.set_title("(c) E3 $2\\times 2$ Gate Audit (Linked vs. Mixed)", loc="left", fontweight="bold")
+    ax.grid(axis="y", alpha=0.25, lw=0.6)
+    ax.legend(frameon=False, loc="upper left", fontsize=6.5, ncol=2)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    # (d) Prospective E4 Fixed-Environment Shared-Occlusion Filter (Exact 2-Branch minus Matched 0.7225 Indep.)
     ax = axes[1, 1]
-    qs = [r["q"] for r in scaling]
-    flow_ms = [r["flow_1024_end_to_end"]["median_ms"] for r in scaling]
-    exact_ms = [r["exact_1024_end_to_end"]["median_ms"] for r in scaling]
-    ax.plot(qs, flow_ms, "-o", color=TEAL, lw=1.7, ms=4.5, label="SRF (Clean Flow, 1024 draws)")
-    ax.plot(qs, exact_ms, "--s", color=AMBER, lw=1.6, ms=4.3, label="Exact Streaming Enumeration")
-    ax.annotate("3.07x faster\n(88.7 vs 272.6 ms)", xy=(12, 88.7), xytext=(8.3, 185),
-                arrowprops=dict(arrowstyle="->", color=SLATE, lw=0.9),
-                fontsize=6.5, fontweight="bold", color=TEAL)
-    ax.set_xlabel("Queried objects $Q$ ($4^Q$ joint states)")
-    ax.set_ylabel("Forecast sampling latency (ms)")
-    ax.set_title("(d) RTX 3090 Forecast Sampling ($Q=4 \\to 12$)", loc="left", fontweight="bold")
-    ax.set_xticks(qs, [f"{q}\n($4^{{{q}}}$)" if q < 10 else f"{q}\n($4^{{{q}}}$)" for q in qs], fontsize=6.5)
-    ax.grid(alpha=0.25, lw=0.6)
-    ax.legend(frameon=False, loc="upper left", fontsize=6.4)
+    probes = e4_occl_sum["report"]["posterior_probe"]
+    p_rows = [
+        ("Within 31-Site\n($d\\!=\\!0.85$)", "within", "topological_31", 0.85),
+        ("Within 3D XYZ\n($d\\!=\\!0.85$)", "within", "euclidean_xyz_covered", 0.85),
+        ("LOHO 31-Site\n($d\\!=\\!0.85$)", "loho", "topological_31", 0.85),
+        ("LOHO 3D XYZ\n($d\\!=\\!0.85$)", "loho", "euclidean_xyz_covered", 0.85),
+    ]
+    yd = np.arange(len(p_rows))
+    wd = 0.26
+    for offset, arm, albl, col in [
+        (-wd, "monolithic_srf", "Monolithic SRF", RED),
+        (0.0, "analytic_product", "Product Proj.", BLUE),
+        (wd, "chow_liu_srf_projection", "Chow-Liu Proj.", PURPLE),
+    ]:
+        ms, los, his = [], [], []
+        for _, mode, geom, det in p_rows:
+            rec = next(r for r in probes if r["mode"] == mode and r["geometry"] == geom
+                       and abs(r["conditional_detection"] - det) < 1e-6 and r["arm"] == arm)
+            sm = rec["posterior_nll"]["shared_minus_matched"]
+            m_v = float(sm["mean"])
+            ms.append(m_v)
+            los.append(max(0.0, m_v - float(sm["ci95"][0])))
+            his.append(max(0.0, float(sm["ci95"][1]) - m_v))
+        ax.barh(yd + offset, ms, xerr=[los, his], height=wd, color=col, label=albl, alpha=0.90,
+                error_kw=dict(ecolor=SLATE, lw=0.75, capsize=1.8))
+    ax.axvline(0.0, color=SLATE, lw=0.85, ls="--")
+    ax.set_yticks(yd, [r[0] for r in p_rows], fontsize=7.1)
+    ax.invert_yaxis()
+    ax.set_xlim(-0.072, 0.048)
+    ax.set_xlabel("$\\Delta$ Posterior NLL: Exact 2-Branch $-$ Matched (nats $\\downarrow$)", fontsize=7.5)
+    ax.set_title("(d) E4 Fixed-Coin Shared-Occlusion Filter", loc="left", fontweight="bold")
+    ax.grid(axis="x", alpha=0.25, lw=0.6)
+    ax.legend(frameon=False, loc="upper right", fontsize=6.6)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
-    save_both(fig, "fig4_voi_and_scaling")
+    save_both(fig, out_dir, "fig3_mechanisms_and_homer")
+
+
+def make_fig4_scaling_and_pareto(bstar_sum: dict, e5_sum: dict, out_dir: Path):
+    """Fig. 4: 1x3 Aligned-Budget Scaling & Pareto (E2 sample complexity, E5 stage latency, E5 aligned frontier)."""
+    fig, axes = plt.subplots(1, 3, figsize=(7.15, 2.58), constrained_layout=True)
+
+    # (a) Aligned-Budget E2 Q=12 Penalized Cost across N in {256, 1024, 4096, 16384}
+    ax = axes[0]
+    budgets = sorted({tbl["draw_count"] for tbl in bstar_sum["report"]["contrasts"] if tbl["experiment"] == "E2"})
+    fams = ("linked", "mixed", "independent")
+    for dep, lbl, col, mk, ls in [
+        ("monolithic", "Monolithic", RED, "s", "--"),
+        ("analytic_product", "Product", BLUE, "^", ":"),
+        ("adaptive_regime_control", "Adapt. Ctrl", AMBER, "v", "-."),
+        ("bstar_predictive", "B* Pred.", TEAL_LIGHT, "P", "-"),
+        ("bstar_decision", "B* Decision", TEAL, "o", "-"),
+        ("chow_liu_tree", "Chow-Liu", PURPLE, "d", "--"),
+    ]:
+        ys = [
+            _family_avg_cost(bstar_sum, "E2", "random", "local", fams, b, "nominal", dep, "penalized_cost")
+            for b in budgets
+        ]
+        ax.plot(range(len(budgets)), ys, marker=mk, ls=ls, color=col, lw=1.4, ms=4.0, label=lbl)
+    ax.set_xticks(range(len(budgets)), [str(b) for b in budgets], fontsize=7.4)
+    ax.set_ylim(124.95, 126.02)
+    ax.set_xlabel("Matched budget $N$ ($Q\\!=\\!12$)", fontsize=7.9)
+    ax.set_ylabel("Penalized cost (eq-m $\\downarrow$)", fontsize=7.9)
+    ax.set_title("(a) Aligned-Budget E2 Cost", loc="left", fontweight="bold")
+    ax.grid(alpha=0.25, lw=0.6)
+    ax.legend(frameon=False, loc="upper right", fontsize=6.8, ncol=2, handlelength=1.25, columnspacing=0.65)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    # (b) Homogeneous Xeon Gold 5218 + RTX 3090 E5 Stage-Resolved Whole-Episode Latency at Q=12, N=1024
+    ax = axes[1]
+    e5_cells = e5_sum["report"]["cells"]
+    avail_n = sorted({c["draw_count"] for c in e5_cells if c["benchmark"] == "E2"})
+    target_n = 1024 if 1024 in avail_n else avail_n[-1]
+    cell_map = {(c["benchmark"], c["draw_count"], c["mode"]): c for c in e5_cells}
+
+    modes_order = [
+        ("Prod.", "analytic_product"),
+        ("CL\nTree", "chow_liu_tree"),
+        ("Mono.", "monolithic"),
+        ("B*\nPred.", "bstar_predictive"),
+        ("Adapt.\nCtrl", "adaptive_regime_control"),
+        ("B*\nDec.", "bstar_decision"),
+        ("Re-\nenc.", "reencode"),
+    ]
+    xb = np.arange(len(modes_order))
+    bottoms = np.zeros(len(modes_order))
+    stage_specs = [
+        ("encoding", "Encode", "#5a7684"),
+        ("shared_forecast_sampling", "Flow Draw", TEAL_LIGHT),
+        ("causal_bf_and_selection", "BF + Select", PURPLE),
+        ("block_solver", "Proj./MRF", AMBER),
+        ("packed_full_episode", "Packed Search", GREEN),
+    ]
+    for stg_key, stg_lbl, stg_col in stage_specs:
+        heights = np.array([
+            float(cell_map[("E2", target_n, m)]["timing"][stg_key]["median_ms"] or 0.0)
+            for _, m in modes_order
+        ])
+        ax.bar(xb, heights, bottom=bottoms, width=0.58, color=stg_col, label=stg_lbl)
+        bottoms += heights
+    for idx, tot in enumerate(bottoms):
+        e2e = cell_map[("E2", target_n, modes_order[idx][1])]["timing"]["end_to_end"]["median_ms"]
+        disp = e2e if e2e is not None else tot
+        ax.text(idx, tot + 0.02 * max(bottoms.max(), 1.0), f"{disp:.0f}",
+                ha="center", va="bottom", fontsize=6.8, color=SLATE)
+    ax.set_xticks(xb, [m[0] for m in modes_order], fontsize=6.7)
+    ax.set_ylim(0, max(bottoms.max() * 1.58, 10.0))
+    ax.set_ylabel("Whole-episode latency (ms $\\downarrow$)", fontsize=7.9)
+    ax.set_title(f"(b) E5 Latency ($Q\\!=\\!12, N\\!=\\!{target_n}$)", loc="left", fontweight="bold")
+    ax.grid(axis="y", alpha=0.25, lw=0.6)
+    ax.legend(frameon=False, loc="upper left", fontsize=6.8, ncol=2, handlelength=1.2, columnspacing=0.65)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    # (c) Aligned-Budget E5 Whole-Episode Latency vs. Full-Cohort E2 Cost (all 7 non-reencode modes!)
+    ax = axes[2]
+    mode_styles = [
+        ("monolithic", "Monolithic", RED, "s"),
+        ("analytic_product", "Product", BLUE, "^"),
+        ("clock_m2_singleton", "Clock M=2", "#5a7684", "X"),
+        ("chow_liu_tree", "Chow-Liu", PURPLE, "d"),
+        ("adaptive_regime_control", "Adapt. Ctrl", AMBER, "v"),
+        ("bstar_predictive", "B* Pred.", TEAL_LIGHT, "P"),
+        ("bstar_decision", "B* Decision", TEAL, "o"),
+    ]
+    cohort_pts = []
+    for mode_key, mlbl, mcol, mmk in mode_styles:
+        xs_p, ys_p = [], []
+        for b in budgets:
+            if ("E2", b, mode_key) not in cell_map:
+                continue
+            tbl_chk = _find_contrast_table(bstar_sum, "E2", "random", "local", "linked", b, "nominal")
+            if mode_key not in tbl_chk["means"]:
+                continue
+            lat = float(cell_map[("E2", b, mode_key)]["timing"]["end_to_end"]["median_ms"])
+            cst = _family_avg_cost(bstar_sum, "E2", "random", "local", fams, b, "nominal", mode_key, "penalized_cost")
+            xs_p.append(lat)
+            ys_p.append(cst)
+            cohort_pts.append((lat, cst))
+        if not xs_p:
+            continue
+        ax.plot(xs_p, ys_p, ls="-", lw=1.2, color=mcol, alpha=0.80)
+        ax.scatter(xs_p, ys_p, marker=mmk, s=28, color=mcol, label=mlbl, zorder=3)
+    for x0, y0 in cohort_pts:
+        dominated = any((x1 <= x0 and y1 <= y0) and (x1 < x0 or y1 < y0) for x1, y1 in cohort_pts)
+        if not dominated:
+            ax.scatter([x0], [y0], s=66, facecolors="none", edgecolors=SLATE, linewidths=1.05, zorder=4)
+    ax.set_xscale("log")
+    ax.set_ylim(124.95, 126.08)
+    ax.set_xlabel("Whole-episode latency (ms, log $\\downarrow$)", fontsize=7.9)
+    ax.set_ylabel("E2 cohort cost (eq-m $\\downarrow$)", fontsize=7.9)
+    ax.set_title("(c) Aligned Cost-Latency Frontier", loc="left", fontweight="bold")
+    ax.grid(alpha=0.25, lw=0.6)
+    ax.legend(frameon=False, loc="upper right", fontsize=6.6, ncol=2, handlelength=1.1, columnspacing=0.6)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+    save_both(fig, out_dir, "fig4_scaling_and_pareto")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Generate prospective B* and V5 IEEE RA-L vector figures.")
+    parser.add_argument("--smoke-dir", type=Path, default=None)
+    parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--fig2-only", action="store_true")
+    args = parser.parse_args()
+
+    make_fig2_architecture(args.out_dir)
+    if args.fig2_only:
+        print(f"Generated fig2_architecture in {args.out_dir}")
+        return
+
+    res = ROOT / "results"
+    if args.smoke_dir is not None:
+        bstar_path = args.smoke_dir / "2026-12-07_bstar_fresh_e1_e2" / "summary.json"
+        e4_occl_path = args.smoke_dir / "2026-12-07_bstar_e4_occlusion" / "summary.json"
+        e5_path = args.smoke_dir / "2026-12-07_bstar_e5_timing" / "summary.json"
+    else:
+        bstar_path = res / "2026-12-07_bstar_fresh_e1_e2" / "summary.json"
+        e4_occl_path = res / "2026-12-07_bstar_e4_occlusion" / "summary.json"
+        e5_path = res / "2026-12-07_bstar_e5_timing" / "summary.json"
+
+    v5_e1_path = res / "2026-12-06_v5_e1_e3" / "summary.json"
+
+    bstar_sum = json.loads(bstar_path.read_text())
+    v5_e1_sum = json.loads(v5_e1_path.read_text())
+    e4_occl_sum = json.loads(e4_occl_path.read_text())
+    e5_sum = json.loads(e5_path.read_text())
+
+    make_fig1_teaser(bstar_sum, args.out_dir, smoke_mode=args.smoke_dir is not None)
+    make_fig3_mechanisms_and_homer(bstar_sum, v5_e1_sum, e4_occl_sum, args.out_dir)
+    make_fig4_scaling_and_pareto(bstar_sum, e5_sum, args.out_dir)
+    print(f"Generated all 4 IEEE RA-L figures in {args.out_dir}")
 
 
 if __name__ == "__main__":
-    make_fig1_teaser()
-    make_fig2_architecture()
-    make_fig3_b2_case()
-    make_fig4_voi_and_scaling()
-    print("Generated all 4 IEEE RA-L paper figures in", OUT)
+    main()
